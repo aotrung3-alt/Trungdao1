@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TDOA — xem GLB</title>
+<style>html,body{margin:0;height:100%;background:#cfd8dc;font:13px system-ui}#i{position:fixed;left:10px;top:10px;background:#fffd;padding:6px 10px;border-radius:6px;max-width:60vw}</style></head>
+<body><div id="i">?f=models/&lt;id&gt;.glb</div>
+<script src="lib/three.js"></script><script src="lib/GLTFLoader.js"></script>
+<script>
+// Minimal viewer for exported modules: ?f=models/pool.kids.glb  (drag to orbit, wheel to zoom)
+const T = THREE, f = new URLSearchParams(location.search).get('f') || 'models/pool.kids.glb';
+const r = new T.WebGLRenderer({ antialias: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(innerWidth, innerHeight);
+r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+const s = new T.Scene(); s.background = new T.Color(0xcfd8dc); const cam = new T.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 3000);
+s.add(new T.HemisphereLight(0xdfeeff, 0x6b7b5a, 0.9)); const sun = new T.DirectionalLight(0xfff1dd, 2.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); s.add(sun, sun.target);
+let R = 20, yaw = 0.6, pit = 0.6, C = new T.Vector3();
+new T.GLTFLoader().load(f, g => {
+  s.add(g.scene); g.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+  const b = new T.Box3().setFromObject(g.scene), z = b.getSize(new T.Vector3()); b.getCenter(C); R = Math.max(z.x, z.z) * 1.05 + 4;
+  const sc = sun.shadow.camera; sc.left = sc.bottom = -R; sc.right = sc.top = R; sc.far = R * 4; sc.updateProjectionMatrix(); sun.position.set(C.x + R, R * 1.5, C.z + R * 0.6); sun.target.position.copy(C);
+  const m = (g.scene.getObjectByProperty ? null : null), meta = (function find(o) { if (o.userData && o.userData.tdoa) return o.userData.tdoa; for (const c of o.children) { const x = find(c); if (x) return x; } })(g.scene);
+  document.getElementById('i').innerHTML = `<b>${f}</b><br>${meta ? meta.id + ' · ' + meta.name + ' · ' + meta.size.L + '×' + meta.size.W + ' m' : ''}`;
+}, null, e => document.getElementById('i').textContent = 'Lỗi: ' + e.message);
+let d = null; addEventListener('pointerdown', e => d = [e.clientX, e.clientY]); addEventListener('pointerup', () => d = null);
+addEventListener('pointermove', e => { if (!d) return; yaw -= (e.clientX - d[0]) * 0.005; pit = Math.min(1.5, Math.max(0.05, pit + (e.clientY - d[1]) * 0.005)); d = [e.clientX, e.clientY]; });
+addEventListener('wheel', e => R *= e.deltaY > 0 ? 1.1 : 0.9); addEventListener('resize', () => { r.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); });
+r.setAnimationLoop(() => { cam.position.set(C.x + R * Math.cos(pit) * Math.sin(yaw), C.y + R * Math.sin(pit), C.z + R * Math.cos(pit) * Math.cos(yaw)); cam.lookAt(C); r.render(s, cam); });
+</script></body></html>

@@ -214,9 +214,9 @@
   addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
 
   renderList();
-  if (urlQ.get('site')) $('bSite').onclick(); else select(urlQ.get('m') && TDOA.get(urlQ.get('m')) ? urlQ.get('m') : cat[0].id);
+  const ready = urlQ.get('site') ? $('bSite').onclick() : Promise.resolve(select(urlQ.get('m') && TDOA.get(urlQ.get('m')) ? urlQ.get('m') : cat[0].id));
   setT(+$('time').value);
-  if (urlQ.get('view') === 'walk') $('bWalk').onclick();
+  if (urlQ.get('view') === 'walk') Promise.resolve(ready).then(() => $('bWalk').onclick());
   window.__tdoa = { engine, site, rig, camera, renderer, scene, select, build, state: () => state, setT };
 
   const clock = new T.Clock();

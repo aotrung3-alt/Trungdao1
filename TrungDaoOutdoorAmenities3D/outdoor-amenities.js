@@ -68,8 +68,8 @@
     mat: (s, fb) => OM.get(s, fb),
     // box by base-centre (x, y0, z); opts: r (edge radius), rotY, cast
     box(parent, w, h, d, mat, x = 0, y = 0, z = 0, o = {}) {
-      const r = o.r || 0, k = `b:${w.toFixed(3)}:${h.toFixed(3)}:${d.toFixed(3)}:${r}`;
-      const g = gcache(k, () => r > 0 && Math.min(w, h, d) > r * 2.5 ? IL.geometry.roundedBlock(w, h, d, r) : boxUV(new T.BoxGeometry(w, h, d)));
+      const r = o.r || 0, txt = mat && mat.userData && mat.userData.isText, k = `b:${w.toFixed(3)}:${h.toFixed(3)}:${d.toFixed(3)}:${r}${txt ? ':t' : ''}`;
+      const g = gcache(k, () => txt ? (() => { const b = new T.BoxGeometry(w, h, d); b.setAttribute('uv2', b.attributes.uv); return b; })() : r > 0 && Math.min(w, h, d) > r * 2.5 ? IL.geometry.roundedBlock(w, h, d, r) : boxUV(new T.BoxGeometry(w, h, d)));   // text labels keep 0..1 face UVs
       const m = mesh(g, H.mat(mat), o.cast !== false); m.position.set(x, y + h / 2, z); if (o.rotY) m.rotation.y = o.rotY; if (o.rotX) m.rotation.x = o.rotX; if (o.rotZ) m.rotation.z = o.rotZ;
       parent.add(m); return m;
     },
@@ -167,7 +167,7 @@
         if (o.letterSpacing) g.letterSpacing = o.letterSpacing;
         lines.forEach((l, i) => g.fillText(l, W / 2, Hh / 2 + (i - (lines.length - 1) / 2) * fs * 1.15));
         const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8;
-        const m = new T.MeshStandardMaterial({ map: t, transparent: !o.bg, roughness: o.rough != null ? o.rough : 0.35, metalness: o.metal != null ? o.metal : 0.6, emissive: o.glow ? new T.Color(o.color || '#ffffff') : new T.Color(0), emissiveIntensity: o.glow ? 0.15 : 0, emissiveMap: o.glow ? t : null });
+        const m = new T.MeshStandardMaterial({ map: t, transparent: !o.bg, roughness: o.rough != null ? o.rough : 0.35, metalness: o.metal != null ? o.metal : 0.6, emissive: o.glow ? new T.Color(o.color || '#ffffff') : new T.Color(0), emissiveIntensity: o.glow ? 0.15 : 0, emissiveMap: o.glow ? t : null }); m.userData.isText = true;
         if (o.glow) { m.userData.lamp = true; m.userData.lampI = o.glow; }
         return m;
       });
@@ -290,6 +290,25 @@
     }
     return g;
   }
+  // far-LOD proxy: keep only the big pieces of the real model (slabs, decks, water, roofs, courts, big frames) with
+  // their own PBR materials, merged per material; water shaders become a flat tinted surface. Small parts are dropped.
+  function bigProxy(detail, diag) {
+    detail.updateMatrixWorld(true);
+    const inv = new T.Matrix4().copy(detail.matrixWorld).invert(), g = new T.Group(); g.name = 'lod-proxy';
+    const minR = Math.max(0.9, diag * 0.035), sc = new T.Vector3();
+    detail.traverse(o => {
+      if (!o.isMesh || o.isInstancedMesh || o.isPoints || !o.visible || !o.geometry) return;
+      if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+      o.matrixWorld.decompose(new T.Vector3(), new T.Quaternion(), sc);
+      if (o.geometry.boundingSphere.radius * Math.max(sc.x, sc.y, sc.z) < minR) return;
+      let mat = o.material; if (Array.isArray(mat)) return;
+      if (mat.isShaderMaterial) { if (!o.userData.water) return; mat = memoPlain(0x3f8fae); }
+      const m = new T.Mesh(o.geometry, mat); m.matrixAutoUpdate = false; m.matrix.multiplyMatrices(inv, o.matrixWorld); m.matrix.decompose(m.position, m.quaternion, m.scale);
+      m.castShadow = o.castShadow && !mat.isShaderMaterial; m.receiveShadow = true; g.add(m);
+    });
+    if (!g.children.length) return null;
+    mergeStatic(g); g.children.forEach(c => { c.matrixAutoUpdate = true; }); g.userData.noMerge = true; return g;
+  }
   function proxyFrom(meta, materials) {
     const g = new T.Group(); g.name = 'lod-proxy';
     const avg = mat => { const m = mat && mat.isMaterial ? mat : OM.get(mat); return memoProxyMat(m); };
@@ -299,7 +318,7 @@
     const solid = memoProxyMat(OM.get(materials.structure || materials.frame || materials.roof || 'render.white'));
     const water = memoPlain(0x3c8fb0);
     for (const c of meta.colliders) {
-      if (c.kind === 'water') { const ws = new T.Shape(c.pts ? c.pts.map(p => new T.Vector2(p[0], -p[1])) : []); if (c.pts) { const wg = new T.ShapeGeometry(ws); wg.rotateX(-Math.PI / 2); wg.translate(0, (c.waterY || 0) + 0.04, 0); g.add(new T.Mesh(wg, water)); } continue; }
+      if (c.kind === 'water') { const ws = new T.Shape(c.pts ? c.pts.map(p => new T.Vector2(p[0], -p[1])) : []); if (c.pts) { const wg = new T.ShapeGeometry(ws); wg.rotateX(-Math.PI / 2); wg.translate(0, Math.max((c.waterY || 0) + 0.04, 0.06), 0); g.add(new T.Mesh(wg, water)); } continue; }
       if (c.type === 'box' && c.h > 0.25) { const m = new T.Mesh(new T.BoxGeometry(c.w, c.h, c.d), solid); m.position.set(c.x, (c.y || 0) + c.h / 2, c.z); m.rotation.y = c.rot || 0; m.castShadow = true; g.add(m); }
     }
     g.userData.noMerge = true; return g;
@@ -374,6 +393,7 @@
     const footprint = def.build(ctx) || null;
     // footprint polygon (local plan [x,z]); modules may return a custom one
     const fp = (footprint && footprint.footprint) || Shape2D.rect(R.L, R.W);
+    const farProxy = opts.lod === false ? null : bigProxy(detail, Math.hypot(R.L, R.W));   // simplified real geometry for far LOD
     const stats = opts.merge === false ? null : mergeStatic(detail);
     detail.updateMatrixWorld(true);
     const bbox = new T.Box3().setFromObject(detail); plants.children.forEach(k => { const hh = VEG.defaultHeight(k.userData.plant.species) * k.scale.x, cr = hh * 0.35; bbox.expandByPoint(new T.Vector3(k.position.x - cr, k.position.y + hh, k.position.z - cr)); bbox.expandByPoint(new T.Vector3(k.position.x + cr, k.position.y, k.position.z + cr)); });
@@ -387,7 +407,7 @@
     lod.addLevel(detail, 0);
     if (opts.lod !== false) {
       const diag = Math.hypot(R.L, R.W), q = engineRef ? engineRef.quality : 'high', k = { high: 1, medium: 0.75, low: 0.55 }[q] || 1;
-      lod.addLevel(proxyFrom(meta, Object.assign({}, R.mats)), Math.max(90, diag * 5) * k);
+      lod.addLevel(farProxy || proxyFrom(meta, Object.assign({}, R.mats)), Math.max(110, diag * 5) * k);
     }
     root.add(lod, plants, fixtures);
     const col = collisionMesh(colliders); root.add(col);

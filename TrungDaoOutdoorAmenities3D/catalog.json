@@ -1,0 +1,3901 @@
+{
+ "library": "TrungDaoOutdoorAmenities3D",
+ "version": "1.0.0",
+ "generated": "2026-12-09",
+ "conventions": {
+  "units": "metres",
+  "plan": "x → east/right, y → north/up (CAD drawing axes)",
+  "world": "three.js Y-up; world = (x − originX, elevation + z, −(y − originY))",
+  "moduleOrigin": "centre of footprint at ground level",
+  "axes": "length L along local +X, width W along local +Z, height H along +Y",
+  "front": "local +Z; at rotation 0 the front faces plan −y (bottom of drawing)",
+  "rotation": "degrees, counter-clockwise on plan",
+  "anchor": "'center' (default) or 'corner' = (x,y) is the plan corner at local (−L/2, +W/2)"
+ },
+ "modules": [
+  {
+   "id": "furniture.bench",
+   "name": "Ghế công viên",
+   "en": "Park bench",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 1.8,
+    "W": 0.65,
+    "H": 0.85
+   },
+   "min": {
+    "L": 1.2
+   },
+   "max": {
+    "L": 3
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "back": {
+     "type": "bool",
+     "default": true,
+     "label": "Có tựa lưng"
+    }
+   },
+   "materials": {
+    "wood": "timber.teak",
+    "frame": "powder.charcoal"
+   }
+  },
+  {
+   "id": "furniture.lounger",
+   "name": "Giường tắm nắng",
+   "en": "Sun lounger",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 0.75,
+    "W": 2,
+    "H": 0.9
+   },
+   "min": null,
+   "max": null,
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "towel": {
+     "type": "bool",
+     "default": false
+    }
+   },
+   "materials": {
+    "frame": "powder.white",
+    "cushion": "fabric.white",
+    "wood": "timber.teak"
+   }
+  },
+  {
+   "id": "furniture.daybed",
+   "name": "Giường daybed có mái",
+   "en": "Cabana daybed",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 2.2,
+    "W": 2.2,
+    "H": 2.4
+   },
+   "min": null,
+   "max": null,
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {},
+   "materials": {
+    "base": "rattan.grey",
+    "cushion": "fabric.sand",
+    "frame": "timber.teak"
+   }
+  },
+  {
+   "id": "furniture.umbrella",
+   "name": "Dù che nắng",
+   "en": "Parasol",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 3,
+    "W": 3,
+    "H": 2.8
+   },
+   "min": {
+    "L": 2
+   },
+   "max": {
+    "L": 4
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "cantilever": {
+     "type": "bool",
+     "default": false
+    }
+   },
+   "materials": {
+    "fabric": "fabric.sand",
+    "frame": "timber.teak"
+   }
+  },
+  {
+   "id": "furniture.dining-set",
+   "name": "Bộ bàn ăn ngoài trời",
+   "en": "Outdoor dining set",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 3,
+    "W": 2.1,
+    "H": 0.9
+   },
+   "min": null,
+   "max": null,
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "seats": {
+     "type": "int",
+     "default": 6,
+     "min": 2,
+     "max": 10
+    },
+    "round": {
+     "type": "bool",
+     "default": false
+    }
+   },
+   "materials": {
+    "top": "timber.teak",
+    "frame": "powder.bronze",
+    "seat": "rattan.natural",
+    "cushion": "fabric.sand"
+   }
+  },
+  {
+   "id": "furniture.cafe-set",
+   "name": "Bộ bàn cafe",
+   "en": "Bistro set",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 1.6,
+    "W": 1.6,
+    "H": 0.9
+   },
+   "min": null,
+   "max": null,
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "seats": {
+     "type": "int",
+     "default": 2,
+     "min": 2,
+     "max": 4
+    }
+   },
+   "materials": {
+    "top": "stone.marble"
+   }
+  },
+  {
+   "id": "furniture.picnic-table",
+   "name": "Bàn picnic",
+   "en": "Picnic table",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 2,
+    "W": 1.8,
+    "H": 0.8
+   },
+   "min": null,
+   "max": null,
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {},
+   "materials": {
+    "wood": "timber.cedar"
+   }
+  },
+  {
+   "id": "furniture.lounge-set",
+   "name": "Bộ sofa lounge ngoài trời",
+   "en": "Outdoor lounge set",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 4.2,
+    "W": 3.6,
+    "H": 0.9
+   },
+   "min": null,
+   "max": null,
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {},
+   "materials": {
+    "base": "rattan.grey",
+    "cushion": "fabric.sand",
+    "top": "timber.teak",
+    "rug": "fabric.taupe"
+   }
+  },
+  {
+   "id": "furniture.planter",
+   "name": "Bồn cây",
+   "en": "Planter",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 1.2,
+    "W": 0.6,
+    "H": 0.6
+   },
+   "min": {
+    "L": 0.4,
+    "W": 0.4,
+    "H": 0.3
+   },
+   "max": {
+    "L": 6,
+    "W": 2,
+    "H": 1.2
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "round": {
+     "type": "bool",
+     "default": false
+    },
+    "plant": {
+     "type": "enum",
+     "default": "shrub.boxwood",
+     "options": [
+      "shrub.boxwood",
+      "shrub.bougainvillea",
+      "shrub.ixora",
+      "shrub.croton",
+      "grass.ornamental",
+      "flowers.pink",
+      "tree.olive",
+      "tree.frangipani",
+      "palm.fan",
+      "bamboo"
+     ]
+    }
+   },
+   "materials": {
+    "material": "metal.corten"
+   }
+  },
+  {
+   "id": "furniture.bike-rack",
+   "name": "Giá để xe đạp",
+   "en": "Bike rack",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 5.4,
+    "W": 1.8,
+    "H": 1
+   },
+   "min": {
+    "L": 1.8
+   },
+   "max": {
+    "L": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "bikes": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "frame": "metal.brushedSteel"
+   }
+  },
+  {
+   "id": "light.bollard",
+   "name": "Đèn trụ thấp",
+   "en": "Bollard light",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 0.2,
+    "W": 0.2,
+    "H": 0.85
+   },
+   "min": null,
+   "max": null,
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {},
+   "materials": {}
+  },
+  {
+   "id": "light.pole",
+   "name": "Đèn cột sân vườn",
+   "en": "Pole light",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 0.4,
+    "W": 0.4,
+    "H": 4
+   },
+   "min": {
+    "H": 2.5
+   },
+   "max": {
+    "H": 8
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {},
+   "materials": {}
+  },
+  {
+   "id": "dev.materials",
+   "name": "Bảng vật liệu ngoài trời",
+   "en": "Material board",
+   "category": "Bảng vật liệu PBR",
+   "desc": "Mọi vật liệu PBR của outdoor-materials.js trên mẫu tấm + khối cầu (kiểm tra màu, nhám, normal).",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 24,
+    "W": 16,
+    "H": 1
+   },
+   "min": null,
+   "max": null,
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {},
+   "materials": {}
+  },
+  {
+   "id": "light.string",
+   "name": "Dây đèn trang trí",
+   "en": "Festoon string lights",
+   "category": "Tiện ích phụ trợ",
+   "tags": [],
+   "file": "modules/furniture.js",
+   "size": {
+    "L": 8,
+    "W": 0.4,
+    "H": 3.2
+   },
+   "min": {
+    "L": 2
+   },
+   "max": {
+    "L": 40
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {},
+   "materials": {}
+  },
+  {
+   "id": "pool.olympic50",
+   "name": "Bể bơi Olympic 50 m",
+   "en": "Olympic 50 m pool",
+   "category": "Mặt nước & hồ bơi",
+   "desc": "Bể thi đấu 50 m chuẩn FINA: 8/10 làn × 2.5 m, sâu 2–3 m, máng tràn sát sàn có tấm lưới, phao phân làn, bục xuất phát, cờ bơi ngửa, vạch đáy T, thang inox, đèn dưới nước, ghế cứu hộ.",
+   "tags": [],
+   "file": "modules/pools.js",
+   "size": {
+    "L": 58,
+    "W": 35,
+    "H": 2.4
+   },
+   "min": {
+    "L": 30,
+    "W": 16
+   },
+   "max": {
+    "L": 70,
+    "W": 45
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "lanes": {
+     "type": "int",
+     "default": 10,
+     "min": 4,
+     "max": 10,
+     "label": "Số làn"
+    },
+    "depth": {
+     "type": "number",
+     "default": 2,
+     "min": 1.35,
+     "max": 3,
+     "label": "Độ sâu (m)"
+    },
+    "poolLength": {
+     "type": "number",
+     "default": 50,
+     "min": 25,
+     "max": 50,
+     "label": "Chiều dài bể (m)"
+    },
+    "laneRopes": {
+     "type": "bool",
+     "default": true
+    },
+    "blocks": {
+     "type": "bool",
+     "default": true,
+     "label": "Bục xuất phát"
+    },
+    "flags": {
+     "type": "bool",
+     "default": true,
+     "label": "Cờ bơi ngửa"
+    },
+    "loungers": {
+     "type": "int",
+     "default": 12,
+     "min": 0,
+     "max": 40
+    }
+   },
+   "materials": {
+    "deck": "paver.travertine",
+    "tile": "mosaic.aqua",
+    "lane": "mosaic.deepblue"
+   }
+  },
+  {
+   "id": "pool.infinity",
+   "name": "Bể bơi vô cực",
+   "en": "Infinity-edge pool",
+   "category": "Mặt nước & hồ bơi",
+   "desc": "Bể tràn vô cực trên bục nâng: cạnh trước tràn nước xuống máng thu ẩn, gạch mosaic tối tạo hiệu ứng gương, sàn gỗ/đá, bậc xuống nước góc, ghế tắm nắng và dù, bậc lên bục.",
+   "tags": [],
+   "file": "modules/pools.js",
+   "size": {
+    "L": 30,
+    "W": 14,
+    "H": 1.6
+   },
+   "min": {
+    "L": 10,
+    "W": 7
+   },
+   "max": {
+    "L": 80,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "podium": {
+     "type": "number",
+     "default": 1.1,
+     "min": 0,
+     "max": 3,
+     "label": "Cao bục (m)"
+    },
+    "depth": {
+     "type": "number",
+     "default": 1.4,
+     "min": 0.9,
+     "max": 2.2
+    },
+    "sunShelf": {
+     "type": "bool",
+     "default": true,
+     "label": "Bậc tắm nắng trong nước"
+    },
+    "loungers": {
+     "type": "int",
+     "default": 8,
+     "min": 0,
+     "max": 30
+    },
+    "edge": {
+     "type": "enum",
+     "default": "front",
+     "options": [
+      "front",
+      "front+right"
+     ]
+    }
+   },
+   "materials": {
+    "deck": "deck.ipe",
+    "tile": "mosaic.black",
+    "coping": "paver.basalt",
+    "cladding": "stone.ledge"
+   }
+  },
+  {
+   "id": "pool.kids",
+   "name": "Bể bơi trẻ em",
+   "en": "Children's pool",
+   "category": "Mặt nước & hồ bơi",
+   "desc": "Bể nông 0.3–0.6 m dạng tự do, gạch mosaic sáng, nấm phun nước, cầu trượt mini composite, hàng rào kính an toàn 1.2 m, buồm che nắng, sàn cao su chống trơn.",
+   "tags": [],
+   "file": "modules/pools.js",
+   "size": {
+    "L": 14,
+    "W": 11,
+    "H": 3.5
+   },
+   "min": {
+    "L": 7,
+    "W": 6
+   },
+   "max": {
+    "L": 40,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "depth": {
+     "type": "number",
+     "default": 0.45,
+     "min": 0.25,
+     "max": 0.8
+    },
+    "slide": {
+     "type": "bool",
+     "default": true
+    },
+    "mushroom": {
+     "type": "bool",
+     "default": true
+    },
+    "fence": {
+     "type": "bool",
+     "default": true
+    },
+    "shade": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "deck": "rubber.sand",
+    "tile": "mosaic.white",
+    "fence": "glass.clear",
+    "sail": "fabric.white"
+   }
+  },
+  {
+   "id": "pool.jacuzzi-island",
+   "name": "Đảo Jacuzzi",
+   "en": "Jacuzzi island",
+   "category": "Mặt nước & hồ bơi",
+   "desc": "Bể sục tròn nâng cao ốp đá đặt trên đảo giữa hồ bơi, nước sủi bọt và tràn mép xuống hồ, lối bước đá nối ra sàn, cây cau và đèn ngầm.",
+   "tags": [],
+   "file": "modules/pools.js",
+   "size": {
+    "L": 18,
+    "W": 14,
+    "H": 1.2
+   },
+   "min": {
+    "L": 9,
+    "W": 8
+   },
+   "max": {
+    "L": 40,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "spaDiameter": {
+     "type": "number",
+     "default": 3.4,
+     "min": 2.2,
+     "max": 5
+    },
+    "raised": {
+     "type": "number",
+     "default": 0.45,
+     "min": 0.2,
+     "max": 0.8
+    },
+    "steppingStones": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "deck": "paver.travertine",
+    "tile": "mosaic.aqua",
+    "spaTile": "mosaic.emerald",
+    "cladding": "stone.ledge"
+   }
+  },
+  {
+   "id": "pool.sunshelf",
+   "name": "Khu tắm nắng dưới nước",
+   "en": "Sun shelf (in-water loungers)",
+   "category": "Mặt nước & hồ bơi",
+   "desc": "Bậc nông 0.2–0.3 m nối hồ sâu: ghế nằm đặt chìm trong nước, dù cắm hốc chìm, bậc xuống nước, sủi bọt nhẹ; có thể ghép cạnh hồ bơi chính.",
+   "tags": [],
+   "file": "modules/pools.js",
+   "size": {
+    "L": 14,
+    "W": 8,
+    "H": 3
+   },
+   "min": {
+    "L": 6,
+    "W": 4
+   },
+   "max": {
+    "L": 40,
+    "W": 20
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "shelfDepth": {
+     "type": "number",
+     "default": 0.25,
+     "min": 0.15,
+     "max": 0.4
+    },
+    "loungers": {
+     "type": "int",
+     "default": 6,
+     "min": 0,
+     "max": 20
+    },
+    "umbrellas": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "deck": "paver.travertine",
+    "tile": "mosaic.sand",
+    "lounger": "concrete.smooth"
+   }
+  },
+  {
+   "id": "waterpark.ocean",
+   "name": "Công viên nước chủ đề Đại Dương",
+   "en": "Ocean-themed splash park",
+   "category": "Mặt nước & hồ bơi",
+   "desc": "Sàn phun nước không độ sâu, cá voi xanh khổng lồ có cầu trượt và vòi phun, bạch tuộc, san hô phun mưa, vòi nền, xô nước nghiêng, hồ nông nhận cầu trượt.",
+   "tags": [],
+   "file": "modules/waterparks.js",
+   "size": {
+    "L": 22,
+    "W": 16,
+    "H": 6
+   },
+   "min": {
+    "L": 12,
+    "W": 10
+   },
+   "max": {
+    "L": 60,
+    "W": 40
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "whale": {
+     "type": "bool",
+     "default": true
+    },
+    "octopus": {
+     "type": "bool",
+     "default": true
+    },
+    "bucket": {
+     "type": "bool",
+     "default": true
+    },
+    "groundJets": {
+     "type": "int",
+     "default": 14,
+     "min": 0,
+     "max": 60
+    }
+   },
+   "materials": {
+    "surround": "rubber.teal",
+    "whale": "plastic.blue",
+    "coral": "plastic.orange"
+   }
+  },
+  {
+   "id": "waterpark.solar",
+   "name": "Công viên nước chủ đề Hệ Mặt Trời",
+   "en": "Solar-system splash park",
+   "category": "Mặt nước & hồ bơi",
+   "desc": "Mái vòm khung thép “quỹ đạo” với các hành tinh phun nước, Mặt Trời trung tâm tạo màn mưa, tên lửa có cầu trượt xoắn, vành Sao Thổ phun vòng, vòi nền theo quỹ đạo.",
+   "tags": [],
+   "file": "modules/waterparks.js",
+   "size": {
+    "L": 22,
+    "W": 18,
+    "H": 7
+   },
+   "min": {
+    "L": 12,
+    "W": 10
+   },
+   "max": {
+    "L": 60,
+    "W": 40
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "rocket": {
+     "type": "bool",
+     "default": true
+    },
+    "dome": {
+     "type": "bool",
+     "default": true
+    },
+    "groundJets": {
+     "type": "int",
+     "default": 16,
+     "min": 0,
+     "max": 60
+    }
+   },
+   "materials": {
+    "surround": "rubber.blue",
+    "frame": "powder.white"
+   }
+  },
+  {
+   "id": "sport.pickleball",
+   "name": "Sân Pickleball",
+   "en": "Pickleball court",
+   "category": "Thể thao",
+   "desc": "Sân chuẩn 13,41 × 6,10 m, mặt sơn acrylic 2 màu, vạch 5 cm, vùng “kitchen” 2,13 m, lưới 0,914/0,86 m, hàng rào lưới 3 m, đèn cột, ghế nghỉ.",
+   "tags": [],
+   "file": "modules/sports.js",
+   "size": {
+    "L": 19.5,
+    "W": 10.4,
+    "H": 4
+   },
+   "min": {
+    "L": 15,
+    "W": 8
+   },
+   "max": {
+    "L": 40,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "courts": {
+     "type": "int",
+     "default": 1,
+     "min": 1,
+     "max": 4
+    },
+    "fence": {
+     "type": "bool",
+     "default": true
+    },
+    "lights": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "surround": "court.green",
+    "court": "court.blue",
+    "kitchen": "court.navy"
+   }
+  },
+  {
+   "id": "sport.basketball-half",
+   "name": "Sân bóng rổ nửa sân",
+   "en": "Half basketball court",
+   "category": "Thể thao",
+   "desc": "Nửa sân FIBA 15 × 14 m: vạch 3 điểm 6,75 m, khu cấm địa 4,9 × 5,8 m, vòng ném phạt, nửa vòng tròn giữa sân; trụ rổ vươn 1,2 m, bảng kính cường lực, vành và lưới; rào lưới, đèn pha.",
+   "tags": [],
+   "file": "modules/sports.js",
+   "size": {
+    "L": 17,
+    "W": 16,
+    "H": 7
+   },
+   "min": {
+    "L": 11,
+    "W": 10
+   },
+   "max": {
+    "L": 30,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "fence": {
+     "type": "bool",
+     "default": true
+    },
+    "lights": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "surround": "court.green",
+    "court": "court.terracotta",
+    "key": "court.blue"
+   }
+  },
+  {
+   "id": "sport.futsal-mini",
+   "name": "Sân bóng đá mini (futsal)",
+   "en": "Mini futsal pitch",
+   "category": "Thể thao",
+   "desc": "Sân cỏ nhân tạo 5 người, vạch sơn trắng, vòng giữa sân R3, khu cấm địa cong R6, chấm phạt đền; khung thành 3 × 2 m có lưới; rào lưới 4–5 m, đèn pha LED 4 góc.",
+   "tags": [],
+   "file": "modules/sports.js",
+   "size": {
+    "L": 28,
+    "W": 17,
+    "H": 6
+   },
+   "min": {
+    "L": 16,
+    "W": 10
+   },
+   "max": {
+    "L": 50,
+    "W": 32
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "fence": {
+     "type": "bool",
+     "default": true
+    },
+    "fenceHeight": {
+     "type": "number",
+     "default": 4.5,
+     "min": 2,
+     "max": 8,
+     "step": 0.5
+    },
+    "lights": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "turf": "turf.sport",
+    "surround": "rubber.green"
+   }
+  },
+  {
+   "id": "sport.table-tennis",
+   "name": "Khu bóng bàn ngoài trời",
+   "en": "Outdoor table tennis",
+   "category": "Thể thao",
+   "desc": "Bàn bóng bàn bê tông ngoài trời chuẩn 2,74 × 1,525 × 0,76 m, lưới thép đục lỗ, sàn lát đá, ghế chờ, cây bóng mát.",
+   "tags": [],
+   "file": "modules/sports.js",
+   "size": {
+    "L": 8,
+    "W": 6,
+    "H": 3
+   },
+   "min": {
+    "L": 6,
+    "W": 4.5
+   },
+   "max": {
+    "L": 30,
+    "W": 20
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "tables": {
+     "type": "int",
+     "default": 1,
+     "min": 1,
+     "max": 6
+    },
+    "trees": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "floor": "paver.granite"
+   }
+  },
+  {
+   "id": "sport.yoga",
+   "name": "Sàn tập Yoga ngoài trời",
+   "en": "Outdoor yoga deck",
+   "category": "Thể thao",
+   "desc": "Sàn gỗ nâng 0,3 m, mép bo tròn; giàn pergola che nắng vải căng; thảm yoga, gạch tập, khăn; tre và cỏ trang trí làm phông nền; đèn hắt chân.",
+   "tags": [],
+   "file": "modules/sports.js",
+   "size": {
+    "L": 12,
+    "W": 9,
+    "H": 3.2
+   },
+   "min": {
+    "L": 6,
+    "W": 5
+   },
+   "max": {
+    "L": 30,
+    "W": 20
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "mats": {
+     "type": "int",
+     "default": 8,
+     "min": 0,
+     "max": 30
+    },
+    "pergola": {
+     "type": "bool",
+     "default": true
+    },
+    "screen": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "deck": "deck.teak",
+    "frame": "timber.cedar",
+    "shade": "fabric.sand"
+   }
+  },
+  {
+   "id": "sport.fitness",
+   "name": "Khu tập Gym ngoài trời",
+   "en": "Outdoor fitness station",
+   "category": "Thể thao",
+   "desc": "Sàn cao su EPDM, bộ thiết bị tập thép mạ sơn tĩnh điện: xà đơn, xà kép, ghế gập bụng, máy đi bộ trên không, đẩy ngực, xoay eo, xà song song, cầu thăng bằng; bảng hướng dẫn, ghế nghỉ, cây xanh.",
+   "tags": [],
+   "file": "modules/sports.js",
+   "size": {
+    "L": 14,
+    "W": 9,
+    "H": 3
+   },
+   "min": {
+    "L": 6,
+    "W": 5
+   },
+   "max": {
+    "L": 40,
+    "W": 25
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "stations": {
+     "type": "string",
+     "default": "pullup,dips,situp,walker,press,twister,parallel,beam"
+    },
+    "trees": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "floor": "rubber.grey",
+    "accent": "rubber.green",
+    "frame": "powder.green",
+    "steel": "metal.brushedSteel"
+   }
+  },
+  {
+   "id": "sport.skatepark",
+   "name": "Sân trượt ván (Skatepark)",
+   "en": "Skatepark",
+   "category": "Thể thao",
+   "desc": "Mặt bê tông đánh bóng; 2 quarter-pipe có viền thép (coping) và sàn đứng; funbox giữa sân với ray trượt; gờ ledge bê tông viền thép; manual pad; hàng rào thấp, ghế khán giả, đèn pha.",
+   "tags": [],
+   "file": "modules/sports.js",
+   "size": {
+    "L": 26,
+    "W": 14,
+    "H": 3
+   },
+   "min": {
+    "L": 14,
+    "W": 8
+   },
+   "max": {
+    "L": 60,
+    "W": 40
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "rampHeight": {
+     "type": "number",
+     "default": 1.5,
+     "min": 0.8,
+     "max": 2.5,
+     "step": 0.1
+    },
+    "rail": {
+     "type": "bool",
+     "default": true
+    },
+    "lights": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "floor": "concrete.smooth",
+    "accent": "powder.orange"
+   }
+  },
+  {
+   "id": "play.explore",
+   "name": "Sân chơi khám phá",
+   "en": "Exploration playground",
+   "category": "Vui chơi trẻ em",
+   "desc": "Tổ hợp 2 tháp chơi gỗ–thép (sàn 1,2/1,8 m, mái chóp), cầu treo lắc, cầu trượt ống xoắn và cầu trượt thẳng, vách leo có núm, lưới leo; xích đu 2 ghế + ghế tổ chim; thú nhún lò xo; hố cát; mái che căng buồm; sàn cao su EPDM.",
+   "tags": [],
+   "file": "modules/play.js",
+   "size": {
+    "L": 22,
+    "W": 16,
+    "H": 5
+   },
+   "min": {
+    "L": 12,
+    "W": 10
+   },
+   "max": {
+    "L": 50,
+    "W": 40
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "swings": {
+     "type": "bool",
+     "default": true
+    },
+    "sandpit": {
+     "type": "bool",
+     "default": true
+    },
+    "sail": {
+     "type": "bool",
+     "default": true
+    },
+    "theme": {
+     "type": "enum",
+     "options": [
+      "forest",
+      "candy",
+      "ocean"
+     ],
+     "default": "forest"
+    }
+   },
+   "materials": {
+    "surface": "rubber.#5f8a5a",
+    "accent": "rubber.#d9b44a",
+    "post": "timber.cedar",
+    "sail": "fabric.sand"
+   }
+  },
+  {
+   "id": "play.circuit",
+   "name": "Chuỗi vận động liên hoàn",
+   "en": "Linked movement circuit",
+   "category": "Vui chơi trẻ em",
+   "desc": "Đường chạy vòng cao su màu nối các trạm thử thách: cọc nhảy cao thấp, cầu thăng bằng zíc-zắc, cầu lốp xe, xà đu tay (monkey bars), dây đi thăng bằng, kim tự tháp lưới leo, rào vượt; biển số trạm.",
+   "tags": [],
+   "file": "modules/play.js",
+   "size": {
+    "L": 26,
+    "W": 14,
+    "H": 4
+   },
+   "min": {
+    "L": 14,
+    "W": 8
+   },
+   "max": {
+    "L": 60,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "stations": {
+     "type": "int",
+     "default": 7,
+     "min": 3,
+     "max": 7
+    },
+    "track": {
+     "type": "enum",
+     "options": [
+      "loop",
+      "line"
+     ],
+     "default": "loop"
+    }
+   },
+   "materials": {
+    "track": "rubber.#c25b3e",
+    "infield": "rubber.#6e8f5c",
+    "frame": "powder.teal",
+    "timber": "timber.cedar"
+   }
+  },
+  {
+   "id": "play.brain",
+   "name": "Khu trò chơi trí tuệ",
+   "en": "Brain-games play area",
+   "category": "Vui chơi trẻ em",
+   "desc": "Bàn cờ vua khổng lồ 8 × 8 lát đá 2 màu với quân cờ cao 0,8–1,2 m; mê cung cây xanh; bàn tính khổng lồ; khối xoay cờ caro; ống âm thanh (xylophone); ô nhảy lò cò; ghế ngồi và cây bóng mát.",
+   "tags": [],
+   "file": "modules/play.js",
+   "size": {
+    "L": 22,
+    "W": 14,
+    "H": 3
+   },
+   "min": {
+    "L": 10,
+    "W": 8
+   },
+   "max": {
+    "L": 50,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "chess": {
+     "type": "bool",
+     "default": true
+    },
+    "maze": {
+     "type": "bool",
+     "default": true
+    },
+    "square": {
+     "type": "number",
+     "default": 0.8,
+     "min": 0.5,
+     "max": 1.2,
+     "step": 0.05
+    }
+   },
+   "materials": {
+    "floor": "paver.sandstone",
+    "light": "stone.marble",
+    "dark": "paver.basalt",
+    "frame": "timber.teak"
+   }
+  },
+  {
+   "id": "pavilion.family",
+   "name": "Chòi nghỉ gia đình (Gazebo)",
+   "en": "Family gazebo",
+   "category": "Chòi nghỉ & lounge",
+   "desc": "Chòi lục giác/bát giác trên bệ đá nâng 0,3 m, cột gỗ chân đá, mái chóp ngói (khung kèo lộ, trần gỗ), ghế băng liền tường có tựa, bàn tròn trung tâm, đèn lồng mây treo; lối vào có bậc.",
+   "tags": [],
+   "file": "modules/pavilions.js",
+   "size": {
+    "L": 6,
+    "W": 6,
+    "H": 4.6
+   },
+   "min": {
+    "L": 3.5,
+    "W": 3.5
+   },
+   "max": {
+    "L": 12,
+    "W": 12
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "sides": {
+     "type": "enum",
+     "options": [
+      6,
+      8
+     ],
+     "default": 6
+    },
+    "table": {
+     "type": "bool",
+     "default": true
+    },
+    "roofRise": {
+     "type": "number",
+     "default": 1.6,
+     "min": 0.8,
+     "max": 3,
+     "step": 0.1
+    }
+   },
+   "materials": {
+    "floor": "stone.travertine",
+    "column": "timber.teak",
+    "roof": "roof.slate",
+    "bench": "timber.teak"
+   }
+  },
+  {
+   "id": "pavilion.rest",
+   "name": "Nhà nghỉ chân (Pavilion)",
+   "en": "Rest pavilion",
+   "category": "Chòi nghỉ & lounge",
+   "desc": "Nhà nghỉ chữ nhật mái dốc 4 phía (hip roof) ngói, khung kèo gỗ lộ, cột gỗ chân đá trên bệ; 2 ghế băng đối diện, bàn dài, vòi uống nước; lam chắn nắng một phía.",
+   "tags": [],
+   "file": "modules/pavilions.js",
+   "size": {
+    "L": 7,
+    "W": 4.5,
+    "H": 4.4
+   },
+   "min": {
+    "L": 3.5,
+    "W": 3
+   },
+   "max": {
+    "L": 16,
+    "W": 8
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "roof": {
+     "type": "enum",
+     "options": [
+      "hip",
+      "gable",
+      "flat"
+     ],
+     "default": "hip"
+    },
+    "screen": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "floor": "paver.granite",
+    "column": "timber.cedar",
+    "roof": "roof.cedar",
+    "bench": "timber.teak"
+   }
+  },
+  {
+   "id": "pavilion.viewing",
+   "name": "Chòi ngắm cảnh",
+   "en": "Viewing pavilion",
+   "category": "Chòi nghỉ & lounge",
+   "desc": "Sàn ngắm cảnh nâng (mặc định 1,2 m) mặt gỗ, cầu thang bê tông có tay vịn, lan can kính cường lực tay vịn inox, mái đua mỏng cantilever khung thép, ống nhòm ngắm cảnh, ghế băng hướng về cảnh. Hướng nhìn = mặt trước (+Z).",
+   "tags": [],
+   "file": "modules/pavilions.js",
+   "size": {
+    "L": 7,
+    "W": 5,
+    "H": 4.2
+   },
+   "min": {
+    "L": 4,
+    "W": 3.5
+   },
+   "max": {
+    "L": 16,
+    "W": 10
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "deckHeight": {
+     "type": "number",
+     "default": 1.2,
+     "min": 0,
+     "max": 4,
+     "step": 0.1
+    },
+    "roof": {
+     "type": "bool",
+     "default": true
+    },
+    "binocular": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "deck": "deck.ipe",
+    "structure": "concrete.board",
+    "frame": "powder.charcoal",
+    "roof": "concrete.smooth"
+   }
+  },
+  {
+   "id": "lounge.covered",
+   "name": "Lounge có mái che",
+   "en": "Covered lounge",
+   "category": "Chòi nghỉ & lounge",
+   "desc": "Pergola nhôm mái lam xoay (louvre) trên sàn gỗ/đá, bộ sofa ngoài trời + ghế bành + bàn trà + thảm, tường lam gỗ phía sau có kệ, chậu cây lớn, đèn dây và đèn treo.",
+   "tags": [],
+   "file": "modules/pavilions.js",
+   "size": {
+    "L": 7,
+    "W": 5,
+    "H": 3.2
+   },
+   "min": {
+    "L": 4,
+    "W": 3.5
+   },
+   "max": {
+    "L": 14,
+    "W": 10
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "roof": {
+     "type": "enum",
+     "options": [
+      "louvre",
+      "glass",
+      "fabric",
+      "open"
+     ],
+     "default": "louvre"
+    },
+    "sets": {
+     "type": "int",
+     "default": 1,
+     "min": 1,
+     "max": 3
+    },
+    "screen": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "floor": "deck.teak",
+    "frame": "powder.charcoal",
+    "screen": "timber.teak",
+    "fabric": "fabric.sand"
+   }
+  },
+  {
+   "id": "lounge.private",
+   "name": "Lounge riêng tư (Cabana)",
+   "en": "Private lounge cabana",
+   "category": "Chòi nghỉ & lounge",
+   "desc": "Cabana mái bằng khung gỗ trên bệ đá, rèm voan buông 3 phía (thư viện TrungDaoLuxury3D), giường ngủ ngày có nệm gối, 2 ghế nằm, bàn phụ, vách cây xanh phía sau, đèn hắt và đèn treo.",
+   "tags": [],
+   "file": "modules/pavilions.js",
+   "size": {
+    "L": 5,
+    "W": 4.5,
+    "H": 3.2
+   },
+   "min": {
+    "L": 3.5,
+    "W": 3.2
+   },
+   "max": {
+    "L": 10,
+    "W": 8
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "curtains": {
+     "type": "bool",
+     "default": true
+    },
+    "loungers": {
+     "type": "int",
+     "default": 2,
+     "min": 0,
+     "max": 4
+    },
+    "hedge": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "floor": "stone.travertine",
+    "frame": "timber.teak",
+    "roof": "roof.metal",
+    "fabric": "fabric.white"
+   }
+  },
+  {
+   "id": "water.lotus-pond",
+   "name": "Hồ sen",
+   "en": "Lotus pond",
+   "category": "Mặt nước & hồ bơi",
+   "desc": "Hồ tự nhiên nước xanh rêu, lá và hoa sen nhiều tầng, súng, cói giấy ven bờ, bờ đá cuội, cầu gỗ zíc-zắc và sàn ngắm.",
+   "tags": [],
+   "file": "modules/water-features.js",
+   "size": {
+    "L": 22,
+    "W": 14,
+    "H": 1.5
+   },
+   "min": {
+    "L": 6,
+    "W": 5
+   },
+   "max": {
+    "L": 120,
+    "W": 80
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "coverage": {
+     "type": "number",
+     "default": 0.45,
+     "min": 0.05,
+     "max": 0.9,
+     "label": "Mật độ sen"
+    },
+    "bridge": {
+     "type": "bool",
+     "default": true,
+     "label": "Cầu zíc-zắc"
+    },
+    "deck": {
+     "type": "bool",
+     "default": true,
+     "label": "Sàn ngắm"
+    }
+   },
+   "materials": {
+    "deck": "deck.ipe",
+    "rail": "timber.ipe",
+    "edge": "ground.pebble"
+   }
+  },
+  {
+   "id": "water.koi-pond",
+   "name": "Hồ thủy sinh – cá Koi",
+   "en": "Aquatic koi pond",
+   "category": "Mặt nước & hồ bơi",
+   "desc": "Hồ nước trong nhìn thấy đáy sỏi, cá koi bơi (hoạt ảnh), thác đá nhỏ, cây thủy sinh, ghềnh đá, đèn ngầm và bậc đá bước qua.",
+   "tags": [],
+   "file": "modules/water-features.js",
+   "size": {
+    "L": 16,
+    "W": 10,
+    "H": 2.2
+   },
+   "min": {
+    "L": 5,
+    "W": 4
+   },
+   "max": {
+    "L": 60,
+    "W": 40
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "fish": {
+     "type": "int",
+     "default": 18,
+     "min": 0,
+     "max": 80
+    },
+    "waterfall": {
+     "type": "bool",
+     "default": true
+    },
+    "steppingStones": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "bottom": "ground.pebble",
+    "rock": "stone.slate"
+   }
+  },
+  {
+   "id": "water.fountain-art",
+   "name": "Hồ sủi nghệ thuật",
+   "en": "Art bubbler fountain",
+   "category": "Mặt nước & hồ bơi",
+   "desc": "Hồ hình học viền đá granite, các vòi sủi bọt, vòi vòm, cột nước trung tâm, ánh sáng đổi màu ban đêm, đáy đá đen tạo gương.",
+   "tags": [],
+   "file": "modules/water-features.js",
+   "size": {
+    "L": 16,
+    "W": 10,
+    "H": 3
+   },
+   "min": {
+    "L": 4,
+    "W": 3
+   },
+   "max": {
+    "L": 60,
+    "W": 40
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "shape": {
+     "type": "enum",
+     "default": "rect",
+     "options": [
+      "rect",
+      "round",
+      "oval"
+     ]
+    },
+    "pattern": {
+     "type": "enum",
+     "default": "grid",
+     "options": [
+      "grid",
+      "ring",
+      "arc",
+      "center"
+     ]
+    },
+    "jetHeight": {
+     "type": "number",
+     "default": 1.2,
+     "min": 0.3,
+     "max": 6
+    },
+    "nightColors": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "coping": "paver.granite",
+    "tile": "mosaic.black"
+   }
+  },
+  {
+   "id": "water.stream",
+   "name": "Suối cảnh quan",
+   "en": "Landscape stream",
+   "category": "Mặt nước & hồ bơi",
+   "desc": "Dòng suối uốn lượn hạ bậc (ghềnh tràn), lòng sỏi, bờ đá tảng, cây ven suối, cầu gỗ nhỏ. Truyền params.path để đi theo tuyến thực.",
+   "tags": [],
+   "file": "modules/water-features.js",
+   "size": {
+    "L": 30,
+    "W": 8,
+    "H": 1.5
+   },
+   "min": {
+    "L": 6,
+    "W": 2.5
+   },
+   "max": {
+    "L": 300,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "width": {
+     "type": "number",
+     "default": 2.2,
+     "min": 0.8,
+     "max": 8
+    },
+    "drops": {
+     "type": "int",
+     "default": 3,
+     "min": 0,
+     "max": 8,
+     "label": "Số bậc ghềnh"
+    },
+    "path": {
+     "type": "string",
+     "default": ""
+    },
+    "bridge": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "bed": "ground.pebble",
+    "rock": "stone.slate"
+   }
+  },
+  {
+   "id": "work.reading",
+   "name": "Góc đọc sách",
+   "en": "Reading corner",
+   "category": "Đọc sách & làm việc",
+   "desc": "Sàn gỗ dưới tán cây, tủ sách ngoài trời cửa kính (sách thật xếp kệ), 3–4 ghế bành + bàn phụ, đèn đọc sách cần cong, ghế nằm thư giãn, vòng hàng rào cây thấp tạo không gian yên tĩnh.",
+   "tags": [],
+   "file": "modules/work.js",
+   "size": {
+    "L": 8,
+    "W": 6,
+    "H": 3
+   },
+   "min": {
+    "L": 4,
+    "W": 3.5
+   },
+   "max": {
+    "L": 16,
+    "W": 12
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "chairs": {
+     "type": "int",
+     "default": 4,
+     "min": 1,
+     "max": 8
+    },
+    "shadeTree": {
+     "type": "enum",
+     "options": [
+      "tree.raintree",
+      "tree.frangipani",
+      "tree.banyan",
+      "tree.olive",
+      "none"
+     ],
+     "default": "tree.frangipani"
+    },
+    "hedge": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "floor": "deck.ipe",
+    "cabinet": "timber.teak"
+   }
+  },
+  {
+   "id": "work.cowork-outdoor",
+   "name": "Co-working ngoài trời",
+   "en": "Outdoor co-working",
+   "category": "Đọc sách & làm việc",
+   "desc": "Sân lát đá với bàn làm việc chung bằng gỗ đặc (ổ cắm, laptop), ghế đôn, trụ sạc điện/Wi-Fi, dù lệch tâm che nắng, bồn cây ngăn không gian, cây bóng mát, đèn cột.",
+   "tags": [],
+   "file": "modules/work.js",
+   "size": {
+    "L": 12,
+    "W": 9,
+    "H": 3.2
+   },
+   "min": {
+    "L": 6,
+    "W": 5
+   },
+   "max": {
+    "L": 30,
+    "W": 20
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "tables": {
+     "type": "int",
+     "default": 3,
+     "min": 1,
+     "max": 8
+    },
+    "umbrellas": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "floor": "paver.travertine",
+    "table": "timber.teak",
+    "umbrella": "fabric.sand"
+   }
+  },
+  {
+   "id": "work.cowork-covered",
+   "name": "Co-working có mái che",
+   "en": "Covered co-working",
+   "category": "Đọc sách & làm việc",
+   "desc": "Pergola khung nhôm mái kính (hoặc lam) trên sàn gỗ, bàn làm việc chung có ghế tựa, quầy bar cao dọc mép có ghế đôn, đèn thả mây, quạt trần, vách lam gỗ + bồn tre riêng tư, trụ sạc điện.",
+   "tags": [],
+   "file": "modules/work.js",
+   "size": {
+    "L": 10,
+    "W": 7,
+    "H": 3.3
+   },
+   "min": {
+    "L": 5,
+    "W": 4
+   },
+   "max": {
+    "L": 24,
+    "W": 14
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "roof": {
+     "type": "enum",
+     "options": [
+      "glass",
+      "louvre",
+      "fabric"
+     ],
+     "default": "glass"
+    },
+    "tables": {
+     "type": "int",
+     "default": 2,
+     "min": 1,
+     "max": 6
+    },
+    "bar": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "floor": "deck.wpc",
+    "frame": "powder.charcoal",
+    "table": "timber.ipe",
+    "screen": "timber.teak"
+   }
+  },
+  {
+   "id": "garden.four-seasons",
+   "name": "Vườn bốn mùa",
+   "en": "Four-seasons garden",
+   "category": "Vườn cảnh quan",
+   "desc": "Vườn chia 4 khu theo mùa quanh quảng trường tròn có đồng hồ mặt trời: Xuân (anh đào, hoa hồng phấn), Hạ (phượng, hoa vàng/đỏ), Thu (phong lá đỏ, cỏ lau), Đông (cây trụi lá, thông, hoa trắng); viền hoàng dương cắt tỉa, lối đi đá, ghế băng.",
+   "tags": [],
+   "file": "modules/gardens.js",
+   "size": {
+    "L": 24,
+    "W": 24,
+    "H": 8
+   },
+   "min": {
+    "L": 12,
+    "W": 12
+   },
+   "max": {
+    "L": 60,
+    "W": 60
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "sundial": {
+     "type": "bool",
+     "default": true
+    },
+    "density": {
+     "type": "number",
+     "default": 1,
+     "min": 0.3,
+     "max": 2,
+     "step": 0.1
+    }
+   },
+   "materials": {
+    "path": "paver.sandstone",
+    "plaza": "stone.travertine",
+    "edge": "stone.quartzite"
+   }
+  },
+  {
+   "id": "garden.herb",
+   "name": "Vườn thảo mộc",
+   "en": "Herb garden",
+   "category": "Vườn cảnh quan",
+   "desc": "Luống nâng bằng gỗ/thép corten xếp lưới, trồng bạc hà, húng quế, hương thảo, sả; lối sỏi giữa luống; giàn leo, bàn làm vườn có chậu, thùng hứng nước mưa, bảng tên cây, ghế băng.",
+   "tags": [],
+   "file": "modules/gardens.js",
+   "size": {
+    "L": 12,
+    "W": 9,
+    "H": 2.5
+   },
+   "min": {
+    "L": 5,
+    "W": 4
+   },
+   "max": {
+    "L": 40,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "bedMaterial": {
+     "type": "enum",
+     "options": [
+      "timber.cedar",
+      "metal.corten",
+      "stone.ledge"
+     ],
+     "default": "timber.cedar"
+    },
+    "bedHeight": {
+     "type": "number",
+     "default": 0.55,
+     "min": 0.25,
+     "max": 0.9,
+     "step": 0.05
+    }
+   },
+   "materials": {
+    "path": "ground.gravel",
+    "edge": "metal.corten"
+   }
+  },
+  {
+   "id": "garden.zen",
+   "name": "Vườn thiền (Zen)",
+   "en": "Zen garden",
+   "category": "Vườn cảnh quan",
+   "desc": "Sỏi trắng cào vân sóng với các cụm đá “đảo”, gò rêu, đèn đá tōrō, thau đá tsukubai có ống tre chảy nước, sàn gỗ engawa để ngồi thiền, đá bước, hàng rào tre, thông tạo dáng và phong lá đỏ.",
+   "tags": [],
+   "file": "modules/gardens.js",
+   "size": {
+    "L": 14,
+    "W": 10,
+    "H": 4
+   },
+   "min": {
+    "L": 6,
+    "W": 5
+   },
+   "max": {
+    "L": 40,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "islands": {
+     "type": "int",
+     "default": 3,
+     "min": 1,
+     "max": 6
+    },
+    "deck": {
+     "type": "bool",
+     "default": true
+    },
+    "fence": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "gravel": "ground.raked",
+    "rock": "stone.ledge",
+    "deck": "deck.teak",
+    "moss": "grass.lush"
+   }
+  },
+  {
+   "id": "garden.bonding",
+   "name": "Vườn gắn kết",
+   "en": "Bonding garden",
+   "category": "Vườn cảnh quan",
+   "desc": "Không gian gia đình: đường hầm vòm hoa giấy dẫn vào, ghế xích đu đôi, ghế tròn bao quanh gốc cây lớn, bãi cỏ picnic, bồn hoa, đèn bollard dọc lối.",
+   "tags": [],
+   "file": "modules/gardens.js",
+   "size": {
+    "L": 18,
+    "W": 12,
+    "H": 5
+   },
+   "min": {
+    "L": 9,
+    "W": 7
+   },
+   "max": {
+    "L": 40,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "tunnel": {
+     "type": "bool",
+     "default": true
+    },
+    "swing": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "path": "brick.terracotta",
+    "lawn": "grass.lush",
+    "frame": "powder.charcoal",
+    "wood": "timber.teak"
+   }
+  },
+  {
+   "id": "garden.relax",
+   "name": "Vườn thư giãn",
+   "en": "Relaxation garden",
+   "category": "Vườn cảnh quan",
+   "desc": "Lối đi uốn lượn qua bãi cỏ, võng giữa cột gỗ, ghế nằm thư giãn, bát nước sủi đá (bubbler), bồn cỏ lau và cây hương thơm (hoa sứ, oải hương), ghế băng hướng nước, đèn hắt chân cây.",
+   "tags": [],
+   "file": "modules/gardens.js",
+   "size": {
+    "L": 18,
+    "W": 12,
+    "H": 5
+   },
+   "min": {
+    "L": 8,
+    "W": 6
+   },
+   "max": {
+    "L": 40,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "hammocks": {
+     "type": "int",
+     "default": 2,
+     "min": 0,
+     "max": 4
+    },
+    "loungers": {
+     "type": "int",
+     "default": 2,
+     "min": 0,
+     "max": 6
+    },
+    "bubbler": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "lawn": "grass.lush",
+    "path": "stone.quartzite",
+    "bowl": "stone.marble"
+   }
+  },
+  {
+   "id": "pet.park",
+   "name": "Công viên thú cưng",
+   "en": "Dog park",
+   "category": "Thú cưng",
+   "desc": "Sân chó chạy rào song thép 1,2 m, cổng đôi kiểu “khóa khí” an toàn, cỏ/ cỏ nhân tạo, khu vận động agility (rào nhảy, ống chui, cọc zíc-zắc, cầu chữ A, vòng lốp), trạm vệ sinh túi + thùng, vòi uống cho thú cưng, ghế chủ nuôi, cây bóng mát. Có thể chia sân chó lớn/chó nhỏ.",
+   "tags": [],
+   "file": "modules/pets.js",
+   "size": {
+    "L": 24,
+    "W": 16,
+    "H": 3
+   },
+   "min": {
+    "L": 10,
+    "W": 8
+   },
+   "max": {
+    "L": 60,
+    "W": 40
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "split": {
+     "type": "bool",
+     "default": true
+    },
+    "agility": {
+     "type": "string",
+     "default": "hurdle,tunnel,weave,aframe,tyre"
+    },
+    "trees": {
+     "type": "int",
+     "default": 2,
+     "min": 0,
+     "max": 6
+    }
+   },
+   "materials": {
+    "ground": "turf.landscape",
+    "fence": "powder.black",
+    "path": "concrete.exposed"
+   }
+  },
+  {
+   "id": "pet.corner",
+   "name": "Góc thú cưng",
+   "en": "Pet corner",
+   "category": "Thú cưng",
+   "desc": "Khu nhỏ cho thú cưng đi vệ sinh và nghỉ: thảm cỏ nhân tạo viền đá, trụ cứu hỏa mô hình, trạm túi vệ sinh, vòi uống nước, ghế chủ nuôi, bồn cây, biển hướng dẫn.",
+   "tags": [],
+   "file": "modules/pets.js",
+   "size": {
+    "L": 5,
+    "W": 4,
+    "H": 2
+   },
+   "min": {
+    "L": 2.5,
+    "W": 2
+   },
+   "max": {
+    "L": 12,
+    "W": 10
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "fence": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "turf": "turf.landscape",
+    "edge": "stone.quartzite",
+    "paving": "paver.granite"
+   }
+  },
+  {
+   "id": "landscape.lawn",
+   "name": "Thảm cỏ / bãi cỏ trung tâm",
+   "en": "Lawn",
+   "category": "Cảnh quan & giao thông nội bộ",
+   "desc": "Thảm cỏ có viền thép, gờ cỏ, bụi cỏ 3D gần mặt đất (khi đi bộ) và cây bóng mát tùy chọn.",
+   "tags": [],
+   "file": "modules/landscape.js",
+   "size": {
+    "L": 30,
+    "W": 20,
+    "H": 0.1
+   },
+   "min": {
+    "L": 4,
+    "W": 4
+   },
+   "max": {
+    "L": 200,
+    "W": 200
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "shape": {
+     "type": "enum",
+     "default": "organic",
+     "options": [
+      "organic",
+      "rect",
+      "oval"
+     ]
+    },
+    "trees": {
+     "type": "int",
+     "default": 3,
+     "min": 0,
+     "max": 40,
+     "label": "Số cây bóng mát"
+    },
+    "species": {
+     "type": "enum",
+     "default": "tree.raintree",
+     "options": [
+      "tree.raintree",
+      "tree.banyan",
+      "tree.lagerstroemia",
+      "tree.frangipani",
+      "tree.cherry",
+      "tree.flame",
+      "tree.maple",
+      "tree.winter",
+      "tree.olive",
+      "tree.pine",
+      "tree.cypress",
+      "tree.saodo",
+      "palm.royal",
+      "palm.coconut",
+      "palm.fan",
+      "bamboo"
+     ]
+    },
+    "tufts": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 3,
+     "label": "Mật độ bụi cỏ 3D"
+    },
+    "mound": {
+     "type": "number",
+     "default": 0.25,
+     "min": 0,
+     "max": 1.2,
+     "label": "Gò đồi (m)"
+    }
+   },
+   "materials": {
+    "ground": "grass.lawn",
+    "edging": "metal.corten"
+   }
+  },
+  {
+   "id": "landscape.walkway",
+   "name": "Đường dạo bộ",
+   "en": "Walkway",
+   "category": "Cảnh quan & giao thông nội bộ",
+   "desc": "Lối dạo lát đá có viền, dải cây bụi hai bên, đèn trụ thấp và ghế nghỉ theo khoảng cách. Truyền params.path để đi theo tuyến thật.",
+   "tags": [],
+   "file": "modules/landscape.js",
+   "size": {
+    "L": 40,
+    "W": 6,
+    "H": 0.9
+   },
+   "min": {
+    "L": 4,
+    "W": 1.6
+   },
+   "max": {
+    "L": 400,
+    "W": 40
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "width": {
+     "type": "number",
+     "default": 2.4,
+     "min": 1.2,
+     "max": 8,
+     "label": "Bề rộng lối (m)"
+    },
+    "curve": {
+     "type": "number",
+     "default": 0.3,
+     "min": 0,
+     "max": 1,
+     "label": "Độ uốn"
+    },
+    "path": {
+     "type": "string",
+     "default": "",
+     "label": "Tuyến [[x,z],…] (tuỳ chọn)"
+    },
+    "lights": {
+     "type": "number",
+     "default": 12,
+     "min": 0,
+     "max": 60,
+     "label": "Đèn trụ mỗi (m), 0 = không"
+    },
+    "benches": {
+     "type": "number",
+     "default": 20,
+     "min": 0,
+     "max": 100,
+     "label": "Ghế mỗi (m), 0 = không"
+    },
+    "planting": {
+     "type": "bool",
+     "default": true,
+     "label": "Dải cây bụi 2 bên"
+    }
+   },
+   "materials": {
+    "paving": "paver.sandstone",
+    "edging": "paver.basalt"
+   }
+  },
+  {
+   "id": "landscape.bike-path",
+   "name": "Đường dạo xe đạp",
+   "en": "Cycle path",
+   "category": "Cảnh quan & giao thông nội bộ",
+   "desc": "Làn xe đạp 2 chiều mặt nhựa màu (hoặc cao su), vạch tim đứt, vạch biên trắng, ký hiệu xe đạp sơn mặt đường, đèn cột.",
+   "tags": [],
+   "file": "modules/landscape.js",
+   "size": {
+    "L": 60,
+    "W": 4,
+    "H": 4
+   },
+   "min": {
+    "L": 8,
+    "W": 2.5
+   },
+   "max": {
+    "L": 600,
+    "W": 12
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "width": {
+     "type": "number",
+     "default": 2.8,
+     "min": 1.5,
+     "max": 5
+    },
+    "curve": {
+     "type": "number",
+     "default": 0.2,
+     "min": 0,
+     "max": 1
+    },
+    "path": {
+     "type": "string",
+     "default": ""
+    },
+    "lights": {
+     "type": "number",
+     "default": 25,
+     "min": 0,
+     "max": 80
+    }
+   },
+   "materials": {
+    "surface": "rubber.terracotta",
+    "edging": "concrete.smooth"
+   }
+  },
+  {
+   "id": "landscape.bike-parking",
+   "name": "Bãi đỗ xe đạp",
+   "en": "Bike parking",
+   "category": "Cảnh quan & giao thông nội bộ",
+   "desc": "Sân đỗ lát đá, mái che khung thép – mái kính/tôn, giá Sheffield inox, xe đạp mẫu, biển chỉ dẫn, đèn.",
+   "tags": [],
+   "file": "modules/landscape.js",
+   "size": {
+    "L": 10,
+    "W": 4.5,
+    "H": 2.8
+   },
+   "min": {
+    "L": 3,
+    "W": 2.5
+   },
+   "max": {
+    "L": 40,
+    "W": 10
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "canopy": {
+     "type": "enum",
+     "default": "glass",
+     "options": [
+      "glass",
+      "metal",
+      "none"
+     ]
+    },
+    "bikes": {
+     "type": "bool",
+     "default": true
+    },
+    "sign": {
+     "type": "string",
+     "default": "BICYCLE PARKING"
+    }
+   },
+   "materials": {
+    "paving": "paver.granite",
+    "frame": "powder.charcoal",
+    "rack": "metal.brushedSteel"
+   }
+  },
+  {
+   "id": "plant.tree",
+   "name": "Cây xanh đơn",
+   "en": "Single tree",
+   "category": "Cây xanh & thảm thực vật",
+   "desc": "Cây thủ tục có thân, cành, tán lá nhiều biến thể; tự instancing + LOD.",
+   "tags": [],
+   "file": "modules/landscape.js",
+   "size": {
+    "L": 6,
+    "W": 6,
+    "H": 9
+   },
+   "min": {
+    "H": 1
+   },
+   "max": {
+    "H": 25
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "species": {
+     "type": "enum",
+     "default": "tree.raintree",
+     "options": [
+      "tree.raintree",
+      "tree.banyan",
+      "tree.lagerstroemia",
+      "tree.frangipani",
+      "tree.cherry",
+      "tree.flame",
+      "tree.maple",
+      "tree.winter",
+      "tree.olive",
+      "tree.pine",
+      "tree.cypress",
+      "tree.saodo",
+      "palm.royal",
+      "palm.coconut",
+      "palm.fan",
+      "bamboo"
+     ]
+    },
+    "variant": {
+     "type": "int",
+     "default": 0,
+     "min": 0,
+     "max": 2
+    },
+    "pit": {
+     "type": "enum",
+     "default": "grate",
+     "options": [
+      "none",
+      "grate",
+      "ring",
+      "planter"
+     ]
+    }
+   },
+   "materials": {
+    "pit": "metal.corten"
+   }
+  },
+  {
+   "id": "plant.grove",
+   "name": "Cụm cây / rừng cây",
+   "en": "Tree grove",
+   "category": "Cây xanh & thảm thực vật",
+   "desc": "Phủ cây ngẫu nhiên tự nhiên trong vùng L×W với tầng tán, tầng bụi, thảm hoa. Dùng để lấp đầy mảng xanh trên sa bàn.",
+   "tags": [],
+   "file": "modules/landscape.js",
+   "size": {
+    "L": 30,
+    "W": 20,
+    "H": 10
+   },
+   "min": {
+    "L": 4,
+    "W": 4
+   },
+   "max": {
+    "L": 300,
+    "W": 300
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "canopy": {
+     "type": "enum",
+     "default": "tropical",
+     "options": [
+      "tropical",
+      "palms",
+      "flowering",
+      "zen",
+      "shade",
+      "mixed"
+     ]
+    },
+    "density": {
+     "type": "number",
+     "default": 1,
+     "min": 0.2,
+     "max": 2.5
+    },
+    "understory": {
+     "type": "bool",
+     "default": true
+    },
+    "mulch": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "ground": "ground.mulch"
+   }
+  },
+  {
+   "id": "plant.hedge",
+   "name": "Hàng rào cây xén",
+   "en": "Clipped hedge",
+   "category": "Cây xanh & thảm thực vật",
+   "tags": [],
+   "file": "modules/landscape.js",
+   "size": {
+    "L": 6,
+    "W": 0.6,
+    "H": 1.2
+   },
+   "min": {
+    "L": 0.5,
+    "W": 0.3,
+    "H": 0.3
+   },
+   "max": {
+    "L": 60,
+    "W": 3,
+    "H": 4
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "tone": {
+     "type": "enum",
+     "default": "green",
+     "options": [
+      "green",
+      "dark",
+      "lime"
+     ]
+    }
+   },
+   "materials": {}
+  },
+  {
+   "id": "plant.flowerbed",
+   "name": "Bồn hoa / luống hoa",
+   "en": "Flower bed",
+   "category": "Cây xanh & thảm thực vật",
+   "desc": "Luống hoa viền đá (nổi hoặc âm) phối 2–3 loài hoa theo dải màu.",
+   "tags": [],
+   "file": "modules/landscape.js",
+   "size": {
+    "L": 6,
+    "W": 2,
+    "H": 0.5
+   },
+   "min": {
+    "L": 1,
+    "W": 0.6
+   },
+   "max": {
+    "L": 60,
+    "W": 20
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "mix": {
+     "type": "enum",
+     "default": "pink-white",
+     "options": [
+      "pink-white",
+      "yellow-purple",
+      "red-white",
+      "tropical",
+      "herbs"
+     ]
+    },
+    "raised": {
+     "type": "number",
+     "default": 0.35,
+     "min": 0,
+     "max": 0.9,
+     "label": "Cao bồn (m)"
+    },
+    "oval": {
+     "type": "bool",
+     "default": false
+    }
+   },
+   "materials": {
+    "curb": "stone.ledge",
+    "soil": "ground.soil"
+   }
+  },
+  {
+   "id": "arrival.cafe",
+   "name": "Cafe ngoài trời",
+   "en": "Outdoor cafe",
+   "category": "Đón tiếp & dịch vụ",
+   "desc": "Ki-ốt cafe hộp kính khung nhôm, quầy pha chế đá, mái hiên vải xếp, bảng menu, sân lát gỗ/đá với bộ bàn bistro, dù che, bồn cây, đèn dây.",
+   "tags": [],
+   "file": "modules/arrival.js",
+   "size": {
+    "L": 12,
+    "W": 9,
+    "H": 3.5
+   },
+   "min": {
+    "L": 6,
+    "W": 5
+   },
+   "max": {
+    "L": 30,
+    "W": 20
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "tables": {
+     "type": "int",
+     "default": 6,
+     "min": 0,
+     "max": 20
+    },
+    "umbrellas": {
+     "type": "bool",
+     "default": true
+    },
+    "name": {
+     "type": "string",
+     "default": "CAFÉ"
+    }
+   },
+   "materials": {
+    "floor": "deck.teak",
+    "kiosk": "powder.charcoal",
+    "counter": "stone.marble",
+    "awning": "fabric.navy"
+   }
+  },
+  {
+   "id": "arrival.dropoff",
+   "name": "Sảnh đón trả khách (Drop-off)",
+   "en": "Drop-off porte-cochère",
+   "category": "Đón tiếp & dịch vụ",
+   "desc": "Mái sảnh đón kết cấu thép vươn xa (cantilever) ốp nhôm, trần gỗ có đèn âm trần, cột ốp đá, làn xe lát đá tự nhiên, bó vỉa hạ, cột chắn bollard, bảng tên dự án trên mái, bồn cây ở đảo giữa. Làn xe chạy song song trục X.",
+   "tags": [],
+   "file": "modules/arrival.js",
+   "size": {
+    "L": 18,
+    "W": 12,
+    "H": 6.5
+   },
+   "min": {
+    "L": 10,
+    "W": 8
+   },
+   "max": {
+    "L": 40,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "THE RESIDENCE"
+    },
+    "clearance": {
+     "type": "number",
+     "default": 4.5,
+     "min": 3.5,
+     "max": 8,
+     "step": 0.1
+    },
+    "columns": {
+     "type": "int",
+     "default": 2,
+     "min": 0,
+     "max": 6
+    }
+   },
+   "materials": {
+    "lane": "paver.granite",
+    "walk": "stone.travertine",
+    "column": "stone.marble",
+    "canopy": "metal.champagne",
+    "ceiling": "timber.teak"
+   }
+  },
+  {
+   "id": "arrival.signage",
+   "name": "Biển hiệu dự án",
+   "en": "Project signage wall",
+   "category": "Đón tiếp & dịch vụ",
+   "desc": "Tường biển hiệu đá ốp nguyên khối với chữ nổi kim loại (nội dung là tham số), đèn hắt chân, bồn hoa phía trước; kiểu “monolith” đứng hoặc “wall” nằm ngang.",
+   "tags": [],
+   "file": "modules/arrival.js",
+   "size": {
+    "L": 6,
+    "W": 1.6,
+    "H": 2.4
+   },
+   "min": {
+    "L": 1.2,
+    "W": 0.8
+   },
+   "max": {
+    "L": 20,
+    "W": 4
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "text": {
+     "type": "string",
+     "default": "THE RESIDENCE"
+    },
+    "subtext": {
+     "type": "string",
+     "default": ""
+    },
+    "style": {
+     "type": "enum",
+     "options": [
+      "wall",
+      "monolith"
+     ],
+     "default": "wall"
+    },
+    "planting": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "body": "stone.slate",
+    "base": "concrete.dark",
+    "letters": "metal.champagne"
+   }
+  },
+  {
+   "id": "arrival.gate",
+   "name": "Cổng vào",
+   "en": "Entrance gate",
+   "category": "Đón tiếp & dịch vụ",
+   "desc": "Cổng chính: 2 trụ đá lớn có đèn lồng, cổng trượt thép nan dọc (2 làn vào/ra), cổng đi bộ phụ, tên dự án trên trụ, tường rào thấp hai bên với bồn cây, vạch dừng xe. Cổng có thể mở (tham số).",
+   "tags": [],
+   "file": "modules/arrival.js",
+   "size": {
+    "L": 16,
+    "W": 4,
+    "H": 3.6
+   },
+   "min": {
+    "L": 8,
+    "W": 2.5
+   },
+   "max": {
+    "L": 40,
+    "W": 10
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "THE RESIDENCE"
+    },
+    "open": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 1,
+     "step": 0.05
+    },
+    "pedestrian": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "pier": "stone.ledge",
+    "cap": "stone.marble",
+    "gate": "powder.bronze",
+    "wall": "render.warm"
+   }
+  },
+  {
+   "id": "arrival.guardhouse",
+   "name": "Chốt bảo vệ / kiểm soát",
+   "en": "Security checkpoint",
+   "category": "Đón tiếp & dịch vụ",
+   "desc": "Bốt bảo vệ kính trên đảo giữa 2 làn vào/ra, mái phẳng đua rộng, barie tự động mỗi làn, đầu đọc thẻ, gờ giảm tốc, vạch dừng và mũi tên chỉ hướng, mái che làn xe (tùy chọn).",
+   "tags": [],
+   "file": "modules/arrival.js",
+   "size": {
+    "L": 14,
+    "W": 10,
+    "H": 4.5
+   },
+   "min": {
+    "L": 9,
+    "W": 6
+   },
+   "max": {
+    "L": 30,
+    "W": 20
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "canopy": {
+     "type": "bool",
+     "default": true
+    },
+    "lanes": {
+     "type": "int",
+     "default": 2,
+     "min": 1,
+     "max": 4
+    }
+   },
+   "materials": {
+    "lane": "concrete.exposed",
+    "island": "stone.quartzite",
+    "booth": "powder.white",
+    "roof": "metal.blackAlu"
+   }
+  },
+  {
+   "id": "arrival.ramp-canopy",
+   "name": "Mái che dốc hầm",
+   "en": "Basement ramp canopy",
+   "category": "Đón tiếp & dịch vụ",
+   "desc": "Dốc xuống hầm xe (độ dốc tham số, mặt bê tông rãnh chống trượt), tường chắn hai bên ốp đá, mái che vòm cong kính/ tôn trên khung thép, thanh giới hạn chiều cao, đèn LED dải, rãnh thu nước đầu dốc. Xe đi xuống theo hướng −Z.",
+   "tags": [],
+   "file": "modules/arrival.js",
+   "size": {
+    "L": 7,
+    "W": 18,
+    "H": 4.2
+   },
+   "min": {
+    "L": 3.5,
+    "W": 8
+   },
+   "max": {
+    "L": 14,
+    "W": 40
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "depth": {
+     "type": "number",
+     "default": 3.6,
+     "min": 2.5,
+     "max": 6,
+     "step": 0.1
+    },
+    "roof": {
+     "type": "enum",
+     "options": [
+      "glass",
+      "metal",
+      "green"
+     ],
+     "default": "glass"
+    },
+    "clearance": {
+     "type": "number",
+     "default": 2.4,
+     "min": 2,
+     "max": 3.5,
+     "step": 0.1
+    }
+   },
+   "materials": {
+    "ramp": "concrete.board",
+    "wall": "stone.slate",
+    "frame": "powder.charcoal"
+   }
+  },
+  {
+   "id": "event.bbq-plaza",
+   "name": "Sân BBQ (BBQ plaza)",
+   "en": "BBQ plaza",
+   "category": "Sự kiện & BBQ",
+   "desc": "Sân lát đá với 2–4 đảo bếp nướng ngoài trời (thân đá, mặt granite, lò nướng, chậu rửa), quầy sơ chế, pergola che khu ăn, bàn ăn 6 chỗ, đèn dây trang trí, thùng rác phân loại, cây bóng mát.",
+   "tags": [],
+   "file": "modules/events.js",
+   "size": {
+    "L": 16,
+    "W": 12,
+    "H": 3.5
+   },
+   "min": {
+    "L": 8,
+    "W": 7
+   },
+   "max": {
+    "L": 40,
+    "W": 30
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "stations": {
+     "type": "int",
+     "default": 2,
+     "min": 1,
+     "max": 6
+    },
+    "tables": {
+     "type": "int",
+     "default": 3,
+     "min": 1,
+     "max": 8
+    },
+    "pergola": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "floor": "paver.basalt",
+    "inlay": "paver.sandstone",
+    "pergola": "timber.cedar"
+   }
+  },
+  {
+   "id": "event.bbq-garden",
+   "name": "Vườn BBQ",
+   "en": "BBQ garden",
+   "category": "Sự kiện & BBQ",
+   "desc": "Bãi cỏ có lối đá bước, đảo bếp nướng dưới mái pergola nhỏ, bàn picnic gỗ, ghế băng, đèn dây giữa các cây, hàng rào cây xanh bao quanh tạo không gian riêng cho gia đình.",
+   "tags": [],
+   "file": "modules/events.js",
+   "size": {
+    "L": 14,
+    "W": 10,
+    "H": 3.5
+   },
+   "min": {
+    "L": 7,
+    "W": 6
+   },
+   "max": {
+    "L": 30,
+    "W": 24
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "picnic": {
+     "type": "int",
+     "default": 3,
+     "min": 1,
+     "max": 6
+    },
+    "hedge": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "lawn": "grass.lawn",
+    "pad": "stone.slate",
+    "pergola": "timber.teak"
+   }
+  },
+  {
+   "id": "event.plaza",
+   "name": "Quảng trường đa năng",
+   "en": "Multi-purpose plaza",
+   "category": "Sự kiện & BBQ",
+   "desc": "Quảng trường lát granite 2 tông có hoa văn đồng tâm và la bàn inlay, viền đá, cây xanh trong ô lưới gang, ghế băng quanh mép, cột đèn trang trí, bollard, cột cờ; mặt bằng mở cho hội chợ, sự kiện, tập thể dục.",
+   "tags": [],
+   "file": "modules/events.js",
+   "size": {
+    "L": 24,
+    "W": 18,
+    "H": 6
+   },
+   "min": {
+    "L": 10,
+    "W": 8
+   },
+   "max": {
+    "L": 80,
+    "W": 60
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "pattern": {
+     "type": "enum",
+     "options": [
+      "rings",
+      "grid",
+      "compass"
+     ],
+     "default": "rings"
+    },
+    "trees": {
+     "type": "int",
+     "default": 6,
+     "min": 0,
+     "max": 20
+    },
+    "flags": {
+     "type": "int",
+     "default": 3,
+     "min": 0,
+     "max": 7
+    }
+   },
+   "materials": {
+    "floor": "paver.granite",
+    "accent": "paver.basalt",
+    "inlay": "stone.marble",
+    "edge": "stone.quartzite"
+   }
+  },
+  {
+   "id": "event.stage",
+   "name": "Sân khấu ngoài trời",
+   "en": "Outdoor stage",
+   "category": "Sự kiện & BBQ",
+   "desc": "Sân khấu nâng 0,9 m ốp gỗ, bậc lên 2 bên, vách hậu với màn hình LED, khung giàn nhôm (truss) tam giác 2 cột + xà ngang treo đèn PAR, loa line-array, khán đài bậc cỏ/ghế phía trước (tùy chọn). Mặt trước sân khấu = +Z.",
+   "tags": [],
+   "file": "modules/events.js",
+   "size": {
+    "L": 14,
+    "W": 16,
+    "H": 7
+   },
+   "min": {
+    "L": 6,
+    "W": 6
+   },
+   "max": {
+    "L": 40,
+    "W": 50
+   },
+   "origin": "footprint centre, ground level",
+   "front": "+Z local = plan −y at rotation 0",
+   "rotation": "degrees CCW on plan",
+   "params": {
+    "stageDepth": {
+     "type": "number",
+     "default": 6,
+     "min": 3,
+     "max": 15,
+     "step": 0.5
+    },
+    "height": {
+     "type": "number",
+     "default": 0.9,
+     "min": 0.3,
+     "max": 1.5,
+     "step": 0.1
+    },
+    "seating": {
+     "type": "enum",
+     "options": [
+      "lawn-steps",
+      "chairs",
+      "none"
+     ],
+     "default": "lawn-steps"
+    },
+    "screen": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "materials": {
+    "deck": "deck.ipe",
+    "skirt": "timber.grey",
+    "truss": "metal.brushedSteel",
+    "seating": "grass.lawn"
+   }
+  }
+ ],
+ "materials": [
+  {
+   "key": "paver.granite",
+   "desc": "Đá granite xám băm nhám 600×300"
+  },
+  {
+   "key": "paver.sandstone",
+   "desc": "Đá sa thạch vàng kem 600×300"
+  },
+  {
+   "key": "paver.basalt",
+   "desc": "Đá bazan đen khò lửa 600×300"
+  },
+  {
+   "key": "paver.travertine",
+   "desc": "Đá travertine kem (sàn hồ bơi)"
+  },
+  {
+   "key": "paver.bluestone",
+   "desc": "Đá xanh Thanh Hóa"
+  },
+  {
+   "key": "brick.terracotta",
+   "desc": "Gạch nung xương cá"
+  },
+  {
+   "key": "brick.charcoal",
+   "desc": "Gạch xám than xương cá"
+  },
+  {
+   "key": "brick.sand",
+   "desc": "Gạch cát xương cá"
+  },
+  {
+   "key": "stone.slate",
+   "desc": "Đá phiến ghép rối"
+  },
+  {
+   "key": "stone.quartzite",
+   "desc": "Đá quartzite ghép rối"
+  },
+  {
+   "key": "stone.ledge",
+   "desc": "Đá chẻ ốp tường"
+  },
+  {
+   "key": "stone.marble",
+   "desc": "Đá marble"
+  },
+  {
+   "key": "concrete.smooth",
+   "desc": "Bê tông mài"
+  },
+  {
+   "key": "concrete.exposed",
+   "desc": "Bê tông rửa sỏi"
+  },
+  {
+   "key": "concrete.board",
+   "desc": "Bê tông vân gỗ"
+  },
+  {
+   "key": "concrete.dark",
+   "desc": "Bê tông xám đậm"
+  },
+  {
+   "key": "deck.ipe",
+   "desc": "Gỗ Ipe tự nhiên (sàn deck) – ván sàn"
+  },
+  {
+   "key": "deck.teak",
+   "desc": "Gỗ teak ngoài trời – ván sàn"
+  },
+  {
+   "key": "deck.wpc",
+   "desc": "Gỗ nhựa composite WPC – ván sàn"
+  },
+  {
+   "key": "deck.cedar",
+   "desc": "Gỗ tuyết tùng (pergola) – ván sàn"
+  },
+  {
+   "key": "deck.grey",
+   "desc": "Gỗ phong hóa xám bạc – ván sàn"
+  },
+  {
+   "key": "timber.ipe",
+   "desc": "Gỗ Ipe tự nhiên (sàn deck) – thanh gỗ"
+  },
+  {
+   "key": "timber.teak",
+   "desc": "Gỗ teak ngoài trời – thanh gỗ"
+  },
+  {
+   "key": "timber.wpc",
+   "desc": "Gỗ nhựa composite WPC – thanh gỗ"
+  },
+  {
+   "key": "timber.cedar",
+   "desc": "Gỗ tuyết tùng (pergola) – thanh gỗ"
+  },
+  {
+   "key": "timber.grey",
+   "desc": "Gỗ phong hóa xám bạc – thanh gỗ"
+  },
+  {
+   "key": "rubber.red",
+   "desc": "Cao su EPDM red"
+  },
+  {
+   "key": "rubber.blue",
+   "desc": "Cao su EPDM blue"
+  },
+  {
+   "key": "rubber.green",
+   "desc": "Cao su EPDM green"
+  },
+  {
+   "key": "rubber.yellow",
+   "desc": "Cao su EPDM yellow"
+  },
+  {
+   "key": "rubber.terracotta",
+   "desc": "Cao su EPDM terracotta"
+  },
+  {
+   "key": "rubber.grey",
+   "desc": "Cao su EPDM grey"
+  },
+  {
+   "key": "rubber.sand",
+   "desc": "Cao su EPDM sand"
+  },
+  {
+   "key": "rubber.teal",
+   "desc": "Cao su EPDM teal"
+  },
+  {
+   "key": "court.blue",
+   "desc": "Sơn acrylic sân thể thao blue"
+  },
+  {
+   "key": "court.green",
+   "desc": "Sơn acrylic sân thể thao green"
+  },
+  {
+   "key": "court.terracotta",
+   "desc": "Sơn acrylic sân thể thao terracotta"
+  },
+  {
+   "key": "court.grey",
+   "desc": "Sơn acrylic sân thể thao grey"
+  },
+  {
+   "key": "court.navy",
+   "desc": "Sơn acrylic sân thể thao navy"
+  },
+  {
+   "key": "court.red",
+   "desc": "Sơn acrylic sân thể thao red"
+  },
+  {
+   "key": "turf.sport",
+   "desc": "Cỏ nhân tạo sân bóng"
+  },
+  {
+   "key": "turf.soft",
+   "desc": "Cỏ nhân tạo sân chơi"
+  },
+  {
+   "key": "grass.lawn",
+   "desc": "Cỏ tự nhiên"
+  },
+  {
+   "key": "grass.lush",
+   "desc": "Cỏ xanh đậm"
+  },
+  {
+   "key": "grass.dry",
+   "desc": "Cỏ mùa khô"
+  },
+  {
+   "key": "ground.mulch",
+   "desc": "Vỏ thông"
+  },
+  {
+   "key": "ground.soil",
+   "desc": "Đất"
+  },
+  {
+   "key": "ground.sand",
+   "desc": "Cát"
+  },
+  {
+   "key": "ground.gravel",
+   "desc": "Sỏi trắng"
+  },
+  {
+   "key": "ground.pebble",
+   "desc": "Đá cuội"
+  },
+  {
+   "key": "ground.raked",
+   "desc": "Sỏi cào vườn thiền"
+  },
+  {
+   "key": "mosaic.aqua",
+   "desc": "Gạch mosaic thủy tinh xanh ngọc 25mm"
+  },
+  {
+   "key": "mosaic.deepblue",
+   "desc": "Gạch mosaic xanh dương đậm (đường bơi)"
+  },
+  {
+   "key": "mosaic.white",
+   "desc": "Gạch mosaic trắng"
+  },
+  {
+   "key": "mosaic.emerald",
+   "desc": "Gạch mosaic xanh lục bảo"
+  },
+  {
+   "key": "mosaic.sand",
+   "desc": "Gạch men cát (bể sục)"
+  },
+  {
+   "key": "mosaic.black",
+   "desc": "Gạch mosaic đen (bể vô cực)"
+  },
+  {
+   "key": "metal.champagne",
+   "desc": "Kim loại champagne xước (InteriorLib)"
+  },
+  {
+   "key": "metal.brushedSteel",
+   "desc": "Inox xước (InteriorLib)"
+  },
+  {
+   "key": "metal.chrome",
+   "desc": "Inox bóng"
+  },
+  {
+   "key": "metal.blackAlu",
+   "desc": "Nhôm đen"
+  },
+  {
+   "key": "metal.graphite",
+   "desc": "Kim loại graphite"
+  },
+  {
+   "key": "metal.corten",
+   "desc": "Thép corten"
+  },
+  {
+   "key": "glass.clear",
+   "desc": "Kính cường lực trong (InteriorLib)"
+  },
+  {
+   "key": "glass.smoke",
+   "desc": "Kính khói"
+  },
+  {
+   "key": "glass.tea",
+   "desc": "Kính trà"
+  },
+  {
+   "key": "powder.black",
+   "desc": "Sơn tĩnh điện black"
+  },
+  {
+   "key": "powder.bronze",
+   "desc": "Sơn tĩnh điện bronze"
+  },
+  {
+   "key": "powder.white",
+   "desc": "Sơn tĩnh điện white"
+  },
+  {
+   "key": "powder.sage",
+   "desc": "Sơn tĩnh điện sage"
+  },
+  {
+   "key": "powder.charcoal",
+   "desc": "Sơn tĩnh điện charcoal"
+  },
+  {
+   "key": "powder.champagne",
+   "desc": "Sơn tĩnh điện champagne"
+  },
+  {
+   "key": "powder.yellow",
+   "desc": "Sơn tĩnh điện yellow"
+  },
+  {
+   "key": "powder.orange",
+   "desc": "Sơn tĩnh điện orange"
+  },
+  {
+   "key": "powder.red",
+   "desc": "Sơn tĩnh điện red"
+  },
+  {
+   "key": "powder.blue",
+   "desc": "Sơn tĩnh điện blue"
+  },
+  {
+   "key": "powder.teal",
+   "desc": "Sơn tĩnh điện teal"
+  },
+  {
+   "key": "powder.green",
+   "desc": "Sơn tĩnh điện green"
+  },
+  {
+   "key": "powder.lime",
+   "desc": "Sơn tĩnh điện lime"
+  },
+  {
+   "key": "powder.purple",
+   "desc": "Sơn tĩnh điện purple"
+  },
+  {
+   "key": "powder.navy",
+   "desc": "Sơn tĩnh điện navy"
+  },
+  {
+   "key": "fabric.sand",
+   "desc": "Vải ngoài trời sand"
+  },
+  {
+   "key": "fabric.white",
+   "desc": "Vải ngoài trời white"
+  },
+  {
+   "key": "fabric.charcoal",
+   "desc": "Vải ngoài trời charcoal"
+  },
+  {
+   "key": "fabric.taupe",
+   "desc": "Vải ngoài trời taupe"
+  },
+  {
+   "key": "fabric.navy",
+   "desc": "Vải ngoài trời navy"
+  },
+  {
+   "key": "fabric.olive",
+   "desc": "Vải ngoài trời olive"
+  },
+  {
+   "key": "fabric.terracotta",
+   "desc": "Vải ngoài trời terracotta"
+  },
+  {
+   "key": "roof.slate",
+   "desc": "Ngói đá phiến"
+  },
+  {
+   "key": "roof.cedar",
+   "desc": "Ngói gỗ"
+  },
+  {
+   "key": "roof.metal",
+   "desc": "Mái tôn sóng đứng"
+  },
+  {
+   "key": "roof.terracotta",
+   "desc": "Ngói đất nung"
+  },
+  {
+   "key": "rattan.natural",
+   "desc": "Mây đan tự nhiên"
+  },
+  {
+   "key": "rattan.dark",
+   "desc": "Mây đan nâu đậm"
+  },
+  {
+   "key": "rattan.grey",
+   "desc": "Mây đan xám"
+  },
+  {
+   "key": "render.white",
+   "desc": "Sơn đá trắng"
+  },
+  {
+   "key": "render.warm",
+   "desc": "Sơn đá kem"
+  },
+  {
+   "key": "render.grey",
+   "desc": "Sơn đá xám"
+  },
+  {
+   "key": "plastic.black",
+   "desc": "Nhựa HDPE black"
+  },
+  {
+   "key": "plastic.bronze",
+   "desc": "Nhựa HDPE bronze"
+  },
+  {
+   "key": "plastic.white",
+   "desc": "Nhựa HDPE white"
+  },
+  {
+   "key": "plastic.sage",
+   "desc": "Nhựa HDPE sage"
+  },
+  {
+   "key": "plastic.charcoal",
+   "desc": "Nhựa HDPE charcoal"
+  },
+  {
+   "key": "plastic.champagne",
+   "desc": "Nhựa HDPE champagne"
+  },
+  {
+   "key": "plastic.yellow",
+   "desc": "Nhựa HDPE yellow"
+  },
+  {
+   "key": "plastic.orange",
+   "desc": "Nhựa HDPE orange"
+  },
+  {
+   "key": "plastic.red",
+   "desc": "Nhựa HDPE red"
+  },
+  {
+   "key": "plastic.blue",
+   "desc": "Nhựa HDPE blue"
+  },
+  {
+   "key": "plastic.teal",
+   "desc": "Nhựa HDPE teal"
+  },
+  {
+   "key": "plastic.green",
+   "desc": "Nhựa HDPE green"
+  },
+  {
+   "key": "plastic.lime",
+   "desc": "Nhựa HDPE lime"
+  },
+  {
+   "key": "plastic.purple",
+   "desc": "Nhựa HDPE purple"
+  },
+  {
+   "key": "plastic.navy",
+   "desc": "Nhựa HDPE navy"
+  }
+ ],
+ "vegetation": [
+  {
+   "id": "tree.raintree",
+   "vi": "Cây muồng/me tây tán rộng",
+   "kind": "tree",
+   "height": [
+    9,
+    13
+   ]
+  },
+  {
+   "id": "tree.banyan",
+   "vi": "Cây đa/sung cảnh tán tròn",
+   "kind": "tree",
+   "height": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "tree.lagerstroemia",
+   "vi": "Bằng lăng tím",
+   "kind": "tree",
+   "height": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "tree.frangipani",
+   "vi": "Cây sứ (đại) trắng",
+   "kind": "tree",
+   "height": [
+    3.5,
+    5
+   ]
+  },
+  {
+   "id": "tree.cherry",
+   "vi": "Anh đào (mùa xuân)",
+   "kind": "tree",
+   "height": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "tree.flame",
+   "vi": "Phượng vĩ (mùa hạ)",
+   "kind": "tree",
+   "height": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "tree.maple",
+   "vi": "Phong lá đỏ (mùa thu)",
+   "kind": "tree",
+   "height": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "tree.winter",
+   "vi": "Cây trút lá (mùa đông)",
+   "kind": "tree",
+   "height": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "tree.olive",
+   "vi": "Ô liu bạc",
+   "kind": "tree",
+   "height": [
+    3.5,
+    5
+   ]
+  },
+  {
+   "id": "tree.pine",
+   "vi": "Tùng La Hán / thông dáng (vườn thiền)",
+   "kind": "tree",
+   "height": [
+    3,
+    4.5
+   ]
+  },
+  {
+   "id": "tree.cypress",
+   "vi": "Bách tán / tùng tháp",
+   "kind": "tree",
+   "height": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "tree.saodo",
+   "vi": "Sao đen / dầu (cây bóng mát cao)",
+   "kind": "tree",
+   "height": [
+    12,
+    16
+   ]
+  },
+  {
+   "id": "palm.royal",
+   "vi": "Cau vua",
+   "kind": "palm",
+   "height": [
+    9,
+    13
+   ]
+  },
+  {
+   "id": "palm.coconut",
+   "vi": "Dừa cảnh",
+   "kind": "palm",
+   "height": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "palm.fan",
+   "vi": "Cọ dầu / cọ quạt",
+   "kind": "palm",
+   "height": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "bamboo",
+   "vi": "Trúc / tre cảnh",
+   "kind": "bamboo",
+   "height": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "shrub.boxwood",
+   "vi": "Bụi cắt tròn (ắc ó / hoàng dương)",
+   "kind": "shrub",
+   "height": [
+    0.7,
+    1.1
+   ]
+  },
+  {
+   "id": "shrub.bougainvillea",
+   "vi": "Hoa giấy",
+   "kind": "shrub",
+   "height": [
+    1.2,
+    1.8
+   ]
+  },
+  {
+   "id": "shrub.ixora",
+   "vi": "Mẫu đơn / trang đỏ",
+   "kind": "shrub",
+   "height": [
+    0.6,
+    0.9
+   ]
+  },
+  {
+   "id": "shrub.croton",
+   "vi": "Cô tòng / lá màu",
+   "kind": "shrub",
+   "height": [
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "grass.ornamental",
+   "vi": "Cỏ đuôi chồn / cỏ lông",
+   "kind": "ground",
+   "height": [
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "grass.tuft",
+   "vi": "Bụi cỏ nhỏ",
+   "kind": "ground",
+   "height": [
+    0.12,
+    0.22
+   ]
+  },
+  {
+   "id": "flowers.pink",
+   "vi": "Bồn hoa hồng/dừa cạn",
+   "kind": "ground",
+   "height": [
+    0.3,
+    0.45
+   ]
+  },
+  {
+   "id": "flowers.yellow",
+   "vi": "Bồn hoa cúc vàng",
+   "kind": "ground",
+   "height": [
+    0.3,
+    0.45
+   ]
+  },
+  {
+   "id": "flowers.white",
+   "vi": "Bồn hoa trắng",
+   "kind": "ground",
+   "height": [
+    0.3,
+    0.45
+   ]
+  },
+  {
+   "id": "flowers.purple",
+   "vi": "Bồn hoa tím (oải hương/dạ yến thảo)",
+   "kind": "ground",
+   "height": [
+    0.35,
+    0.55
+   ]
+  },
+  {
+   "id": "flowers.red",
+   "vi": "Bồn hoa đỏ (trạng nguyên)",
+   "kind": "ground",
+   "height": [
+    0.35,
+    0.5
+   ]
+  },
+  {
+   "id": "herb.mint",
+   "vi": "Bạc hà / húng",
+   "kind": "ground",
+   "height": [
+    0.25,
+    0.4
+   ]
+  },
+  {
+   "id": "herb.basil",
+   "vi": "Húng quế tía",
+   "kind": "ground",
+   "height": [
+    0.3,
+    0.45
+   ]
+  },
+  {
+   "id": "herb.rosemary",
+   "vi": "Hương thảo",
+   "kind": "ground",
+   "height": [
+    0.4,
+    0.6
+   ]
+  },
+  {
+   "id": "herb.lemongrass",
+   "vi": "Sả",
+   "kind": "ground",
+   "height": [
+    0.7,
+    1
+   ]
+  },
+  {
+   "id": "fern",
+   "vi": "Dương xỉ",
+   "kind": "ground",
+   "height": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "id": "aquatic.lotus",
+   "vi": "Sen",
+   "kind": "aquatic",
+   "height": [
+    0.6,
+    1.2
+   ]
+  },
+  {
+   "id": "aquatic.waterlily",
+   "vi": "Súng",
+   "kind": "aquatic",
+   "height": [
+    0.05,
+    0.1
+   ]
+  },
+  {
+   "id": "aquatic.papyrus",
+   "vi": "Cói giấy / thủy trúc",
+   "kind": "aquatic",
+   "height": [
+    1,
+    1.6
+   ]
+  }
+ ]
+}

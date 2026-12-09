@@ -231,7 +231,7 @@
   }
 
   // ------------------------------------------------------------------ METALS, GLASS, FABRICS (inherited)
-  const POWDER = { black: 0x1e1f21, bronze: 0x4a3d2f, white: 0xe9e8e3, sage: 0x7d8b74, charcoal: 0x34373b, champagne: 0xb7a07a, yellow: 0xe2b23a, orange: 0xd9692b, red: 0xc23a2e, blue: 0x2b6cb0, teal: 0x1f8a86, green: 0x5a9a3c, lime: 0x9cc23c, purple: 0x6a4c9c };
+  const POWDER = { black: 0x1e1f21, bronze: 0x4a3d2f, white: 0xe9e8e3, sage: 0x7d8b74, charcoal: 0x34373b, champagne: 0xb7a07a, yellow: 0xe2b23a, orange: 0xd9692b, red: 0xc23a2e, blue: 0x2b6cb0, teal: 0x1f8a86, green: 0x5a9a3c, lime: 0x9cc23c, purple: 0x6a4c9c, navy: 0x22345e };
   function powder(color = 'black') {
     const hex = POWDER[color] != null ? POWDER[color] : parseInt(String(color).replace('#', ''), 16);
     return memo(`powder:${color}`, () => {

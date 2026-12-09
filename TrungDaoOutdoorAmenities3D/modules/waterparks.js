@@ -15,26 +15,7 @@
     c.excavate(S.offset(pad, 0.02));
   }
   function groundJets(c, pts, h = 1.6) { const v = Math.sqrt(2 * 9.81 * h); pts.forEach(([x, z]) => H.cyl(c.group, 0.07, 0.07, 0.015, 'metal.brushedSteel', x, -0.04, z, 12)); return c.jets(pts.map(([x, z], i) => ({ p: [x, -0.04, z], v: [0, v * (0.7 + 0.3 * (i % 3) / 2), 0], spread: 0.05 })), { count: 50, size: 0.06 }); }
-  // smooth swept tube slide from start (top) to end; returns group
-  function slide(c, pts, r, mat, rail = 'plastic.yellow') {
-    H.tube(c.group, pts, r, mat, { seg: 16, step: 0.08 });
-    const left = pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1; return [q[0] - dz / l * r * 0.95, q[1] + r * 0.55, q[2] + dx / l * r * 0.95]; });
-    const right = pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1; return [q[0] + dz / l * r * 0.95, q[1] + r * 0.55, q[2] - dx / l * r * 0.95]; });
-    H.tube(c.group, left, 0.045, rail, { seg: 8 }); H.tube(c.group, right, 0.045, rail, { seg: 8 });
-    for (let i = 2; i < pts.length - 1; i += 3) if (pts[i][1] > 0.6) H.cyl(c.group, 0.06, 0.06, pts[i][1] - r, 'powder.white', pts[i][0], 0, pts[i][2], 10);
-  }
-  // open stair: thin treads between two inclined stringers + handrails (no solid block); rises toward local -z of its frame
-  function stair(c, parent, x, z, w, h, rotY, mat = 'plastic.yellow', rail = 'powder.white') {
-    const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; parent.add(g);
-    const n = Math.max(3, Math.round(h / 0.22)), rise = h / n, run = 0.27, len = n * run, ang = Math.atan2(h, len), sl = Math.hypot(h, len);
-    for (let i = 0; i < n; i++) H.box(g, w, 0.05, run + 0.03, mat, 0, rise * (i + 1) - 0.05, -(i * run + run / 2), { r: 0.015 });
-    for (const s of [-1, 1]) {
-      const st = H.box(g, 0.06, 0.22, sl, rail, s * (w / 2 + 0.03), 0, 0); st.position.set(s * (w / 2 + 0.03), h / 2 - 0.05, -len / 2); st.rotation.x = ang;
-      H.tube(g, [[s * (w / 2 + 0.05), 0.95, 0.1], [s * (w / 2 + 0.05), h + 0.95, -len]], 0.03, rail, { curve: false });
-      for (let k = 0; k <= 2; k++) { const t = k / 2; H.cyl(g, 0.025, 0.025, 0.95, rail, s * (w / 2 + 0.05), t * h, -t * len + 0.1 * (1 - t), 8); }
-    }
-    return g;
-  }
+  const slide = (c, pts, r, mat, rail) => c.F.slide(c, pts, r, mat, rail), stair = (c, parent, x, z, w, h, rotY, mat, rail) => c.F.stair(c, parent, x, z, w, h, rotY, mat, rail);
   function tower(c, x, z, h, roof, deckMat = 'plastic.blue') {   // play tower with stairs + roof
     const s = 2.2; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) H.cyl(c.group, 0.08, 0.08, h + 1.6, 'powder.white', x + a * s / 2, 0, z + b * s / 2, 12);
     H.box(c.group, s + 0.2, 0.12, s + 0.2, deckMat, x, h, z, { r: 0.03 });

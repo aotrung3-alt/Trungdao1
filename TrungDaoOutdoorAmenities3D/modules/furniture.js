@@ -157,15 +157,15 @@
     roofCone(ctx, g, n, R, y0, rise, o = {}) {
       const mat = o.roof || 'roof.slate', frame = o.frame || 'timber.cedar', over = o.overhang || 0.4, Rr = R + over, t = 0.06;
       const rot = n === 4 ? Math.PI / 4 : 0;
-      const cone = new T.ConeGeometry(Rr / Math.cos(Math.PI / n), rise, n, 3, true); cone.rotateY(rot); cone.translate(0, y0 + rise / 2 + t, 0); OM.uv.planar(cone, 'y');
-      const p = cone.attributes.position, uv = cone.attributes.uv; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)), a = Math.atan2(p.getZ(i), p.getX(i)); uv.setXY(i, a * r, r * 1.15); }
+      let cone = new T.ConeGeometry(Rr / Math.cos(Math.PI / n), rise, n, 3, true); cone.rotateY(rot); cone.translate(0, y0 + rise / 2 + t, 0); cone = cone.toNonIndexed();
+      { const p = cone.attributes.position, uv = new Float32Array(p.count * 2), sl = Math.hypot(rise, Rr) / Rr; for (let i = 0; i < p.count; i += 3) { const ax = p.getX(i + 1) - p.getX(i), ay = p.getY(i + 1) - p.getY(i), az = p.getZ(i + 1) - p.getZ(i), bx = p.getX(i + 2) - p.getX(i), by = p.getY(i + 2) - p.getY(i), bz = p.getZ(i + 2) - p.getZ(i), fx = ay * bz - az * by, fz = ax * by - ay * bx, cx0 = p.getX(i) + p.getX(i + 1) + p.getX(i + 2), cz0 = p.getZ(i) + p.getZ(i + 1) + p.getZ(i + 2), sg = fx * cx0 + fz * cz0 < 0 ? -1 : 1; const af = Math.atan2(sg * fz, sg * fx), tx = -Math.sin(af), tz = Math.cos(af), nx2 = Math.cos(af), nz2 = Math.sin(af); for (let k = 0; k < 3; k++) { const x = p.getX(i + k), z = p.getZ(i + k); uv[(i + k) * 2] = x * tx + z * tz; uv[(i + k) * 2 + 1] = -(x * nx2 + z * nz2) * sl; } } cone.setAttribute('uv', new T.BufferAttribute(uv, 2)); cone.setAttribute('uv2', cone.attributes.uv); cone.computeVertexNormals(); }
       const m = new T.Mesh(cone, OM.get(mat)); m.castShadow = true; m.receiveShadow = true; g.add(m);
       const under = new T.ConeGeometry(Rr / Math.cos(Math.PI / n) - 0.02, rise, n, 1, true); under.rotateY(rot); under.translate(0, y0 + rise / 2, 0); OM.uv.planar(under, 'y');
       const um = OM.get(o.ceiling || 'timber.cedar').clone(); um.side = T.BackSide; const u = new T.Mesh(under, um); u.receiveShadow = true; g.add(u);
-      for (let i = 0; i < n; i++) { const a = rot + (i / n) * Math.PI * 2, rr = Rr / Math.cos(Math.PI / n); H.tube(g, [[Math.cos(a) * rr * 0.98, y0 - 0.02, Math.sin(a) * rr * 0.98], [0, y0 + rise - 0.06, 0]], 0.045, frame, { curve: false, seg: 6 }); }
+      for (let i = 0; i < n; i++) { const a = rot + (i / n) * Math.PI * 2, rr = Rr / Math.cos(Math.PI / n); H.tube(g, [[Math.cos(a) * rr * 0.9, y0 + t + rise * 0.1 - 0.1, Math.sin(a) * rr * 0.9], [0, y0 + rise - 0.12, 0]], 0.045, frame, { curve: false, seg: 6 }); }
       // fascia ring
-      const ring = []; for (let i = 0; i <= n; i++) { const a = rot + (i / n) * Math.PI * 2, rr = Rr / Math.cos(Math.PI / n); ring.push([Math.cos(a) * rr, y0 + 0.02, Math.sin(a) * rr]); }
-      H.tube(g, ring, 0.06, frame, { curve: false, seg: 4 });
+      const ring = []; for (let i = 0; i <= n; i++) { const a = rot + (i / n) * Math.PI * 2, rr = Rr / Math.cos(Math.PI / n); ring.push([Math.cos(a) * rr * 0.995, y0 + t - 0.02, Math.sin(a) * rr * 0.995]); }
+      H.tube(g, ring, 0.05, frame, { curve: false, seg: 4 });
       H.cyl(g, 0.06, 0.12, 0.25, o.finial || 'metal.champagne', 0, y0 + rise + t - 0.05, 0, 12); H.sphere(g, 0.07, o.finial || 'metal.champagne', 0, y0 + rise + t + 0.24, 0, { seg: 12 });
     },
     // ------------------------------------------------------------- planters & small items
@@ -256,6 +256,26 @@
   F.rockEdge = function (ctx, out, o = {}) { const per = (() => { let L = 0; for (let i = 0; i < out.length; i++) { const a = out[i], b = out[(i + 1) % out.length]; L += Math.hypot(b[0] - a[0], b[1] - a[1]); } return L; })(), n = Math.round(per / (o.spacing || 0.7)), list = [];
     let acc = 0, k = 0; for (let i = 0; i < out.length && k < n; i++) { const a = out[i], b = out[(i + 1) % out.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); while (k < n && k * per / n <= acc + L) { const t = (k * per / n - acc) / L, sz = (o.size || 0.45) * (0.6 + ((k * 37) % 11) / 11 * 0.8); list.push([a[0] + (b[0] - a[0]) * t + (((k * 13) % 7) / 7 - 0.5) * 0.2, (o.y || 0) - sz * 0.15, a[1] + (b[1] - a[1]) * t + (((k * 17) % 5) / 5 - 0.5) * 0.2, sz]); k++; } acc += L; }
     F.rocks(ctx, list, o); return list; };
+  // smooth swept tube slide from start (top) to end; returns group
+  F.slide = function (c, pts, r, mat = 'plastic.yellow', rail = 'plastic.yellow') {   // tube slide along [[x,y,z]...] (top→bottom), side rails + support posts
+    H.tube(c.group, pts, r, mat, { seg: 16, step: 0.08 });
+    const left = pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1; return [q[0] - dz / l * r * 0.95, q[1] + r * 0.55, q[2] + dx / l * r * 0.95]; });
+    const right = pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1; return [q[0] + dz / l * r * 0.95, q[1] + r * 0.55, q[2] - dx / l * r * 0.95]; });
+    H.tube(c.group, left, 0.045, rail, { seg: 8 }); H.tube(c.group, right, 0.045, rail, { seg: 8 });
+    for (let i = 2; i < pts.length - 1; i += 3) if (pts[i][1] > 0.6) H.cyl(c.group, 0.06, 0.06, pts[i][1] - r, 'powder.white', pts[i][0], 0, pts[i][2], 10);
+  };
+  // open stair: thin treads between two inclined stringers + handrails (no solid block); rises toward local -z of its frame
+  F.stair = function (c, parent, x, z, w, h, rotY, mat = 'plastic.yellow', rail = 'powder.white') {
+    const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; parent.add(g);
+    const n = Math.max(3, Math.round(h / 0.22)), rise = h / n, run = 0.27, len = n * run, ang = Math.atan2(h, len), sl = Math.hypot(h, len);
+    for (let i = 0; i < n; i++) H.box(g, w, 0.05, run + 0.03, mat, 0, rise * (i + 1) - 0.05, -(i * run + run / 2), { r: 0.015 });
+    for (const s of [-1, 1]) {
+      const st = H.box(g, 0.06, 0.22, sl, rail, s * (w / 2 + 0.03), 0, 0); st.position.set(s * (w / 2 + 0.03), h / 2 - 0.05, -len / 2); st.rotation.x = ang;
+      H.tube(g, [[s * (w / 2 + 0.05), 0.95, 0.1], [s * (w / 2 + 0.05), h + 0.95, -len]], 0.03, rail, { curve: false });
+      for (let k = 0; k <= 2; k++) { const t = k / 2; H.cyl(g, 0.025, 0.025, 0.95, rail, s * (w / 2 + 0.05), t * h, -t * len + 0.1 * (1 - t), 8); }
+    }
+    return g;
+  };
   F.rotP = rotP; F.cushion = cushion; F.group = G;
   global.TDOA_Furniture = F;
 

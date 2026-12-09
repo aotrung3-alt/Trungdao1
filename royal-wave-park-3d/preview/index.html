@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoyalWavePark3D – Xem thử</title>
+<!--RWP:STYLE-->
+<style>
+  :root { --bg: rgba(14, 26, 36, .82); --fg: #eef5f7; --acc: #19b5ac; --mut: #9fb3bb; --warn: #ffb347; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1520; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); }
+  #app canvas { display: block; }
+  .panel { position: fixed; background: var(--bg); backdrop-filter: blur(6px); border-radius: 10px; padding: 8px 10px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+  #top { top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  #top h1 { font-size: 14px; margin: 0 10px 0 2px; font-weight: 650; letter-spacing: .2px; }
+  .grp { display: flex; gap: 4px; padding-right: 8px; border-right: 1px solid rgba(255,255,255,.12); }
+  button { background: rgba(255,255,255,.08); color: var(--fg); border: 1px solid rgba(255,255,255,.14); border-radius: 6px; padding: 5px 9px; cursor: pointer; font: inherit; }
+  button:hover { background: rgba(255,255,255,.16); } button.on { background: var(--acc); border-color: var(--acc); color: #032; font-weight: 600; }
+  #side { top: 64px; left: 10px; width: 270px; bottom: 44px; overflow: auto; }
+  .cat { margin: 10px 0 4px; color: var(--mut); text-transform: uppercase; font-size: 11px; letter-spacing: .6px; }
+  .feat { display: flex; justify-content: space-between; gap: 6px; padding: 4px 6px; border-radius: 5px; cursor: pointer; }
+  .feat:hover { background: rgba(255,255,255,.08); }
+  .mk { display: inline-block; min-width: 20px; margin-right: 5px; text-align: center; background: #e2582a; color: #fff; border-radius: 9px; font-size: 11px; }
+  .tag { font-style: normal; font-size: 10px; padding: 1px 5px; border-radius: 4px; white-space: nowrap; } .tag.sim { background: #6d4a12; color: #ffd18a; } .tag.ok { background: #124d48; color: #9ff2e6; }
+  #meta { top: 64px; right: 10px; width: 330px; max-height: calc(100% - 120px); overflow: auto; display: none; }
+  #meta h3 { margin: 2px 0 4px; } #meta pre { white-space: pre-wrap; font-size: 11px; color: #bcd; max-height: 340px; overflow: auto; background: rgba(0,0,0,.25); padding: 6px; border-radius: 6px; }
+  .mono { font-family: ui-monospace, monospace; color: var(--mut); } .warn { color: var(--warn); margin: 6px 0; }
+  #bottom { left: 10px; right: 10px; bottom: 10px; display: flex; gap: 14px; align-items: center; padding: 6px 10px; font-size: 12px; color: var(--mut); }
+  #bottom span:first-child { color: var(--fg); }
+  #report { position: fixed; right: 10px; bottom: 48px; width: 460px; display: none; } #report.open { display: block; }
+  #report table { border-collapse: collapse; width: 100%; } #report td, #report th { padding: 2px 6px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; }
+  #report .bad { color: #ff8f6b; font-weight: 600; } #report .good { color: #7fe3c2; } #report ul { padding-left: 18px; color: #d9e6ea; } #report h4 { margin: 2px 0 6px; }
+  @media (max-width: 900px) { #side { display: none; } #meta { width: 260px; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="top" class="panel">
+  <h1>Royal Wave Park 3D · xem thử</h1>
+  <div class="grp"><button data-tod="day">Ngày</button><button data-tod="sunset">Hoàng hôn</button><button data-tod="night">Đêm</button></div>
+  <div class="grp"><button data-cam="flycam">Flycam</button><button data-cam="eye">Ngang tầm mắt</button></div>
+  <div class="grp"><button data-vm="apartment" title="Chỉ lớp xa – dùng khi nhìn từ căn hộ">Từ căn hộ</button><button data-vm="visit" title="Tải model chi tiết">Tham quan</button><button data-vm="auto">Tự động</button></div>
+  <div class="grp"><label><input type="checkbox" id="refl"> Phản xạ phẳng</label></div>
+  <div id="views" style="display:flex;gap:4px;flex-wrap:wrap"></div>
+</div>
+<div id="side" class="panel"><div class="mono">Danh mục tiện ích · <span class="tag ok">TL</span> theo tài liệu · <span class="tag sim">MP</span> có kích thước mô phỏng</div><div id="features"></div></div>
+<div id="meta" class="panel"></div>
+<div id="report" class="panel"></div>
+<div id="bottom" class="panel"><span id="status">Đang dựng…</span><span id="fps"></span><span id="coord"></span><span id="hint"></span><span style="flex:1"></span><button id="reportBtn">Báo cáo tỷ lệ</button></div>
+<!--RWP:INLINE-->
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="./main.js"></script>
+<!--/RWP:INLINE-->
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "rock_albedo": "rock_albedo.jpg",
+ "rock_normal": "rock_normal.jpg",
+ "rock_roughness": "rock_roughness.jpg",
+ "thatch_albedo": "thatch_albedo.jpg",
+ "thatch_normal": "thatch_normal.jpg",
+ "sand_albedo": "sand_albedo.jpg",
+ "sand_normal": "sand_normal.jpg",
+ "water_normal": "water_normal.jpg",
+ "paving_albedo": "paving_albedo.jpg",
+ "bridge_panel": "bridge_panel.png",
+ "wood_albedo": "wood_albedo.jpg",
+ "_note": "Texture thủ tục tileable 512px (bridge_panel 256px). Normal map quy ước OpenGL (+Y). Sinh lại: python3 tools/gen_textures.py"
+}

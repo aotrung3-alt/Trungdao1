@@ -1,0 +1,21 @@
+{
+  "name": "royal-wave-park-3d",
+  "version": "1.0.0",
+  "description": "RoyalWavePark3D – module 3D ngoại khu Royal Wave Park (three.js)",
+  "main": "src/RoyalWavePark3D.js",
+  "scripts": {
+    "layout": "node tools/build-layout.mjs",
+    "textures": "python3 tools/gen_textures.py",
+    "build": "node tools/bundle.mjs",
+    "glb": "node tools/export-glb.mjs",
+    "serve": "http-server -c-1 -p 8080 ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "three": "^0.170.0"
+  },
+  "type": "module"
+}

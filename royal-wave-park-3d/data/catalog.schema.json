@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "RoyalWavePark3D/catalog.schema.json",
+  "title": "RoyalWavePark3D catalog",
+  "description": "Catalog bố cục + metadata tiện ích của module RoyalWavePark3D. Đơn vị mét, Y hướng lên, hệ park-local: X = phải bản đồ chính thức, Z = xuống bản đồ. Hướng Bắc KHÔNG giả định.",
+  "type": "object",
+  "required": ["module", "version", "units", "upAxis", "localFrame", "geoReference", "spec", "layout", "features", "calibration"],
+  "$defs": {
+    "xz": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "[x, z] park-local (m)" },
+    "polygon": { "type": "array", "items": { "$ref": "#/$defs/xz" }, "minItems": 3 },
+    "measure": {
+      "type": "object", "required": ["value", "status"],
+      "properties": { "value": {}, "status": { "type": "string", "description": "spec | simulated | ... – 'simulated' = MÔ PHỎNG, phải hiệu chỉnh" } }
+    }
+  },
+  "properties": {
+    "module": { "const": "RoyalWavePark3D" },
+    "version": { "type": "string" },
+    "units": { "const": "meter" },
+    "upAxis": { "const": "Y" },
+    "localFrame": { "type": "object", "properties": { "north": { "type": ["number", "null"] } } },
+    "geoReference": {
+      "type": "object",
+      "required": ["status", "originLat", "originLon", "rotationDeg"],
+      "properties": {
+        "status": { "enum": ["NOT_SET", "SET", "CALIBRATED"] },
+        "originLat": { "type": ["number", "null"] }, "originLon": { "type": ["number", "null"] }, "originAltM": { "type": ["number", "null"] },
+        "rotationDeg": { "type": ["number", "null"], "description": "Góc theo chiều kim đồng hồ từ Bắc thật tới trục -Z local" },
+        "scale": { "type": "number" },
+        "controlPoints": { "type": "array", "items": { "type": "object", "properties": { "local": { "$ref": "#/$defs/xz" }, "lonLat": { "type": "array", "items": { "type": "number" } } } } }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "properties": { "parkHa": { "type": "number" }, "lagoonHa": { "type": "number" }, "wavePoolsHa": { "type": "number" }, "mountainHeightM": { "type": "number" }, "waterfallHeightM": { "type": "number" }, "sandyParkHa": { "type": "number" } }
+    },
+    "layoutReport": { "type": "object" },
+    "layout": {
+      "type": "object",
+      "required": ["parkBoundary", "lagoonOuter", "island", "mountain", "pools", "bridges", "points"],
+      "properties": {
+        "parkBoundary": { "type": "object", "properties": { "polygon": { "$ref": "#/$defs/polygon" }, "status": { "type": "string" } } },
+        "lagoonOuter": { "type": "object", "properties": { "polygon": { "$ref": "#/$defs/polygon" } } },
+        "island": { "type": "object", "properties": { "polygon": { "$ref": "#/$defs/polygon" } } },
+        "mountain": { "type": "object", "properties": { "polygon": { "$ref": "#/$defs/polygon" }, "peak": { "$ref": "#/$defs/xz" }, "heightM": { "type": "number" } } },
+        "stormyBayBasin": { "type": "object", "properties": { "polygon": { "$ref": "#/$defs/polygon" } } },
+        "sandyPark": { "type": "object", "properties": { "polygon": { "$ref": "#/$defs/polygon" } } },
+        "pools": { "type": "object", "patternProperties": { "^P0[1-6]$": { "type": "object", "required": ["polygon", "waveOrigin"], "properties": { "polygon": { "$ref": "#/$defs/polygon" }, "areaM2": { "type": "number" }, "waveOrigin": { "$ref": "#/$defs/xz" } } } } },
+        "bridges": { "type": "object", "additionalProperties": { "type": "object", "properties": { "path": { "$ref": "#/$defs/polygon" } } } },
+        "points": { "type": "object", "additionalProperties": { "$ref": "#/$defs/xz" } }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "category", "type", "status", "lodGroup"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z0-9_]+$" },
+          "name": { "type": "string" },
+          "mapMarker": { "type": "string", "description": "Số trên bản đồ chính thức (01–18)" },
+          "category": { "type": "string" },
+          "type": { "type": "string" },
+          "position": { "$ref": "#/$defs/xz" },
+          "path": { "$ref": "#/$defs/polygon" },
+          "status": { "type": "array", "items": { "type": "string" } },
+          "lodGroup": { "enum": ["far", "near", "none", "far+near"] },
+          "apartmentViewPriority": { "enum": ["critical", "high", "normal"] },
+          "sources": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "properties": { "overrides": { "type": "object", "additionalProperties": { "type": "object", "properties": { "dx": { "type": "number" }, "dz": { "type": "number" }, "dy": { "type": "number" }, "rotY": { "type": "number" }, "scale": { "type": "number" } } } } }
+    }
+  }
+}

@@ -8,12 +8,12 @@ const rel = (p) => path.join(root, p);
 fs.mkdirSync(rel('dist'), { recursive: true });
 
 const app = await build({ entryPoints: [rel('preview/main.js')], bundle: true, format: 'iife', minify: true, write: false, target: 'es2020', legalComments: 'eof' });
-const catalog = fs.readFileSync(rel('data/catalog.json'), 'utf8');
+const catalog = `{"default":${fs.readFileSync(rel('data/catalog.json'), 'utf8')},"park-priority":${fs.readFileSync(rel('data/catalog.park-priority.json'), 'utf8')}}`;
 const texMeta = JSON.parse(fs.readFileSync(rel('textures/textures.json'), 'utf8'));
 const tex = {};
 for (const [k, f] of Object.entries(texMeta)) { if (k.startsWith('_')) continue; const b = fs.readFileSync(rel('textures/' + f)); tex[k] = `data:image/${f.endsWith('.png') ? 'png' : 'jpeg'};base64,${b.toString('base64')}`; }
 let html = fs.readFileSync(rel('preview/index.html'), 'utf8');
-const inline = `<script>window.__RWP_CATALOG__=${catalog};window.__RWP_TEXTURES__=${JSON.stringify(tex)};</script>\n<script>${app.outputFiles[0].text.replace(/<\/script/g, '<\\/script')}</script>`;
+const inline = `<script>window.__RWP_CATALOGS__=${catalog};window.__RWP_TEXTURES__=${JSON.stringify(tex)};</script>\n<script>${app.outputFiles[0].text.replace(/<\/script/g, '<\\/script')}</script>`;
 html = html.replace(/<!--RWP:INLINE-->[\s\S]*<!--\/RWP:INLINE-->/, () => inline);
 fs.writeFileSync(rel('dist/RoyalWavePark3D_preview.html'), html);
 

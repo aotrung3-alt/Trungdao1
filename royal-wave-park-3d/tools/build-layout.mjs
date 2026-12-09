@@ -48,8 +48,14 @@ let D0 = Math.sqrt((SPEC.parkHa * 1e4) / MAP_ASPECT), W0 = D0 * MAP_ASPECT;
 const conv0 = (pts) => pts.map(toUnit).map(makeMeter(W0, D0));
 const lagoonArea = (s) => (area(conv0(POLYGONS.lagoonOuter)) - area(conv0(POLYGONS.island))) * s * s;
 // Bước 2: hệ số tỷ lệ chung k sao cho Laguna = 9.3 ha
-const kLagoon = Math.sqrt((SPEC.lagoonHa * 1e4) / lagoonArea(1));
-const W = W0 * kLagoon, D = D0 * kLagoon;
+// Chiến lược tỷ lệ chung (bản đồ minh hoạ KHÔNG thể khớp đồng thời 18 ha & 9.3 ha – xem layoutReport):
+//   lagoon (mặc định): Laguna = 9.3 ha  → data/catalog.json
+//   park             : ranh giới = 18 ha → data/catalog.park-priority.json   (node tools/build-layout.mjs --strategy=park)
+const STRATEGY = (process.argv.find((a) => a.startsWith('--strategy=')) || '--strategy=lagoon').split('=')[1];
+const kGlobal = STRATEGY === 'park'
+  ? Math.sqrt((SPEC.parkHa * 1e4) / area(conv0(POLYGONS.parkBoundary)))
+  : Math.sqrt((SPEC.lagoonHa * 1e4) / lagoonArea(1));
+const W = W0 * kGlobal, D = D0 * kGlobal;
 const toM = (pts) => pts.map(toUnit).map(makeMeter(W, D));
 const ptM = (p) => toM([p])[0].map(r2);
 
@@ -57,7 +63,8 @@ const park = toM(POLYGONS.parkBoundary), lagoonOuter = toM(POLYGONS.lagoonOuter)
 // Bước 3: 6 bể — giữ tỷ lệ tương đối theo bản đồ, nhân chung để tổng = 5.4 ha
 const poolsRaw = Object.fromEntries(Object.entries(POLYGONS.pools).map(([k, v]) => [k, toM(v.pts)]));
 const poolsRawSum = Object.values(poolsRaw).reduce((s, p) => s + area(p), 0);
-const kPools = Math.sqrt((SPEC.wavePoolsHa * 1e4) / poolsRawSum);
+// phương án 'park': giữ kích thước bể theo bản đồ (phóng tới 5.4 ha sẽ làm bể chồng lên núi và nhau)
+const kPools = STRATEGY === 'park' ? 1 : Math.sqrt((SPEC.wavePoolsHa * 1e4) / poolsRawSum);
 const pools = {};
 for (const [k, p] of Object.entries(poolsRaw)) {
   const c = centroid(p); const scaled = scaleAbout(p, c, kPools);
@@ -70,7 +77,8 @@ const sandy = scaleAbout(sp0, centroid(sp0), kSp);
 const report = {
   mapAspectAssumed: MAP_ASPECT,
   parkExtentM: { widthX: r2(W), depthZ: r2(D) },
-  globalScaleSource: 'Hồ Laguna = 9.3 ha (ưu tiên đường bao hồ khi nhìn từ căn hộ)',
+  strategy: STRATEGY,
+  globalScaleSource: STRATEGY === 'park' ? 'Ranh giới công viên = 18 ha (Laguna nhỏ hơn thông số)' : 'Hồ Laguna = 9.3 ha (ưu tiên đường bao hồ khi nhìn từ căn hộ)',
   areasHa: {
     parkBoundary: { model: r2(area(park) / 1e4), spec: SPEC.parkHa },
     lagoon: { model: r2((area(lagoonOuter) - area(island)) / 1e4), spec: SPEC.lagoonHa },
@@ -82,8 +90,9 @@ const report = {
   notes: [],
 };
 const landHa = report.areasHa.parkBoundary.model - report.areasHa.lagoon.model;
-report.notes.push(`Đế công viên theo bản đồ sau khi khớp Laguna 9.3 ha = ${report.areasHa.parkBoundary.model} ha (thông số 18 ha). Sai lệch do bản đồ là tranh minh hoạ, cần đối chiếu ranh giới 18 ha trên ảnh vệ tinh/CAD.`);
-report.notes.push(`Bể sóng trên bản đồ vẽ nhỏ hơn thực tế: phải phóng ${r2(kPools)} lần (tuyến tính) để đạt 5.4 ha. Hình dạng giữ theo bản đồ, kích thước = MÔ PHỎNG.`);
+if (STRATEGY === 'park') report.notes.push(`PHƯƠNG ÁN ƯU TIÊN RANH GIỚI 18 ha: Laguna chỉ còn ${report.areasHa.lagoon.model} ha (thông số 9.3 ha).`);
+else report.notes.push(`Đế công viên theo bản đồ sau khi khớp Laguna 9.3 ha = ${report.areasHa.parkBoundary.model} ha (thông số 18 ha). Sai lệch do bản đồ là tranh minh hoạ, cần đối chiếu ranh giới 18 ha trên ảnh vệ tinh/CAD.`);
+if (STRATEGY === 'park') report.notes.push(`Bể sóng giữ kích thước theo bản đồ (tổng ${report.areasHa.wavePoolsTotal.model} ha, thông số 5.4 ha) để không chồng lên núi.`); else report.notes.push(`Bể sóng trên bản đồ vẽ nhỏ hơn thực tế: phải phóng ${r2(kPools)} lần (tuyến tính) để đạt 5.4 ha. Hình dạng giữ theo bản đồ, kích thước = MÔ PHỎNG.`);
 report.notes.push(`Kiểm tra cân đối: 18 − 9.3 − 5.4 = 3.3 ha cho toàn bộ đất (vành ngoài, bãi cát đảo, núi, Sandy Park 1 ha, công trình). Mô hình hiện có ${r2(landHa)} ha đất trong đế → cần xác nhận phạm vi "18 ha" (có/không gồm bãi xe, nhà hàng ngoài đế).`);
 report.notes.push('Hướng Bắc: CHƯA CÓ DỮ LIỆU — trục -Z = hướng "lên" của bản đồ, không phải hướng Bắc.');
 
@@ -127,5 +136,5 @@ const catalog = {
   features: FEATURES(points, pools, bridges),
   calibration: { overrides: {}, note: 'dx/dz/rotY/scale theo từng featureId, áp dụng lúc runtime; xuất bằng park.exportCalibration()' },
 };
-fs.writeFileSync(new URL('../data/catalog.json', import.meta.url), JSON.stringify(catalog, null, 1));
+fs.writeFileSync(new URL(STRATEGY === 'park' ? '../data/catalog.park-priority.json' : '../data/catalog.json', import.meta.url), JSON.stringify(catalog, null, 1));
 console.log(JSON.stringify(report, null, 2));

@@ -29,6 +29,14 @@
   #report { position: fixed; right: 10px; bottom: 48px; width: 460px; display: none; } #report.open { display: block; }
   #report table { border-collapse: collapse; width: 100%; } #report td, #report th { padding: 2px 6px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; }
   #report .bad { color: #ff8f6b; font-weight: 600; } #report .good { color: #7fe3c2; } #report ul { padding-left: 18px; color: #d9e6ea; } #report h4 { margin: 2px 0 6px; }
+  select, input:not([type]), input[type=number] { background: rgba(0,0,0,.3); color: var(--fg); border: 1px solid rgba(255,255,255,.18); border-radius: 5px; padding: 4px 6px; font: inherit; }
+  #cal { top: 64px; right: 10px; width: 380px; max-height: calc(100% - 120px); overflow: auto; z-index: 3; }
+  #cal h3 { margin: 2px 0 6px; } #cal details { margin: 6px 0; border-top: 1px solid rgba(255,255,255,.1); padding-top: 4px; } #cal summary { cursor: pointer; font-weight: 600; margin: 4px 0; }
+  #cal .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 5px 0; } #cal .row input:not([type]) { flex: 1; min-width: 120px; }
+  #cal .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; } #cal .grid4 input { width: 100%; box-sizing: border-box; } #cal label { font-size: 12px; color: var(--mut); }
+  #cal .sub { font-size: 11px; color: var(--mut); margin-top: 6px; } #cal table { width: 100%; font-size: 11px; border-collapse: collapse; } #cal td, #cal th { padding: 2px 3px; text-align: left; }
+  #cal .calmsg { color: var(--warn); font-size: 12px; } #cal .btn { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 6px; padding: 5px 9px; cursor: pointer; color: var(--fg); }
+  body.cal-open #meta { right: 400px; }
   @media (max-width: 900px) { #side { display: none; } #meta { width: 260px; } }
 </style>
 </head>
@@ -40,6 +48,7 @@
   <div class="grp"><button data-cam="flycam">Flycam</button><button data-cam="eye">Ngang tầm mắt</button></div>
   <div class="grp"><button data-vm="apartment" title="Chỉ lớp xa – dùng khi nhìn từ căn hộ">Từ căn hộ</button><button data-vm="visit" title="Tải model chi tiết">Tham quan</button><button data-vm="auto">Tự động</button></div>
   <div class="grp"><label><input type="checkbox" id="refl"> Phản xạ phẳng</label></div>
+  <div class="grp"><select id="catSel" title="Phương án tỷ lệ – bản đồ không khớp đồng thời 18 ha và Laguna 9,3 ha"><option value="default">Ưu tiên Laguna 9,3 ha</option><option value="park-priority">Ưu tiên ranh giới 18 ha</option></select><button id="calBtn">Hiệu chỉnh</button></div>
   <div id="views" style="display:flex;gap:4px;flex-wrap:wrap"></div>
 </div>
 <div id="side" class="panel"><div class="mono">Danh mục tiện ích · <span class="tag ok">TL</span> theo tài liệu · <span class="tag sim">MP</span> có kích thước mô phỏng</div><div id="features"></div></div>

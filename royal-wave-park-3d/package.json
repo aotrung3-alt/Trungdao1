@@ -8,6 +8,7 @@
     "textures": "python3 tools/gen_textures.py",
     "build": "node tools/bundle.mjs",
     "glb": "node tools/export-glb.mjs",
+    "test": "node tests/geo.test.mjs && node tests/smoke.mjs",
     "serve": "http-server -c-1 -p 8080 ."
   },
   "keywords": [],

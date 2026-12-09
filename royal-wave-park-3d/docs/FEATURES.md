@@ -8,12 +8,12 @@ Trạng thái: **spec** = thông số kiểm soát · **map-derived** = dò từ
 |---|---|---|---|---|---|---|---|
 | `LAGOON` | Hồ Laguna |  | lagoon | — | areaM2=93000 (spec)<br>depthM=3 (simulated) | map-derived, spec-area | far |
 | `ISLAND` | Đảo trung tâm |  | island | — |  | map-derived | far |
-| `WAVE_POOL_01` | Bể tạo sóng 01 | 01 | wavePool | — | areaM2=30303 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=1.2 (simulated) | map-derived, simulated-size | far |
-| `WAVE_POOL_02` | Bể tạo sóng 02 | 02 | wavePool | — | areaM2=6531 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=0.8 (simulated) | map-derived, simulated-size | far |
-| `WAVE_POOL_03` | Bể tạo sóng 03 | 03 | wavePool | — | areaM2=5745 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=0.8 (simulated) | map-derived, simulated-size | far |
-| `WAVE_POOL_04` | Bể tạo sóng 04 | 04 | wavePool | — | areaM2=4838 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=0.8 (simulated) | map-derived, simulated-size | far |
-| `WAVE_POOL_05` | Bể tạo sóng 05 | 05 | wavePool | — | areaM2=2673 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=0.8 (simulated) | map-derived, simulated-size | far |
-| `WAVE_POOL_06` | Bể tạo sóng 06 | 06 | wavePool | — | areaM2=3911 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=0.8 (simulated) | map-derived, simulated-size | far |
+| `WAVE_POOL_01` | Bể tạo sóng 01 | 01 | wavePool | — | areaM2=31254 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=1.2 (simulated) | map-derived, simulated-size | far |
+| `WAVE_POOL_02` | Bể tạo sóng 02 | 02 | wavePool | — | areaM2=6736 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=0.8 (simulated) | map-derived, simulated-size | far |
+| `WAVE_POOL_03` | Bể tạo sóng 03 | 03 | wavePool | — | areaM2=5926 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=0.8 (simulated) | map-derived, simulated-size | far |
+| `WAVE_POOL_04` | Bể tạo sóng 04 | 04 | wavePool | — | areaM2=4990 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=0.8 (simulated) | map-derived, simulated-size | far |
+| `WAVE_POOL_05` | Bể tạo sóng 05 | 05 | wavePool | — | areaM2=2757 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=0.8 (simulated) | map-derived, simulated-size | far |
+| `WAVE_POOL_06` | Bể tạo sóng 06 | 06 | wavePool | — | areaM2=2338 (simulated (tổng 6 bể = spec 5.4 ha))<br>depthM=2.2 (simulated)<br>waveHeightM=0.8 (simulated) | map-derived, simulated-size | far |
 | `ROYAL_MOUNTAIN` | Núi nhân tạo Royal Mountain |  | mountain | 187.79, -47.9 | heightM=30 (spec) | map-derived, spec-height | far |
 | `ROYAL_COLUMNS` | Hệ cột Hoàng Gia |  | columns | 187.79, -47.9 | columnHeightM=9 (simulated) | photo-ref, simulated | far |
 | `WATERFALL` | Thác nước Royal |  | waterfall | 73.11, 0.61 | heightM=15 (spec)<br>widthM=18 (simulated) | map-derived, spec-height | far |
@@ -86,6 +86,6 @@ Trạng thái: **spec** = thông số kiểm soát · **map-derived** = dò từ
 | sandyPark | 1 | 1 |
 
 - Đế công viên theo bản đồ sau khi khớp Laguna 9.3 ha = 34.11 ha (thông số 18 ha). Sai lệch do bản đồ là tranh minh hoạ, cần đối chiếu ranh giới 18 ha trên ảnh vệ tinh/CAD.
-- Bể sóng trên bản đồ vẽ nhỏ hơn thực tế: phải phóng 1.23 lần (tuyến tính) để đạt 5.4 ha. Hình dạng giữ theo bản đồ, kích thước = MÔ PHỎNG.
+- Bể sóng trên bản đồ vẽ nhỏ hơn thực tế: phải phóng 1.25 lần (tuyến tính) để đạt 5.4 ha. Hình dạng giữ theo bản đồ, kích thước = MÔ PHỎNG.
 - Kiểm tra cân đối: 18 − 9.3 − 5.4 = 3.3 ha cho toàn bộ đất (vành ngoài, bãi cát đảo, núi, Sandy Park 1 ha, công trình). Mô hình hiện có 24.81 ha đất trong đế → cần xác nhận phạm vi "18 ha" (có/không gồm bãi xe, nhà hàng ngoài đế).
 - Hướng Bắc: CHƯA CÓ DỮ LIỆU — trục -Z = hướng "lên" của bản đồ, không phải hướng Bắc.

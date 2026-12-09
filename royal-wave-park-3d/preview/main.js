@@ -1,14 +1,17 @@
 import * as THREE from 'three';
 import { RoyalWavePark3D, CameraRig, createEnvironment } from '../src/RoyalWavePark3D.js';
+import { CalibrationEditor } from './calibration.js';
 
 const $ = (s) => document.querySelector(s);
 function setStatus(t) { $('#status').textContent = t; }
 const STATUS_LABEL = { spec: 'Thông số', 'spec-area': 'DT thông số', 'spec-height': 'Cao thông số', 'map-derived': 'Theo bản đồ', 'photo-ref': 'Theo ảnh', simulated: 'MÔ PHỎNG', 'simulated-size': 'KT mô phỏng', unconfirmed: 'Chưa xác nhận', 'unconfirmed-name': 'Tên chưa gán', 'unconfirmed-position': 'Vị trí chưa xác nhận' };
 const CAT_LABEL = { water: 'Mặt nước', land: 'Nền', landmark: 'Núi – Thác – Cột', bridge: 'Cầu', 'attraction-water': 'Trò chơi nước', 'attraction-land': 'Trò chơi trên cạn', building: 'Nhà hàng – Mái lá', service: 'Dịch vụ', entrance: 'Cổng vào', parking: 'Bãi đỗ xe', plaza: 'Quảng trường', poi: 'Điểm chụp hình', landscape: 'Cảnh quan', furniture: 'Tiện nghi bãi biển' };
 
+// ?catalog=park-priority → phương án ưu tiên ranh giới 18 ha (mặc định: ưu tiên Laguna 9.3 ha)
+const CATALOG_NAME = new URLSearchParams(location.search).get('catalog') === 'park-priority' ? 'park-priority' : 'default';
 async function loadCatalog() {
-  if (window.__RWP_CATALOG__) return window.__RWP_CATALOG__;
-  return (await fetch('../data/catalog.json')).json();
+  if (window.__RWP_CATALOGS__) return window.__RWP_CATALOGS__[CATALOG_NAME];
+  return (await fetch(CATALOG_NAME === 'default' ? '../data/catalog.json' : '../data/catalog.park-priority.json')).json();
 }
 
 async function main() {
@@ -42,7 +45,12 @@ async function main() {
 
   // ---------- UI
   const bar = $('#views'); for (const [k, v] of Object.entries(VIEWS)) { const b = document.createElement('button'); b.textContent = v.label; b.onclick = () => setView(k); bar.appendChild(b); }
-  document.querySelectorAll('[data-tod]').forEach((b) => (b.onclick = () => { env.apply(b.dataset.tod, park); sel('[data-tod]', b); }));
+  document.querySelectorAll('[data-tod]').forEach((b) => (b.onclick = () => env.apply(b.dataset.tod, park)));
+  park.addEventListener('timeofday', (e) => sel('[data-tod]', document.querySelector(`[data-tod="${e.value}"]`)));
+  const cat = $('#catSel'); cat.value = CATALOG_NAME; cat.onchange = () => { const u = new URL(location.href); if (cat.value === 'default') u.searchParams.delete('catalog'); else u.searchParams.set('catalog', cat.value); location.href = u.href; };
+  const cal = new CalibrationEditor({ park, scene, camera, rig, renderer }); window.cal = cal;
+  $('#calBtn').onclick = () => { const on = cal.toggle(); $('#calBtn').classList.toggle('on', on); document.body.classList.toggle('cal-open', on); };
+  park.addEventListener('ready', () => setStatus(`Đã dựng lại trong ${park.stats.buildMs} ms`));
   const setMode = (m) => { rig.setMode(m); sel('[data-cam]', document.querySelector(`[data-cam="${m}"]`)); $('#hint').textContent = m === 'eye' ? 'Ngang tầm mắt: kéo chuột để nhìn · WASD/mũi tên đi bộ · Shift chạy' : 'Flycam: kéo chuột xoay · cuộn zoom · chuột phải dời · WASD/QE bay'; };
   document.querySelectorAll('[data-cam]').forEach((b) => (b.onclick = () => setMode(b.dataset.cam)));
   document.querySelectorAll('[data-vm]').forEach((b) => (b.onclick = () => { park.setViewMode(b.dataset.vm); sel('[data-vm]', b); }));
@@ -66,7 +74,7 @@ async function main() {
     const tags = (f.status || []).map((s) => `<i class="tag ${/simulated|unconfirmed/.test(s) ? 'sim' : 'ok'}">${STATUS_LABEL[s] || s}</i>`).join(' ');
     let geo = ''; try { if (f.position && park.geo.isSet) { const q = park.localToLonLat(...f.position); geo = `<div>WGS84: ${q.lat.toFixed(7)}, ${q.lon.toFixed(7)}</div>`; } } catch { /* chưa có GIS */ }
     box.innerHTML = `<h3>${f.name}</h3><div class="mono">${f.id}</div><div>${tags}</div>${f.description ? `<p>${f.description}</p>` : ''}${geo || '<div class="warn">Chưa có geoReference – toạ độ GIS chưa xác định</div>'}<pre>${JSON.stringify(f, null, 1)}</pre>`;
-    box.style.display = 'block';
+    box.style.display = 'block'; cal.select(id);
     if (fly) {
       const c = park.getFeatureCenter(id); if (!c) return; const p = new THREE.Vector3(...c).applyMatrix4(park.root.matrixWorld);
       const big = ['LAGOON', 'ISLAND', 'PALMS', 'WHITE_BEACH', 'WALKWAYS'].includes(id) ? 500 : f.category === 'bridge' || f.type === 'mountain' ? 140 : 60;

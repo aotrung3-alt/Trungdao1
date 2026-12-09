@@ -1,0 +1,2846 @@
+{
+ "$schema": "./catalog.schema.json",
+ "module": "RoyalWavePark3D",
+ "version": "1.0.0",
+ "generated": "2026-12-09",
+ "project": {
+  "name": "Royal Wave Park (VinWonders Wave Park / Wonder Wave Park)",
+  "site": "Vinhomes Ocean Park 2",
+  "client": "Trung Đào Property – sa bàn ảo Masteri Grand Coast"
+ },
+ "units": "meter",
+ "upAxis": "Y",
+ "localFrame": {
+  "origin": "Tâm đế công viên trên bản đồ chính thức (sau nắn phối cảnh)",
+  "axisX": "Hướng sang PHẢI của bản đồ chính thức",
+  "axisZ": "Hướng XUỐNG của bản đồ chính thức (+Z); -Z = hướng \"lên\" bản đồ",
+  "north": null,
+  "northStatus": "UNKNOWN – không tự suy diễn; đặt qua geoReference.rotationDeg hoặc calibrateFromControlPoints()"
+ },
+ "geoReference": {
+  "status": "NOT_SET",
+  "crs": "EPSG:4326 (WGS84) ↔ local ENU tangent plane",
+  "originLat": null,
+  "originLon": null,
+  "originAltM": null,
+  "rotationDeg": null,
+  "scale": 1,
+  "controlPoints": []
+ },
+ "spec": {
+  "parkHa": 18,
+  "lagoonHa": 9.3,
+  "wavePoolsHa": 5.4,
+  "mountainHeightM": 30,
+  "waterfallHeightM": 15,
+  "sandyParkHa": 1
+ },
+ "sourceDocuments": [
+  {
+   "id": "MAP",
+   "file": "reference/official-map.jpg",
+   "use": "vị trí tương đối mọi hạng mục, hình dạng hồ/đảo/bể"
+  },
+  {
+   "id": "FLY_BRIDGE",
+   "file": "reference/flycam-bridge-topdown.jpg",
+   "use": "cầu khung vòng tròn, sàn uốn lượn, quảng trường xoắn ốc đầu cầu"
+  },
+  {
+   "id": "FLY_POOLS",
+   "file": "reference/flycam-wavepools-topdown.jpg",
+   "use": "hình dạng bể sóng, dải màu bãi thoải, núi đá dạng nhánh, ô dù"
+  },
+  {
+   "id": "PHOTO_TUNNEL",
+   "file": "reference/photo-bridge-tunnel-arch.jpg",
+   "use": "cầu vòm ống tấm màu, nhà hàng mái lá, núi + cột Hoàng Gia + thác"
+  },
+  {
+   "id": "PHOTO_HOOP",
+   "file": "reference/photo-bridge-hoop-sunset.jpg",
+   "use": "cầu khung cột màu + vòng, nhà hàng mái lá ven hồ, hoàng hôn"
+  }
+ ],
+ "layoutReport": {
+  "mapAspectAssumed": 2.9,
+  "parkExtentM": {
+   "widthX": 720.61,
+   "depthZ": 248.49
+  },
+  "strategy": "park",
+  "globalScaleSource": "Ranh giới công viên = 18 ha (Laguna nhỏ hơn thông số)",
+  "areasHa": {
+   "parkBoundary": {
+    "model": 18,
+    "spec": 18
+   },
+   "lagoon": {
+    "model": 4.91,
+    "spec": 9.3
+   },
+   "island": {
+    "model": 8.15,
+    "spec": null
+   },
+   "wavePoolsTotal": {
+    "model": 1.84,
+    "spec": 5.4
+   },
+   "sandyPark": {
+    "model": 1,
+    "spec": 1
+   }
+  },
+  "poolScaleFactorVsMap": 1,
+  "notes": [
+   "PHƯƠNG ÁN ƯU TIÊN RANH GIỚI 18 ha: Laguna chỉ còn 4.91 ha (thông số 9.3 ha).",
+   "Bể sóng giữ kích thước theo bản đồ (tổng 1.84 ha, thông số 5.4 ha) để không chồng lên núi.",
+   "Kiểm tra cân đối: 18 − 9.3 − 5.4 = 3.3 ha cho toàn bộ đất (vành ngoài, bãi cát đảo, núi, Sandy Park 1 ha, công trình). Mô hình hiện có 13.09 ha đất trong đế → cần xác nhận phạm vi \"18 ha\" (có/không gồm bãi xe, nhà hàng ngoài đế).",
+   "Hướng Bắc: CHƯA CÓ DỮ LIỆU — trục -Z = hướng \"lên\" của bản đồ, không phải hướng Bắc."
+  ]
+ },
+ "layout": {
+  "parkBoundary": {
+   "polygon": [
+    [
+     -351.83,
+     -125.39
+    ],
+    [
+     352.87,
+     -125.39
+    ],
+    [
+     364.02,
+     -115.71
+    ],
+    [
+     360.73,
+     -9.47
+    ],
+    [
+     359.65,
+     93.35
+    ],
+    [
+     360.06,
+     119.18
+    ],
+    [
+     351.22,
+     124.24
+    ],
+    [
+     -351.22,
+     124.24
+    ],
+    [
+     -360.92,
+     117.06
+    ],
+    [
+     -359.99,
+     -50.37
+    ],
+    [
+     -360.75,
+     -115.71
+    ]
+   ],
+   "status": "map-derived",
+   "calibration": "required"
+  },
+  "lagoonOuter": {
+   "polygon": [
+    [
+     -319.27,
+     -70.53
+    ],
+    [
+     -297.21,
+     -79.7
+    ],
+    [
+     -260.11,
+     -83.51
+    ],
+    [
+     -204.12,
+     -88.97
+    ],
+    [
+     -133.76,
+     -98.9
+    ],
+    [
+     -38.79,
+     -101.68
+    ],
+    [
+     56.34,
+     -102.24
+    ],
+    [
+     151.47,
+     -102.24
+    ],
+    [
+     246.5,
+     -101.68
+    ],
+    [
+     302.97,
+     -98.9
+    ],
+    [
+     329.58,
+     -90.62
+    ],
+    [
+     340.99,
+     -68.92
+    ],
+    [
+     336.14,
+     -34.79
+    ],
+    [
+     329.55,
+     0.45
+    ],
+    [
+     326.74,
+     34.22
+    ],
+    [
+     320.86,
+     62.07
+    ],
+    [
+     308.51,
+     86.75
+    ],
+    [
+     291.18,
+     97.72
+    ],
+    [
+     269.03,
+     102.92
+    ],
+    [
+     168.46,
+     102.92
+    ],
+    [
+     42.85,
+     101.19
+    ],
+    [
+     -83.03,
+     100.32
+    ],
+    [
+     -208.54,
+     104.65
+    ],
+    [
+     -279.57,
+     105.51
+    ],
+    [
+     -312.25,
+     97.72
+    ],
+    [
+     -327.45,
+     75.63
+    ],
+    [
+     -333.83,
+     38.93
+    ],
+    [
+     -335.16,
+     0.45
+    ],
+    [
+     -331.98,
+     -39.95
+    ]
+   ],
+   "status": "map-derived, scaled to 9.3 ha",
+   "calibration": "required"
+  },
+  "island": {
+   "polygon": [
+    [
+     -289.98,
+     34.22
+    ],
+    [
+     -289.92,
+     10.24
+    ],
+    [
+     -281.28,
+     -14.47
+    ],
+    [
+     -263.48,
+     -34.79
+    ],
+    [
+     -241.66,
+     -44.11
+    ],
+    [
+     -214.42,
+     -47.75
+    ],
+    [
+     -191.68,
+     -51.42
+    ],
+    [
+     -169.16,
+     -59.86
+    ],
+    [
+     -132.37,
+     -67.31
+    ],
+    [
+     -104.53,
+     -71.6
+    ],
+    [
+     -62.5,
+     -78.07
+    ],
+    [
+     -25.13,
+     -70.53
+    ],
+    [
+     7.22,
+     -61.98
+    ],
+    [
+     54.1,
+     -68.38
+    ],
+    [
+     101.13,
+     -72.67
+    ],
+    [
+     148.14,
+     -74.83
+    ],
+    [
+     195.27,
+     -76.99
+    ],
+    [
+     242.33,
+     -78.07
+    ],
+    [
+     276.22,
+     -71.6
+    ],
+    [
+     293.9,
+     -55.63
+    ],
+    [
+     299.84,
+     -29.67
+    ],
+    [
+     297.79,
+     0.45
+    ],
+    [
+     288.2,
+     34.22
+    ],
+    [
+     274.49,
+     57.49
+    ],
+    [
+     254.03,
+     73.39
+    ],
+    [
+     226.74,
+     82.32
+    ],
+    [
+     171.06,
+     85.43
+    ],
+    [
+     129.21,
+     80.99
+    ],
+    [
+     87.12,
+     76.53
+    ],
+    [
+     63.88,
+     73.83
+    ],
+    [
+     2.06,
+     71.14
+    ],
+    [
+     -40.71,
+     70.23
+    ],
+    [
+     -83.54,
+     69.33
+    ],
+    [
+     -126.37,
+     69.33
+    ],
+    [
+     -147.55,
+     73.39
+    ],
+    [
+     -168.43,
+     80.1
+    ],
+    [
+     -202.21,
+     82.77
+    ],
+    [
+     -231.99,
+     82.32
+    ],
+    [
+     -258.34,
+     75.63
+    ],
+    [
+     -277.63,
+     59.78
+    ]
+   ],
+   "status": "map-derived",
+   "calibration": "required"
+  },
+  "mountain": {
+   "polygon": [
+    [
+     56.64,
+     -24.57
+    ],
+    [
+     68.34,
+     -40.99
+    ],
+    [
+     85.92,
+     -32.23
+    ],
+    [
+     104.43,
+     -34.79
+    ],
+    [
+     121.82,
+     -47.75
+    ],
+    [
+     145.3,
+     -51.42
+    ],
+    [
+     165.23,
+     -45.15
+    ],
+    [
+     171.26,
+     -32.23
+    ],
+    [
+     178.23,
+     -23.56
+    ],
+    [
+     191.23,
+     -19.51
+    ],
+    [
+     197.65,
+     -8.47
+    ],
+    [
+     191.02,
+     5.36
+    ],
+    [
+     181.4,
+     16.06
+    ],
+    [
+     156.52,
+     19.92
+    ],
+    [
+     148.53,
+     30.43
+    ],
+    [
+     135.93,
+     25.67
+    ],
+    [
+     109.81,
+     22.8
+    ],
+    [
+     83.43,
+     21.84
+    ],
+    [
+     61.14,
+     24.71
+    ],
+    [
+     52.11,
+     15.09
+    ],
+    [
+     56.24,
+     0.45
+    ]
+   ],
+   "peak": [
+    136.42,
+    -34.79
+   ],
+   "heightM": 30,
+   "status": "footprint map-derived, height = spec 30 m"
+  },
+  "stormyBayBasin": {
+   "polygon": [
+    [
+     -38.57,
+     70.23
+    ],
+    [
+     63.88,
+     73.83
+    ],
+    [
+     61.19,
+     80.99
+    ],
+    [
+     43.89,
+     85.43
+    ],
+    [
+     1.44,
+     87.19
+    ],
+    [
+     -28.15,
+     84.54
+    ],
+    [
+     -37.39,
+     77.87
+    ]
+   ],
+   "status": "map-derived"
+  },
+  "sandyPark": {
+   "polygon": [
+    [
+     -292.72,
+     36.65
+    ],
+    [
+     -288.81,
+     7.98
+    ],
+    [
+     -271.28,
+     -21.58
+    ],
+    [
+     -240.22,
+     -33.66
+    ],
+    [
+     -207.63,
+     -33.66
+    ],
+    [
+     -184.41,
+     -15.6
+    ],
+    [
+     -181.51,
+     19.55
+    ],
+    [
+     -189.09,
+     53.45
+    ],
+    [
+     -217.95,
+     75.4
+    ],
+    [
+     -258.66,
+     78.1
+    ],
+    [
+     -281.03,
+     64.49
+    ]
+   ],
+   "areaM2": 10000,
+   "status": "POSITION UNCONFIRMED – vị trí ứng viên, diện tích = spec 1 ha"
+  },
+  "pools": {
+   "P01": {
+    "polygon": [
+     [
+      -82.28,
+      10.24
+     ],
+     [
+      -79.43,
+      -9.47
+     ],
+     [
+      -70.56,
+      -27.11
+     ],
+     [
+      -54.14,
+      -42.55
+     ],
+     [
+      -30.14,
+      -50.37
+     ],
+     [
+      -2.51,
+      -48.8
+     ],
+     [
+      20.22,
+      -42.03
+     ],
+     [
+      37.07,
+      -31.71
+     ],
+     [
+      50.08,
+      -21.53
+     ],
+     [
+      54.9,
+      0.45
+     ],
+     [
+      49.85,
+      22.32
+     ],
+     [
+      38.59,
+      33.27
+     ],
+     [
+      20.66,
+      41.27
+     ],
+     [
+      -1.35,
+      46.87
+     ],
+     [
+      -27.44,
+      48.27
+     ],
+     [
+      -51.3,
+      43.61
+     ],
+     [
+      -68.79,
+      33.27
+     ],
+     [
+      -79.01,
+      22.32
+     ]
+    ],
+    "areaM2": 10624,
+    "waveOrigin": [
+     51.77,
+     0.45
+    ]
+   },
+   "P02": {
+    "polygon": [
+     [
+      49.48,
+      34.22
+     ],
+     [
+      61.14,
+      24.71
+     ],
+     [
+      83.38,
+      22.32
+     ],
+     [
+      109.71,
+      23.76
+     ],
+     [
+      135.93,
+      25.67
+     ],
+     [
+      148.03,
+      34.22
+     ],
+     [
+      144.34,
+      45.94
+     ],
+     [
+      128.57,
+      50.58
+     ],
+     [
+      102.51,
+      51.05
+     ],
+     [
+      76.63,
+      49.66
+     ],
+     [
+      57.38,
+      45.94
+     ]
+    ],
+    "areaM2": 2290,
+    "waveOrigin": [
+     69.76,
+     27.1
+    ]
+   },
+   "P03": {
+    "polygon": [
+     [
+      154.6,
+      34.22
+     ],
+     [
+      168.11,
+      22.32
+     ],
+     [
+      189.81,
+      18.96
+     ],
+     [
+      216.18,
+      19.92
+     ],
+     [
+      234.75,
+      27.1
+     ],
+     [
+      239.31,
+      37.99
+     ],
+     [
+      226.69,
+      47.34
+     ],
+     [
+      202.5,
+      49.19
+     ],
+     [
+      176.6,
+      48.27
+     ],
+     [
+      159.88,
+      43.61
+     ]
+    ],
+    "areaM2": 2014,
+    "waveOrigin": [
+     166.56,
+     27.1
+    ]
+   },
+   "P04": {
+    "polygon": [
+     [
+      200.29,
+      -19.51
+     ],
+     [
+      213.7,
+      -32.23
+     ],
+     [
+      230.11,
+      -34.79
+     ],
+     [
+      239.69,
+      -24.57
+     ],
+     [
+      241.01,
+      -6.98
+     ],
+     [
+      233.4,
+      10.24
+     ],
+     [
+      219.06,
+      16.06
+     ],
+     [
+      203.87,
+      14.13
+     ],
+     [
+      198.04,
+      0.45
+     ]
+    ],
+    "areaM2": 1696,
+    "waveOrigin": [
+     204.41,
+     -16.99
+    ]
+   },
+   "P05": {
+    "polygon": [
+     [
+      173.77,
+      -50.37
+     ],
+     [
+      189.77,
+      -55.63
+     ],
+     [
+      203.16,
+      -52.47
+     ],
+     [
+      208.25,
+      -40.99
+     ],
+     [
+      202.39,
+      -27.11
+     ],
+     [
+      189.27,
+      -21.53
+     ],
+     [
+      177.46,
+      -24.57
+     ],
+     [
+      171.61,
+      -34.79
+     ]
+    ],
+    "areaM2": 937,
+    "waveOrigin": [
+     175.99,
+     -39.95
+    ]
+   },
+   "P06": {
+    "polygon": [
+     [
+      80.41,
+      -48.28
+     ],
+     [
+      94.85,
+      -55.1
+     ],
+     [
+      111.2,
+      -56.68
+     ],
+     [
+      123.25,
+      -52.47
+     ],
+     [
+      124.93,
+      -42.55
+     ],
+     [
+      115.85,
+      -34.79
+     ],
+     [
+      99.66,
+      -32.74
+     ],
+     [
+      84.95,
+      -36.85
+     ]
+    ],
+    "areaM2": 795,
+    "waveOrigin": [
+     121.82,
+     -47.75
+    ]
+   }
+  },
+  "bridges": {
+   "BR_NORTHWEST": {
+    "path": [
+     [
+      -186.43,
+      -92.27
+     ],
+     [
+      -174.41,
+      -82.42
+     ],
+     [
+      -166.13,
+      -70.53
+     ],
+     [
+      -168.3,
+      -60.92
+     ],
+     [
+      -163.92,
+      -50.37
+     ]
+    ],
+    "mapNote": "cầu cong chữ S từ quảng trường cổng trên xuống đảo"
+   },
+   "BR_SOUTH": {
+    "path": [
+     [
+      -157.15,
+      70.23
+     ],
+     [
+      -153.07,
+      80.99
+     ],
+     [
+      -147.3,
+      92.47
+     ],
+     [
+      -143.29,
+      103.79
+     ]
+    ],
+    "mapNote": "cầu từ đảo ra cụm cổng dưới"
+   },
+   "BR_EAST": {
+    "path": [
+     [
+      268.82,
+      -4.5
+     ],
+     [
+      293.22,
+      -9.47
+     ],
+     [
+      320.68,
+      -11.47
+     ],
+     [
+      339.5,
+      -5.49
+     ]
+    ],
+    "mapNote": "cầu từ đảo sang bờ phải, đầu bờ có quảng trường tròn"
+   }
+  },
+  "points": {
+   "P01_marker": [
+    -48.93,
+    10.24
+   ],
+   "P07": [
+    -42.52,
+    -58.27
+   ],
+   "P08": [
+    14.35,
+    55.2
+   ],
+   "P09": [
+    245.48,
+    28.53
+   ],
+   "P10": [
+    -102.29,
+    10.24
+   ],
+   "P11": [
+    -74.95,
+    71.14
+   ],
+   "P12": [
+    280.39,
+    -34.79
+   ],
+   "P13": [
+    -132.3,
+    15.09
+   ],
+   "P14": [
+    -237.94,
+    -14.47
+   ],
+   "P15": [
+    -218.86,
+    0.45
+   ],
+   "P16": [
+    -239.85,
+    12.67
+   ],
+   "P17": [
+    -228.4,
+    36.58
+   ],
+   "P18": [
+    -184.85,
+    34.22
+   ],
+   "medical": [
+    -139.96,
+    -32.23
+   ],
+   "wc1": [
+    -156.45,
+    -40.99
+   ],
+   "wc2": [
+    80.37,
+    -47.75
+   ],
+   "wc3": [
+    -163.82,
+    -149.16
+   ],
+   "changing": [
+    -121.68,
+    -55.63
+   ],
+   "locker": [
+    -103.17,
+    -55.63
+   ],
+   "ticketTop": [
+    -196.12,
+    -137.48
+   ],
+   "ticketBL": [
+    -187.53,
+    105.51
+   ],
+   "ticketBR": [
+    -147.79,
+    105.51
+   ],
+   "ticketEast": [
+    357.98,
+    18.47
+   ],
+   "restaurantBBQ": [
+    -309.81,
+    -101.68
+   ],
+   "restaurantIcon": [
+    -267.76,
+    -115.71
+   ],
+   "foodKiosk1": [
+    -146.09,
+    22.32
+   ],
+   "foodKiosk2": [
+    -94.07,
+    19.92
+   ],
+   "rest1": [
+    114.99,
+    -61.98
+   ],
+   "rest2": [
+    220.6,
+    -54.57
+   ],
+   "rest3": [
+    244.48,
+    -18.5
+   ],
+   "rest4": [
+    112.36,
+    56.12
+   ],
+   "rest5": [
+    223.36,
+    53.82
+   ],
+   "photo1": [
+    -186.56,
+    -106.71
+   ],
+   "photo2": [
+    93.34,
+    -23.56
+   ],
+   "photo3": [
+    329.65,
+    -26.61
+   ],
+   "photo4": [
+    -136.31,
+    84.54
+   ],
+   "parkingTop": [
+    -231.78,
+    -129.98
+   ],
+   "parkingEast": [
+    359.64,
+    -37.37
+   ],
+   "parkingBottomW": [
+    -224.58,
+    129.69
+   ],
+   "parkingBottomE": [
+    -55.79,
+    129.69
+   ],
+   "gateTop": [
+    -163.43,
+    -118.55
+   ],
+   "gateBottom": [
+    -157.49,
+    117.06
+   ],
+   "gateEast": [
+    353.19,
+    19.92
+   ],
+   "plazaTop": [
+    -219.73,
+    -104.47
+   ],
+   "plazaEast": [
+    345.9,
+    -0.54
+   ],
+   "plazaSouthEast": [
+    338.32,
+    77.87
+   ],
+   "domeMain": [
+    -118.67,
+    23.76
+   ],
+   "domeNE": [
+    250.71,
+    -59.86
+   ],
+   "domeE": [
+    284.01,
+    12.67
+   ],
+   "mountainPeak": [
+    136.42,
+    -34.79
+   ],
+   "mainBuilding": [
+    -135.76,
+    -39.95
+   ],
+   "waterfallTop": [
+    68.5,
+    -13.47
+   ],
+   "waterfallBase": [
+    53.11,
+    0.45
+   ],
+   "coasterCenter": [
+    -234.96,
+    36.58
+   ],
+   "kayakRack1": [
+    -66.4,
+    70.23
+   ],
+   "kayakRack2": [
+    282.14,
+    -32.23
+   ]
+  }
+ },
+ "features": [
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "critical",
+   "sources": [
+    "MAP",
+    "FLY_BRIDGE",
+    "FLY_POOLS"
+   ],
+   "id": "LAGOON",
+   "name": "Hồ Laguna",
+   "category": "water",
+   "type": "lagoon",
+   "areaM2": {
+    "value": 93000,
+    "status": "spec"
+   },
+   "status": [
+    "map-derived",
+    "spec-area"
+   ],
+   "description": "Hồ nước mặn xanh ngọc bao quanh đảo trung tâm; màu đổi theo độ sâu (độ sâu MÔ PHỎNG 0–3 m).",
+   "depthM": {
+    "value": 3,
+    "status": "simulated"
+   }
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "critical",
+   "sources": [
+    "MAP"
+   ],
+   "id": "ISLAND",
+   "name": "Đảo trung tâm",
+   "category": "land",
+   "type": "island",
+   "status": [
+    "map-derived"
+   ],
+   "description": "Đảo chứa 6 bể tạo sóng, núi Royal Mountain, khu trò chơi."
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP",
+    "FLY_POOLS"
+   ],
+   "id": "WAVE_POOL_01",
+   "name": "Bể tạo sóng 01",
+   "mapMarker": "01",
+   "category": "water",
+   "type": "wavePool",
+   "poolKey": "P01",
+   "areaM2": {
+    "value": 10624,
+    "status": "simulated (tổng 6 bể = spec 5.4 ha)"
+   },
+   "waveOrigin": [
+    51.77,
+    0.45
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ],
+   "depthM": {
+    "value": 2.2,
+    "status": "simulated"
+   },
+   "waveHeightM": {
+    "value": 1.2,
+    "status": "simulated"
+   }
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP",
+    "FLY_POOLS"
+   ],
+   "id": "WAVE_POOL_02",
+   "name": "Bể tạo sóng 02",
+   "mapMarker": "02",
+   "category": "water",
+   "type": "wavePool",
+   "poolKey": "P02",
+   "areaM2": {
+    "value": 2290,
+    "status": "simulated (tổng 6 bể = spec 5.4 ha)"
+   },
+   "waveOrigin": [
+    69.76,
+    27.1
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ],
+   "depthM": {
+    "value": 2.2,
+    "status": "simulated"
+   },
+   "waveHeightM": {
+    "value": 0.8,
+    "status": "simulated"
+   }
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP",
+    "FLY_POOLS"
+   ],
+   "id": "WAVE_POOL_03",
+   "name": "Bể tạo sóng 03",
+   "mapMarker": "03",
+   "category": "water",
+   "type": "wavePool",
+   "poolKey": "P03",
+   "areaM2": {
+    "value": 2014,
+    "status": "simulated (tổng 6 bể = spec 5.4 ha)"
+   },
+   "waveOrigin": [
+    166.56,
+    27.1
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ],
+   "depthM": {
+    "value": 2.2,
+    "status": "simulated"
+   },
+   "waveHeightM": {
+    "value": 0.8,
+    "status": "simulated"
+   }
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP",
+    "FLY_POOLS"
+   ],
+   "id": "WAVE_POOL_04",
+   "name": "Bể tạo sóng 04",
+   "mapMarker": "04",
+   "category": "water",
+   "type": "wavePool",
+   "poolKey": "P04",
+   "areaM2": {
+    "value": 1696,
+    "status": "simulated (tổng 6 bể = spec 5.4 ha)"
+   },
+   "waveOrigin": [
+    204.41,
+    -16.99
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ],
+   "depthM": {
+    "value": 2.2,
+    "status": "simulated"
+   },
+   "waveHeightM": {
+    "value": 0.8,
+    "status": "simulated"
+   }
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP",
+    "FLY_POOLS"
+   ],
+   "id": "WAVE_POOL_05",
+   "name": "Bể tạo sóng 05",
+   "mapMarker": "05",
+   "category": "water",
+   "type": "wavePool",
+   "poolKey": "P05",
+   "areaM2": {
+    "value": 937,
+    "status": "simulated (tổng 6 bể = spec 5.4 ha)"
+   },
+   "waveOrigin": [
+    175.99,
+    -39.95
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ],
+   "depthM": {
+    "value": 2.2,
+    "status": "simulated"
+   },
+   "waveHeightM": {
+    "value": 0.8,
+    "status": "simulated"
+   }
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP",
+    "FLY_POOLS"
+   ],
+   "id": "WAVE_POOL_06",
+   "name": "Bể tạo sóng 06",
+   "mapMarker": "06",
+   "category": "water",
+   "type": "wavePool",
+   "poolKey": "P06",
+   "areaM2": {
+    "value": 795,
+    "status": "simulated (tổng 6 bể = spec 5.4 ha)"
+   },
+   "waveOrigin": [
+    121.82,
+    -47.75
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ],
+   "depthM": {
+    "value": 2.2,
+    "status": "simulated"
+   },
+   "waveHeightM": {
+    "value": 0.8,
+    "status": "simulated"
+   }
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "critical",
+   "sources": [
+    "MAP",
+    "FLY_POOLS",
+    "PHOTO_TUNNEL"
+   ],
+   "id": "ROYAL_MOUNTAIN",
+   "name": "Núi nhân tạo Royal Mountain",
+   "category": "landmark",
+   "type": "mountain",
+   "position": [
+    136.42,
+    -34.79
+   ],
+   "heightM": {
+    "value": 30,
+    "status": "spec"
+   },
+   "status": [
+    "map-derived",
+    "spec-height"
+   ],
+   "description": "Dãy núi đá nhân tạo dạng nhánh len giữa các bể sóng; đỉnh 30 m."
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP",
+    "PHOTO_TUNNEL"
+   ],
+   "id": "ROYAL_COLUMNS",
+   "name": "Hệ cột Hoàng Gia",
+   "category": "landmark",
+   "type": "columns",
+   "position": [
+    136.42,
+    -34.79
+   ],
+   "status": [
+    "photo-ref",
+    "simulated"
+   ],
+   "columnHeightM": {
+    "value": 9,
+    "status": "simulated"
+   },
+   "columnCount": {
+    "value": 8,
+    "status": "simulated"
+   },
+   "description": "Cụm cột kiểu cổ điển màu vàng cát trên đỉnh núi (theo ảnh). Số cột & kích thước MÔ PHỎNG."
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP",
+    "PHOTO_TUNNEL"
+   ],
+   "id": "WATERFALL",
+   "name": "Thác nước Royal",
+   "category": "landmark",
+   "type": "waterfall",
+   "position": [
+    53.11,
+    0.45
+   ],
+   "heightM": {
+    "value": 15,
+    "status": "spec"
+   },
+   "widthM": {
+    "value": 18,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "spec-height"
+   ],
+   "description": "Thác cao 15 m đổ từ núi xuống Bể tạo sóng 01."
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "critical",
+   "sources": [
+    "MAP",
+    "PHOTO_HOOP"
+   ],
+   "id": "BR_NORTHWEST",
+   "name": "Cầu northwest (tên chưa gán)",
+   "category": "bridge",
+   "type": "bridge",
+   "style": "hoop",
+   "path": [
+    [
+     -186.43,
+     -92.27
+    ],
+    [
+     -174.41,
+     -82.42
+    ],
+    [
+     -166.13,
+     -70.53
+    ],
+    [
+     -168.3,
+     -60.92
+    ],
+    [
+     -163.92,
+     -50.37
+    ]
+   ],
+   "candidateNames": [
+    "Waverly",
+    "Coastal",
+    "Atlantis"
+   ],
+   "nameAssignment": "UNCONFIRMED – tài liệu có 3 tên Waverly/Coastal/Atlantis nhưng không chỉ rõ cầu nào; gán bằng park.setFeatureMeta(id,{name})",
+   "deckWidthM": {
+    "value": 6,
+    "status": "simulated"
+   },
+   "clearanceM": {
+    "value": 2.5,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "photo-ref",
+    "unconfirmed-name",
+    "simulated-size"
+   ],
+   "mapNote": "cầu cong chữ S từ quảng trường cổng trên xuống đảo"
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "critical",
+   "sources": [
+    "MAP",
+    "PHOTO_TUNNEL"
+   ],
+   "id": "BR_SOUTH",
+   "name": "Cầu south (tên chưa gán)",
+   "category": "bridge",
+   "type": "bridge",
+   "style": "tunnel",
+   "path": [
+    [
+     -157.15,
+     70.23
+    ],
+    [
+     -153.07,
+     80.99
+    ],
+    [
+     -147.3,
+     92.47
+    ],
+    [
+     -143.29,
+     103.79
+    ]
+   ],
+   "candidateNames": [
+    "Waverly",
+    "Coastal",
+    "Atlantis"
+   ],
+   "nameAssignment": "UNCONFIRMED – tài liệu có 3 tên Waverly/Coastal/Atlantis nhưng không chỉ rõ cầu nào; gán bằng park.setFeatureMeta(id,{name})",
+   "deckWidthM": {
+    "value": 8,
+    "status": "simulated"
+   },
+   "clearanceM": {
+    "value": 2.5,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "photo-ref",
+    "unconfirmed-name",
+    "simulated-size"
+   ],
+   "mapNote": "cầu từ đảo ra cụm cổng dưới"
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "critical",
+   "sources": [
+    "MAP",
+    "FLY_BRIDGE"
+   ],
+   "id": "BR_EAST",
+   "name": "Cầu east (tên chưa gán)",
+   "category": "bridge",
+   "type": "bridge",
+   "style": "hoop-plaza",
+   "path": [
+    [
+     268.82,
+     -4.5
+    ],
+    [
+     293.22,
+     -9.47
+    ],
+    [
+     320.68,
+     -11.47
+    ],
+    [
+     339.5,
+     -5.49
+    ]
+   ],
+   "candidateNames": [
+    "Waverly",
+    "Coastal",
+    "Atlantis"
+   ],
+   "nameAssignment": "UNCONFIRMED – tài liệu có 3 tên Waverly/Coastal/Atlantis nhưng không chỉ rõ cầu nào; gán bằng park.setFeatureMeta(id,{name})",
+   "deckWidthM": {
+    "value": 6,
+    "status": "simulated"
+   },
+   "clearanceM": {
+    "value": 2.5,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "photo-ref",
+    "unconfirmed-name",
+    "simulated-size"
+   ],
+   "mapNote": "cầu từ đảo sang bờ phải, đầu bờ có quảng trường tròn"
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP"
+   ],
+   "id": "SLIDE_TORNADO",
+   "name": "Vịnh cầu trượt Tornado",
+   "mapMarker": "07",
+   "category": "attraction-water",
+   "type": "slideTornado",
+   "position": [
+    -42.52,
+    -58.27
+   ],
+   "towerHeightM": {
+    "value": 16,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP"
+   ],
+   "id": "SLIDE_STORMY_BAY",
+   "name": "Vịnh cầu trượt Stormy Bay",
+   "mapMarker": "08",
+   "category": "attraction-water",
+   "type": "slideStormy",
+   "position": [
+    14.35,
+    55.2
+   ],
+   "towerHeightM": {
+    "value": 14,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "SPLASH_PLAY_09",
+   "name": "Cụm trò chơi tương tác nước",
+   "mapMarker": "09",
+   "category": "attraction-water",
+   "type": "splashPlay",
+   "position": [
+    245.48,
+    28.53
+   ],
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "WATER_PLAYGROUND_10",
+   "name": "Sân chơi nước",
+   "mapMarker": "10",
+   "category": "attraction-water",
+   "type": "waterPlayground",
+   "position": [
+    -102.29,
+    10.24
+   ],
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "KAYAK_01",
+   "name": "Bến Kayak 01",
+   "mapMarker": "11",
+   "category": "attraction-water",
+   "type": "kayakDock",
+   "position": [
+    -74.95,
+    71.14
+   ],
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "KAYAK_02",
+   "name": "Bến Kayak 02",
+   "mapMarker": "12",
+   "category": "attraction-water",
+   "type": "kayakDock",
+   "position": [
+    280.39,
+    -34.79
+   ],
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP"
+   ],
+   "id": "INDOOR_GAMES_13",
+   "name": "Tổ hợp trò chơi trong nhà",
+   "mapMarker": "13",
+   "category": "attraction-land",
+   "type": "thatchDome",
+   "position": [
+    -118.67,
+    23.76
+   ],
+   "radiusM": {
+    "value": 17,
+    "status": "simulated"
+   },
+   "heightM": {
+    "value": 14,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "REWARD_GAMES_14",
+   "name": "Tổ hợp trò chơi có thưởng",
+   "mapMarker": "14",
+   "category": "attraction-land",
+   "type": "tentPavilion",
+   "position": [
+    -237.94,
+    -14.47
+   ],
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "MAGIC_BIKE_15",
+   "name": "Magic Bike",
+   "mapMarker": "15",
+   "category": "attraction-land",
+   "type": "magicBike",
+   "position": [
+    -218.86,
+    0.45
+   ],
+   "railHeightM": {
+    "value": 6,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "ZIPLINE_SWING_16",
+   "name": "Cụm Zipline và Xích đu",
+   "mapMarker": "16",
+   "category": "attraction-land",
+   "type": "zipline",
+   "position": [
+    -239.85,
+    12.67
+   ],
+   "towerHeightM": {
+    "value": 12,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "FAMILY_COASTER_17",
+   "name": "Family Coaster",
+   "mapMarker": "17",
+   "category": "attraction-land",
+   "type": "coaster",
+   "position": [
+    -234.96,
+    36.58
+   ],
+   "maxHeightM": {
+    "value": 10,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "BALLOON_TOWER_18",
+   "name": "Balloon Tower",
+   "mapMarker": "18",
+   "category": "attraction-land",
+   "type": "balloonTower",
+   "position": [
+    -184.85,
+    34.22
+   ],
+   "heightM": {
+    "value": 14,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "SANDY_PARK",
+   "name": "Công viên cát Sandy Park",
+   "category": "attraction-land",
+   "type": "sandyPark",
+   "areaM2": {
+    "value": 10000,
+    "status": "spec"
+   },
+   "status": [
+    "spec-area",
+    "unconfirmed-position"
+   ],
+   "description": "Diện tích theo thông số ~1 ha; vị trí trên bản đồ KHÔNG ghi tên → đặt tại thùy trái đảo (bãi cát khu trò chơi), cần xác nhận."
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP"
+   ],
+   "id": "RESTAURANT_PACIFIC_BBQ",
+   "name": "Nhà hàng Pacific BBQ Buffet",
+   "category": "building",
+   "type": "tentRestaurant",
+   "position": [
+    -309.81,
+    -101.68
+   ],
+   "heightM": {
+    "value": 16,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated"
+   ],
+   "description": "Cụm mái lều nhọn màu trắng/kính góc trái trên bản đồ."
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP",
+    "PHOTO_TUNNEL",
+    "PHOTO_HOOP"
+   ],
+   "id": "SERVICE_HUB",
+   "name": "Khu dịch vụ trung tâm (y tế, WC, thay đồ, gửi đồ) – mái lá",
+   "category": "building",
+   "type": "thatchHall",
+   "position": [
+    -135.76,
+    -39.95
+   ],
+   "footprintM": {
+    "value": [
+     46,
+     30
+    ],
+    "status": "simulated"
+   },
+   "heightM": {
+    "value": 12,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "photo-ref",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "DOME_NE",
+   "name": "Nhà mái lá vòm (đông bắc đảo)",
+   "category": "building",
+   "type": "thatchDome",
+   "position": [
+    250.71,
+    -59.86
+   ],
+   "radiusM": {
+    "value": 9,
+    "status": "simulated"
+   },
+   "heightM": {
+    "value": 9,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "DOME_E",
+   "name": "Nhà mái lá vòm (đông đảo)",
+   "category": "building",
+   "type": "thatchDome",
+   "position": [
+    284.01,
+    12.67
+   ],
+   "radiusM": {
+    "value": 10,
+    "status": "simulated"
+   },
+   "heightM": {
+    "value": 10,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "MEDICAL",
+   "name": "Y tế",
+   "category": "service",
+   "type": "serviceKiosk",
+   "serviceType": "medical",
+   "position": [
+    -139.96,
+    -32.23
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "WC_1",
+   "name": "Nhà vệ sinh 1",
+   "category": "service",
+   "type": "serviceKiosk",
+   "serviceType": "wc",
+   "position": [
+    -156.45,
+    -40.99
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "WC_2",
+   "name": "Nhà vệ sinh 2",
+   "category": "service",
+   "type": "serviceKiosk",
+   "serviceType": "wc",
+   "position": [
+    80.37,
+    -47.75
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "WC_3",
+   "name": "Nhà vệ sinh 3 (cổng trên)",
+   "category": "service",
+   "type": "serviceKiosk",
+   "serviceType": "wc",
+   "position": [
+    -163.82,
+    -149.16
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "CHANGING",
+   "name": "Khu tắm tráng / thay đồ",
+   "category": "service",
+   "type": "serviceKiosk",
+   "serviceType": "changing",
+   "position": [
+    -121.68,
+    -55.63
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "LOCKER",
+   "name": "Khu gửi đồ",
+   "category": "service",
+   "type": "serviceKiosk",
+   "serviceType": "locker",
+   "position": [
+    -103.17,
+    -55.63
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "KIOSK_FOOD_1",
+   "name": "Kiosk ăn nhanh 1",
+   "category": "service",
+   "type": "kiosk",
+   "serviceType": "kiosk",
+   "position": [
+    -146.09,
+    22.32
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "KIOSK_FOOD_2",
+   "name": "Kiosk ăn nhanh 2",
+   "category": "service",
+   "type": "kiosk",
+   "serviceType": "kiosk",
+   "position": [
+    -94.07,
+    19.92
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "TICKET_TOP",
+   "name": "Quầy vé cổng trên",
+   "category": "service",
+   "type": "serviceKiosk",
+   "serviceType": "ticket",
+   "position": [
+    -196.12,
+    -137.48
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "TICKET_BOTTOM_W",
+   "name": "Quầy vé cổng dưới (tây)",
+   "category": "service",
+   "type": "serviceKiosk",
+   "serviceType": "ticket",
+   "position": [
+    -187.53,
+    105.51
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "TICKET_BOTTOM_E",
+   "name": "Quầy vé cổng dưới (đông)",
+   "category": "service",
+   "type": "serviceKiosk",
+   "serviceType": "ticket",
+   "position": [
+    -147.79,
+    105.51
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "TICKET_EAST",
+   "name": "Quầy vé cổng đông",
+   "category": "service",
+   "type": "serviceKiosk",
+   "serviceType": "ticket",
+   "position": [
+    357.98,
+    18.47
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "REST_HUT_1",
+   "name": "Chòi nghỉ 1",
+   "category": "service",
+   "type": "restHut",
+   "position": [
+    114.99,
+    -61.98
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "REST_HUT_2",
+   "name": "Chòi nghỉ 2",
+   "category": "service",
+   "type": "restHut",
+   "position": [
+    220.6,
+    -54.57
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "REST_HUT_3",
+   "name": "Chòi nghỉ 3",
+   "category": "service",
+   "type": "restHut",
+   "position": [
+    244.48,
+    -18.5
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "REST_HUT_4",
+   "name": "Chòi nghỉ 4",
+   "category": "service",
+   "type": "restHut",
+   "position": [
+    112.36,
+    56.12
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "REST_HUT_5",
+   "name": "Chòi nghỉ 5",
+   "category": "service",
+   "type": "restHut",
+   "position": [
+    223.36,
+    53.82
+   ],
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "none",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PHOTO_SPOT_1",
+   "name": "Điểm chụp hình 1",
+   "category": "poi",
+   "type": "poi",
+   "position": [
+    -186.56,
+    -106.71
+   ],
+   "status": [
+    "map-derived"
+   ]
+  },
+  {
+   "lodGroup": "none",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PHOTO_SPOT_2",
+   "name": "Điểm chụp hình 2",
+   "category": "poi",
+   "type": "poi",
+   "position": [
+    93.34,
+    -23.56
+   ],
+   "status": [
+    "map-derived"
+   ]
+  },
+  {
+   "lodGroup": "none",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PHOTO_SPOT_3",
+   "name": "Điểm chụp hình 3",
+   "category": "poi",
+   "type": "poi",
+   "position": [
+    329.65,
+    -26.61
+   ],
+   "status": [
+    "map-derived"
+   ]
+  },
+  {
+   "lodGroup": "none",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PHOTO_SPOT_4",
+   "name": "Điểm chụp hình 4",
+   "category": "poi",
+   "type": "poi",
+   "position": [
+    -136.31,
+    84.54
+   ],
+   "status": [
+    "map-derived"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "high",
+   "sources": [
+    "MAP"
+   ],
+   "id": "GATE_TOP",
+   "name": "Cổng vào phía trên bản đồ",
+   "category": "entrance",
+   "type": "gate",
+   "position": [
+    -163.43,
+    -118.55
+   ],
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "GATE_BOTTOM",
+   "name": "Cổng vào phía dưới bản đồ",
+   "category": "entrance",
+   "type": "gate",
+   "position": [
+    -157.49,
+    117.06
+   ],
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "GATE_EAST",
+   "name": "Cổng vào phía phải bản đồ",
+   "category": "entrance",
+   "type": "gate",
+   "position": [
+    353.19,
+    19.92
+   ],
+   "status": [
+    "map-derived",
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PARKING_TOP",
+   "name": "Bãi đỗ xe top",
+   "category": "parking",
+   "type": "parking",
+   "position": [
+    -231.78,
+    -129.98
+   ],
+   "footprintM": {
+    "value": [
+     40,
+     18
+    ],
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived (chỉ có ký hiệu P)",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PARKING_EAST",
+   "name": "Bãi đỗ xe east",
+   "category": "parking",
+   "type": "parking",
+   "position": [
+    359.64,
+    -37.37
+   ],
+   "footprintM": {
+    "value": [
+     40,
+     18
+    ],
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived (chỉ có ký hiệu P)",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PARKING_BOTTOM_W",
+   "name": "Bãi đỗ xe bottom_w",
+   "category": "parking",
+   "type": "parking",
+   "position": [
+    -224.58,
+    129.69
+   ],
+   "footprintM": {
+    "value": [
+     40,
+     18
+    ],
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived (chỉ có ký hiệu P)",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PARKING_BOTTOM_E",
+   "name": "Bãi đỗ xe bottom_e",
+   "category": "parking",
+   "type": "parking",
+   "position": [
+    -55.79,
+    129.69
+   ],
+   "footprintM": {
+    "value": [
+     40,
+     18
+    ],
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived (chỉ có ký hiệu P)",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PLAZA_TOP",
+   "name": "Quảng trường top",
+   "category": "plaza",
+   "type": "plaza",
+   "position": [
+    -219.73,
+    -104.47
+   ],
+   "radiusM": {
+    "value": 16,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PLAZA_EAST",
+   "name": "Quảng trường east",
+   "category": "plaza",
+   "type": "plaza",
+   "position": [
+    345.9,
+    -0.54
+   ],
+   "radiusM": {
+    "value": 9,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PLAZA_SOUTHEAST",
+   "name": "Quảng trường southeast",
+   "category": "plaza",
+   "type": "plaza",
+   "position": [
+    338.32,
+    77.87
+   ],
+   "radiusM": {
+    "value": 8,
+    "status": "simulated"
+   },
+   "status": [
+    "map-derived",
+    "simulated-size"
+   ]
+  },
+  {
+   "lodGroup": "far+near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "PALMS",
+   "name": "Hàng dừa & cây cọ",
+   "category": "landscape",
+   "type": "distributed",
+   "status": [
+    "simulated (mật độ & vị trí theo bản đồ, không đếm từng cây)"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "UMBRELLAS",
+   "name": "Ô che nắng",
+   "category": "furniture",
+   "type": "distributed",
+   "status": [
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "LOUNGERS",
+   "name": "Ghế nằm",
+   "category": "furniture",
+   "type": "distributed",
+   "status": [
+    "simulated"
+   ]
+  },
+  {
+   "lodGroup": "near",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "LIFEGUARD_TOWERS",
+   "name": "Chòi cứu hộ",
+   "category": "service",
+   "type": "distributed",
+   "status": [
+    "simulated (vị trí không có trên bản đồ)"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "WALKWAYS",
+   "name": "Đường đi bộ",
+   "category": "land",
+   "type": "distributed",
+   "status": [
+    "simulated (theo dải đường trên bản đồ)"
+   ]
+  },
+  {
+   "lodGroup": "far",
+   "apartmentViewPriority": "normal",
+   "sources": [
+    "MAP"
+   ],
+   "id": "WHITE_BEACH",
+   "name": "Bãi cát trắng",
+   "category": "land",
+   "type": "distributed",
+   "status": [
+    "map-derived"
+   ]
+  }
+ ],
+ "calibration": {
+  "overrides": {},
+  "note": "dx/dz/rotY/scale theo từng featureId, áp dụng lúc runtime; xuất bằng park.exportCalibration()"
+ }
+}

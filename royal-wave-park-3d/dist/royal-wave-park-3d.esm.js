@@ -980,7 +980,7 @@ function computeMountainField(layout, field, spec) {
     const d = Math.hypot(x - px, z - pz);
     if (d < 13) {
       const k = j * nx + i;
-      H[k] = H[k] + (spec.mountainHeightM - 0.3 - H[k]) * sstep2(13, 7, d);
+      H[k] = H[k] + (spec.mountainHeightM - H[k]) * sstep2(13, 7, d);
     }
   }
   const sample = (x, z) => {
@@ -1008,7 +1008,7 @@ function buildMountainMesh(mf, field, textures, step, jitter) {
       x += N.noise(x * 0.3, z * 0.3) * jitter;
       z += N.noise(z * 0.3 + 9, x * 0.3) * jitter;
     }
-    const y = baseHeight(field, x, z) + (m ? h + N.fbm(x / 2.5, z / 2.5, 3) * Math.min(1.2, h * 0.15) : -0.6);
+    const y = baseHeight(field, x, z) + (m ? Math.min(h + N.fbm(x / 2.5, z / 2.5, 3) * Math.min(1.2, h * 0.15), mf.peakTopY) : -0.6);
     pos.set([x, y, z], k * 3);
     uv.set([(x + y * 0.55) / 9, (z + y * 0.45) / 9], k * 2);
     const t = Math.min(1, h / 30);
@@ -2864,10 +2864,12 @@ var RoyalWavePark3D = class extends THREE11.EventDispatcher {
   getHeightAt(x, z) {
     const b = this.bridges?.heightAt(x, z);
     if (b != null) return b;
+    const m = this.mountain ? this.mountain.field.sample(x, z) : 0;
+    if (m > 0.3) return baseHeight(this.field, x, z) + m;
     const L = this.field.lagoon(x, z), P = this.field.pool(x, z);
     if (L > 0) return 0;
     if (P > 0) return 0.35;
-    return baseHeight(this.field, x, z) + (this.mountain ? this.mountain.field.sample(x, z) : 0);
+    return baseHeight(this.field, x, z);
   }
   getHeightAtWorld(p) {
     this._inv.copy(this.root.matrixWorld).invert();
@@ -2972,9 +2974,18 @@ var RoyalWavePark3D = class extends THREE11.EventDispatcher {
   }
   /** Thay đường bao (parkBoundary | lagoonOuter | island | mountain | sandyPark | pool:P01…) rồi dựng lại toàn bộ */
   async setLayoutPolygon(key, polygon) {
-    if (key.startsWith("pool:")) this.layout.pools[key.slice(5)].polygon = polygon;
-    else this.layout[key].polygon = polygon;
-    this.layout[key.startsWith("pool:") ? "pools" : key].status = "calibrated";
+    const entry = key.startsWith("pool:") ? this.layout.pools[key.slice(5)] : this.layout[key];
+    if (!entry) throw new Error("RoyalWavePark3D: kh\xF4ng c\xF3 \u0111\u01B0\u1EDDng bao " + key);
+    entry.polygon = polygon.map(([x, z]) => [x, z]);
+    entry.status = "calibrated";
+    if (key.startsWith("pool:")) {
+      const a = Math.abs(polygon.reduce((s, [x1, z1], i) => {
+        const [x2, z2] = polygon[(i + 1) % polygon.length];
+        return s + x1 * z2 - x2 * z1;
+      }, 0)) / 2;
+      entry.areaM2 = Math.round(a);
+    }
+    this.dispatchEvent({ type: "layout", key });
     return this.rebuild();
   }
   async rebuild() {

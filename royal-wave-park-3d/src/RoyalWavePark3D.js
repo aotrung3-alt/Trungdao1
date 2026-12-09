@@ -153,9 +153,11 @@ export class RoyalWavePark3D extends THREE.EventDispatcher {
   /** Cao độ mặt đất / sàn cầu / núi tại park-local (m) */
   getHeightAt(x, z) {
     const b = this.bridges?.heightAt(x, z); if (b != null) return b;
+    const m = this.mountain ? this.mountain.field.sample(x, z) : 0;
+    if (m > 0.3) return baseHeight(this.field, x, z) + m;                     // núi (kể cả mặt bằng cột trên đỉnh)
     const L = this.field.lagoon(x, z), P = this.field.pool(x, z);
     if (L > 0) return 0; if (P > 0) return 0.35;
-    return baseHeight(this.field, x, z) + (this.mountain ? this.mountain.field.sample(x, z) : 0);
+    return baseHeight(this.field, x, z);
   }
   getHeightAtWorld(p) { this._inv.copy(this.root.matrixWorld).invert(); const l = this._v.copy(p).applyMatrix4(this._inv); const y = this.getHeightAt(l.x, l.z); return this._v.set(l.x, y, l.z).applyMatrix4(this.root.matrixWorld).y; }
   getFeature(id) { return this.features.get(id); }
@@ -219,8 +221,11 @@ export class RoyalWavePark3D extends THREE.EventDispatcher {
   setFeatureMeta(id, patch) { const f = this.features.get(id); if (!f) throw new Error('không có ' + id); Object.assign(f, patch); this.dispatchEvent({ type: 'meta', id }); return f; }
   /** Thay đường bao (parkBoundary | lagoonOuter | island | mountain | sandyPark | pool:P01…) rồi dựng lại toàn bộ */
   async setLayoutPolygon(key, polygon) {
-    if (key.startsWith('pool:')) this.layout.pools[key.slice(5)].polygon = polygon; else this.layout[key].polygon = polygon;
-    this.layout[key.startsWith('pool:') ? 'pools' : key].status = 'calibrated'; return this.rebuild();
+    const entry = key.startsWith('pool:') ? this.layout.pools[key.slice(5)] : this.layout[key];
+    if (!entry) throw new Error('RoyalWavePark3D: không có đường bao ' + key);
+    entry.polygon = polygon.map(([x, z]) => [x, z]); entry.status = 'calibrated';
+    if (key.startsWith('pool:')) { const a = Math.abs(polygon.reduce((s, [x1, z1], i) => { const [x2, z2] = polygon[(i + 1) % polygon.length]; return s + x1 * z2 - x2 * z1; }, 0)) / 2; entry.areaM2 = Math.round(a); }
+    this.dispatchEvent({ type: 'layout', key }); return this.rebuild();
   }
   async rebuild() { const detail = this.detailState === 'loaded'; this.disposeGeometry(); this.farGroup.clear(); this.detailGroup.clear(); this.objects.clear(); this.animators = []; this.detailState = 'none'; await this.init(); if (detail) await this.loadDetail(); this.setTimeOfDay(this.timeOfDay); }
   exportCalibration() { return { geoReference: this.catalog.geoReference, overrides: this.catalog.calibration.overrides, layout: { parkBoundary: this.layout.parkBoundary, lagoonOuter: this.layout.lagoonOuter, island: this.layout.island, mountain: this.layout.mountain, pools: this.layout.pools, sandyPark: this.layout.sandyPark } }; }

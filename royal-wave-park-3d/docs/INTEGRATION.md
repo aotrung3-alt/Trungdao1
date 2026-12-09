@@ -24,7 +24,9 @@ việc định vị và ghép vào sa bàn tổng thể do bên tích hợp th�
 | `src/environment.js` | Bầu trời, mặt trời/trăng, preset ngày/hoàng hôn/đêm, env-map phản xạ |
 | `src/builders/*` | Bộ dựng: trường khoảng cách, địa hình, nước, núi/thác/cột, cầu, cây, công trình |
 | `data/catalog.json` | **Catalog**: đường bao, toạ độ, metadata từng tiện ích, báo cáo tỷ lệ, geoReference |
+| `data/catalog.park-priority.json` | Phương án thay thế: ranh giới = 18 ha (Laguna chỉ còn 4,91 ha) – để so sánh |
 | `data/catalog.schema.json` | JSON Schema của catalog |
+| `preview/calibration.js` | Bảng hiệu chỉnh theo ảnh vệ tinh (ảnh nền, kéo đỉnh đường bao, dời công trình, điểm khống chế, xuất/nhập JSON) |
 | `models/RoyalWavePark3D_far.glb` | GLB lớp xa (đường bao hồ, bể, núi, thác, cầu, công trình nổi bật, cây) |
 | `models/RoyalWavePark3D_detail.glb` | GLB lớp chi tiết (kiosk, chòi, sân chơi, kayak, ô dù, ghế, chòi cứu hộ) |
 | `textures/` | Texture PBR dùng chung (thủ tục, tileable): đá albedo/normal/roughness, mái lá, cát, nước, gạch, gỗ, tấm mosaic cầu |
@@ -33,6 +35,7 @@ việc định vị và ghép vào sa bàn tổng thể do bên tích hợp th�
 | `docs/FEATURES.md` | Bảng tiện ích + trạng thái dữ liệu (sinh tự động) |
 | `docs/screenshots/` | Ảnh chụp bản xem thử |
 | `tests/geo.test.mjs` | Kiểm thử GIS / ma trận đặt |
+| `tests/smoke.mjs` | Kiểm thử khói toàn module trong Chromium headless |
 
 ## 2. Độ tin cậy dữ liệu – ĐỌC TRƯỚC KHI DÙNG
 
@@ -53,11 +56,11 @@ dưới mọi phép co giãn, nên không thể đồng thời khớp cả 18 ha
 
 Lựa chọn hiện tại (ưu tiên đường bao hồ – yêu cầu khi nhìn từ căn hộ):
 - Tỷ lệ chung lấy theo **Laguna = 9,3 ha** → đế công viên theo bản đồ ra **≈ 34 ha** (≠ 18 ha).
-- 6 bể sóng phóng 1,23 lần so với bản đồ để **tổng = 5,4 ha** (bản đồ vẽ bể nhỏ hơn thực tế).
+- 6 bể sóng phóng 1,25 lần so với bản đồ để **tổng = 5,4 ha** (bản đồ vẽ bể nhỏ hơn thực tế).
 - Sandy Park co giãn về **1,0 ha**; **vị trí chưa xác nhận** (bản đồ không ghi tên) → đặt ở thuỳ trái đảo.
 - Tỷ lệ dài/rộng của đế sau nắn phối cảnh = 2,9 (**giả định**, `tools/build-layout.mjs → MAP_ASPECT`).
 
-Thay đổi chiến lược: sửa `tools/build-layout.mjs` rồi `npm run layout`. Khi có ảnh vệ tinh/CAD, thay toàn bộ đường bao (mục 6).
+Phương án thay thế **ưu tiên ranh giới 18 ha** có sẵn: `data/catalog.park-priority.json` (Laguna 4,91 ha, bể giữ kích thước bản đồ 1,9 ha để không chồng lên núi). Trong bản xem thử chọn ở hộp "Ưu tiên…" trên thanh công cụ, hoặc `?catalog=park-priority`. Sinh lại: `node tools/build-layout.mjs --strategy=park`. Khi có ảnh vệ tinh/CAD, thay toàn bộ đường bao (mục 6).
 
 ### 2.2 Những gì KHÔNG tự suy diễn
 - Toạ độ GIS, hướng Bắc, cao độ: `geoReference.status = "NOT_SET"`; mọi hàm GIS ném lỗi cho tới khi được đặt.
@@ -161,6 +164,20 @@ Nếu sa bàn dùng VN-2000/UTM, chuyển WGS84 → hệ đó ở phía sa bàn 
 
 ## 6. Hiệu chỉnh theo ảnh vệ tinh
 
+### 6.1 Bằng giao diện (bản xem thử → nút **Hiệu chỉnh**)
+
+| Mục | Thao tác |
+|---|---|
+| 1 · Ảnh nền vệ tinh | Chọn ảnh (chụp hướng Bắc). Nếu đã có geoReference: nhập toạ độ góc trên-trái / dưới-phải → **Đặt**. Nếu chưa: chỉnh tay tâm X/Z, xoay, m/px hoặc bật "Kéo ảnh trên mặt đất". Có độ mờ, hiện trên cùng. |
+| 2 · Sửa đường bao | Chọn hồ / đảo / bể 01–06 / núi / ranh giới / Sandy Park → **Sửa** → kéo chấm vàng (Alt+click xoá đỉnh, "Chia đôi cạnh" để thêm đỉnh) → **Áp dụng** (dựng lại nước, địa hình, núi, cây ~0,5 s). Hiển thị diện tích (ha) khi sửa. |
+| 3 · Dời công trình | Click công trình (hoặc danh mục) → nhập dX/dZ/dY/xoay/tỷ lệ hoặc bật "Kéo trên mặt đất"; "Về gốc" để huỷ. |
+| 4 · Điểm khống chế GIS | "Chọn điểm trên mô hình" → click → dán `lat, lon` → **Thêm** (≥ 2 điểm, nên 3–4) → **Tính GIS**: hiện gốc, góc xoay, tỷ lệ, RMS và sai số từng điểm. |
+| 5 · Lưu | Xuất / nhập JSON hiệu chỉnh (dùng `park.importCalibration()` ở sa bàn), xuất GeoJSON. |
+
+"Nhìn thẳng từ trên" đưa camera về góc đối chiếu ảnh vệ tinh.
+
+### 6.2 Bằng API
+
 1. **Định vị tổng thể** bằng điểm khống chế (mục 5). Kiểm tra `rmsM`.
 2. **Đường bao hồ, đảo, bể** (quan trọng nhất khi nhìn từ căn hộ): số hoá polygon trên ảnh vệ tinh (QGIS) theo WGS84, đổi sang local:
    ```js
@@ -188,7 +205,7 @@ Nếu sa bàn dùng VN-2000/UTM, chuyển WGS84 → hệ đó ở phía sa bàn 
 - **Laguna**: shader mở rộng `MeshStandardMaterial` – màu xanh ngọc theo độ sâu (trường khoảng cách tới bờ), bọt vỗ bờ, 2 lớp normal map cuộn, phản xạ env-map PMREM + (tuỳ chọn) phản xạ phẳng thời gian thực.
 - **Bể tạo sóng**: lưới dịch chuyển đỉnh trên GPU; mặt sóng thẳng lan từ máy tạo sóng (`waveOrigin`) về bãi thoải; sóng dâng (shoaling), vỡ bọt trắng, dải màu xanh đậm → xanh lơ → xanh lá nhạt → cát (theo ảnh flycam).
 - **Thác**: màn nước cuộn liên tục (shader), bọt + hơi nước chân thác bằng hạt hoạt hoạ hoàn toàn trên GPU.
-- **Núi**: heightfield nhiễu ridged + Perlin, chuẩn hoá đỉnh đúng 30 m, vách thác 15 m, khoét bể; texture PBR đá (albedo, normal, roughness) + màu đỉnh theo độ cao/khe nứt; tảng đá instanced.
+- **Núi**: heightfield nhiễu ridged + Perlin, chuẩn hoá đỉnh đúng 30 m **so với nền tại chân núi** (mặt bằng cột Hoàng Gia ở cao độ này; cột cao thêm ~12 m – mô phỏng, chưa rõ thông số 30 m có gồm cột hay không), vách thác 15 m, khoét bể; texture PBR đá (albedo, normal, roughness) + màu đỉnh theo độ cao/khe nứt; tảng đá instanced.
 - **Cây dừa**: thân cong có đốt, tán 10–13 tàu lá có lá chét, trái dừa; 4 biến thể + cọ quạt.
 - **Mái lá**: texture lá lợp nhiều lớp + normal map (mái vòm lathe, mái hông).
 - **Cầu**: sàn + dải ốp màu sóng, lan can kính + tay vịn, trụ; vòng nghiêng có nan màu, cột đỏ/xanh/vàng, thanh giằng xanh; vòm ống tấm mosaic kính màu; quảng trường xoắn ốc.
@@ -205,6 +222,7 @@ npm run serve &             # http-server :8080
 npm run glb                 # models/*.glb (Chromium headless qua Playwright)
 node tools/gen-feature-doc.mjs   # docs/FEATURES.md
 node tests/geo.test.mjs
+node tests/smoke.mjs        # cần server :8080 – dựng module, GIS, hiệu chỉnh, lớp chi tiết, GLB, camera, 2 phương án tỷ lệ
 ```
 Xem thử khi phát triển: `npm run serve` → `http://localhost:8080/preview/index.html` (`?mode=visit|apartment|auto`, `?q=low`, `?view=pools`).
 

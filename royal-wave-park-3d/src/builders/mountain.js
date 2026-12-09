@@ -46,7 +46,7 @@ export function computeMountainField(layout, field, spec) {
   // mặt bằng nhỏ trên đỉnh cho cụm cột Hoàng Gia
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
     const x = bb.x0 + i * cell, z = bb.z0 + j * cell; const d = Math.hypot(x - px, z - pz);
-    if (d < 13) { const k = j * nx + i; H[k] = H[k] + (spec.mountainHeightM - 0.3 - H[k]) * sstep(13, 7, d); }
+    if (d < 13) { const k = j * nx + i; H[k] = H[k] + (spec.mountainHeightM - H[k]) * sstep(13, 7, d); }
   }
   const sample = (x, z) => {
     const fx = (x - bb.x0) / cell, fz = (z - bb.z0) / cell; if (fx < 0 || fz < 0 || fx >= nx - 1 || fz >= nz - 1) return 0;
@@ -65,7 +65,7 @@ function buildMountainMesh(mf, field, textures, step, jitter) {
     let x = bb.x0 + i * step, z = bb.z0 + j * step; const k = j * nx + i;
     const h = mf.sample(x, z); const m = h > 0.05 ? 1 : 0; mask[k] = m;
     if (jitter && h > 1.5) { x += N.noise(x * 0.3, z * 0.3) * jitter; z += N.noise(z * 0.3 + 9, x * 0.3) * jitter; }
-    const y = baseHeight(field, x, z) + (m ? h + N.fbm(x / 2.5, z / 2.5, 3) * Math.min(1.2, h * 0.15) : -0.6);
+    const y = baseHeight(field, x, z) + (m ? Math.min(h + N.fbm(x / 2.5, z / 2.5, 3) * Math.min(1.2, h * 0.15), mf.peakTopY) : -0.6); // không vượt 30 m so với nền
     pos.set([x, y, z], k * 3);
     uv.set([(x + y * 0.55) / 9, (z + y * 0.45) / 9], k * 2);           // UV pha chiếu xiên → giảm kéo giãn trên vách
     const t = Math.min(1, h / 30); const crev = N.ridged(x / 5, z / 5, 3);

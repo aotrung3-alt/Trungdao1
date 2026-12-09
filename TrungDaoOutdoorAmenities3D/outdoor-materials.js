@@ -264,7 +264,7 @@
     return memo(`plastic:${color}:${gloss}`, () => named(std({ color: hex, roughness: gloss, metalness: 0, clearcoat: gloss < 0.2 ? 0.8 : 0.2, clearcoatRoughness: 0.15 }, null, 0.6, true), `plastic.${color}`, 'Nhựa HDPE / composite đồ chơi'));
   }
   function render(kind = 'white') {
-    const C = { white: [236, 233, 226], warm: [222, 212, 196], grey: [168, 166, 162] }[kind] || [236, 233, 226];
+    const C = { white: [236, 233, 226], warm: [222, 212, 196], grey: [168, 166, 162], charcoal: [70, 71, 74], sand: [205, 188, 160] }[kind] || [236, 233, 226];
     return memo(`render:${kind}`, () => named(std({ roughness: 1 }, bake(`render-${kind}`, 256, 256, (u, v) => {
       const n = fbm(191, u, v, 48, 48, 4), c = C.map(x => x * (0.95 + n * 0.08));
       return [c[0], c[1], c[2], n, 0.9, 1];
@@ -300,7 +300,7 @@
     paver: v => paver(v), brick: v => herringbone(v), stone: v => v === 'ledge' ? ledgestone() : v === 'marble' ? marbleOut() : crazyStone(v),
     concrete: v => concrete(v), deck: v => deck(v), timber: v => timber(v), rubber: v => rubber(v.startsWith('#') ? v : ({ red: '#b5473b', blue: '#3a78b5', green: '#5f9b4a', yellow: '#e0b33e', terracotta: '#b0604a', grey: '#7d8186', sand: '#c9b48c', teal: '#2f9a94' }[v] || '#b5473b')),
     court: v => court(v), turf: v => turf(v), grass: v => grass(v), ground: v => ground(v), mosaic: v => mosaic(v),
-    metal: v => v === 'corten' ? corten() : IL.materials.metal(v), powder: v => powder(v), glass: v => IL.materials.glass(v),
+    metal: v => { if (v === 'corten') return corten(); try { return IL.materials.metal(v); } catch (e) { console.warn('[OM] unknown metal ' + v); return IL.materials.metal('brushedSteel'); } }, powder: v => powder(v), glass: v => IL.materials.glass(v),
     fabric: v => fabricOut(v), rattan: v => rattan(v), plastic: v => plastic(v), render: v => render(v), lacquer: v => IL.materials.lacquer(parseInt(v.replace('#', ''), 16) || 0xf0ede6),
     roof: v => roof(v),
     leather: v => IL.materials.leather(parseInt(v.replace('#', ''), 16) || 0x6b4a33), ceramic: v => IL.materials.ceramic(parseInt(v.replace('#', ''), 16) || 0xebe5da),

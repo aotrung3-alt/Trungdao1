@@ -1,0 +1,538 @@
+[
+ {
+  "id": "furniture.bench",
+  "file": "models/furniture.bench.glb",
+  "bytes": 79920,
+  "meshes": 2,
+  "materials": 2,
+  "images": 4
+ },
+ {
+  "id": "furniture.lounger",
+  "file": "models/furniture.lounger.glb",
+  "bytes": 190884,
+  "meshes": 4,
+  "materials": 4,
+  "images": 7
+ },
+ {
+  "id": "furniture.daybed",
+  "file": "models/furniture.daybed.glb",
+  "bytes": 221820,
+  "meshes": 7,
+  "materials": 6,
+  "images": 16
+ },
+ {
+  "id": "furniture.umbrella",
+  "file": "models/furniture.umbrella.glb",
+  "bytes": 44344,
+  "meshes": 3,
+  "materials": 3,
+  "images": 9
+ },
+ {
+  "id": "furniture.dining-set",
+  "file": "models/furniture.dining-set.glb",
+  "bytes": 534108,
+  "meshes": 4,
+  "materials": 4,
+  "images": 10
+ },
+ {
+  "id": "furniture.cafe-set",
+  "file": "models/furniture.cafe-set.glb",
+  "bytes": 183216,
+  "meshes": 4,
+  "materials": 4,
+  "images": 10
+ },
+ {
+  "id": "furniture.picnic-table",
+  "file": "models/furniture.picnic-table.glb",
+  "bytes": 50336,
+  "meshes": 2,
+  "materials": 2,
+  "images": 4
+ },
+ {
+  "id": "furniture.lounge-set",
+  "file": "models/furniture.lounge-set.glb",
+  "bytes": 615228,
+  "meshes": 9,
+  "materials": 9,
+  "images": 25
+ },
+ {
+  "id": "furniture.planter",
+  "file": "models/furniture.planter.glb",
+  "bytes": 21324,
+  "meshes": 4,
+  "materials": 4,
+  "images": 7
+ },
+ {
+  "id": "furniture.bike-rack",
+  "file": "models/furniture.bike-rack.glb",
+  "bytes": 219004,
+  "meshes": 8,
+  "materials": 7,
+  "images": 9
+ },
+ {
+  "id": "light.bollard",
+  "file": "models/light.bollard.glb",
+  "bytes": 9212,
+  "meshes": 2,
+  "materials": 2,
+  "images": 1
+ },
+ {
+  "id": "light.pole",
+  "file": "models/light.pole.glb",
+  "bytes": 16056,
+  "meshes": 3,
+  "materials": 3,
+  "images": 4
+ },
+ {
+  "id": "light.string",
+  "file": "models/light.string.glb",
+  "bytes": 60256,
+  "meshes": 3,
+  "materials": 3,
+  "images": 1
+ },
+ {
+  "id": "water.lotus-pond",
+  "file": "models/water.lotus-pond.glb",
+  "bytes": 2330204,
+  "meshes": 40,
+  "materials": 16,
+  "images": 19
+ },
+ {
+  "id": "water.koi-pond",
+  "file": "models/water.koi-pond.glb",
+  "bytes": 1464852,
+  "meshes": 30,
+  "materials": 17,
+  "images": 15
+ },
+ {
+  "id": "water.fountain-art",
+  "file": "models/water.fountain-art.glb",
+  "bytes": 192028,
+  "meshes": 8,
+  "materials": 8,
+  "images": 7
+ },
+ {
+  "id": "water.stream",
+  "file": "models/water.stream.glb",
+  "bytes": 1832812,
+  "meshes": 46,
+  "materials": 30,
+  "images": 22
+ },
+ {
+  "id": "waterpark.ocean",
+  "file": "models/waterpark.ocean.glb",
+  "bytes": 797804,
+  "meshes": 18,
+  "materials": 18,
+  "images": 20
+ },
+ {
+  "id": "waterpark.solar",
+  "file": "models/waterpark.solar.glb",
+  "bytes": 1196784,
+  "meshes": 16,
+  "materials": 15,
+  "images": 11
+ },
+ {
+  "id": "pool.olympic50",
+  "file": "models/pool.olympic50.glb",
+  "bytes": 6154668,
+  "meshes": 32,
+  "materials": 32,
+  "images": 43
+ },
+ {
+  "id": "pool.infinity",
+  "file": "models/pool.infinity.glb",
+  "bytes": 1419712,
+  "meshes": 27,
+  "materials": 23,
+  "images": 32
+ },
+ {
+  "id": "pool.kids",
+  "file": "models/pool.kids.glb",
+  "bytes": 993012,
+  "meshes": 17,
+  "materials": 17,
+  "images": 23
+ },
+ {
+  "id": "pool.jacuzzi-island",
+  "file": "models/pool.jacuzzi-island.glb",
+  "bytes": 370840,
+  "meshes": 17,
+  "materials": 17,
+  "images": 29
+ },
+ {
+  "id": "pool.sunshelf",
+  "file": "models/pool.sunshelf.glb",
+  "bytes": 221540,
+  "meshes": 14,
+  "materials": 13,
+  "images": 21
+ },
+ {
+  "id": "sport.pickleball",
+  "file": "models/sport.pickleball.glb",
+  "bytes": 584488,
+  "meshes": 14,
+  "materials": 13,
+  "images": 22
+ },
+ {
+  "id": "sport.basketball-half",
+  "file": "models/sport.basketball-half.glb",
+  "bytes": 568840,
+  "meshes": 18,
+  "materials": 17,
+  "images": 23
+ },
+ {
+  "id": "sport.futsal-mini",
+  "file": "models/sport.futsal-mini.glb",
+  "bytes": 877232,
+  "meshes": 12,
+  "materials": 11,
+  "images": 16
+ },
+ {
+  "id": "sport.table-tennis",
+  "file": "models/sport.table-tennis.glb",
+  "bytes": 504696,
+  "meshes": 12,
+  "materials": 10,
+  "images": 16
+ },
+ {
+  "id": "sport.yoga",
+  "file": "models/sport.yoga.glb",
+  "bytes": 484004,
+  "meshes": 25,
+  "materials": 17,
+  "images": 36
+ },
+ {
+  "id": "sport.fitness",
+  "file": "models/sport.fitness.glb",
+  "bytes": 642916,
+  "meshes": 15,
+  "materials": 14,
+  "images": 29
+ },
+ {
+  "id": "sport.skatepark",
+  "file": "models/sport.skatepark.glb",
+  "bytes": 846776,
+  "meshes": 9,
+  "materials": 8,
+  "images": 12
+ },
+ {
+  "id": "play.explore",
+  "file": "models/play.explore.glb",
+  "bytes": 1073336,
+  "meshes": 27,
+  "materials": 27,
+  "images": 44
+ },
+ {
+  "id": "play.circuit",
+  "file": "models/play.circuit.glb",
+  "bytes": 672492,
+  "meshes": 23,
+  "materials": 22,
+  "images": 32
+ },
+ {
+  "id": "play.brain",
+  "file": "models/play.brain.glb",
+  "bytes": 1098704,
+  "meshes": 38,
+  "materials": 32,
+  "images": 35
+ },
+ {
+  "id": "pavilion.family",
+  "file": "models/pavilion.family.glb",
+  "bytes": 358996,
+  "meshes": 18,
+  "materials": 16,
+  "images": 25
+ },
+ {
+  "id": "pavilion.rest",
+  "file": "models/pavilion.rest.glb",
+  "bytes": 439028,
+  "meshes": 15,
+  "materials": 14,
+  "images": 24
+ },
+ {
+  "id": "pavilion.viewing",
+  "file": "models/pavilion.viewing.glb",
+  "bytes": 333712,
+  "meshes": 10,
+  "materials": 10,
+  "images": 17
+ },
+ {
+  "id": "lounge.covered",
+  "file": "models/lounge.covered.glb",
+  "bytes": 1098404,
+  "meshes": 21,
+  "materials": 21,
+  "images": 50
+ },
+ {
+  "id": "lounge.private",
+  "file": "models/lounge.private.glb",
+  "bytes": 1245280,
+  "meshes": 48,
+  "materials": 22,
+  "images": 40
+ },
+ {
+  "id": "work.reading",
+  "file": "models/work.reading.glb",
+  "bytes": 1009736,
+  "meshes": 39,
+  "materials": 29,
+  "images": 39
+ },
+ {
+  "id": "work.cowork-outdoor",
+  "file": "models/work.cowork-outdoor.glb",
+  "bytes": 530312,
+  "meshes": 23,
+  "materials": 18,
+  "images": 27
+ },
+ {
+  "id": "work.cowork-covered",
+  "file": "models/work.cowork-covered.glb",
+  "bytes": 1978932,
+  "meshes": 22,
+  "materials": 19,
+  "images": 32
+ },
+ {
+  "id": "garden.four-seasons",
+  "file": "models/garden.four-seasons.glb",
+  "bytes": 1411972,
+  "meshes": 57,
+  "materials": 45,
+  "images": 62
+ },
+ {
+  "id": "garden.herb",
+  "file": "models/garden.herb.glb",
+  "bytes": 295056,
+  "meshes": 30,
+  "materials": 26,
+  "images": 36
+ },
+ {
+  "id": "garden.zen",
+  "file": "models/garden.zen.glb",
+  "bytes": 1049896,
+  "meshes": 26,
+  "materials": 19,
+  "images": 42
+ },
+ {
+  "id": "garden.bonding",
+  "file": "models/garden.bonding.glb",
+  "bytes": 726128,
+  "meshes": 33,
+  "materials": 28,
+  "images": 37
+ },
+ {
+  "id": "garden.relax",
+  "file": "models/garden.relax.glb",
+  "bytes": 912376,
+  "meshes": 38,
+  "materials": 27,
+  "images": 42
+ },
+ {
+  "id": "event.bbq-plaza",
+  "file": "models/event.bbq-plaza.glb",
+  "bytes": 2374416,
+  "meshes": 24,
+  "materials": 21,
+  "images": 41
+ },
+ {
+  "id": "event.bbq-garden",
+  "file": "models/event.bbq-garden.glb",
+  "bytes": 1092404,
+  "meshes": 25,
+  "materials": 19,
+  "images": 34
+ },
+ {
+  "id": "event.plaza",
+  "file": "models/event.plaza.glb",
+  "bytes": 1241896,
+  "meshes": 27,
+  "materials": 22,
+  "images": 43
+ },
+ {
+  "id": "event.stage",
+  "file": "models/event.stage.glb",
+  "bytes": 556280,
+  "meshes": 12,
+  "materials": 12,
+  "images": 20
+ },
+ {
+  "id": "arrival.cafe",
+  "file": "models/arrival.cafe.glb",
+  "bytes": 1522604,
+  "meshes": 26,
+  "materials": 24,
+  "images": 41
+ },
+ {
+  "id": "arrival.dropoff",
+  "file": "models/arrival.dropoff.glb",
+  "bytes": 275660,
+  "meshes": 22,
+  "materials": 18,
+  "images": 31
+ },
+ {
+  "id": "arrival.signage",
+  "file": "models/arrival.signage.glb",
+  "bytes": 54272,
+  "meshes": 12,
+  "materials": 10,
+  "images": 14
+ },
+ {
+  "id": "arrival.gate",
+  "file": "models/arrival.gate.glb",
+  "bytes": 168376,
+  "meshes": 17,
+  "materials": 15,
+  "images": 23
+ },
+ {
+  "id": "arrival.guardhouse",
+  "file": "models/arrival.guardhouse.glb",
+  "bytes": 188036,
+  "meshes": 15,
+  "materials": 13,
+  "images": 11
+ },
+ {
+  "id": "arrival.ramp-canopy",
+  "file": "models/arrival.ramp-canopy.glb",
+  "bytes": 310416,
+  "meshes": 13,
+  "materials": 12,
+  "images": 15
+ },
+ {
+  "id": "pet.park",
+  "file": "models/pet.park.glb",
+  "bytes": 1489376,
+  "meshes": 24,
+  "materials": 23,
+  "images": 31
+ },
+ {
+  "id": "pet.corner",
+  "file": "models/pet.corner.glb",
+  "bytes": 244784,
+  "meshes": 17,
+  "materials": 16,
+  "images": 20
+ },
+ {
+  "id": "landscape.lawn",
+  "file": "models/landscape.lawn.glb",
+  "bytes": 372408,
+  "meshes": 9,
+  "materials": 6,
+  "images": 11
+ },
+ {
+  "id": "landscape.walkway",
+  "file": "models/landscape.walkway.glb",
+  "bytes": 450312,
+  "meshes": 26,
+  "materials": 18,
+  "images": 19
+ },
+ {
+  "id": "landscape.bike-path",
+  "file": "models/landscape.bike-path.glb",
+  "bytes": 278736,
+  "meshes": 7,
+  "materials": 6,
+  "images": 8
+ },
+ {
+  "id": "landscape.bike-parking",
+  "file": "models/landscape.bike-parking.glb",
+  "bytes": 403196,
+  "meshes": 15,
+  "materials": 14,
+  "images": 13
+ },
+ {
+  "id": "plant.tree",
+  "file": "models/plant.tree.glb",
+  "bytes": 193328,
+  "meshes": 5,
+  "materials": 5,
+  "images": 11
+ },
+ {
+  "id": "plant.grove",
+  "file": "models/plant.grove.glb",
+  "bytes": 1090892,
+  "meshes": 49,
+  "materials": 32,
+  "images": 34
+ },
+ {
+  "id": "plant.hedge",
+  "file": "models/plant.hedge.glb",
+  "bytes": 58472,
+  "meshes": 2,
+  "materials": 2,
+  "images": 1
+ },
+ {
+  "id": "plant.flowerbed",
+  "file": "models/plant.flowerbed.glb",
+  "bytes": 45568,
+  "meshes": 8,
+  "materials": 8,
+  "images": 12
+ }
+]

@@ -95,7 +95,7 @@ titles = [
  (56.4, 60.4, "TIẾC NUỐI & BÀI HỌC", "Bài Học Đắt Giá", "A Costly Lesson", "ch"),
  (73.7, 77.0, "SỰ GẮN KẾT", "Không Đi Một Mình", "Never Alone", "ch"),
  (112.4, 116.6, "HÀNH ĐỘNG", "Cúi Đầu Mài Đao", "Heads Down, Blades Sharp", "ch"),
- (130.0, 133.4, "THÀNH TỰU & TỰ HÀO", "Phiên Bản Mới", "A New Version of Me", "ch"),
+ (121.33, 126.16, "THÀNH TỰU & TỰ HÀO", "Phiên Bản Mới", "A New Version of Me", "ch"),
  (141.3, 147.0, "KIÊN ĐỊNH TIẾN TỚI 2027", "Bứt Phá Bằng Nội Lực", "Breakthrough from Within", "ch"),
  (193.6, DUR, "HÀNH TRÌNH BỀN VỮNG 2026", "Sẵn Sàng Cho 2027", "Ready for 2027", "end"),
 ]

@@ -129,6 +129,27 @@ for s, e, kicker, main, en, kind in titles:
         pos = r"\pos(560,420)" if kind == "end" else ""
         txt = r"{\fad(700," + str(fo) + r")\blur3" + pos + "}" + k + r"\N{\fs10} \N{\r" + size + r"\fsp2\blur3}" + main + r"\N{\fs8} \N" + sub
         ass.append(f"Dialogue: 2,{ts(mp(s))},{ts(mp(e))},{st},,0,0,0,,{txt}")
+
+# --- "Kiến nghị" panel (orig timeline), synced with the narrated request ---
+KN0, KN1 = 151.0, 170.6
+items = [
+ (151.4, "Đào tạo ứng dụng AI trong bán hàng & marketing", "AI training for sales & marketing"),
+ (153.8, "AI sáng tạo nội dung: kịch bản, video, hình ảnh", "AI for scripts, video & visuals"),
+ (156.5, "Khóa nội dung số chuyên sâu: edit, livestream, kể chuyện", "In-depth digital content: editing, livestream, storytelling"),
+ (161.0, "Công nghệ & kỹ năng bán hàng chuyên nghiệp", "Technology & professional sales skills"),
+ (166.6, "Gắn kết bền chặt cùng Masterise Homes", "A lasting bond with Masterise Homes"),
+]
+PX, PY, PW = 70, 70, 760
+PH = 150 + 86 * len(items)
+a0, a1 = ts(mp(KN0)), ts(mp(KN1))
+ass.append(f"Dialogue: 3,{a0},{a1},Sub,,0,0,0,,{{\\an7\\pos({PX},{PY})\\fad(500,600)\\bord0\\shad0\\blur14\\1c&H0A0604&\\1a&H62&\\p1}}m 0 0 l {PW} 0 {PW} {PH} 0 {PH}{{\\p0}}")
+ass.append(f"Dialogue: 4,{a0},{a1},Sub,,0,0,0,,{{\\an7\\pos({PX},{PY})\\fad(500,600)\\bord0\\shad0\\1c" + GOLD + f"\\p1}}m 0 0 l 4 0 4 {PH} 0 {PH}{{\\p0}}")
+ass.append(f"Dialogue: 5,{a0},{a1},Sub,,0,0,0,,{{\\an7\\pos({PX+40},{PY+26})\\fad(500,600)\\fnBe Vietnam Pro Light\\fs24\\fsp8\\c" + GOLD + r"\bord0\shad0}KIẾN NGHỊ · RECOMMENDATIONS\N{\fnPlayfair Display\fs50\fsp1\c&HFFFFFF&}Hành trang cho 2027")
+for k, (t, vi, en) in enumerate(items):
+    y = PY + 150 + 86 * k
+    ass.append(f"Dialogue: 5,{ts(mp(t))},{a1},Sub,,0,0,0,,{{\\an7\\pos({PX+40},{y})\\fad(450,600)\\bord0\\shad1\\4a&H60&\\fnBe Vietnam Pro Medium\\fs30}}"
+               + "{\\c" + GOLD + "}" + f"{k+1:02d}  " + "{\\c&HFFFFFF&}" + vi
+               + "\\N{\\fnBe Vietnam Pro Light\\fs22\\fsp0.6\\c" + GOLD + "}\\h\\h\\h\\h\\h\\h\\h\\h" + en)
 open(f"{D}/subs.ass", "w").write("\n".join(ass) + "\n")
 
 # also plain SRT (Vietnamese + English) for platforms

@@ -1,7 +1,7 @@
 import subprocess, os
 D = "/tmp/claude-0/s/604722660063/scratchpad/v"
 FONTS = "/tmp/claude-0/s/604722660063/scratchpad/fonts"
-SRC = f"{D}/full.mov"
+SRC = f"{D}/full_clean.mov"
 DUR = 199.25
 XF = 0.10  # micro crossfade at hesitation cuts
 
@@ -86,7 +86,7 @@ subs = [
  (190.85,194.70,"Nếu bạn cũng đang miệt mài mài đao cho trận chiến 2027,","If you too are tirelessly sharpening your blade for 2027,"),
  (194.70,198.90,"hãy chia sẻ video này để chúng ta tiếp lửa cho nhau nhé!","share this video so we can keep each other's fire burning!"),
 ]
-RAISED = (180.0, 190.0)  # original has burned-in captions at the bottom here
+RAISED = (0, 0)  # burned-in captions removed, subtitles at normal position
 
 # --- chapter / title text (orig timeline) ---
 titles = [

@@ -134,10 +134,7 @@ for s, e, kicker, main, en, kind in titles:
 KN0, KN1 = 151.0, 170.6
 items = [
  (151.4, "Đào tạo ứng dụng AI trong bán hàng & marketing", "AI training for sales & marketing"),
- (153.8, "AI sáng tạo nội dung: kịch bản, video, hình ảnh", "AI for scripts, video & visuals"),
- (156.5, "Khóa nội dung số chuyên sâu: edit, livestream, kể chuyện", "In-depth digital content: editing, livestream, storytelling"),
  (161.0, "Công nghệ & kỹ năng bán hàng chuyên nghiệp", "Technology & professional sales skills"),
- (166.6, "Gắn kết bền chặt cùng Masterise Homes", "A lasting bond with Masterise Homes"),
 ]
 PX, PY, PW = 70, 70, 760
 PH = 150 + 86 * len(items)

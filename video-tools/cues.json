@@ -1,0 +1,1314 @@
+[
+{
+"en": [
+"Hello",
+"teachers",
+"and",
+"classmates."
+],
+"t": [
+0.0,
+0.62,
+1.34,
+1.96
+],
+"vi": "Kính chào thầy cô và các bạn.",
+"start": -0.2,
+"end": 3.23
+},
+{
+"en": [
+"Today,",
+"I",
+"would",
+"like",
+"to",
+"present",
+"a",
+"meaningful",
+"video"
+],
+"t": [
+3.48,
+3.62,
+3.98,
+4.18,
+4.44,
+4.78,
+5.4,
+6.26,
+7.28
+],
+"vi": "Hôm nay, em xin giới thiệu một video đầy ý nghĩa",
+"start": 3.28,
+"end": 7.85
+},
+{
+"en": [
+"titled",
+"“Colorful",
+"Marbles”,"
+],
+"t": [
+8.1,
+10.56,
+11.6
+],
+"vi": "mang tên “Những viên bi sắc màu”,",
+"start": 7.9,
+"end": 12.71
+},
+{
+"en": [
+"produced",
+"by",
+"the",
+"Vietnam",
+"Animation",
+"Studio."
+],
+"t": [
+12.96,
+13.34,
+14.08,
+15.14,
+15.76,
+16.58
+],
+"vi": "do Hãng phim Hoạt hình Việt Nam sản xuất.",
+"start": 12.76,
+"end": 18.44
+},
+{
+"en": [
+"Look",
+"closely",
+"at",
+"a",
+"glass",
+"marble."
+],
+"t": [
+21.26,
+22.62,
+23.3,
+23.98,
+24.4,
+24.78
+],
+"vi": "Hãy nhìn thật kỹ một viên bi thủy tinh.",
+"start": 21.06,
+"end": 25.23
+},
+{
+"en": [
+"Inside",
+"it",
+"lies",
+"a",
+"tiny",
+"universe",
+"of",
+"light",
+"and",
+"color."
+],
+"t": [
+25.48,
+26.52,
+26.84,
+27.24,
+27.96,
+28.54,
+29.24,
+29.76,
+30.32,
+31.16
+],
+"vi": "Bên trong là cả một vũ trụ nhỏ của ánh sáng và sắc màu.",
+"start": 25.28,
+"end": 32.61
+},
+{
+"en": [
+"In",
+"the",
+"animated",
+"masterpiece",
+"“Colorful",
+"Marbles”,"
+],
+"t": [
+32.86,
+33.2,
+33.625,
+34.475,
+35.76,
+36.28
+],
+"vi": "Trong kiệt tác hoạt hình “Những viên bi sắc màu”,",
+"start": 32.66,
+"end": 36.965
+},
+{
+"en": [
+"that",
+"tiny",
+"universe",
+"tells",
+"a",
+"powerful",
+"story",
+"of",
+"courage",
+"and",
+"peace."
+],
+"t": [
+37.215,
+37.86,
+38.38,
+39.14,
+39.96,
+40.82,
+41.5,
+42.74,
+43.42,
+43.98,
+44.36
+],
+"vi": "vũ trụ nhỏ ấy kể một câu chuyện mạnh mẽ về lòng dũng cảm và hòa bình.",
+"start": 37.015,
+"end": 45.66
+},
+{
+"en": [
+"Set",
+"in",
+"Hanoi,",
+"December",
+"1972,"
+],
+"t": [
+69.4,
+69.678,
+69.9,
+71.24,
+72.09
+],
+"vi": "Lấy bối cảnh Hà Nội, tháng 12 năm 1972,",
+"start": 69.2,
+"end": 72.435
+},
+{
+"en": [
+"the",
+"story",
+"introduces",
+"a",
+"little",
+"boy"
+],
+"t": [
+72.685,
+73.11,
+74.6,
+75.286,
+75.457,
+75.914
+],
+"vi": "câu chuyện kể về một cậu bé",
+"start": 72.485,
+"end": 75.95
+},
+{
+"en": [
+"whose",
+"greatest",
+"treasure",
+"is",
+"his",
+"collection"
+],
+"t": [
+76.2,
+78.04,
+78.89,
+79.74,
+80.08,
+81.06
+],
+"vi": "có báu vật lớn nhất là bộ sưu tập",
+"start": 76.0,
+"end": 81.31
+},
+{
+"en": [
+"of",
+"bright,",
+"sparkling",
+"marbles."
+],
+"t": [
+81.56,
+81.9,
+82.665,
+83.86
+],
+"vi": "những viên bi rực rỡ, lấp lánh.",
+"start": 81.36,
+"end": 85.8
+},
+{
+"en": [
+"Through",
+"every",
+"swirl",
+"of",
+"red",
+"and",
+"gold,"
+],
+"t": [
+122.0,
+122.765,
+123.36,
+123.955,
+126.9,
+127.08,
+127.46
+],
+"vi": "Qua từng vòng xoáy đỏ và vàng,",
+"start": 121.8,
+"end": 128.31
+},
+{
+"en": [
+"the",
+"film",
+"captures",
+"pure",
+"innocence,"
+],
+"t": [
+128.56,
+128.64,
+129.15,
+130.0,
+135.4
+],
+"vi": "bộ phim ghi lại sự hồn nhiên trong trẻo,",
+"start": 128.36,
+"end": 136.8
+},
+{
+"en": [
+"the",
+"simple",
+"joys",
+"of",
+"everyday",
+"life",
+"before",
+"the",
+"storm."
+],
+"t": [
+139.04,
+139.38,
+140.0,
+141.18,
+141.52,
+142.37,
+143.2,
+143.76,
+144.6
+],
+"vi": "những niềm vui giản dị thường ngày trước cơn bão.",
+"start": 138.84,
+"end": 146.12
+},
+{
+"en": [
+"Suddenly,",
+"the",
+"sky",
+"turns",
+"into",
+"fire",
+"and",
+"smoke"
+],
+"t": [
+170.52,
+172.58,
+172.64,
+173.12,
+173.715,
+174.44,
+174.95,
+175.92
+],
+"vi": "Bỗng nhiên, bầu trời chìm trong lửa và khói",
+"start": 170.32,
+"end": 176.27
+},
+{
+"en": [
+"as",
+"the",
+"historic",
+"12-days-and-nights",
+"battle",
+"begins,"
+],
+"t": [
+176.52,
+177.48,
+177.905,
+178.755,
+180.455,
+181.56
+],
+"vi": "khi trận chiến 12 ngày đêm lịch sử bắt đầu,",
+"start": 176.32,
+"end": 181.77
+},
+{
+"en": [
+"shattering",
+"the",
+"quiet",
+"rhythm",
+"of",
+"childhood."
+],
+"t": [
+182.02,
+183.66,
+184.045,
+184.584,
+185.2,
+185.64
+],
+"vi": "phá vỡ nhịp sống bình yên của tuổi thơ.",
+"start": 181.82,
+"end": 187.64
+},
+{
+"en": [
+"Forced",
+"to",
+"evacuate",
+"the",
+"city,"
+],
+"t": [
+207.4,
+208.42,
+208.76,
+209.92,
+210.64
+],
+"vi": "Buộc phải sơ tán khỏi thành phố,",
+"start": 207.2,
+"end": 211.73
+},
+{
+"en": [
+"the",
+"boy",
+"holds",
+"tightly",
+"onto",
+"his",
+"marbles"
+],
+"t": [
+211.98,
+212.38,
+212.78,
+213.34,
+214.04,
+214.55,
+215.4
+],
+"vi": "cậu bé nắm chặt những viên bi của mình",
+"start": 211.78,
+"end": 215.91
+},
+{
+"en": [
+"as",
+"a",
+"fragile",
+"piece",
+"of",
+"hope",
+"and",
+"home."
+],
+"t": [
+216.16,
+216.7,
+217.26,
+217.66,
+218.26,
+218.64,
+219.18,
+219.9
+],
+"vi": "như một mảnh hy vọng và mái nhà mong manh.",
+"start": 215.96,
+"end": 222.26
+},
+{
+"en": [
+"Far",
+"away",
+"from",
+"Hanoi,",
+"every",
+"distant",
+"rumble",
+"of",
+"bombs"
+],
+"t": [
+236.84,
+237.4,
+237.86,
+238.36,
+239.04,
+239.635,
+240.46,
+240.98,
+241.82
+],
+"vi": "Xa Hà Nội, mỗi tiếng bom vọng về từ xa",
+"start": 236.64,
+"end": 242.165
+},
+{
+"en": [
+"makes",
+"him",
+"worry",
+"about",
+"his",
+"loved",
+"ones"
+],
+"t": [
+242.415,
+245.26,
+245.48,
+245.9,
+246.58,
+247.04,
+247.62
+],
+"vi": "khiến cậu lo lắng cho những người thân yêu",
+"start": 242.215,
+"end": 247.88
+},
+{
+"en": [
+"and",
+"the",
+"city",
+"he",
+"left",
+"behind."
+],
+"t": [
+248.13,
+248.555,
+249.16,
+249.62,
+250.18,
+250.66
+],
+"vi": "và thành phố cậu đã bỏ lại phía sau.",
+"start": 247.93,
+"end": 252.9
+},
+{
+"en": [
+"Yet",
+"whenever",
+"darkness",
+"falls,",
+"he",
+"takes",
+"out",
+"his",
+"marbles."
+],
+"t": [
+268.78,
+271.3,
+272.064,
+272.829,
+273.44,
+273.86,
+274.455,
+274.94,
+275.68
+],
+"vi": "Nhưng mỗi khi màn đêm buông xuống, cậu lại lấy những viên bi ra.",
+"start": 268.58,
+"end": 276.23
+},
+{
+"en": [
+"Their",
+"gentle",
+"glow",
+"becomes",
+"a",
+"quiet",
+"promise"
+],
+"t": [
+276.48,
+277.04,
+277.612,
+278.042,
+278.685,
+278.9,
+279.58
+],
+"vi": "Ánh sáng dịu dàng của chúng trở thành một lời hứa lặng thầm",
+"start": 276.28,
+"end": 280.41
+},
+{
+"en": [
+"that",
+"the",
+"light",
+"of",
+"peace",
+"will",
+"someday",
+"return."
+],
+"t": [
+280.66,
+281.54,
+281.84,
+282.26,
+282.5,
+282.92,
+283.43,
+284.195
+],
+"vi": "rằng ánh sáng hòa bình rồi sẽ trở lại.",
+"start": 280.46,
+"end": 285.595
+},
+{
+"en": [
+"Back",
+"in",
+"the",
+"heart",
+"of",
+"the",
+"city,"
+],
+"t": [
+297.5,
+298.01,
+298.35,
+298.775,
+299.37,
+299.71,
+300.135
+],
+"vi": "Trở lại giữa lòng thành phố,",
+"start": 297.3,
+"end": 300.75
+},
+{
+"en": [
+"brave",
+"soldiers",
+"of",
+"the",
+"Vietnam",
+"People’s",
+"Army"
+],
+"t": [
+301.0,
+301.595,
+302.445,
+302.785,
+304.6,
+305.216,
+305.9
+],
+"vi": "những người lính dũng cảm của Quân đội Nhân dân Việt Nam",
+"start": 300.8,
+"end": 306.85
+},
+{
+"en": [
+"stand",
+"firm",
+"behind",
+"anti-aircraft",
+"guns",
+"and",
+"radar",
+"screens,"
+],
+"t": [
+307.1,
+308.3,
+308.7,
+311.6,
+312.35,
+312.65,
+312.9,
+313.6
+],
+"vi": "kiên cường bên pháo cao xạ và màn hình ra-đa,",
+"start": 306.9,
+"end": 314.35
+},
+{
+"en": [
+"refusing",
+"to",
+"let",
+"the",
+"sky",
+"fall."
+],
+"t": [
+314.6,
+315.45,
+315.79,
+316.215,
+316.64,
+318.0
+],
+"vi": "quyết không để bầu trời sụp đổ.",
+"start": 314.4,
+"end": 319.4
+},
+{
+"en": [
+"They",
+"are",
+"ordinary",
+"young",
+"men"
+],
+"t": [
+343.6,
+344.11,
+344.535,
+345.385,
+346.44
+],
+"vi": "Họ là những chàng trai bình thường",
+"start": 343.4,
+"end": 346.65
+},
+{
+"en": [
+"who",
+"put",
+"aside",
+"their",
+"own",
+"dreams,"
+],
+"t": [
+346.9,
+347.98,
+348.34,
+349.3,
+350.3,
+350.725
+],
+"vi": "gác lại ước mơ của riêng mình,",
+"start": 346.7,
+"end": 351.24
+},
+{
+"en": [
+"facing",
+"danger",
+"night",
+"after",
+"night"
+],
+"t": [
+351.49,
+353.94,
+354.529,
+355.045,
+355.56
+],
+"vi": "đối mặt hiểm nguy đêm này qua đêm khác",
+"start": 351.29,
+"end": 355.93
+},
+{
+"en": [
+"so",
+"the",
+"little",
+"boy",
+"can",
+"dream",
+"safely."
+],
+"t": [
+356.18,
+356.52,
+356.945,
+359.96,
+360.34,
+360.69,
+361.18
+],
+"vi": "để cậu bé được bình yên mơ những giấc mơ.",
+"start": 355.98,
+"end": 363.54
+},
+{
+"en": [
+"Just",
+"like",
+"those",
+"colorful",
+"marbles,"
+],
+"t": [
+372.92,
+374.24,
+374.64,
+375.3,
+376.04
+],
+"vi": "Giống như những viên bi sắc màu ấy,",
+"start": 372.72,
+"end": 377.57
+},
+{
+"en": [
+"each",
+"soldier",
+"comes",
+"from",
+"a",
+"different",
+"corner",
+"of",
+"Vietnam,"
+],
+"t": [
+377.82,
+378.164,
+378.68,
+379.68,
+380.34,
+380.94,
+381.6,
+382.6,
+383.0
+],
+"vi": "mỗi người lính đến từ một miền khác nhau của Tổ quốc,",
+"start": 377.62,
+"end": 383.21
+},
+{
+"en": [
+"with",
+"a",
+"unique",
+"story,"
+],
+"t": [
+383.46,
+383.94,
+385.16,
+385.7
+],
+"vi": "mang một câu chuyện riêng,",
+"start": 383.26,
+"end": 386.13
+},
+{
+"en": [
+"yet",
+"together",
+"they",
+"shine",
+"as",
+"one",
+"unbreakable",
+"shield."
+],
+"t": [
+386.38,
+386.805,
+387.655,
+389.5,
+390.82,
+392.28,
+392.705,
+393.81
+],
+"vi": "nhưng cùng nhau họ tỏa sáng như một lá chắn không thể phá vỡ.",
+"start": 386.18,
+"end": 395.21
+},
+{
+"en": [
+"Through",
+"their",
+"sacrifice",
+"and",
+"resilience,"
+],
+"t": [
+411.6,
+411.994,
+412.3,
+412.781,
+413.0
+],
+"vi": "Bằng sự hy sinh và lòng kiên cường của họ,",
+"start": 411.4,
+"end": 414.37
+},
+{
+"en": [
+"the",
+"dark",
+"clouds",
+"finally",
+"clear,"
+],
+"t": [
+414.62,
+415.28,
+415.58,
+416.06,
+416.68
+],
+"vi": "mây đen cuối cùng cũng tan,",
+"start": 414.42,
+"end": 417.01
+},
+{
+"en": [
+"and",
+"Hanoi",
+"emerges",
+"victorious",
+"wounded,",
+"yet",
+"proud."
+],
+"t": [
+417.26,
+418.08,
+418.76,
+419.525,
+420.545,
+421.395,
+421.82
+],
+"vi": "và Hà Nội chiến thắng — đầy thương tích, nhưng kiêu hãnh.",
+"start": 417.06,
+"end": 423.22
+},
+{
+"en": [
+"When",
+"the",
+"boy",
+"finally",
+"returns",
+"home,"
+],
+"t": [
+430.56,
+431.24,
+431.98,
+432.24,
+432.9,
+433.6
+],
+"vi": "Khi cậu bé cuối cùng cũng trở về nhà,",
+"start": 430.36,
+"end": 434.79
+},
+{
+"en": [
+"his",
+"marbles",
+"roll",
+"once",
+"again",
+"in",
+"the",
+"sunlight,"
+],
+"t": [
+435.04,
+435.35,
+435.908,
+436.28,
+437.1,
+437.56,
+437.9,
+438.18
+],
+"vi": "những viên bi lại lăn dưới ánh nắng,",
+"start": 434.84,
+"end": 438.41
+},
+{
+"en": [
+"no",
+"longer",
+"just",
+"toys,",
+"but",
+"symbols",
+"of",
+"a",
+"hard-won",
+"peace."
+],
+"t": [
+438.66,
+440.24,
+440.92,
+441.43,
+442.025,
+442.45,
+443.215,
+443.555,
+443.81,
+444.66
+],
+"vi": "không còn chỉ là đồ chơi, mà là biểu tượng của hòa bình đổi bằng xương máu.",
+"start": 438.46,
+"end": 446.06
+},
+{
+"en": [
+"Watching",
+"this",
+"film",
+"today"
+],
+"t": [
+477.4,
+478.04,
+479.04,
+479.4
+],
+"vi": "Xem bộ phim hôm nay",
+"start": 477.2,
+"end": 479.57
+},
+{
+"en": [
+"reminds",
+"us",
+"that",
+"the",
+"bright",
+"colors",
+"of",
+"our",
+"daily",
+"life"
+],
+"t": [
+479.82,
+480.5,
+481.64,
+482.14,
+482.32,
+482.76,
+483.36,
+484.04,
+484.42,
+485.015
+],
+"vi": "nhắc chúng ta rằng những sắc màu tươi sáng của cuộc sống thường ngày —",
+"start": 479.62,
+"end": 485.79
+},
+{
+"en": [
+"our",
+"school,",
+"our",
+"laughter,",
+"our",
+"dreams"
+],
+"t": [
+486.04,
+486.12,
+487.34,
+487.626,
+488.256,
+488.542
+],
+"vi": "trường học, tiếng cười, ước mơ của chúng ta —",
+"start": 485.84,
+"end": 488.75
+},
+{
+"en": [
+"were",
+"never",
+"free."
+],
+"t": [
+489.0,
+490.14,
+490.62
+],
+"vi": "chưa bao giờ tự nhiên mà có.",
+"start": 488.8,
+"end": 492.24
+},
+{
+"en": [
+"As",
+"we",
+"celebrate",
+"December",
+"22nd,"
+],
+"t": [
+496.96,
+498.2,
+498.62,
+499.24,
+501.0
+],
+"vi": "Nhân dịp kỷ niệm ngày 22 tháng 12,",
+"start": 496.76,
+"end": 502.29
+},
+{
+"en": [
+"the",
+"founding",
+"anniversary",
+"of",
+"the",
+"Vietnam",
+"People’s",
+"Army,"
+],
+"t": [
+502.54,
+502.9,
+503.32,
+504.52,
+505.94,
+506.24,
+506.68,
+508.36
+],
+"vi": "ngày thành lập Quân đội Nhân dân Việt Nam,",
+"start": 502.34,
+"end": 509.03
+},
+{
+"en": [
+"our",
+"hearts",
+"are",
+"filled",
+"with",
+"deep",
+"respect",
+"and",
+"gratitude"
+],
+"t": [
+509.28,
+509.38,
+510.06,
+510.485,
+511.44,
+511.92,
+512.38,
+513.2,
+513.625
+],
+"vi": "lòng chúng em tràn đầy sự kính trọng và biết ơn sâu sắc",
+"start": 509.08,
+"end": 514.65
+},
+{
+"en": [
+"for",
+"every",
+"generation",
+"of",
+"soldiers."
+],
+"t": [
+514.9,
+515.98,
+516.5,
+517.36,
+518.4
+],
+"vi": "đối với mọi thế hệ người lính.",
+"start": 514.7,
+"end": 519.9
+},
+{
+"en": [
+"Just",
+"like",
+"colorful",
+"marbles",
+"shining",
+"brightly",
+"in",
+"the",
+"sun,"
+],
+"t": [
+522.5,
+523.58,
+523.94,
+524.64,
+525.38,
+526.4,
+527.08,
+527.48,
+527.7
+],
+"vi": "Như những viên bi sắc màu lấp lánh dưới nắng,",
+"start": 522.3,
+"end": 529.03
+},
+{
+"en": [
+"our",
+"peace",
+"today",
+"is",
+"painted",
+"by",
+"their",
+"quiet",
+"sacrifices."
+],
+"t": [
+529.28,
+529.363,
+529.48,
+529.92,
+530.36,
+530.82,
+531.16,
+531.8,
+532.395
+],
+"vi": "hòa bình hôm nay được tô vẽ bằng sự hy sinh thầm lặng của họ.",
+"start": 529.08,
+"end": 533.795
+},
+{
+"en": [
+"We",
+"salute",
+"the",
+"silent",
+"heroes",
+"who",
+"stood",
+"in",
+"the",
+"storm"
+],
+"t": [
+534.34,
+534.64,
+535.16,
+536.6,
+537.26,
+537.92,
+538.58,
+538.94,
+539.2,
+539.38
+],
+"vi": "Chúng em kính chào những anh hùng thầm lặng đã đứng giữa bão giông",
+"start": 534.14,
+"end": 539.73
+},
+{
+"en": [
+"so",
+"we",
+"could",
+"live",
+"in",
+"the",
+"light."
+],
+"t": [
+539.98,
+540.68,
+540.98,
+542.96,
+543.4,
+543.72,
+544.0
+],
+"vi": "để chúng em được sống trong ánh sáng.",
+"start": 539.78,
+"end": 544.35
+},
+{
+"en": [
+"Thank",
+"you,",
+"“chú",
+"bộ",
+"đội”,",
+"and",
+"happy",
+"December",
+"22nd."
+],
+"t": [
+544.6,
+545.06,
+545.6,
+545.982,
+546.236,
+546.682,
+547.0,
+547.4,
+548.2
+],
+"vi": "Cảm ơn các chú bộ đội, và chúc mừng ngày 22 tháng 12!",
+"start": 544.4,
+"end": 549.6
+}
+]

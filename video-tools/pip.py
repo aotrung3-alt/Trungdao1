@@ -150,9 +150,16 @@ def main():
             pdiff[PY0 - TY0:, PX0 - TX0:PX1 - TX0] = np.abs(crop.astype(np.int16) - static_bg.astype(np.int16)).max(2) > 60
             pfull = np.zeros(area.shape[:2], np.float32)
             pfull[PY0 - TY0:, PX0 - TX0:PX1 - TX0] = person
-            tmask = text_mask(area, pdiff) & (pfull < 0.5)
+            tall = text_mask(area, pdiff)
+            tmask = tall & (pfull < 0.5)
+            frc = fr
+            if tall.any():                      # erase old subtitle letters lying over the presenter
+                import cv2
+                frc = fr.copy()
+                mk = cv2.dilate(tall.astype(np.uint8), np.ones((3, 3), np.uint8)) * 255
+                frc[TY0:TY1, TX0:TX1] = cv2.inpaint(np.ascontiguousarray(area), mk, 4, cv2.INPAINT_TELEA)
             # sample everything at card resolution
-            src = resample(fr.astype(np.float32) / 255, XS, YS)
+            src = resample(frc.astype(np.float32) / 255, XS, YS)
             pm = resample(person, XS - PX0, YS - PY0)
             pm = np.clip((pm - 0.45) / 0.35, 0, 1)
             pm = gaussian_filter(pm, 0.9)
@@ -171,7 +178,7 @@ def main():
             card = card * (1 - pm[..., None]) + boy * pm[..., None]
             card += edge * np.array([0.35, 0.22, 0.10]) * 0.6
             card = card * (1 - RIM[..., None]) + GOLD * RIM[..., None]
-            alpha = CARD * (1 - tm)                              # let subtitles through
+            alpha = CARD                                         # opaque card: old subtitles are replaced
             out[..., 3] = SHADOW
             sl = (slice(PAD, PAD + CH), slice(PAD, PAD + CW))
             a = alpha[..., None]

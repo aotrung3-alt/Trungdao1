@@ -157,12 +157,14 @@ def intro():
     bg = background()
     parts = Particles()
     sprites = [marble(34, c) for c, _ in MARBLES]
-    tag = text_layer('MỘT CÂU CHUYỆN VỀ HÒA BÌNH', font('bvp300.ttf', 26), GOLD, tracking=9, shadow=False)
+    tag = text_layer('MỘT CÂU CHUYỆN VỀ HÒA BÌNH  ·  A STORY OF PEACE', font('bvp300.ttf', 26), GOLD, tracking=9, shadow=False)
     title = text_layer('NHỮNG VIÊN BI SẮC MÀU', font('playfair.ttf', 104), IVORY, tracking=6,
                        glow=18, glow_color=(255, 170, 80, 150))
     sub = text_layer('Colorful Marbles', font('cormorant.ttf', 50), (236, 214, 170, 255), tracking=2)
     date = text_layer('HÀ NỘI  ·  12 NGÀY ĐÊM  ·  THÁNG 12 / 1972',
                       font('bvp300.ttf', 24), (205, 190, 165, 255), tracking=7, shadow=False)
+    date_en = text_layer('Hanoi  ·  12 Days and Nights  ·  December 1972',
+                      font('cormorant.ttf', 30), (190, 176, 150, 255), tracking=2, shadow=False)
     p = encoder(OUT + 'intro.mp4', n)
     for i in range(n):
         t = i / FPS
@@ -187,7 +189,8 @@ def intro():
         if lw > 2:
             fr[606:608, W // 2 - lw // 2: W // 2 + lw // 2] = np.array([0.88, 0.72, 0.41])
         blit(fr, sub, W / 2, 660, ramp(t, 3.3, 4.3))
-        blit(fr, date, W / 2, 745, ramp(t, 3.8, 4.8))
+        blit(fr, date, W / 2, 740, ramp(t, 3.8, 4.8))
+        blit(fr, date_en, W / 2, 785, ramp(t, 4.1, 5.1))
         p.stdin.write(finish(fr, t).tobytes())
     p.stdin.close(); p.wait()
 
@@ -200,7 +203,13 @@ def outro():
     l1 = text_layer('Tri ân những người lính', font('playfair.ttf', 72), IVORY, tracking=2,
                     glow=14, glow_color=(255, 170, 80, 120))
     l2 = text_layer('đã viết nên hòa bình hôm nay', font('cormorant.ttf', 58), (236, 214, 170, 255), tracking=1)
+    l2e = text_layer('In gratitude to the soldiers who wrote the peace we live in today',
+                     font('cormorant.ttf', 36), (200, 186, 160, 255), tracking=1)
     l3 = text_layer('CẢM ƠN THẦY CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE', font('bvp600.ttf', 34), GOLD, tracking=8)
+    l3e = text_layer('Thank you, teachers and classmates, for listening',
+                     font('cormorant.ttf', 38), (226, 206, 165, 255), tracking=1)
+    l4e = text_layer('Film footage: “Colorful Marbles” – Vietnam Animation Studio',
+                     font('bvp300.ttf', 20), (160, 148, 128, 255), tracking=2, shadow=False)
     l4 = text_layer('Tư liệu phim: “Những viên bi sắc màu” – Hãng phim Hoạt hình Việt Nam',
                     font('bvp300.ttf', 22), (175, 162, 140, 255), tracking=2, shadow=False)
     p = encoder(OUT + 'outro.mp4', n)
@@ -219,27 +228,31 @@ def outro():
         a1 = ramp(t, 1.6, 2.8) * (1 - ramp(t, 5.0, 5.7))
         blit(fr, l1, W / 2, 470, a1, scale=1.03 - 0.03 * ramp(t, 1.6, 3.5))
         blit(fr, l2, W / 2, 565, ramp(t, 2.2, 3.4) * (1 - ramp(t, 5.0, 5.7)))
-        blit(fr, l3, W / 2, 520, ramp(t, 5.7, 6.6) * out)
-        blit(fr, l4, W / 2, 600, ramp(t, 6.2, 7.0) * out)
+        blit(fr, l2e, W / 2, 635, ramp(t, 2.6, 3.8) * (1 - ramp(t, 5.0, 5.7)))
+        blit(fr, l3, W / 2, 490, ramp(t, 5.7, 6.6) * out)
+        blit(fr, l3e, W / 2, 548, ramp(t, 5.9, 6.8) * out)
+        blit(fr, l4, W / 2, 640, ramp(t, 6.2, 7.0) * out)
+        blit(fr, l4e, W / 2, 674, ramp(t, 6.3, 7.1) * out)
         p.stdin.write(finish(fr, t).tobytes())
     p.stdin.close(); p.wait()
 
-def caption(name, line1, line2):
-    """Cinematic location caption PNG (transparent, full frame)."""
+def caption(name, line1, line2, line3):
+    """Cinematic bilingual caption PNG (transparent, full frame): VI title, VI line, EN line."""
     img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    f1, f2 = font('bvp600.ttf', 30), font('bvp300.ttf', 24)
+    f1, f2, f3 = font('bvp600.ttf', 30), font('bvp300.ttf', 24), font('cormorant.ttf', 27)
     def tracked(d, x, y, txt, fnt, fill, tr):
         for c in txt:
             d.text((x, y), c, font=fnt, fill=fill); x += fnt.getlength(c) + tr
     def tlen(txt, fnt, tr):
         return sum(fnt.getlength(c) for c in txt) + tr * (len(txt) - 1)
-    w = max(tlen(line1, f1, 6), tlen(line2, f2, 3))
+    w = max(tlen(line1, f1, 6), tlen(line2, f2, 3), tlen(line3, f3, 1))
     x = W - 90 - w
     y = BAR + 50
     sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
-    sd.rounded_rectangle([x - 40, y - 28, x + w + 40, y + 100], radius=30, fill=(0, 0, 0, 120))
+    sd.rounded_rectangle([x - 40, y - 28, x + w + 40, y + 136], radius=30, fill=(0, 0, 0, 125))
     tracked(sd, x + 2, y + 3, line1, f1, (0, 0, 0, 230), 6)
     tracked(sd, x + 2, y + 58, line2, f2, (0, 0, 0, 230), 3)
+    tracked(sd, x + 2, y + 93, line3, f3, (0, 0, 0, 230), 1)
     sd.rectangle([x + 2, y + 47, x + 2 + 70, y + 49], fill=(0, 0, 0, 200))
     sh = sh.filter(ImageFilter.GaussianBlur(18))
     img = Image.alpha_composite(img, sh)
@@ -247,6 +260,7 @@ def caption(name, line1, line2):
     tracked(d, x, y, line1, f1, (248, 238, 214, 255), 6)
     d.rectangle([x, y + 45, x + 70, y + 47], fill=GOLD)
     tracked(d, x, y + 55, line2, f2, (232, 205, 150, 255), 3)
+    tracked(d, x, y + 90, line3, f3, (214, 200, 176, 255), 1)
     img.save(OUT + name)
 
 if __name__ == '__main__':
@@ -254,6 +268,6 @@ if __name__ == '__main__':
     if what == 'intro': intro()
     elif what == 'outro': outro()
     elif what == 'captions':
-        caption('cap1.png', 'HÀ NỘI', '18 tháng 12 năm 1972')
-        caption('cap2.png', '12 NGÀY ĐÊM', '“Điện Biên Phủ trên không”')
-        caption('cap3.png', '22 THÁNG 12', 'Ngày thành lập Quân đội Nhân dân Việt Nam')
+        caption('cap1.png', 'HÀ NỘI  ·  HANOI', '18 tháng 12 năm 1972', 'December 18, 1972')
+        caption('cap2.png', '12 NGÀY ĐÊM', '“Điện Biên Phủ trên không”', '12 Days and Nights – “Dien Bien Phu in the Air”')
+        caption('cap3.png', '22 THÁNG 12', 'Ngày thành lập Quân đội Nhân dân Việt Nam', 'Founding Day of the Vietnam People’s Army')

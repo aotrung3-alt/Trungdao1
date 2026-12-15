@@ -1,0 +1,25 @@
+TOUR NỘI THẤT 3D — DUPLEX 4PN THÔNG TẦNG (Masteri Collection · Tòa L1 · Tầng 23/24)
+=====================================================================================
+
+MỞ TOUR
+- Giải nén, mở index.html (bấm đúp là chạy offline), hoặc tải cả thư mục lên hosting.
+- Tham số URL: ?floor=24 để mở thẳng tầng 24.
+
+NÚT TRÊN THANH CÔNG CỤ
+- Đi dạo 360: tự đi (W/A/S/D, phím mũi tên, D-pad, kéo chuột / vuốt). Chống xuyên tường luôn bật.
+- Tầng 23 / Tầng 24: chuyển tầng.
+- Full Nội thất / Bàn giao: so sánh nội thất hoàn thiện với hiện trạng bàn giao CĐT (bếp, WC, sàn, cửa).
+- Tự chạy: tour liên tục cả căn (~4,5 phút) kèm giọng đọc review; 🔊/🔇 bật/tắt giọng đọc.
+- Tùy chỉnh: FOV 90–120°, tốc độ, sa bàn / toàn căn / từng tầng, ánh sáng ngày–hoàng hôn–tối, TV, đi nhanh theo phòng.
+
+LỘ TRÌNH TỰ CHẠY
+Sảnh vào → Bếp + đảo → Khách thông tầng → Ban công → PN1 → WC 01 → WC 02 → PN Master 1 → Cầu thang U →
+PN Master 2 → Sinh hoạt chung & thông tầng → Góc làm việc → PN3 → xuống tầng 23, kết thúc ở phòng khách.
+(WC 03/04 giống hệt WC 01/02 nên tour không đi lại.)
+
+CẤU TRÚC
+- index.html               : cảnh 3D (kiến trúc 1:1 theo dữ liệu DXF, nội thất, UI)
+- walkthrough/             : engine tham quan (va chạm, cầu thang, tour liên tục) + walkthrough-config.json
+- review-audio.js          : 10 đoạn giọng đọc review (MP3 nhúng)
+- voice-review.js          : phát giọng đọc theo tour (không dừng camera)
+- interior-lib.js, trungdao-luxury3d.js, room-finishes.js, walnut-floor.js, balcony-exterior.js : thư viện vật liệu & nội thất

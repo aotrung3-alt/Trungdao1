@@ -1,0 +1,1328 @@
+{
+ "meta": {
+  "project": "Masteri Collection — Tòa L1",
+  "unit": "Duplex 4PN thông tầng (Tầng 23/24)",
+  "schema": "trungdao-walkthrough/1.0",
+  "units": "metres, plan coordinates of the DXF (x → right, y → up on the plan)"
+ },
+ "planToWorld": {
+  "origin": [
+   6.55,
+   4.575
+  ],
+  "flipY": true,
+  "scale": 1
+ },
+ "northBearingDeg": null,
+ "bounds": [
+  -0.1,
+  -0.1,
+  13.2,
+  9.25
+ ],
+ "floors": [
+  {
+   "id": 1,
+   "z": 0,
+   "label": "Tầng 23"
+  },
+  {
+   "id": 2,
+   "z": 3.2,
+   "label": "Tầng 24"
+  }
+ ],
+ "start": {
+  "x": 7.7,
+  "y": 8.45,
+  "floor": 1,
+  "yaw": 2.83,
+  "pitch": 0.0
+ },
+ "camera": {
+  "eyeHeight": 1.65,
+  "fov": {
+   "default": 110,
+   "tour": 110,
+   "min": 90,
+   "max": 120,
+   "maxVerticalLandscape": 95,
+   "maxVerticalPortrait": 105,
+   "smoothing": 3.2
+  },
+  "verticalLock": true,
+  "shiftMaxPitch": 0.36,
+  "bob": {
+   "enabled": true,
+   "amp": 0.008,
+   "side": 0.0035,
+   "stepLength": 0.72
+  }
+ },
+ "movement": {
+  "walkSpeed": 1.1,
+  "runMultiplier": 1.8,
+  "acceleration": 2.4,
+  "deceleration": 3.6,
+  "maxStep": 0.35,
+  "mouseSensitivity": 1.0,
+  "touchSensitivity": 1.0,
+  "joystickDeadzone": 0.14
+ },
+ "collision": {
+  "radius": 0.16,
+  "boundsPad": 0.35,
+  "layers": {
+   "arch": true,
+   "full": true
+  }
+ },
+ "navigation": {
+  "cellSize": 0.1
+ },
+ "transitions": {
+  "walkMax": 14,
+  "speed": 1.49
+ },
+ "tour": {
+  "walkSpeed": 1.045
+ },
+ "events": {
+  "roomHysteresis": 0.3,
+  "roomDebounceMs": 350,
+  "moveThrottleMs": 400,
+  "domEventName": "trungdao-walkthrough"
+ },
+ "performance": {
+  "maxDt": 0.05,
+  "adaptive": false,
+  "minPixelRatio": 1,
+  "targetFps": 30
+ },
+ "overview": {
+  "center": [
+   6.55,
+   4.575
+  ],
+  "distance": 20,
+  "planDistance": 17,
+  "floorDistance": 16,
+  "cutAbove": 2.35,
+  "azimuth": 0.65
+ },
+ "stairs": [
+  {
+   "id": "duplex-u",
+   "name": "Cầu thang chữ U",
+   "fromFloor": 1,
+   "toFloor": 2,
+   "footprint": [
+    10.15,
+    5.25,
+    13.0,
+    7.3
+   ],
+   "segments": [
+    {
+     "type": "flight",
+     "a": [
+      10.15,
+      6.785
+     ],
+     "b": [
+      12.07,
+      6.785
+     ],
+     "width": 0.99,
+     "z0": 0.0,
+     "z1": 1.6,
+     "steps": 9
+    },
+    {
+     "type": "landing",
+     "rect": [
+      12.07,
+      5.26,
+      12.99,
+      7.28
+     ],
+     "z": 1.6
+    },
+    {
+     "type": "flight",
+     "a": [
+      12.07,
+      5.7575
+     ],
+     "b": [
+      10.15,
+      5.7575
+     ],
+     "width": 0.995,
+     "z0": 1.6,
+     "z1": 3.2,
+     "steps": 9
+    }
+   ],
+   "path": [
+    [
+     9.72,
+     6.785
+    ],
+    [
+     10.15,
+     6.785
+    ],
+    [
+     12.5,
+     6.785
+    ],
+    [
+     12.5,
+     5.76
+    ],
+    [
+     10.15,
+     5.76
+    ],
+    [
+     9.72,
+     5.76
+    ]
+   ],
+   "pauses": []
+  }
+ ],
+ "rooms": [
+  {
+   "id": "wc-01",
+   "name": "WC 01",
+   "type": "wc",
+   "floors": [
+    1
+   ],
+   "rects": [
+    [
+     0.1,
+     7.55,
+     2.9,
+     9.05
+    ]
+   ]
+  },
+  {
+   "id": "wc-03",
+   "name": "WC 03",
+   "type": "wc",
+   "floors": [
+    2
+   ],
+   "rects": [
+    [
+     0.1,
+     7.55,
+     2.9,
+     9.05
+    ]
+   ]
+  },
+  {
+   "id": "wc-02",
+   "name": "WC 02",
+   "type": "wc",
+   "floors": [
+    1
+   ],
+   "rects": [
+    [
+     8.9,
+     7.4,
+     13.0,
+     9.05
+    ]
+   ]
+  },
+  {
+   "id": "wc-04",
+   "name": "WC 04",
+   "type": "wc",
+   "floors": [
+    2
+   ],
+   "rects": [
+    [
+     8.9,
+     7.4,
+     13.0,
+     9.05
+    ]
+   ]
+  },
+  {
+   "id": "stair",
+   "name": "Cầu thang bộ",
+   "type": "stair",
+   "floors": [
+    1,
+    2
+   ],
+   "rects": [
+    [
+     10.15,
+     5.25,
+     13.0,
+     7.3
+    ]
+   ]
+  },
+  {
+   "id": "stair-hall",
+   "name": "Sảnh cầu thang",
+   "type": "corridor",
+   "floors": [
+    1,
+    2
+   ],
+   "rects": [
+    [
+     8.9,
+     5.15,
+     10.15,
+     7.3
+    ]
+   ]
+  },
+  {
+   "id": "logia-23",
+   "name": "Logia tầng 23",
+   "type": "service",
+   "floors": [
+    1
+   ],
+   "rects": [
+    [
+     8.95,
+     0.0,
+     11.9,
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "logia-24",
+   "name": "Logia tầng 24",
+   "type": "service",
+   "floors": [
+    2
+   ],
+   "rects": [
+    [
+     8.95,
+     0.0,
+     11.9,
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "balcony",
+   "name": "Ban công tầng 23",
+   "type": "balcony",
+   "floors": [
+    1
+   ],
+   "rects": [
+    [
+     3.05,
+     0.0,
+     8.75,
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "bedroom-1",
+   "name": "Phòng ngủ 1",
+   "type": "bedroom",
+   "floors": [
+    1
+   ],
+   "rects": [
+    [
+     0.1,
+     0.1,
+     2.9,
+     7.45
+    ]
+   ]
+  },
+  {
+   "id": "bedroom-3",
+   "name": "Phòng ngủ 3",
+   "type": "bedroom",
+   "floors": [
+    2
+   ],
+   "rects": [
+    [
+     0.1,
+     0.1,
+     2.9,
+     7.45
+    ]
+   ]
+  },
+  {
+   "id": "master-1",
+   "name": "PN Master 1",
+   "type": "bedroom",
+   "floors": [
+    1
+   ],
+   "rects": [
+    [
+     8.9,
+     1.6,
+     13.0,
+     5.15
+    ]
+   ]
+  },
+  {
+   "id": "master-2",
+   "name": "PN Master 2",
+   "type": "bedroom",
+   "floors": [
+    2
+   ],
+   "rects": [
+    [
+     8.9,
+     1.6,
+     13.0,
+     5.15
+    ]
+   ]
+  },
+  {
+   "id": "entrance",
+   "name": "Sảnh vào",
+   "type": "entrance",
+   "floors": [
+    1
+   ],
+   "rects": [
+    [
+     6.5,
+     7.6,
+     8.8,
+     9.05
+    ]
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Bếp + đảo bếp",
+   "type": "kitchen",
+   "floors": [
+    1
+   ],
+   "rects": [
+    [
+     3.0,
+     5.6,
+     8.8,
+     9.05
+    ]
+   ]
+  },
+  {
+   "id": "dining",
+   "name": "Khu bàn ăn",
+   "type": "dining",
+   "floors": [
+    1
+   ],
+   "rects": [
+    [
+     3.0,
+     1.45,
+     5.1,
+     5.6
+    ]
+   ]
+  },
+  {
+   "id": "living",
+   "name": "Phòng khách thông tầng",
+   "type": "living",
+   "floors": [
+    1
+   ],
+   "rects": [
+    [
+     5.1,
+     1.45,
+     8.8,
+     5.6
+    ]
+   ]
+  },
+  {
+   "id": "entrance-24",
+   "name": "Sảnh vào tầng 24",
+   "type": "entrance",
+   "floors": [
+    2
+   ],
+   "rects": [
+    [
+     6.8,
+     7.6,
+     8.8,
+     9.05
+    ]
+   ]
+  },
+  {
+   "id": "study",
+   "name": "Góc làm việc",
+   "type": "office",
+   "floors": [
+    2
+   ],
+   "rects": [
+    [
+     3.0,
+     5.6,
+     5.3,
+     9.05
+    ]
+   ]
+  },
+  {
+   "id": "shc",
+   "name": "Sinh hoạt chung tầng 24",
+   "type": "living",
+   "floors": [
+    2
+   ],
+   "rects": [
+    [
+     3.0,
+     4.2,
+     8.8,
+     9.05
+    ]
+   ]
+  }
+ ],
+ "viewTargets": [
+  {
+   "id": "glazing",
+   "name": "Vách kính thông tầng 6 m",
+   "type": "feature",
+   "x": 5.9,
+   "y": 1.4,
+   "floors": [
+    1,
+    2
+   ],
+   "radius": 0.6,
+   "priority": 0.3
+  },
+  {
+   "id": "balcony-view",
+   "name": "Khoảng view ngoài ban công",
+   "type": "view",
+   "direction": [
+    0,
+    -1
+   ],
+   "floors": [
+    1
+   ],
+   "rooms": [
+    "balcony"
+   ],
+   "priority": 0.6
+  },
+  {
+   "id": "void",
+   "name": "Khoảng thông tầng",
+   "type": "feature",
+   "x": 5.9,
+   "y": 2.8,
+   "floors": [
+    2
+   ],
+   "radius": 1.2,
+   "priority": 0.5,
+   "pitchRange": [
+    -1.2,
+    -0.12
+   ]
+  },
+  {
+   "id": "void-up",
+   "name": "Khoảng thông tầng (nhìn lên)",
+   "type": "feature",
+   "x": 5.9,
+   "y": 2.8,
+   "floors": [
+    1
+   ],
+   "radius": 1.2,
+   "priority": 0.5,
+   "pitchRange": [
+    0.12,
+    1.2
+   ]
+  },
+  {
+   "id": "chandelier",
+   "name": "Đèn chùm pha lê thông tầng",
+   "type": "feature",
+   "x": 5.9,
+   "y": 2.85,
+   "floors": [
+    1,
+    2
+   ],
+   "radius": 0.6,
+   "priority": 0.45
+  },
+  {
+   "id": "tv-wall",
+   "name": "Vách TV đá marble cao 6 m",
+   "type": "feature",
+   "x": 8.75,
+   "y": 3.1,
+   "floors": [
+    1
+   ],
+   "radius": 0.6,
+   "priority": 0.3
+  },
+  {
+   "id": "sofa",
+   "name": "Sofa góc chữ L",
+   "type": "feature",
+   "x": 6.3,
+   "y": 3.4,
+   "floors": [
+    1
+   ],
+   "radius": 0.6,
+   "priority": 0.3
+  },
+  {
+   "id": "dining-table",
+   "name": "Bàn ăn đá Calacatta 6 ghế",
+   "type": "feature",
+   "x": 3.98,
+   "y": 4.3,
+   "floors": [
+    1
+   ],
+   "radius": 0.6,
+   "priority": 0.3
+  },
+  {
+   "id": "island",
+   "name": "Đảo bếp đá Calacatta",
+   "type": "feature",
+   "x": 5.6,
+   "y": 6.7,
+   "floors": [
+    1
+   ],
+   "radius": 0.6,
+   "priority": 0.3
+  },
+  {
+   "id": "kitchen-run",
+   "name": "Tủ bếp chữ L & chậu âm",
+   "type": "feature",
+   "x": 4.3,
+   "y": 8.75,
+   "floors": [
+    1
+   ],
+   "radius": 0.5,
+   "priority": 0.3
+  },
+  {
+   "id": "bed-1",
+   "name": "Giường phòng ngủ 1",
+   "type": "feature",
+   "x": 1.1,
+   "y": 3.8,
+   "floors": [
+    1
+   ],
+   "radius": 0.6,
+   "priority": 0.3
+  },
+  {
+   "id": "bed-3",
+   "name": "Giường phòng ngủ 3",
+   "type": "feature",
+   "x": 1.1,
+   "y": 3.8,
+   "floors": [
+    2
+   ],
+   "radius": 0.6,
+   "priority": 0.3
+  },
+  {
+   "id": "bed-m1",
+   "name": "Giường PN Master 1",
+   "type": "feature",
+   "x": 11.55,
+   "y": 4.1,
+   "floors": [
+    1
+   ],
+   "radius": 0.6,
+   "priority": 0.3
+  },
+  {
+   "id": "bed-m2",
+   "name": "Giường PN Master 2",
+   "type": "feature",
+   "x": 11.55,
+   "y": 4.1,
+   "floors": [
+    2
+   ],
+   "radius": 0.6,
+   "priority": 0.3
+  },
+  {
+   "id": "tv-wall-24",
+   "name": "Vách TV sinh hoạt chung",
+   "type": "feature",
+   "x": 8.75,
+   "y": 6.4,
+   "floors": [
+    2
+   ],
+   "radius": 0.5,
+   "priority": 0.3
+  },
+  {
+   "id": "study-desk",
+   "name": "Bàn làm việc",
+   "type": "feature",
+   "x": 5.05,
+   "y": 8.7,
+   "floors": [
+    2
+   ],
+   "radius": 0.5,
+   "priority": 0.3
+  }
+ ],
+ "viewpoints": [
+  {
+   "id": "entry",
+   "name": "Sảnh vào & cửa chính",
+   "room": "entrance",
+   "floor": 1,
+   "x": 7.4,
+   "y": 7.95,
+   "fov": 110,
+   "shots": [
+    {
+     "lookAt": [
+      5.9,
+      3.0
+     ],
+     "pitch": 0.12
+    }
+   ],
+   "flow": {
+    "before": 0.5,
+    "after": 0.5,
+    "fade": 1.6,
+    "pass": 0.45
+   }
+  },
+  {
+   "id": "kitchen",
+   "name": "Bếp + đảo bếp",
+   "room": "kitchen",
+   "floor": 1,
+   "x": 6.95,
+   "y": 7.75,
+   "fov": 110,
+   "shots": [
+    {
+     "lookAt": [
+      5.6,
+      6.7
+     ],
+     "pitch": -0.18
+    },
+    {
+     "lookAt": [
+      3.3,
+      8.1
+     ],
+     "pitch": -0.08
+    },
+    {
+     "lookAt": [
+      4.3,
+      8.75
+     ],
+     "pitch": -0.12
+    },
+    {
+     "lookAt": [
+      6.1,
+      8.7
+     ],
+     "pitch": 0.0
+    }
+   ],
+   "flow": {
+    "before": 2.4,
+    "after": 1.6,
+    "fade": 2.4,
+    "pass": 0.28
+   }
+  },
+  {
+   "id": "living",
+   "name": "Phòng khách thông tầng",
+   "room": "living",
+   "floor": 1,
+   "x": 5.75,
+   "y": 5.1,
+   "fov": 120,
+   "shots": [
+    {
+     "lookAt": [
+      8.7,
+      3.2
+     ],
+     "pitch": 0.05
+    },
+    {
+     "lookAt": [
+      6.4,
+      3.4
+     ],
+     "pitch": -0.18
+    },
+    {
+     "lookAt": [
+      5.9,
+      2.85
+     ],
+     "pitch": 0.45
+    },
+    {
+     "lookAt": [
+      4.6,
+      1.45
+     ],
+     "pitch": 0.22
+    },
+    {
+     "lookAt": [
+      3.98,
+      4.3
+     ],
+     "pitch": -0.15
+    }
+   ],
+   "flow": {
+    "before": 2.4,
+    "after": 1.6,
+    "fade": 2.4,
+    "pass": 0.27
+   }
+  },
+  {
+   "id": "balcony",
+   "name": "Ban công & khoảng view",
+   "room": "balcony",
+   "floor": 1,
+   "x": 5.1,
+   "y": 0.75,
+   "fov": 120,
+   "shots": [
+    {
+     "sweep": [
+      [
+       14.0,
+       -1.5
+      ],
+      [
+       -4.0,
+       -1.5
+      ]
+     ],
+     "pitch": -0.04,
+     "dur": 10.0,
+     "fov": 120
+    }
+   ],
+   "flow": {
+    "before": 1.8,
+    "after": 1.3,
+    "pass": 0.28,
+    "fade": 2.4
+   }
+  },
+  {
+   "id": "bedroom-1",
+   "name": "Phòng ngủ 1",
+   "room": "bedroom-1",
+   "floor": 1,
+   "x": 1.95,
+   "y": 5.95,
+   "fov": 110,
+   "shots": [
+    {
+     "lookAt": [
+      0.2,
+      3.8
+     ],
+     "pitch": 0.05
+    },
+    {
+     "lookAt": [
+      1.1,
+      3.6
+     ],
+     "pitch": -0.2
+    },
+    {
+     "lookAt": [
+      1.4,
+      0.5
+     ],
+     "pitch": 0.0
+    }
+   ],
+   "flow": {
+    "before": 2.0,
+    "after": 1.2,
+    "fade": 2.0,
+    "pass": 0.33
+   }
+  },
+  {
+   "id": "wc-01",
+   "name": "WC 01",
+   "room": "wc-01",
+   "floor": 1,
+   "x": 1.95,
+   "y": 8.05,
+   "fov": 110,
+   "shots": [
+    {
+     "lookAt": [
+      2.43,
+      9.0
+     ],
+     "pitch": -0.05
+    },
+    {
+     "lookAt": [
+      1.55,
+      8.7
+     ],
+     "pitch": -0.3
+    },
+    {
+     "lookAt": [
+      0.6,
+      8.3
+     ],
+     "pitch": 0.05
+    }
+   ],
+   "flow": {
+    "pass": 0.4,
+    "after": 0.9
+   }
+  },
+  {
+   "id": "wc-02",
+   "name": "WC 02",
+   "room": "wc-02",
+   "floor": 1,
+   "x": 10.6,
+   "y": 7.9,
+   "fov": 110,
+   "shots": [
+    {
+     "lookAt": [
+      10.68,
+      9.0
+     ],
+     "pitch": -0.05
+    },
+    {
+     "lookAt": [
+      11.51,
+      8.7
+     ],
+     "pitch": -0.3
+    },
+    {
+     "lookAt": [
+      12.5,
+      8.3
+     ],
+     "pitch": 0.05
+    }
+   ],
+   "flow": {
+    "pass": 0.4,
+    "after": 0.9
+   }
+  },
+  {
+   "id": "master-1",
+   "name": "PN Master 1",
+   "room": "master-1",
+   "floor": 1,
+   "x": 9.55,
+   "y": 3.0,
+   "fov": 110,
+   "shots": [
+    {
+     "lookAt": [
+      11.55,
+      5.1
+     ],
+     "pitch": 0.1
+    },
+    {
+     "lookAt": [
+      11.5,
+      4.1
+     ],
+     "pitch": -0.2
+    },
+    {
+     "lookAt": [
+      11.05,
+      1.0
+     ],
+     "pitch": 0.0
+    }
+   ],
+   "flow": {
+    "before": 2.4,
+    "after": 1.6,
+    "fade": 2.4,
+    "pass": 0.28
+   }
+  },
+  {
+   "id": "stair-hall",
+   "name": "Cầu thang chữ U",
+   "room": "stair-hall",
+   "floor": 1,
+   "x": 9.5,
+   "y": 6.25,
+   "fov": 110,
+   "shots": [
+    {
+     "lookAt": [
+      12.5,
+      6.6
+     ],
+     "pitch": 0.22
+    }
+   ],
+   "flow": {
+    "before": 1.0,
+    "after": 0.6,
+    "fade": 1.4,
+    "pass": 0.4
+   }
+  },
+  {
+   "id": "master-2",
+   "name": "PN Master 2",
+   "room": "master-2",
+   "floor": 2,
+   "x": 9.55,
+   "y": 3.0,
+   "fov": 110,
+   "shots": [
+    {
+     "lookAt": [
+      11.05,
+      1.0
+     ],
+     "pitch": 0.0
+    },
+    {
+     "lookAt": [
+      11.5,
+      4.1
+     ],
+     "pitch": -0.2
+    },
+    {
+     "lookAt": [
+      11.55,
+      5.1
+     ],
+     "pitch": 0.1
+    }
+   ],
+   "flow": {
+    "before": 2.4,
+    "after": 1.6,
+    "fade": 2.4,
+    "pass": 0.28
+   }
+  },
+  {
+   "id": "shc-void",
+   "name": "Sinh hoạt chung & thông tầng",
+   "room": "shc",
+   "floor": 2,
+   "x": 7.2,
+   "y": 5.0,
+   "fov": 120,
+   "shots": [
+    {
+     "lookAt": [
+      8.75,
+      6.4
+     ],
+     "pitch": 0.0
+    },
+    {
+     "lookAt": [
+      6.2,
+      6.6
+     ],
+     "pitch": -0.2
+    },
+    {
+     "lookAt": [
+      4.0,
+      1.45
+     ],
+     "pitch": 0.15
+    },
+    {
+     "lookAt": [
+      5.9,
+      2.8
+     ],
+     "pitch": -0.45
+    }
+   ],
+   "flow": {
+    "before": 2.4,
+    "after": 1.6,
+    "fade": 2.4,
+    "pass": 0.27
+   }
+  },
+  {
+   "id": "study",
+   "name": "Góc làm việc",
+   "room": "study",
+   "floor": 2,
+   "x": 4.4,
+   "y": 6.4,
+   "fov": 110,
+   "shots": [
+    {
+     "lookAt": [
+      5.05,
+      8.7
+     ],
+     "pitch": -0.15
+    },
+    {
+     "lookAt": [
+      3.2,
+      8.0
+     ],
+     "pitch": 0.0
+    }
+   ],
+   "flow": {
+    "before": 2.0,
+    "after": 1.0,
+    "fade": 2.0,
+    "pass": 0.33
+   }
+  },
+  {
+   "id": "bedroom-3",
+   "name": "Phòng ngủ 3",
+   "room": "bedroom-3",
+   "floor": 2,
+   "x": 1.95,
+   "y": 5.95,
+   "fov": 110,
+   "shots": [
+    {
+     "lookAt": [
+      0.2,
+      3.8
+     ],
+     "pitch": 0.05
+    },
+    {
+     "lookAt": [
+      1.1,
+      3.6
+     ],
+     "pitch": -0.2
+    },
+    {
+     "lookAt": [
+      1.4,
+      0.5
+     ],
+     "pitch": 0.0
+    }
+   ],
+   "flow": {
+    "before": 2.0,
+    "after": 1.2,
+    "fade": 2.0,
+    "pass": 0.33
+   }
+  },
+  {
+   "id": "living-final",
+   "name": "Phòng khách thông tầng (kết thúc)",
+   "room": "living",
+   "floor": 1,
+   "x": 6.2,
+   "y": 5.3,
+   "fov": 120,
+   "shots": [
+    {
+     "lookAt": [
+      8.7,
+      3.1
+     ],
+     "pitch": 0.05
+    },
+    {
+     "lookAt": [
+      5.9,
+      2.85
+     ],
+     "pitch": 0.4
+    },
+    {
+     "lookAt": [
+      5.0,
+      1.45
+     ],
+     "pitch": 0.2
+    }
+   ],
+   "flow": {
+    "before": 3.0,
+    "pass": 0.3
+   }
+  }
+ ],
+ "tours": {
+  "all": [
+   "entry",
+   "kitchen",
+   "living",
+   "balcony",
+   "bedroom-1",
+   "wc-01",
+   "wc-02",
+   "master-1",
+   "stair-hall",
+   "master-2",
+   "shc-void",
+   "study",
+   "bedroom-3",
+   "living-final"
+  ],
+  "floor1": [
+   "entry",
+   "kitchen",
+   "living",
+   "balcony",
+   "bedroom-1",
+   "wc-01",
+   "wc-02",
+   "master-1",
+   "living-final"
+  ],
+  "floor2": [
+   "master-2",
+   "shc-void",
+   "study",
+   "bedroom-3"
+  ]
+ },
+ "presets": {
+  "balcony": {
+   "name": "Camera ban công",
+   "floor": 1,
+   "x": 5.1,
+   "y": 0.75,
+   "lookAt": [
+    5.1,
+    -9.0
+   ],
+   "pitch": -0.04,
+   "fov": 120
+  },
+  "bedroom": {
+   "name": "Camera view phòng ngủ",
+   "floor": 1,
+   "x": 1.95,
+   "y": 5.95,
+   "lookAt": [
+    1.1,
+    3.6
+   ],
+   "pitch": -0.05,
+   "fov": 110
+  },
+  "stair": {
+   "name": "Camera cầu thang",
+   "floor": 1,
+   "x": 9.5,
+   "y": 6.25,
+   "lookAt": [
+    12.5,
+    6.6
+   ],
+   "pitch": 0.24,
+   "fov": 110
+  },
+  "void": {
+   "name": "Khoảng thông tầng",
+   "floor": 2,
+   "x": 6.0,
+   "y": 4.75,
+   "lookAt": [
+    5.9,
+    2.6
+   ],
+   "pitch": -0.42,
+   "fov": 120
+  }
+ }
+}

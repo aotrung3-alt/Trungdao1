@@ -1,0 +1,7 @@
+# file sinh ra khi chạy
+check/
+input/
+music/
+sfx/
+*.mp4
+__pycache__/

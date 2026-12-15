@@ -1,0 +1,24 @@
+{
+  "name": "shoes-dryer-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template Remotion dựng video bán hàng UGC 30s (9:16) – máy sấy giày",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render ShoesDryerVideo out/final-30s.mp4 --codec=h264 --audio-codec=aac",
+    "assets": "python3 scripts/make_sfx.py",
+    "loudnorm": "ffmpeg -y -i out/final-30s.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/final-30s-14lufs.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "^4.0.550",
+    "@remotion/layout-utils": "^4.0.550",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}

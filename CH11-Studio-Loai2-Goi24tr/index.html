@@ -1697,7 +1697,11 @@
       const seat = InteriorLib.geometry.cushionMesh(0.46, 0.035, 0.42, shell, { puff: 0.004, sag: -0.012, r: 0.016 }); seat.position.set(0, 0.45, 0.01); ch.add(seat);
       const back = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.23, 0.30, 36, 1, true, Math.PI * 0.68, Math.PI * 0.64), shell.clone()); back.material.side = THREE.DoubleSide;
       back.position.set(0, 0.62, 0.06); back.rotation.x = -0.12; back.castShadow = true; ch.add(back);
-      const top = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.012, 8, 36, Math.PI * 0.64), shell); top.rotation.set(Math.PI / 2, 0, Math.PI * 0.68 - Math.PI / 2); top.position.set(0, 0.77, 0.04); ch.add(top);
+      { // rolled top edge of the backrest: tube following the same arc (cylinder: x = r·sinθ, z = r·cosθ)
+        const pts = []; for (let i = 0; i <= 24; i++) { const t = Math.PI * 0.68 + Math.PI * 0.64 * i / 24; pts.push(new THREE.Vector3(0.245 * Math.sin(t), 0, 0.245 * Math.cos(t))); }
+        const rim = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, 0.011, 8, false), shell);
+        rim.position.set(0, 0.77, 0.06 + 0.15 * Math.sin(0.12)); rim.rotation.x = -0.12; ch.add(rim);
+      }
       for (const [lx, lz] of [[-0.17, -0.15], [0.17, -0.15], [-0.17, 0.17], [0.17, 0.17]]) {
         const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.010, 0.46, 12), beech);
         leg.position.set(lx * 0.85, 0.215, lz * 0.85); leg.rotation.z = lx > 0 ? -0.12 : 0.12; leg.rotation.x = lz > 0 ? 0.12 : -0.12; leg.castShadow = true; ch.add(leg);
@@ -1707,15 +1711,22 @@
     addCol(1, 2.86, 0.10, 3.90, 0.62, 0.12, true);
     addCol(1, 3.17, 0.77, 3.59, 1.19, 0.12, true);
 
-    // 4b) Roller blinds on the sliding glass to the logia (pelmet x:[5.50, 5.67]): fixed panel half down, door panel just below the head
+    // 4b) Fabric curtain (rèm vải may sẵn, ray đơn) on the sliding glass to the logia, hung in the pelmet x:[5.50, 5.67].
+    //     Drawn open: the whole curtain is gathered over the fixed glass (y:[0.36, 1.30]) so the door opening stays clear.
     {
-      const blindMat = InteriorLib.materials.fabric('linen', 0xd6cfc4);
-      const blindSided = blindMat.clone(); blindSided.side = THREE.DoubleSide; blindSided.userData = blindMat.userData;
-      const bar = new THREE.MeshStandardMaterial({ color: 0xd9d6cf, roughness: 0.4, metalness: 0.3 });
-      for (const [y1, y2, zb] of [[0.34, 1.42, 1.15], [1.47, 2.36, 2.10]]) {
-        addBox(F, 5.592, y1, 5.600, y2, zb, H_CEIL_HIGH - 0.24, blindSided, false, true);
-        addBox(F, 5.588, y1, 5.604, y2, zb - 0.02, zb, bar);
+      const cloth = InteriorLib.materials.fabric('linen', 0xcdbfae).clone(); cloth.side = THREE.DoubleSide;
+      const rail = new THREE.MeshStandardMaterial({ color: 0xdedbd5, roughness: 0.4, metalness: 0.3 });
+      addBox(F, 5.585, 0.32, 5.615, 2.38, H_CEIL_HIGH - 0.235, H_CEIL_HIGH - 0.215, rail, false, false);
+      const y1 = 0.36, y2 = 1.30, zb = 0.015, zt = H_CEIL_HIGH - 0.235, w = y2 - y1, h = zt - zb;
+      const geo = new THREE.PlaneGeometry(w, h, 90, 8), pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const u = pos.getX(i) / w + 0.5, v = pos.getY(i) / h + 0.5;
+        pos.setZ(i, 0.045 * Math.sin(u * Math.PI * 2 * 11) * (0.75 + 0.25 * (1 - v)) + 0.006 * Math.sin(u * 97.0));
       }
+      geo.computeVertexNormals();
+      const m = new THREE.Mesh(geo, cloth), c = to3D(5.60, (y1 + y2) / 2);
+      m.position.set(c.x, (zb + zt) / 2, c.z); m.rotation.y = Math.PI / 2; m.castShadow = true; m.receiveShadow = true; F.add(m);
+      addCol(1, 5.55, 0.34, 5.66, 1.32, 0.05, true);
     }
 
     // 5) Fridge, used / display 2-door ~180 L (A-FURN x:[0.12, 0.76], y:[0.11, 0.76]) facing the entry (+Y)

@@ -1,0 +1,579 @@
+{
+  "meta": {
+    "project": "Trung Đào Property",
+    "unit": "CH-11 Studio Loại 2 (28.9 m² tim tường / 25.6 m² thông thủy)",
+    "schema": "trungdao-walkthrough/1.0",
+    "units": "metres, plan coordinates of the DXF (x → right, y → up on the plan)"
+  },
+  "planToWorld": {
+    "origin": [
+      3.48,
+      2.075
+    ],
+    "flipY": true,
+    "scale": 1
+  },
+  "northBearingDeg": null,
+  "bounds": [
+    -0.25,
+    -0.25,
+    7.21,
+    4.4
+  ],
+  "floors": [
+    {
+      "id": 1,
+      "z": 0,
+      "label": "Studio CH-11"
+    }
+  ],
+  "start": {
+    "x": 0.6,
+    "y": 1.5,
+    "floor": 1,
+    "yaw": -1.35,
+    "pitch": 0.0
+  },
+  "camera": {
+    "eyeHeight": 1.65,
+    "fov": {
+      "default": 110,
+      "tour": 110,
+      "min": 90,
+      "max": 120,
+      "maxVerticalLandscape": 95,
+      "maxVerticalPortrait": 105,
+      "smoothing": 3.2
+    },
+    "verticalLock": true,
+    "shiftMaxPitch": 0.36,
+    "bob": {
+      "enabled": true,
+      "amp": 0.008,
+      "side": 0.0035,
+      "stepLength": 0.72
+    }
+  },
+  "movement": {
+    "walkSpeed": 1.1,
+    "runMultiplier": 1.8,
+    "acceleration": 2.4,
+    "deceleration": 3.6,
+    "maxStep": 0.35,
+    "mouseSensitivity": 1.0,
+    "touchSensitivity": 1.0,
+    "joystickDeadzone": 0.14
+  },
+  "collision": {
+    "radius": 0.16,
+    "boundsPad": 0.35,
+    "layers": {
+      "arch": true,
+      "full": true
+    }
+  },
+  "navigation": {
+    "cellSize": 0.1
+  },
+  "transitions": {
+    "walkMax": 14,
+    "speed": 1.49
+  },
+  "tour": {
+    "walkSpeed": 1.045
+  },
+  "events": {
+    "roomHysteresis": 0.3,
+    "roomDebounceMs": 350,
+    "moveThrottleMs": 400,
+    "domEventName": "trungdao-walkthrough"
+  },
+  "performance": {
+    "maxDt": 0.05,
+    "adaptive": false,
+    "minPixelRatio": 1,
+    "targetFps": 30
+  },
+  "overview": {
+    "center": [
+      3.48,
+      2.075
+    ],
+    "distance": 11,
+    "planDistance": 9.5,
+    "floorDistance": 9,
+    "cutAbove": 2.35,
+    "azimuth": 0.65
+  },
+  "stairs": [],
+  "rooms": [
+    {
+      "id": "wc",
+      "name": "WC",
+      "type": "bath",
+      "floors": [
+        1
+      ],
+      "rects": [
+        [
+          0.1,
+          2.53,
+          2.79,
+          4.05
+        ]
+      ]
+    },
+    {
+      "id": "logia",
+      "name": "Logia",
+      "type": "balcony",
+      "floors": [
+        1
+      ],
+      "rects": [
+        [
+          5.74,
+          0.1,
+          6.96,
+          4.05
+        ]
+      ]
+    },
+    {
+      "id": "entrance",
+      "name": "Sảnh vào",
+      "type": "entrance",
+      "floors": [
+        1
+      ],
+      "rects": [
+        [
+          0.1,
+          0.8,
+          1.0,
+          2.43
+        ]
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Bếp",
+      "type": "kitchen",
+      "floors": [
+        1
+      ],
+      "rects": [
+        [
+          0.1,
+          0.1,
+          2.84,
+          2.43
+        ]
+      ]
+    },
+    {
+      "id": "dining",
+      "name": "Bàn đa năng",
+      "type": "dining",
+      "floors": [
+        1
+      ],
+      "rects": [
+        [
+          2.84,
+          0.1,
+          3.95,
+          1.9
+        ]
+      ]
+    },
+    {
+      "id": "living",
+      "name": "Khách + Ngủ",
+      "type": "living",
+      "floors": [
+        1
+      ],
+      "rects": [
+        [
+          2.84,
+          0.1,
+          5.74,
+          4.05
+        ]
+      ]
+    }
+  ],
+  "viewTargets": [
+    {
+      "id": "bed",
+      "name": "Giường ngủ & vách ốp gỗ",
+      "type": "feature",
+      "x": 4.79,
+      "y": 3.3,
+      "floors": [
+        1
+      ],
+      "radius": 0.6,
+      "priority": 0.4
+    },
+    {
+      "id": "tv",
+      "name": "Vách TV",
+      "type": "feature",
+      "x": 4.83,
+      "y": 0.25,
+      "floors": [
+        1
+      ],
+      "radius": 0.5,
+      "priority": 0.3
+    },
+    {
+      "id": "wardrobe",
+      "name": "Tủ áo kính",
+      "type": "feature",
+      "x": 3.18,
+      "y": 3.25,
+      "floors": [
+        1
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "desk",
+      "name": "Bàn đa năng (làm việc · trang điểm · ăn)",
+      "type": "amenity",
+      "x": 3.38,
+      "y": 0.4,
+      "floors": [
+        1
+      ],
+      "radius": 0.4
+    },
+    {
+      "id": "kitchen-run",
+      "name": "Bếp",
+      "type": "amenity",
+      "x": 1.8,
+      "y": 0.4,
+      "floors": [
+        1
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "logia-view",
+      "name": "Khoảng view logia",
+      "type": "view",
+      "direction": [
+        1,
+        0
+      ],
+      "floors": [
+        1
+      ],
+      "rooms": [
+        "logia"
+      ],
+      "priority": 0.6
+    }
+  ],
+  "viewpoints": [
+    {
+      "id": "entry",
+      "name": "Sảnh vào & toàn cảnh",
+      "room": "entrance",
+      "floor": 1,
+      "x": 0.6,
+      "y": 1.5,
+      "fov": 110,
+      "shots": [
+        {
+          "lookAt": [
+            4.8,
+            2.8
+          ],
+          "pitch": 0.0
+        },
+        {
+          "lookAt": [
+            1.9,
+            0.45
+          ],
+          "pitch": -0.12
+        }
+      ],
+      "flow": {
+        "before": 0.5,
+        "after": 0.4,
+        "fade": 1.0,
+        "pass": 0.45
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "Bếp",
+      "room": "kitchen",
+      "floor": 1,
+      "x": 1.85,
+      "y": 1.55,
+      "fov": 110,
+      "shots": [
+        {
+          "lookAt": [
+            3.38,
+            0.45
+          ],
+          "pitch": -0.12
+        },
+        {
+          "lookAt": [
+            2.19,
+            0.42
+          ],
+          "pitch": -0.2
+        },
+        {
+          "lookAt": [
+            1.27,
+            0.4
+          ],
+          "pitch": -0.18
+        },
+        {
+          "lookAt": [
+            0.44,
+            0.55
+          ],
+          "pitch": 0.0
+        }
+      ],
+      "flow": {
+        "before": 1.2,
+        "after": 1.0,
+        "fade": 1.2,
+        "pass": 0.25
+      }
+    },
+    {
+      "id": "wc",
+      "name": "WC",
+      "room": "wc",
+      "floor": 1,
+      "x": 1.15,
+      "y": 3.05,
+      "fov": 110,
+      "shots": [
+        {
+          "lookAt": [
+            0.45,
+            3.7
+          ],
+          "pitch": -0.22
+        },
+        {
+          "lookAt": [
+            1.3,
+            3.95
+          ],
+          "pitch": -0.06
+        },
+        {
+          "lookAt": [
+            1.76,
+            3.45
+          ],
+          "pitch": 0.0
+        }
+      ],
+      "flow": {
+        "before": 0.8,
+        "after": 0.6,
+        "fade": 1.0,
+        "pass": 0.3
+      }
+    },
+    {
+      "id": "living",
+      "name": "Khách + Ngủ",
+      "room": "living",
+      "floor": 1,
+      "x": 4.3,
+      "y": 1.25,
+      "fov": 110,
+      "shots": [
+        {
+          "lookAt": [
+            4.83,
+            0.3
+          ],
+          "pitch": -0.08
+        },
+        {
+          "lookAt": [
+            3.38,
+            0.45
+          ],
+          "pitch": -0.14
+        },
+        {
+          "lookAt": [
+            3.18,
+            3.2
+          ],
+          "pitch": 0.0
+        },
+        {
+          "lookAt": [
+            4.79,
+            3.3
+          ],
+          "pitch": -0.08
+        },
+        {
+          "lookAt": [
+            6.2,
+            1.7
+          ],
+          "pitch": 0.05
+        }
+      ],
+      "flow": {
+        "before": 2.0,
+        "after": 1.4,
+        "fade": 1.4,
+        "pass": 0.24
+      }
+    },
+    {
+      "id": "logia",
+      "name": "Logia & khoảng view",
+      "room": "logia",
+      "floor": 1,
+      "x": 6.3,
+      "y": 1.9,
+      "fov": 120,
+      "shots": [
+        {
+          "sweep": [
+            [
+              7.6,
+              5.5
+            ],
+            [
+              7.6,
+              -1.7
+            ]
+          ],
+          "pitch": -0.02,
+          "dur": 9.0,
+          "fov": 120
+        }
+      ],
+      "flow": {
+        "before": 1.0,
+        "after": 0.8,
+        "pass": 0.22,
+        "fade": 1.6
+      }
+    },
+    {
+      "id": "living-final",
+      "name": "Khách + Ngủ (kết thúc)",
+      "room": "living",
+      "floor": 1,
+      "x": 3.95,
+      "y": 1.55,
+      "fov": 110,
+      "shots": [
+        {
+          "lookAt": [
+            4.79,
+            3.3
+          ],
+          "pitch": -0.06
+        },
+        {
+          "lookAt": [
+            6.4,
+            2.2
+          ],
+          "pitch": 0.0
+        }
+      ],
+      "flow": {
+        "before": 1.8,
+        "pass": 0.3
+      }
+    }
+  ],
+  "tours": {
+    "all": [
+      "entry",
+      "kitchen",
+      "wc",
+      "living",
+      "logia",
+      "living-final"
+    ],
+    "floor1": [
+      "entry",
+      "kitchen",
+      "wc",
+      "living",
+      "logia",
+      "living-final"
+    ]
+  },
+  "presets": {
+    "balcony": {
+      "name": "Camera logia",
+      "floor": 1,
+      "x": 6.3,
+      "y": 1.9,
+      "lookAt": [
+        12.0,
+        1.9
+      ],
+      "pitch": -0.02,
+      "fov": 120
+    },
+    "bedroom": {
+      "name": "Camera khu ngủ",
+      "floor": 1,
+      "x": 4.55,
+      "y": 1.2,
+      "lookAt": [
+        4.79,
+        3.6
+      ],
+      "pitch": -0.06,
+      "fov": 110
+    },
+    "kitchen": {
+      "name": "Camera bếp",
+      "floor": 1,
+      "x": 1.85,
+      "y": 1.75,
+      "lookAt": [
+        1.8,
+        0.3
+      ],
+      "pitch": -0.14,
+      "fov": 110
+    },
+    "wc": {
+      "name": "Camera WC",
+      "floor": 1,
+      "x": 1.15,
+      "y": 2.95,
+      "lookAt": [
+        1.0,
+        4.0
+      ],
+      "pitch": -0.1,
+      "fov": 110
+    }
+  }
+}

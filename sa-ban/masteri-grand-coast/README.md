@@ -69,20 +69,21 @@ Góc cong (mọi lớp): [thẳng] tại (0,y,0) → [cong] tại (21,6, y, 0) �
 
 | Tên vật liệu | Dùng cho | Thông số PBR |
 |---|---|---|
-| `MGC_Glass_BlueGrey` | kính cửa sổ, cửa lô gia, kính cong | #6B8291, metal 0,55, rough 0,06, đục, phản chiếu trời theo envMap |
-| `MGC_Glass_WindowLit_A` / `_B` / `_C` | khoảng 1/2 số ô kính căn hộ (chia đều 3 nhóm) và kính sân thượng | giống kính trên; emissive #FFB877, đêm 0,5 / ngày 0 |
-| `MGC_Glass_Storefront` | kính shop và cửa sảnh tầng đế (thẳng và cong) | #A9BEC8, trong suốt (blend), opacity 0,4 |
+| `MGC_Glass_Clear` | kính cửa sổ, cửa lô gia, kính cong | **kính trong, không low-e, không phản quang**: #30383A (lòng phòng tối nhìn qua kính), metal 0, rough 0,02, đục; chỉ phản xạ Fresnel (~4% khi nhìn thẳng, tăng ở góc nghiêng) |
+| `MGC_Glass_WindowLit_A` / `_B` / `_C` | khoảng 1/2 số ô kính căn hộ (chia đều 3 nhóm) và kính sân thượng | giống `MGC_Glass_Clear`; emissive #FFB877, đêm 0,5 / ngày 0 |
+| `MGC_Glass_Storefront` | kính shop và cửa sảnh tầng đế (thẳng và cong) | kính trong #DDE6E2, metal 0, trong suốt (blend), opacity 0,2 |
 | `MGC_Interior_Warm` | sàn, tường hậu, vách, trần nội thất tầng đế | #D8C9B2; tự phát sáng nhẹ, đêm 0,45 / ngày 0,08 |
 | `MGC_Interior_Light` | dải đèn trần shop, đèn ốp trần lô gia | emissive #FFE2B8, đêm 2,2 / ngày 0,35 |
 | `MGC_Alu_Graphite` | khung, đố, tay vịn, máng đế lan can, thân mái sảnh | #33363A, metal 0,6, rough 0,4 |
 | `MGC_Wall_WarmGrey_Dark` | mảng tường tối, tường lô gia, mái | #57514B, rough 0,82 |
 | `MGC_Wall_WarmGrey_Light` | gờ ngang, sàn và trần lô gia, trần hiên | #C8C0B3, rough 0,72 |
 | `MGC_Trim_Champagne_Matte` | lam đứng, khung đỉnh, lam mái, diềm mái sảnh | #BBA383, metal 0,7, rough 0,48 |
-| `MGC_Railing_Glass` | kính lan can | #C4DADE, trong suốt (blend), opacity 0,32, hai mặt |
+| `MGC_Railing_Glass` | kính lan can | kính trong #CFDCD8, metal 0, trong suốt (blend), opacity 0,15, hai mặt |
 | `MGC_LED_Strip` | **toàn bộ dải đèn viền** | nền #F3EAD9; emissive #FFDCAE; `KHR_materials_emissive_strength` = 3,0 |
 
 * Các chi tiết lặp được gộp theo vật liệu: mỗi mô-đun chỉ có 1 lưới cho mỗi vật liệu, dùng chung một đối tượng vật liệu. Bản này **không dùng texture** để file nhẹ. UV đã trải theo mét (1 đơn vị UV = 1 m), nên sau này có thể gắn texture lặp dùng chung mà không phải trải lại UV.
-* Kính phản xạ dựa vào `scene.environment` của sa bàn. Cần có envMap (PMREM bầu trời) thì kính mới "đọc" được như ảnh.
+* Toàn bộ kính là **kính trong, không low-e**. Vật liệu `MGC_Glass_BlueGrey` của bản trước đã đổi tên thành `MGC_Glass_Clear`; nếu sa bàn có tham chiếu theo tên cũ thì cần sửa lại.
+* Phản xạ ở góc nghiêng lấy từ `scene.environment` của sa bàn, nên cần có envMap (PMREM bầu trời).
 
 ### Chế độ ngày / đêm
 

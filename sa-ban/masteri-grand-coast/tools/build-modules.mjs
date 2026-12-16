@@ -63,15 +63,16 @@ function makeMaterials() {
     m.userData = { mgc_material: key, ...ud };
     M[key] = m;
   };
-  // Kính hộp phản quang nhẹ: sáng hơn bản đầu để phản chiếu trời như phối cảnh (cần envMap của sa bàn)
-  std('glass', 'MGC_Glass_BlueGrey', { color: 0x6b8291, metalness: 0.55, roughness: 0.06 }, { mgc_role: 'glass' });
+  // Kính trong, KHÔNG low-e / không phản quang: điện môi (metalness 0) nên chỉ phản xạ Fresnel ~4% khi nhìn thẳng,
+  // tăng dần ở góc nghiêng. Màu nền = lòng phòng tối nhìn qua kính trong, trung tính, hơi ánh xanh lá của cạnh kính.
+  std('glass', 'MGC_Glass_Clear', { color: 0x30383a, metalness: 0.0, roughness: 0.02 }, { mgc_role: 'glass', glass_type: 'clear, non low-e' });
   // Cùng màu kính; ban đêm phát sáng ấm = căn hộ bật đèn. Một nửa số ô kính chia đều 3 nhóm A/B/C
   // (chọn cố định theo hạt giống). Sa bàn bật/tắt từng nhóm cho mỗi khối để tránh lặp mẫu khi xếp chồng.
   for (const g of ['A', 'B', 'C'])
-    std('glassLit' + g, 'MGC_Glass_WindowLit_' + g, { color: 0x6b8291, metalness: 0.55, roughness: 0.06, emissive: 0xffb877, emissiveIntensity: 0.5 },
+    std('glassLit' + g, 'MGC_Glass_WindowLit_' + g, { color: 0x30383a, metalness: 0.0, roughness: 0.02, emissive: 0xffb877, emissiveIntensity: 0.5 },
       { mgc_role: 'window_light', window_light_group: g, emissive_day: 0.0, emissive_night: 0.5 });
   M.glassLit = M.glassLitA;
-  std('glassStore', 'MGC_Glass_Storefront', { color: 0xa9bec8, metalness: 0.1, roughness: 0.04, transparent: true, opacity: 0.4 }, { mgc_role: 'storefront_glass' });
+  std('glassStore', 'MGC_Glass_Storefront', { color: 0xdde6e2, metalness: 0.0, roughness: 0.02, transparent: true, opacity: 0.2 }, { mgc_role: 'storefront_glass' });
   // Nội thất tầng đế: tự phát sáng nhẹ để giả lập ánh sáng phản xạ trong shop (emissive không chiếu sáng mặt khác)
   std('interior', 'MGC_Interior_Warm', { color: 0xd8c9b2, metalness: 0.0, roughness: 0.85, emissive: 0xffd6a0, emissiveIntensity: 0.45 },
     { mgc_role: 'interior', emissive_day: 0.08, emissive_night: 0.45 });
@@ -81,7 +82,7 @@ function makeMaterials() {
   std('wall', 'MGC_Wall_WarmGrey_Dark', { color: 0x57514b, metalness: 0.0, roughness: 0.82 }, { mgc_role: 'wall' });
   std('wallLight', 'MGC_Wall_WarmGrey_Light', { color: 0xc8c0b3, metalness: 0.0, roughness: 0.72 }, { mgc_role: 'slab_edge_soffit' });
   std('champ', 'MGC_Trim_Champagne_Matte', { color: 0xbba383, metalness: 0.7, roughness: 0.48 }, { mgc_role: 'trim' });
-  std('rail', 'MGC_Railing_Glass', { color: 0xc4dade, metalness: 0.0, roughness: 0.04, transparent: true, opacity: 0.32, side: THREE.DoubleSide }, { mgc_role: 'railing_glass' });
+  std('rail', 'MGC_Railing_Glass', { color: 0xcfdcd8, metalness: 0.0, roughness: 0.02, transparent: true, opacity: 0.15, side: THREE.DoubleSide }, { mgc_role: 'railing_glass' });
   std('led', 'MGC_LED_Strip', { color: 0xf3ead9, emissive: 0xffdcae, emissiveIntensity: 3.0, metalness: 0.0, roughness: 0.5 },
     { mgc_role: 'led_strip', emissive_day: 0.0, emissive_night: 3.0, note: 'Mọi vật liệu có emissive_day/emissive_night: sa bàn đặt emissiveIntensity theo chế độ' });
   return M;

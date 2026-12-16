@@ -196,7 +196,7 @@
       "file": "glb/mgc_m1_mat_dung_thang.glb",
       "title": "Mặt đứng thẳng (3 tầng × 3 nhịp)",
       "triangles": 5776,
-      "bytes": 422100,
+      "bytes": 422116,
       "dims": {
         "width": 21.6,
         "height": 10.8,
@@ -244,7 +244,7 @@
       "file": "glb/mgc_m2_goc_kinh_cong.glb",
       "title": "Góc kính cong 90°",
       "triangles": 2164,
-      "bytes": 167892,
+      "bytes": 167908,
       "dims": {
         "radius": 4.5,
         "sweep_deg": 90,
@@ -319,7 +319,7 @@
       "file": "glb/mgc_m3_tang_de.glb",
       "title": "Tầng đế (tầng 1, 5 m) + mái sảnh",
       "triangles": 1428,
-      "bytes": 114420,
+      "bytes": 114416,
       "dims": {
         "width": 21.6,
         "height": 5,
@@ -404,7 +404,7 @@
       "file": "glb/mgc_m3c_tang_de_cong.glb",
       "title": "Tầng đế cong 90° dưới góc kính",
       "triangles": 1916,
-      "bytes": 147780,
+      "bytes": 147776,
       "dims": {
         "radius": 4.5,
         "glass_radius": 3.9,

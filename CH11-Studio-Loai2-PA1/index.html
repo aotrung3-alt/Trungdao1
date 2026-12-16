@@ -1675,16 +1675,6 @@
       { const c = flatPillow(0.40, 0.34, 0.12, fCushion); c.rotateZ(-0.35); at(c, 5.12, 3.215, 0.60); }
     }
     addCol(1, 3.59, 2.38, 5.665, 4.05, 0.12, true);
-    // Wall shelf above the headboard (kệ treo, 15 cm deep) with a few small things
-    {
-      addBox(F, 5.51, 2.62, 5.665, 3.82, 1.18, 1.205, pack);
-      for (const y of [2.64, 3.80]) addBox(F, 5.63, y - 0.01, 5.665, y + 0.01, 1.08, 1.18, steelBlack);          // brackets
-      const ceramic = FL.ceramic(0xe9e3d8);
-      at(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.16, 24), ceramic), 5.59, 2.80, 1.285);         // vase
-      for (const [y, h, c] of [[3.30, 0.20, 0x8a6f55], [3.335, 0.18, 0xb7a58e], [3.365, 0.21, 0x5f6b63]]) addBox(F, 5.53, y - 0.014, 5.65, y + 0.014, 1.205, 1.205 + h, new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 }));
-      const lamp = new THREE.MeshStandardMaterial({ color: 0xfff2d8, emissive: 0xffd9a0, emissiveIntensity: 0.6, roughness: 0.6 });
-      at(new THREE.Mesh(new THREE.SphereGeometry(0.06, 24, 16), lamp), 5.59, 3.64, 1.27);                         // small glow lamp
-    }
 
     // 2) Wardrobe 1 m, flat-pack 2-door, 2.2 m high, standing behind the end of the kitchen run (x:[2.86, 3.46], y:[0.10, 1.10]),
     //    doors facing the balcony (+X). Back (HDF) faces the kitchen: wood-grain decal + hook rail.

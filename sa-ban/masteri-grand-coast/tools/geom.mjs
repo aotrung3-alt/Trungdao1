@@ -116,6 +116,21 @@ export class Builder {
     for (const h of holes) this.box(matInlay, h.x0, h.x1, h.y0, h.y1, zFront - depth, zFront + proud, 'nz');
   }
 
+  // Phiên bản cong của inlay(): khối vành khuyên có rãnh LED chạy theo cung.
+  // bands: [[yA,yB], ...] các dải đèn theo cao độ.
+  sectorInlay(matBase, matInlay, cx, cz, r0, rO, a0, a1, y0, y1, bands, n, depth = 0.02, proud = 0.006) {
+    const rG = rO - depth;
+    this.sector(matBase, cx, cz, r0, rG, a0, a1, y0, y1, n, { outer: false });
+    const bs = [...bands].sort((p, q) => p[0] - q[0]);
+    let y = y0;
+    for (const [a, b] of bs) {
+      if (a > y) this.sector(matBase, cx, cz, rG, rO, a0, a1, y, a, n, { inner: false });
+      this.sector(matInlay, cx, cz, rG, rO + proud, a0, a1, a, b, n, { inner: false });
+      y = b;
+    }
+    if (y1 > y) this.sector(matBase, cx, cz, rG, rO, a0, a1, y, y1, n, { inner: false });
+  }
+
   toGroup(materials, name, meshUserData = {}) {
     const g = new THREE.Group();
     g.name = name;

@@ -163,6 +163,13 @@
       "src": "est",
       "note": "Đoạn mái thấp (1 nhịp phải), đỉnh khung +5,4 m"
     },
+    "CROWN_C": {
+      "v": {
+        "top": 5.4
+      },
+      "src": "est",
+      "note": "Đỉnh tòa cong (M4C): đỉnh khung +5,4 m, lấy bằng đoạn thấp B để dầm nối liền; phía sau cung gặp trụ trái đoạn cao A của M4 kế tiếp"
+    },
     "CROWN_DEPTH": {
       "v": 4,
       "src": "est",
@@ -232,7 +239,7 @@
       "file": "glb/mgc_m2_goc_kinh_cong.glb",
       "title": "Góc kính cong 90°",
       "triangles": 2162,
-      "bytes": 164752,
+      "bytes": 164788,
       "dims": {
         "radius": 4.5,
         "sweep_deg": 90,
@@ -275,7 +282,7 @@
             0
           ],
           "rotY_deg": 0,
-          "mates": "M2.JOIN_BOTTOM"
+          "mates": "M2.JOIN_BOTTOM | M4C.JOIN_BOTTOM"
         },
         {
           "name": "JOIN_BOTTOM",
@@ -286,7 +293,7 @@
             0
           ],
           "rotY_deg": 0,
-          "mates": "M2.JOIN_TOP"
+          "mates": "M2.JOIN_TOP | M3C.JOIN_TOP"
         },
         {
           "name": "ARC_CENTER",
@@ -307,7 +314,7 @@
       "file": "glb/mgc_m3_tang_de.glb",
       "title": "Tầng đế (tầng 1, 5 m) + mái sảnh",
       "triangles": 1106,
-      "bytes": 88800,
+      "bytes": 88816,
       "dims": {
         "width": 21.6,
         "height": 5,
@@ -345,7 +352,7 @@
             0
           ],
           "rotY_deg": 0,
-          "mates": "M3.JOIN_BOTTOM"
+          "mates": "M3.JOIN_BOTTOM | M3C.JOIN_START"
         }
       ]
     },
@@ -354,7 +361,7 @@
       "file": "glb/mgc_m4_dinh_toa.glb",
       "title": "Đỉnh tòa: khung champagne, lam đứng, mái lệch cao độ",
       "triangles": 1628,
-      "bytes": 122128,
+      "bytes": 122296,
       "dims": {
         "width": 21.6,
         "height_high": 9,
@@ -373,6 +380,147 @@
           ],
           "rotY_deg": 0,
           "mates": "M1.JOIN_TOP"
+        },
+        {
+          "name": "JOIN_RIGHT",
+          "mgc_joint": "JOIN_RIGHT",
+          "position_m": [
+            21.6,
+            0,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M4C.JOIN_START"
+        }
+      ]
+    },
+    {
+      "id": "M3C",
+      "file": "glb/mgc_m3c_tang_de_cong.glb",
+      "title": "Tầng đế cong 90° dưới góc kính",
+      "triangles": 1048,
+      "bytes": 82536,
+      "dims": {
+        "radius": 4.5,
+        "glass_radius": 3.9,
+        "sweep_deg": 90,
+        "height": 5,
+        "end_point": [
+          4.5,
+          0,
+          -4.5
+        ]
+      },
+      "joints": [
+        {
+          "name": "JOIN_START",
+          "mgc_joint": "JOIN_START",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M3.JOIN_RIGHT (ẩn M3_CAP_RIGHT)"
+        },
+        {
+          "name": "JOIN_END",
+          "mgc_joint": "JOIN_END",
+          "position_m": [
+            4.5,
+            0,
+            -4.5
+          ],
+          "rotY_deg": 90,
+          "mates": "M3.JOIN_BOTTOM: đặt M3 tại điểm này, quay +90° quanh Y"
+        },
+        {
+          "name": "JOIN_TOP",
+          "mgc_joint": "JOIN_TOP",
+          "position_m": [
+            0,
+            5,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M2.JOIN_BOTTOM"
+        },
+        {
+          "name": "ARC_CENTER",
+          "mgc_joint": "ARC_CENTER",
+          "position_m": [
+            0,
+            0,
+            -4.5
+          ],
+          "rotY_deg": 0,
+          "radius_m": 4.5,
+          "sweep_deg": 90
+        }
+      ]
+    },
+    {
+      "id": "M4C",
+      "file": "glb/mgc_m4c_dinh_toa_cong.glb",
+      "title": "Đỉnh tòa cong 90° trên góc kính",
+      "triangles": 1680,
+      "bytes": 130880,
+      "dims": {
+        "radius": 4.5,
+        "sweep_deg": 90,
+        "height": 5.4,
+        "frame_projection": 0.6,
+        "end_point": [
+          4.5,
+          0,
+          -4.5
+        ]
+      },
+      "joints": [
+        {
+          "name": "JOIN_START",
+          "mgc_joint": "JOIN_START",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M4.JOIN_RIGHT"
+        },
+        {
+          "name": "JOIN_END",
+          "mgc_joint": "JOIN_END",
+          "position_m": [
+            4.5,
+            0,
+            -4.5
+          ],
+          "rotY_deg": 90,
+          "mates": "M4.JOIN_BOTTOM: đặt M4 tại điểm này, quay +90° quanh Y"
+        },
+        {
+          "name": "JOIN_BOTTOM",
+          "mgc_joint": "JOIN_BOTTOM",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M2.JOIN_TOP"
+        },
+        {
+          "name": "ARC_CENTER",
+          "mgc_joint": "ARC_CENTER",
+          "position_m": [
+            0,
+            0,
+            -4.5
+          ],
+          "rotY_deg": 0,
+          "radius_m": 4.5,
+          "sweep_deg": 90
         }
       ]
     }

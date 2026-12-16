@@ -31,6 +31,8 @@ const FILES = {
   M2: '../glb/mgc_m2_goc_kinh_cong.glb',
   M3: '../glb/mgc_m3_tang_de.glb',
   M4: '../glb/mgc_m4_dinh_toa.glb',
+  M3C: '../glb/mgc_m3c_tang_de_cong.glb',
+  M4C: '../glb/mgc_m4c_dinh_toa_cong.glb',
 };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -106,13 +108,27 @@ const stage = new THREE.Group(); scene.add(stage);
 const H = 3.6, H1 = 5.0, W = 21.6;
 function assembly(kind) {
   stage.clear();
-  if (['M1', 'M2', 'M3', 'M4'].includes(kind)) { stage.add(inst(kind)); return; }
+  if (SRC[kind]) { stage.add(inst(kind)); return; }
   if (kind === 'stack') {
     // M3 (tầng 1) + 4×M1 (12 tầng điển hình) + M4
     const p3 = inst('M3'); stage.add(p3);
     let y = H1;
     for (let i = 0; i < 4; i++) { stage.add(place(inst('M1'), new THREE.Vector3(0, y, 0))); y += 3 * H; }
     stage.add(place(inst('M4'), new THREE.Vector3(0, y, 0)));
+  }
+  if (kind === 'tower') {
+    // Nguyên khối có góc cong từ chân lên đỉnh: [thẳng] → [cong] → [thẳng xoay +90°] cho từng lớp
+    const row = (y, kS, kC, cap) => {
+      const a = inst(kS); a.position.y = y; if (cap) a.getObjectByName(cap).visible = false; stage.add(a);
+      const jr = jointOf(SRC[kS], 'JOIN_RIGHT').position;
+      const c = inst(kC); c.position.set(jr.x, y, jr.z); stage.add(c);
+      const je = jointOf(SRC[kC], 'JOIN_END');
+      const b = inst(kS); b.position.set(jr.x + je.position.x, y, jr.z + je.position.z); b.rotation.y = je.rotation.y; stage.add(b);
+    };
+    row(0, 'M3', 'M3C', 'M3_CAP_RIGHT');
+    let y = H1;
+    for (let i = 0; i < 4; i++) { row(y, 'M1', 'M2', 'M1_CAP_RIGHT'); y += 3 * H; }
+    row(y, 'M4', 'M4C', null);
   }
   if (kind === 'corner') {
     // M1 → M2 → M1 (xoay -90°) chồng 3 lớp; ẩn CAP_RIGHT của M1 phía trước góc
@@ -151,6 +167,9 @@ const PRESETS = {
   M3: { kind: 'M3', eye: [28, 6, 26], target: [10.8, 2.5, 0] },
   M4: { kind: 'M4', eye: [28, 8, 26], target: [10.8, 4.5, 0] },
   stack: { kind: 'stack', eye: [55, 30, 70], target: [10.8, 27, 0] },
+  M3C: { kind: 'M3C', eye: [16, 6, 14], target: [2.2, 2.5, -2.2] },
+  M4C: { kind: 'M4C', eye: [16, 9, 14], target: [2.2, 3, -2.2] },
+  tower: { kind: 'tower', eye: [80, 35, 75], target: [22, 27, -8] },
   corner: { kind: 'corner', eye: [55, 25, 45], target: [22, 16, -6] },
 };
 let curMode = 'day', cur = PRESETS.stack;

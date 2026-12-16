@@ -1,6 +1,6 @@
 # Masteri Grand Coast: bộ mô-đun 3D mặt ngoài (bản thử trên sa bàn)
 
-Bốn mô-đun GLB lắp ghép được, dựng theo 4 phối cảnh tham chiếu. Đây là bản đầu để thử trên sa bàn web của Trung Đào Property.
+Sáu mô-đun GLB lắp ghép được (4 mô-đun gốc + tầng đế cong và đỉnh tòa cong cho góc kính), dựng theo 4 phối cảnh tham chiếu. Đây là bản đầu để thử trên sa bàn web của Trung Đào Property.
 
 > **Mã tòa:** chưa gắn mã L hoặc Z. Ảnh tham chiếu không có mặt bằng hay chú thích nào xác nhận mã tòa, nên trường `tower_code` trong mọi file để `null`.
 > Mẫu không chứa logo hay nhãn hiệu (MASTERI, NEWWAY REALTY, Masterise Homes). Ảnh tham chiếu cũng không được lưu vào repo.
@@ -13,8 +13,10 @@ Bốn mô-đun GLB lắp ghép được, dựng theo 4 phối cảnh tham chiế
 | M2 Góc kính cong 90° (3 tầng) | `glb/mgc_m2_goc_kinh_cong.glb` | R 4,5 m × 10,8 m | 2 162 | 6 | 161 KB |
 | M3 Tầng đế (tầng 1) + mái sảnh | `glb/mgc_m3_tang_de.glb` | 21,6 × 5,0 m, mái nhô 3,5 m | 1 106 | 9 | 87 KB |
 | M4 Đỉnh tòa | `glb/mgc_m4_dinh_toa.glb` | 21,6 m; đỉnh 9,0 m / 5,4 m | 1 628 | 6 | 119 KB |
+| M3C Tầng đế cong 90° | `glb/mgc_m3c_tang_de_cong.glb` | R 4,5 m (kính R 3,9 m) × 5,0 m | 1 048 | 6 | 81 KB |
+| M4C Đỉnh tòa cong 90° | `glb/mgc_m4c_dinh_toa_cong.glb` | R 4,5 m; đỉnh khung +5,4 m | 1 680 | 6 | 128 KB |
 
-* Số tam giác và draw call lấy từ Khronos glTF‑Validator (`node tools/validate.mjs`). Cả 4 file: **0 lỗi, 0 cảnh báo**.
+* Số tam giác và draw call lấy từ Khronos glTF‑Validator (`node tools/validate.mjs`). Cả 6 file: **0 lỗi, 0 cảnh báo**.
 * `glb/manifest.json` chứa toàn bộ tham số, điểm nối, kích thước và số liệu trên, ở dạng máy đọc được.
 
 ## Quy ước chung
@@ -41,6 +43,13 @@ Mỗi điểm nối là một nút rỗng trong GLB (đặt tên `JOIN_*`, có `
 | M3 | `JOIN_TOP` | (0, 5,0, 0) | 0° | `M1.JOIN_BOTTOM` |
 | M3 | `JOIN_RIGHT` | (21,6, 0, 0) | 0° | `M3.JOIN_BOTTOM` (ẩn `M3_CAP_RIGHT`) |
 | M4 | `JOIN_BOTTOM` | (0, 0, 0) | 0° | `M1.JOIN_TOP` |
+| M4 | `JOIN_RIGHT` | (21,6, 0, 0) | 0° | `M4C.JOIN_START` |
+| M3C | `JOIN_START` | (0, 0, 0) | 0° | `M3.JOIN_RIGHT` (ẩn `M3_CAP_RIGHT`) |
+| M3C | `JOIN_END` | (4,5, 0, −4,5) | **+90°** | `M3.JOIN_BOTTOM` |
+| M3C | `JOIN_TOP` | (0, 5,0, 0) | 0° | `M2.JOIN_BOTTOM` |
+| M4C | `JOIN_START` | (0, 0, 0) | 0° | `M4.JOIN_RIGHT` |
+| M4C | `JOIN_BOTTOM` | (0, 0, 0) | 0° | `M2.JOIN_TOP` |
+| M4C | `JOIN_END` | (4,5, 0, −4,5) | **+90°** | `M4.JOIN_BOTTOM` |
 
 Ví dụ lắp một mặt (các ảnh `lap_*.jpg` dựng đúng theo cách này):
 
@@ -48,7 +57,10 @@ Ví dụ lắp một mặt (các ảnh `lap_*.jpg` dựng đúng theo cách này
 y = 0     M3 (tầng 1)
 y = 5,0   M1 × n (mỗi khối 3 tầng = 10,8 m)
 y = 5,0 + 10,8·n   M4
-Góc cong: M1 tại (0,y,0) → M2 tại (21,6, y, 0) → M1 tại (21,6+4,5, y, −4,5), xoay +90°
+Góc cong (mọi lớp): [thẳng] tại (0,y,0) → [cong] tại (21,6, y, 0) → [thẳng] tại (26,1, y, −4,5), xoay +90°
+  lớp tầng đế:   M3 → M3C → M3   (ẩn M3_CAP_RIGHT của khối đầu)
+  lớp điển hình: M1 → M2  → M1   (ẩn M1_CAP_RIGHT của khối đầu)
+  lớp đỉnh:      M4 → M4C → M4
 ```
 
 ## Vật liệu (cùng tên và thông số ở cả 4 file)
@@ -107,7 +119,9 @@ Mọi tham số nằm trong `P` ở đầu `tools/build-modules.mjs`, mỗi tham
 ## Giới hạn của bản thử
 
 * Các mô-đun là **vỏ mặt đứng**: phía sau để hở và cần khối tòa của sa bàn che. Riêng M4 đã đóng mái và tường sau để nhìn từ trên xuống không bị thủng.
-* Chưa có biến thể tầng đế và đỉnh tòa cho góc cong. Trong ảnh 1, góc cong chạy lên tới đỉnh, nên bản sau cần thêm M3/M4 dạng cong.
+* M3C, M2 và M4C dùng chung tâm cung, bán kính 4,5 m và điểm nối, nên góc cong chạy liền từ chân lên đỉnh (`lap_toa_goc_*.jpg`).
+* M3C: kính cong lùi 0,6 m sau mặt cột như M3, chia 6 tấm, có đố ngang ở 3,2 m; dầm đầu, trần hiên và diềm champagne chạy theo cung. Chỉ có một cột ở đầu cung; cột ở cuối cung là cột trái của khối M3 kế tiếp. Không đặt cột giữa cung (ước lượng, ảnh không cho thấy rõ).
+* M4C: dầm khung champagne cong nối liền dầm đoạn thấp B của M4 (cao độ +5,4 m) và chạm trụ trái của đoạn cao A ở khối M4 kế tiếp, tạo bậc mái lệch ngay sau góc. Lam đứng xếp theo cung (17 lam, bước ~0,4 m), có 2 dải LED trong rãnh trên dầm. Cao độ +5,4 m là **ước lượng** (tham số `CROWN_C`). Nếu hồ sơ cho thấy góc cong lên cao như đoạn A thì đổi thành 9,0 và chạy lại.
 * M1 có chu kỳ 3 tầng vì dải LED ngang xếp so le. Với số tầng không chia hết cho 3, đổi `NF` rồi sinh thêm biến thể.
 * Chưa có LOD riêng, và kính tầng đế chưa có lớp sáng nội thất cho ban đêm.
 
@@ -133,3 +147,7 @@ node tools/render.mjs 2        # chụp renders/*.jpg (cần Playwright + Chromi
 | `m4_chinh_dien`, `m4_goc_cheo` | M4 |
 | `lap_dung_ngay`, `lap_dung_dem` | lắp thử M3 + 4×M1 + M4 |
 | `lap_goc_cong`, `lap_goc_cong_xa` | lắp thử M1 → M2 → M1 (3 lớp), nhìn gần và nhìn xa |
+| `m3c_chinh_dien`, `m3c_goc_cheo` | M3C |
+| `m4c_goc_cheo`, `m4c_goc_cheo_dem` | M4C ngày và đêm |
+| `lap_toa_goc_ngay`, `lap_toa_goc_dem` | lắp nguyên khối có góc cong từ chân lên đỉnh |
+| `lap_toa_goc_chan`, `lap_toa_goc_dinh` | cận chân tòa (M3 → M3C → M3) và đỉnh tòa (M4 → M4C → M4) |

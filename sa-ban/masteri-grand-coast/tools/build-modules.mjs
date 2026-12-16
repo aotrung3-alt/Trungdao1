@@ -44,6 +44,7 @@ export const P = {
   CANOPY: { v: { x: [7.6, 14.0], y: [4.0, 4.35], depth: 3.5 }, src: 'est', note: 'Mái sảnh: đặt ở nhịp giữa, nhô 3,5 m' },
   CROWN_A: { v: { x: [0, 14.4], top: 9.0 }, src: 'est', note: 'Đoạn mái cao (2 nhịp trái), đỉnh khung +9,0 m trên đáy mô-đun đỉnh' },
   CROWN_B: { v: { x: [14.4, 21.6], top: 5.4 }, src: 'est', note: 'Đoạn mái thấp (1 nhịp phải), đỉnh khung +5,4 m' },
+  CROWN_C: { v: { top: 5.4 }, src: 'est', note: 'Đỉnh tòa cong (M4C): đỉnh khung +5,4 m, lấy bằng đoạn thấp B để dầm nối liền; phía sau cung gặp trụ trái đoạn cao A của M4 kế tiếp' },
   CROWN_DEPTH: { v: 4.0, src: 'est', note: 'Chiều sâu dải mái phủ sau mặt đứng (phần lõi mái do khối sa bàn đảm nhận)' },
   LOUVER: { v: { w: 0.10, d: 0.35, pitch: 0.4 }, src: 'est', note: 'Lam đứng đỉnh tòa' },
 };
@@ -203,8 +204,8 @@ function buildM2(M) {
   const ex = cx + R, ez = cz;              // điểm cuối cung (R, 0, -R)
   root.add(joint('JOIN_START', [0, 0, 0], 0, { mates: 'M1.JOIN_RIGHT (ẩn M1_CAP_RIGHT)' }));
   root.add(joint('JOIN_END', [ex, 0, ez], 90, { mates: 'M1.JOIN_BOTTOM: đặt M1 tại điểm này, quay +90° quanh Y (mặt đứng hướng +X, chạy theo -Z)' }));
-  root.add(joint('JOIN_TOP', [0, NF * H, 0], 0, { mates: 'M2.JOIN_BOTTOM' }));
-  root.add(joint('JOIN_BOTTOM', [0, 0, 0], 0, { mates: 'M2.JOIN_TOP' }));
+  root.add(joint('JOIN_TOP', [0, NF * H, 0], 0, { mates: 'M2.JOIN_BOTTOM | M4C.JOIN_BOTTOM' }));
+  root.add(joint('JOIN_BOTTOM', [0, 0, 0], 0, { mates: 'M2.JOIN_TOP | M3C.JOIN_TOP' }));
   root.add(joint('ARC_CENTER', [cx, 0, cz], 0, { radius_m: R, sweep_deg: 90 }));
   return { root, tris: B.triCount(), dims: { radius: R, sweep_deg: 90, height: NF * H, end_point: [ex, 0, ez] } };
 }
@@ -282,7 +283,7 @@ function buildM3(M) {
   root.add(capG);
   root.add(joint('JOIN_BOTTOM', [0, 0, 0], 0, { mates: 'mặt đất sa bàn (cao độ ±0.00 tầng 1)' }));
   root.add(joint('JOIN_TOP', [0, H1, 0], 0, { mates: 'M1.JOIN_BOTTOM' }));
-  root.add(joint('JOIN_RIGHT', [W, 0, 0], 0, { mates: 'M3.JOIN_BOTTOM' }));
+  root.add(joint('JOIN_RIGHT', [W, 0, 0], 0, { mates: 'M3.JOIN_BOTTOM | M3C.JOIN_START' }));
   return { root, tris: B.triCount() + CAP.triCount(), dims: { width: W, height: H1, canopy_projection: can.depth } };
 }
 
@@ -347,6 +348,7 @@ function buildM4(M) {
   root.name = 'MGC_M4_Crown';
   root.add(B.toGroup(M, 'M4_Main', { led: { mgc_role: 'led_strip' } }));
   root.add(joint('JOIN_BOTTOM', [0, 0, 0], 0, { mates: 'M1.JOIN_TOP' }));
+  root.add(joint('JOIN_RIGHT', [W, 0, 0], 0, { mates: 'M4C.JOIN_START' }));
   return { root, tris: B.triCount(), dims: { width: W, height_high: A.top, height_low: Bs.top, depth: DP, proj_front: PD + 0.006 } };
 }
 
@@ -359,11 +361,82 @@ async function exportGLB(root) {
   return Buffer.from(ab);
 }
 
+// ===================== M3C: TẦNG ĐẾ CONG (dưới góc kính M2) =====================
+// Cùng tâm cung, bán kính và điểm nối với M2: lắp tại M3.JOIN_RIGHT, đầu cuối nối M3 xoay +90°.
+function buildM3C(M) {
+  const B = new Builder();
+  const R = v('R'), NP = v('CORNER_PANELS'), SB = v('STORE_SETBACK'), C = v('COL');
+  const cx = 0, cz = -R, A = Math.PI / 2, SEG = 24, GS = NP * 2;
+  const Rg = R - SB;                       // bán kính mặt kính (lùi sau mặt cột như M3)
+  const yT = 3.2, yH = 4.2;
+  // cột + lam ở đầu cung (mô-đun sở hữu mép trái; thay cho M3_CAP_RIGHT)
+  B.box('wall', -C / 2, C / 2, 0, H1, -C, 0, 'nz');
+  fin(B, 0, 0, H1);
+  // sàn hiên + bậc nền + bậu chân kính
+  B.sector('wallLight', cx, cz, 0, R, 0, A, 0, 0.02, SEG, { caps: false, bottom: false });
+  B.sector('frame', cx, cz, Rg - 0.1, Rg + 0.1, 0, A, 0, 0.15, SEG, { caps: false, bottom: false });
+  // kính cong: ô dưới (tới đố ngang) + ô trên
+  B.sector('glass', cx, cz, Rg - 0.03, Rg - 0.01, 0, A, 0.15, yT - 0.05, GS, { caps: false, top: false, bottom: false });
+  B.sector('glass', cx, cz, Rg - 0.03, Rg - 0.01, 0, A, yT + 0.05, yH, GS, { caps: false, top: false, bottom: false });
+  B.sector('frame', cx, cz, Rg - 0.1, Rg + 0.06, 0, A, yT - 0.05, yT + 0.05, SEG, { caps: false });
+  // đố đứng theo tấm (hai đầu cung do cột của M3 và M3C che)
+  for (let k = 1; k < NP; k++) B.radialBox('frame', cx, cz, A * k / NP, -0.05, 0.05, 0.15, yH, Rg - 0.12, Rg + 0.08);
+  // trần hiên, dầm đầu tối, diềm champagne — chạy theo cung
+  B.sector('wallLight', cx, cz, Rg - 0.1, R, 0, A, yH - 0.02, yH + 0.15, SEG, { caps: false, top: false });
+  B.sector('wall', cx, cz, Rg - 0.1, R, 0, A, yH + 0.15, H1, SEG, { caps: false, bottom: false });
+  B.sector('champ', cx, cz, R, R + 0.06, 0, A, H1 - 0.3, H1 - 0.05, SEG, { caps: true, inner: false });
+  const root = new THREE.Group();
+  root.name = 'MGC_M3C_PodiumCorner';
+  root.add(B.toGroup(M, 'M3C_Main', { led: { mgc_role: 'led_strip' } }));
+  root.add(joint('JOIN_START', [0, 0, 0], 0, { mates: 'M3.JOIN_RIGHT (ẩn M3_CAP_RIGHT)' }));
+  root.add(joint('JOIN_END', [R, 0, -R], 90, { mates: 'M3.JOIN_BOTTOM: đặt M3 tại điểm này, quay +90° quanh Y' }));
+  root.add(joint('JOIN_TOP', [0, H1, 0], 0, { mates: 'M2.JOIN_BOTTOM' }));
+  root.add(joint('ARC_CENTER', [cx, 0, cz], 0, { radius_m: R, sweep_deg: 90 }));
+  return { root, tris: B.triCount(), dims: { radius: R, glass_radius: Rg, sweep_deg: 90, height: H1, end_point: [R, 0, -R] } };
+}
+
+// ===================== M4C: ĐỈNH TÒA CONG (trên góc kính M2) =====================
+// Dầm khung champagne chạy cong nối liền dầm đoạn thấp (B) của M4 với trụ trái của M4 kế tiếp:
+// không có trụ riêng. Cao độ khung lấy theo đoạn thấp (CROWN_C.top).
+function buildM4C(M) {
+  const B = new Builder();
+  const R = v('R'), NP = v('CORNER_PANELS'), L = P.LOUVER.v;
+  const cx = 0, cz = -R, A = Math.PI / 2, SEG = 24, GS = NP * 2;
+  const top = P.CROWN_C.v.top, beamY0 = top - 0.6, roofY = beamY0 - 0.2;
+  const PD = 0.6, yG1 = SL, yG2 = H, rg = R - 0.3;
+  const pie = { caps: false };
+  // gờ mái tầng điển hình cuối + dải ngang trên tầng kính
+  B.sector('wallLight', cx, cz, 0, R + SLP, 0, A, 0, yG1, SEG, pie);
+  B.sector('wallLight', cx, cz, 0, R + SLP, 0, A, yG2, yG2 + 0.3, SEG, pie);
+  // tầng kính sân thượng cong (lùi 0,3 m như M4)
+  B.sector('glass', cx, cz, rg - 0.03, rg - 0.01, 0, A, yG1, yG2, GS, { caps: false, top: false, bottom: false });
+  for (let k = 1; k < NP; k++) B.radialBox('frame', cx, cz, A * k / NP, -0.035, 0.035, yG1, yG2, rg - 0.1, rg + 0.04);
+  // tường nền tối sau lam + lam đứng champagne xếp theo cung
+  B.sector('wall', cx, cz, R - 1.2, R - 1.0, 0, A, yG2 + 0.3, beamY0, SEG, { caps: false });
+  const nL = Math.floor(R * A / L.pitch);
+  for (let k = 0; k < nL; k++) B.radialBox('champ', cx, cz, A * (k + 0.5) / nL, -L.w / 2, L.w / 2, yG2 + 0.3, beamY0, R - L.d, R);
+  // mái phẳng (đóng kín khi nhìn từ trên)
+  B.sector('wall', cx, cz, 0, R - 1.2, 0, A, roofY, beamY0 + 0.25, SEG, pie);
+  // dầm khung champagne cong + 2 dải LED trong rãnh
+  B.sectorInlay('champ', 'led', cx, cz, R - 1.2, R + PD, 0, A, beamY0, top,
+    [[beamY0 + 0.06, beamY0 + 0.06 + LW], [top - 0.06 - LW, top - 0.06]], SEG);
+  const root = new THREE.Group();
+  root.name = 'MGC_M4C_CrownCorner';
+  root.add(B.toGroup(M, 'M4C_Main', { led: { mgc_role: 'led_strip' } }));
+  root.add(joint('JOIN_START', [0, 0, 0], 0, { mates: 'M4.JOIN_RIGHT' }));
+  root.add(joint('JOIN_END', [R, 0, -R], 90, { mates: 'M4.JOIN_BOTTOM: đặt M4 tại điểm này, quay +90° quanh Y' }));
+  root.add(joint('JOIN_BOTTOM', [0, 0, 0], 0, { mates: 'M2.JOIN_TOP' }));
+  root.add(joint('ARC_CENTER', [cx, 0, cz], 0, { radius_m: R, sweep_deg: 90 }));
+  return { root, tris: B.triCount(), dims: { radius: R, sweep_deg: 90, height: top, frame_projection: PD, end_point: [R, 0, -R] } };
+}
+
 const MODULES = [
   { id: 'M1', file: 'mgc_m1_mat_dung_thang.glb', title: 'Mặt đứng thẳng (3 tầng × 3 nhịp)', build: buildM1 },
   { id: 'M2', file: 'mgc_m2_goc_kinh_cong.glb', title: 'Góc kính cong 90°', build: buildM2 },
   { id: 'M3', file: 'mgc_m3_tang_de.glb', title: 'Tầng đế (tầng 1, 5 m) + mái sảnh', build: buildM3 },
   { id: 'M4', file: 'mgc_m4_dinh_toa.glb', title: 'Đỉnh tòa: khung champagne, lam đứng, mái lệch cao độ', build: buildM4 },
+  { id: 'M3C', file: 'mgc_m3c_tang_de_cong.glb', title: 'Tầng đế cong 90° dưới góc kính', build: buildM3C },
+  { id: 'M4C', file: 'mgc_m4c_dinh_toa_cong.glb', title: 'Đỉnh tòa cong 90° trên góc kính', build: buildM4C },
 ];
 
 const manifest = {

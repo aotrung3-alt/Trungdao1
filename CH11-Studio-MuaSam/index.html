@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đồ rời CH-11 studio</title>
-<meta name="claude:search" content="Danh sách mua đồ nội thất rời giá rẻ cho căn studio CH-11 theo phương án bố trí mới: giường lắp ghép, đệm foam, tủ quần áo 2 cánh 1 m, kệ góc tròn, giỏ cói, gương dán, bàn làm việc, bàn ngồi bệt, rèm sợi, rèm vải, đồ điện cũ. Mỗi món có hình minh hoạ, kích thước cần mua, giá tham khảo và nút tìm mẫu trên Shopee, Lazada.">
+<meta name="claude:search" content="Danh sách mua đồ nội thất rời giá rẻ cho căn studio CH-11 theo phương án bố trí mới: giường lắp ghép, đệm foam, tủ quần áo 2 cánh 1 m, kệ góc tròn, giỏ cói, gương dán, bàn làm việc, bàn ngồi bệt, tranh và bảng ghim treo tường, rèm sợi, rèm vải, đồ điện cũ. Mỗi món có hình minh hoạ, kích thước cần mua, giá tham khảo và nút tìm mẫu trên Shopee, Lazada.">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#141414,#ecebe7);--mute:light-dark(#5d5d58,#a9a8a2);--con:light-dark(#ececea,#2a2a28);--line:light-dark(#d8d8d4,#3a3a37);--acc:#ffe600;--acc-ink:#141414;
@@ -51,6 +51,7 @@ h2{font-weight:500;font-size:22px;margin:34px 0 14px}
   <h2>Ngủ</h2><div class="grid" id="g-ngu"></div>
   <h2>Tủ và lưu trữ</h2><div class="grid" id="g-tu"></div>
   <h2>Làm việc và ngồi chơi</h2><div class="grid" id="g-ngoi"></div>
+  <h2>Trang trí tường</h2><div class="grid" id="g-tuong"></div>
   <h2>Rèm và đèn</h2><div class="grid" id="g-rem"></div>
   <h2>Đồ điện cũ / trưng bày</h2><div class="grid" id="g-dien"></div>
   <p class="note">Mẹo mua: lọc theo "Yêu thích+" hoặc "Mall", đọc đánh giá có ảnh thật, hỏi shop độ dày ván (nên 15–17 mm) và có giao + lắp miễn phí không. Đo lại tường trước khi đặt tủ và bàn. Tủ lạnh, máy giặt cũ nên mua ở cửa hàng thanh lý có bảo hành 3–6 tháng, xem tận nơi, cắm chạy thử. Giá tham khảo cuối 2026, mỗi shop một giá.</p>
@@ -69,6 +70,11 @@ const D = {
   mirror:`<rect x="70" y="8" width="60" height="112" fill="var(--wood)"/><rect x="78" y="16" width="44" height="96" fill="#c7ccd1"/><path d="M84 30l20-12M84 50l30-20" stroke="#fff" stroke-width="3" opacity=".7"/>`,
   desk:`<rect x="25" y="45" width="150" height="9" rx="2" fill="var(--wood)"/><rect x="33" y="54" width="5" height="60" fill="var(--metal)"/><rect x="162" y="54" width="5" height="60" fill="var(--metal)"/><rect x="33" y="88" width="134" height="4" fill="var(--metal)"/><rect x="70" y="35" width="44" height="10" fill="#6b6f73"/><rect x="138" y="30" width="6" height="15" fill="var(--fab)"/>`,
   ftable:`<ellipse cx="100" cy="62" rx="70" ry="18" fill="var(--wood)"/><ellipse cx="100" cy="58" rx="70" ry="18" fill="var(--wood)" stroke="var(--wood2)"/><path d="M60 72l-8 32M140 72l8 32M100 76v32" stroke="var(--wood2)" stroke-width="6"/>`,
+  art:`${[[28,40],[78,30],[128,40]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="44" height="${i===1?72:56}" fill="var(--metal)"/><rect x="${x+3}" y="${y+3}" width="38" height="${i===1?66:50}" fill="${['#cdbfae','#b8775a','#8f9a7f'][i]}"/><circle cx="${x+22}" cy="${y+(i===1?30:24)}" r="${i===1?12:9}" fill="${['#b8775a','#efe6d8','#cdbfae'][i]}"/>`).join('')}`,
+  cork:`<rect x="45" y="22" width="110" height="80" fill="#c49a64" stroke="var(--wood2)" stroke-width="5"/>${[[60,35],[95,48],[125,32],[70,68]].map(([x,y])=>`<rect x="${x}" y="${y}" width="22" height="26" fill="#f6f3ee"/><rect x="${x+3}" y="${y+3}" width="16" height="15" fill="#9fb0bb"/>`).join('')}<path d="M40 18q30 14 60 0t60 0" stroke="#333" fill="none"/>${[55,75,95,115,135,155].map((x,i)=>`<circle cx="${x}" cy="${20+(i%2?4:8)}" r="3.5" fill="#ffd970"/>`).join('')}`,
+  hooks:`${[55,100,145].map(x=>`<rect x="${x-14}" y="40" width="28" height="44" rx="4" fill="var(--fab)" stroke="var(--metal)"/><path d="M${x} 62v16a6 6 0 0 1-12 0" stroke="var(--metal)" stroke-width="4" fill="none"/>`).join('')}`,
+  rug:`<ellipse cx="100" cy="82" rx="88" ry="30" fill="#cdbfae"/><ellipse cx="100" cy="82" rx="74" ry="24" fill="none" stroke="#b3a48f" stroke-width="3"/><ellipse cx="100" cy="82" rx="56" ry="17" fill="none" stroke="#b3a48f" stroke-dasharray="3 4"/>`,
+  back:`<rect x="62" y="8" width="76" height="112" fill="#a58460"/><rect x="62" y="8" width="76" height="112" fill="var(--wood)" opacity=".85"/><path d="M62 8l76 112" stroke="#fff" opacity=".25" stroke-width="10"/><rect x="72" y="40" width="56" height="5" fill="var(--metal)"/>${[80,94,108,122].map(x=>`<path d="M${x} 45v8a3 3 0 0 0 6 0" stroke="var(--metal)" fill="none" stroke-width="2"/>`).join('')}`,
   cushion:`<ellipse cx="65" cy="80" rx="45" ry="16" fill="var(--fab)" stroke="var(--wood2)"/><ellipse cx="65" cy="74" rx="45" ry="16" fill="#d9cfbf"/><ellipse cx="140" cy="80" rx="45" ry="16" fill="var(--fab)" stroke="var(--wood2)"/><ellipse cx="140" cy="74" rx="45" ry="16" fill="#cbbfae"/><circle cx="65" cy="74" r="3" fill="var(--wood2)"/><circle cx="140" cy="74" r="3" fill="var(--wood2)"/>`,
   strings:`<rect x="30" y="10" width="140" height="6" fill="var(--metal)"/>${Array.from({length:26},(_,i)=>`<path d="M${34+i*5.2} 16v${96+((i*7)%9)}" stroke="var(--wood2)" stroke-width="1.6"/>`).join('')}`,
   drape:`<rect x="20" y="10" width="160" height="5" fill="var(--metal)"/><path d="M24 15h70v108H24z" fill="#cdbfae"/>${Array.from({length:7},(_,i)=>`<path d="M${30+i*9} 15v108" stroke="#b5a693" stroke-width="3"/>`).join('')}<rect x="100" y="15" width="76" height="108" fill="#dfeaef" opacity=".6"/>`,
@@ -88,12 +94,18 @@ const ITEMS = {
     ['ward','Tủ quần áo 2 cánh, rộng 1 m','Cao 1,8–2 m, sâu ≤ 55 cm, gỗ MDF/MFC lắp ghép',1.3,1.8,'Tủ đứng giữa sàn: xin thêm ke góc để bắt cố định','tủ quần áo gỗ 2 cánh 1m lắp ghép'],
     ['corner','Kệ góc tròn 4–5 tầng','Rộng 25–30 cm, cao bằng tủ — đặt ở đầu tủ phía lối đi',0.25,0.4,'Che luôn góc vuông của tủ ở lối vào','kệ góc tròn gỗ 5 tầng'],
     ['basket','Giỏ cói có nắp, bộ 3','Đặt trên nóc tủ: chăn, đồ trái mùa',0.2,0.3,'Chọn bộ lồng vào nhau cho gọn khi giao','giỏ cói đựng đồ có nắp bộ 3'],
+    ['back','Decal vân gỗ dán lưng tủ + thanh móc','Lưng tủ lắp ghép là tấm HDF mộc quay ra bếp: dán decal cùng màu tủ, gắn thanh móc treo chìa khoá, túi',0.1,0.2,'Chọn decal chống thấm, lau được dầu mỡ','decal giấy dán gỗ chống thấm'],
     ['mirror','Gương soi toàn thân dán cánh tủ','Khoảng 30 × 120 cm, dán mặt trong cánh tủ',0.15,0.25,'Gương thật tráng bạc rõ hơn gương acrylic','gương dán cánh tủ toàn thân'],
   ],
   'g-ngoi':[
     ['desk','Bàn làm việc 1 m, chân sắt','100 × 50 cm, cao 72–75 cm, có chân đứng (không treo)',0.6,0.9,'Ngồi mép giường: chọn bàn không có thanh giằng phía trước chân','bàn làm việc 1m chân sắt mặt gỗ'],
     ['ftable','Bàn ngồi bệt tròn Ø70','Chân gấp, cao 30–35 cm',0.3,0.45,'Gấp chân cất sau tủ khi cần chỗ trống','bàn trà tròn ngồi bệt 70cm chân gấp'],
-    ['cushion','Đệm ngồi bệt, 2 cái','Futon tròn hoặc vuông 45–50 cm',0.15,0.25,'Vỏ tháo giặt được','đệm ngồi bệt futon'],
+    ['rug','Thảm tròn Ø1,4 m lót ngồi bàn bệt','Lông ngắn hoặc dệt phẳng, dày 1–1,5 cm, đế chống trượt',0.3,0.5,'Lông ngắn dễ hút bụi; tránh lông dài vì hay rơi vụn đồ ăn','thảm tròn 1m4 lông ngắn chống trượt'],
+  ],
+  'g-tuong':[
+    ['art','Bộ 3 tranh canvas khung mỏng','3 tấm 40 × 60 cm, treo tường nam phía trên bàn bệt — tường đang trống hoàn toàn',0.35,0.6,'Tông be, đất nung, xanh rêu cho hợp gỗ sáng; thay bằng vải treo tường 1,5 × 1 m nếu muốn rẻ hơn (~0,15–0,25 tr)','tranh canvas bộ 3 tối giản'],
+    ['cork','Bảng ghim gỗ bần + dây đèn kẹp ảnh','Bảng 60 × 90 cm trên bàn làm việc, dây đèn LED 3 m kẹp ảnh polaroid',0.18,0.35,'Treo bằng móc dán, không khoan tường WC (sau tường là khu tắm, có ống nước)','bảng ghim gỗ bần 60x90'],
+    ['hooks','Móc dán treo tranh không khoan','Bộ dải dán chịu lực 5–7 kg, dùng cho tranh và bảng ghim',0.05,0.1,'Lau sạch tường, ấn giữ 30 giây, chờ 1 giờ rồi mới treo','móc dán treo tranh không khoan chịu lực'],
   ],
   'g-rem':[
     ['strings','Rèm sợi chắn lối vào','Rộng 1,1–1,3 m, cao 2,6 m, ray trần — chắn cửa chính thông ban công',0.15,0.3,'Màu be / gỗ, sợi dày để che tầm nhìn','rèm sợi trang trí ngăn phòng'],

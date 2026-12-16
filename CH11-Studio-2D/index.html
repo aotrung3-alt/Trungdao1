@@ -28,6 +28,7 @@ svg{display:block;width:100%;height:auto}
 .wall{fill:var(--wall)}
 .f{fill:var(--furn);stroke:var(--ink);stroke-width:1.4}
 .f.new{fill:var(--acc);stroke:var(--acc-ink)}
+.f.rug{fill:#fff3a0;stroke:var(--acc-ink);stroke-dasharray:5 4}
 .fx{fill:none;stroke:var(--ink);stroke-width:1}
 .dash{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:6 5}
 .cur{fill:none;stroke:#c9a400;stroke-width:4;stroke-dasharray:2 5;stroke-linecap:round}
@@ -51,7 +52,7 @@ li.p::marker{content:"+  "} li.m::marker{content:"–  "}
     <span><i class="sw" style="background:var(--furn)"></i>Đồ giữ nguyên vị trí</span>
     <span><i class="sw" style="background:var(--acc)"></i>Đồ dời hoặc thêm mới</span>
     <span><i class="sw" style="border-style:dashed;background:none"></i>Sofa giường khi kéo ra</span>
-    <span><i class="sw" style="border:0;border-top:4px dotted #c9a400;height:0"></i>Ray rèm</span>
+    <span><i class="sw" style="border:0;border-top:4px dotted #c9a400;height:0"></i>Ray rèm</span><span><i class="sw" style="border:0;border-top:7px solid #c9a400;height:0"></i>Tranh, bảng treo tường</span>
   </div>
 </header>
 <main class="band" style="padding-top:0">
@@ -91,15 +92,16 @@ const plans = [
     extra:[['Kệ treo',5.42,3.28],['đệm',3.26,1.75],['đệm',4.64,1.75],['trống',3.25,3.28]],
     pros:['Bàn làm việc 1m2 sát kính: đủ sáng, rộng hơn bàn cũ','Không TV, không gương: hết lo ẩm tường WC và gương chiếu giường','Bàn bệt giữa phòng: ăn, tiếp khách, ngồi chơi','Lối từ cửa vào và lối ra logia vẫn thông'],
     cons:['Tủ 1 m chỉ đủ đồ cho 1 người, ít chỗ treo đồ dài','Không đặt được bàn ở chỗ TV cũ: tường WC tới chân giường chỉ 73 cm','Không có TV: muốn xem phim thì dùng laptop hoặc máy chiếu mini'] },
-  { id:'pa1d', title:'PA1 bản mới 2 — ngồi giường làm việc, tủ quay ra ban công', tag:'Theo yêu cầu', cost:'≈ 11,7 tr (bỏ ghế; bàn 1 m đặt ở chỗ TV cũ)', items:[
+  { id:'pa1d', title:'PA1 bản mới 2 — ngồi giường làm việc, tủ quay ra ban công', tag:'Theo yêu cầu', cost:'≈ 12,5 tr (bỏ ghế; bàn 1 m chỗ TV cũ; thảm tròn; decal lưng tủ; tranh + bảng ghim)', items:[
       [2.86,0.10,3.46,1.10,'Tủ 1 m',1],[2.89,2.85,3.34,3.85,'',1],
-      [3.62,2.51,5.67,4.05,'Giường 1m5',1],[5.62,2.62,5.67,3.94,'',1],[4.04,0.97,4.40,1.33,'',1],[5.10,0.97,5.46,1.33,'',1]],
-    circ:[[4.75,1.15,0.35,'Bàn bệt Ø70']],
+      [3.62,2.51,5.67,4.05,'Giường 1m5',1],[5.62,2.62,5.67,3.94,'',1]],
+    circ:[[4.75,1.15,0.70,''],[4.75,1.15,0.35,'Bàn bệt Ø70']],
     swings:[[3.46,0.10,0.5,1],[3.46,1.10,0.5,-1]],
-    extra:[['Bàn',3.12,3.45],['1 m',3.12,3.22],['Kệ treo',5.42,3.28],['đệm',4.22,1.15],['đệm',5.28,1.15],['ngồi mép giường',4.05,2.30]],
+    walls:[[3.95,0.13,5.40,0.13,'tranh bộ 3',4.68,0.36],[2.92,2.95,2.92,3.75,'',0,0]],
+    extra:[['Bàn 1 m',3.12,3.55],['+ bảng',3.12,3.30],['ghim',3.12,3.10],['Kệ treo',5.42,3.28],['thảm Ø140',4.75,1.68],['ngồi mép giường',4.05,2.30]],
     dims:[[3.34,2.62,3.62,2.62,'28 cm']],
-    pros:['Ngồi mép giường làm việc: mặt đệm cao 0,47 m, ngang mặt ghế, bàn cao 0,72 m vừa tầm','Tủ đứng làm vách ngăn bếp với phòng, cánh mở ra phía ban công','Cả tường nam để trống, ô kính ra logia không bị che, phòng sáng nhất','Bàn bệt sát phía kính, lối ra logia rộng khoảng 1 m'],
-    cons:['Ngồi giường không có tựa lưng, ngồi lâu mỏi hơn ghế','Hông tủ và lưng tủ lộ ra phía bếp và lối đi: phải dán cạnh và hoàn thiện cả 2 mặt','Tủ đứng giữa sàn: phải bắt ke cố định xuống sàn hoặc tường cho khỏi đổ','Chân bàn không khoan vào tường WC: dùng bàn có chân đứng, không bàn treo'] },
+    pros:['Ngồi mép giường làm việc: mặt đệm cao 0,47 m, ngang mặt ghế, bàn cao 0,72 m vừa tầm','Tủ đứng làm vách ngăn bếp với phòng, cánh mở ra phía ban công','Tường nam trống, ô kính ra logia không bị che: treo bộ 3 tranh trên bàn bệt, bảng ghim trên bàn làm việc (móc dán, không khoan tường WC)','Bàn bệt trên thảm tròn Ø1,4 m sát phía kính: ngồi được 3–4 người, lối ra logia vẫn đi trên thảm'],
+    cons:['Ngồi giường không có tựa lưng, ngồi lâu mỏi hơn ghế','Lưng tủ quay ra bếp: tủ lắp ghép có lưng HDF mộc, phải dán decal cùng màu (gắn thêm thanh móc treo đồ); bếp cách lưng tủ ~40 cm, nhớ bật hút mùi khi nấu','Tủ đứng giữa sàn: phải bắt ke cố định xuống sàn hoặc tường cho khỏi đổ','Chân bàn không khoan vào tường WC: dùng bàn có chân đứng, không bàn treo'] },
   { id:'pa2', title:'PA2 — Giữ bố trí, thêm rèm ngăn khu ngủ', tag:'Rẻ nhất', cost:'+0,5–0,7 tr (ray trần + 2,2 md rèm vải)', items:[
       ...DESK,[2.89,2.44,3.47,4.05,'Tủ áo'],[4.02,1.98,5.56,4.03,'Giường 1m5'],[3.54,3.60,3.96,4.03,'Tab'],[4.35,0.10,5.31,0.16,'TV']],
     curtain:[[3.47,1.90],[5.67,1.90]],
@@ -122,9 +124,10 @@ function plan(p){
   s += R(1.76,2.53,1.78,3.63,'fx') + T(2.27,3.05,'Tắm','room');
   if (p.open) s += R(...p.open,'dash') + T((p.open[0]+p.open[2])/2,2.86,'khi kéo ra 1,4 × 1,9 m','room');
   for (const [a,b,c,d,l,n] of p.items) s += R(a,b,c,d,n?'f new':'f') + (l ? T((a+c)/2,(b+d)/2,l,n?'lab dk':'lab') : '');
+  for (const [a,b,c,d,l,lx,ly] of (p.walls||[])) s += `<line x1="${sx(a)}" y1="${sy(b)}" x2="${sx(c)}" y2="${sy(d)}" stroke="#c9a400" stroke-width="7"/>` + T(lx,ly,l,'lab');
   for (const [hx,hy,r,dir] of (p.swings||[])) { const ox = hx + r, oy = hy, cy2 = hy + dir * r;
     s += `<path class="fx" d="M${sx(hx)} ${sy(hy)} L${sx(ox)} ${sy(oy)} A ${r*K} ${r*K} 0 0 ${dir > 0 ? 0 : 1} ${sx(hx)} ${sy(cy2)}"/>`; }
-  for (const [cx,cy,r,l] of (p.circ||[])) s += `<circle class="f new" cx="${sx(cx)}" cy="${sy(cy)}" r="${r*K}"/>` + T(cx,cy,l,'lab dk');
+  for (const [cx,cy,r,l] of (p.circ||[])) s += `<circle class="${l ? 'f new' : 'f rug'}" cx="${sx(cx)}" cy="${sy(cy)}" r="${r*K}"/>` + T(cx,cy,l,'lab dk');
   for (const [l,x,y] of (p.extra||[])) s += T(x,y,l,'lab');
   for (const w of W) s += R(...w,'wall');
   // glazing: logia facade + sliding door

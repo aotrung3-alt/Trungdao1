@@ -1603,7 +1603,7 @@
         const x = R() * w; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + (R() - .5) * 8, h * .33, x + (R() - .5) * 8, h * .66, x + (R() - .5) * 5, h); g.stroke();
       }
     });
-    const pack = InteriorLib.materials.wood('oakPale');                                   // real light-oak veneer PBR (grain, pores, clearcoat)
+    const pack = InteriorLib.materials.wood('oakPale'); if (pack.normalScale) pack.normalScale.set(0.35, 0.35);   // melamine light oak: soft grain, almost flat surface
     const packGap = new THREE.MeshStandardMaterial({ color: 0x8a7f72, roughness: 0.8 });
     const steelBlack = InteriorLib.materials.metal('blackAlu');
     const steelGrey = new THREE.MeshStandardMaterial({ color: 0x8e9194, roughness: 0.5, metalness: 0.35 });
@@ -1814,10 +1814,11 @@
         m.position.set(c.x, (zb + zt) / 2, c.z); m.rotation.y = Math.PI / 2; m.castShadow = true; m.receiveShadow = true; F.add(m);
         for (let k = 0; k <= folds * 2; k++) { const y = y1 + w * k / (folds * 2); addBox(F, x - 0.006, y - 0.006, x + 0.006, y + 0.006, zt - 0.005, zt + 0.02, rail, false, false); }  // runners
       };
-      const sheer = FL.fabric('linen', 0xf7f5f1).clone(); sheer.side = THREE.DoubleSide; sheer.transparent = true; sheer.opacity = 0.45; sheer.depthWrite = false;
+      const sheer = FL.fabric('linen', 0xffffff).clone(); sheer.side = THREE.DoubleSide; sheer.transparent = true; sheer.opacity = 0.32; sheer.depthWrite = false;
+      sheer.emissive = new THREE.Color(0xfffcf6); sheer.emissiveIntensity = 0.35; sheer.roughness = 0.9;   // backlit voan glows softly
       sheer.transmission = 0; sheer.userData = Object.assign({}, sheer.userData, { lib: true });
       const main = FL.fabric('linen', 0xe9e2d6).clone(); main.side = THREE.DoubleSide; main.userData = Object.assign({}, main.userData, { lib: true });
-      drape(5.625, 0.34, 1.32, 16, 0.022, sheer);
+      drape(5.625, 0.34, 1.32, 18, 0.016, sheer);
       drape(5.575, 0.34, 0.80, 7, 0.05, main);
       addCol(1, 5.52, 0.34, 5.66, 1.32, 0.05, true);
     }

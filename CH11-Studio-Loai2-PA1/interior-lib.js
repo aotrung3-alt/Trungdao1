@@ -123,7 +123,7 @@
     walnut:       { dark: [62, 42, 30], light: [118, 84, 58], seed: 11, figure: 1.0 },
     smokedWalnut: { dark: [40, 29, 23], light: [86, 63, 47], seed: 23, figure: 0.9 },
     oakHoney:     { dark: [112, 80, 52], light: [166, 124, 84], seed: 37, figure: 0.6 },
-    oakPale:      { dark: [178, 152, 118], light: [232, 216, 190], seed: 41, figure: 0.45 },
+    oakPale:      { dark: [196, 172, 140], light: [232, 218, 194], seed: 41, figure: 0.25, ring: 0.035, fine: 0.08, warp: 0.45 },   // melamine light oak: soft, low-contrast grain
   };
   // Veneer: grain runs along V (vertical on fronts, along the long side on tops). Tile = 0.5 m × 2.0 m.
   function wood(kind = 'walnut', opts = {}) {
@@ -135,7 +135,7 @@
         const ring = Math.sin((u * 11 + warp * 6 + fine * 1.5 + Math.sin(v * 6.283) * 0.3) * 6.283);
         const cathedral = smooth(0.6, 1, Math.abs(Math.sin((u * 4 + warp * 3.5 - v * 0.5) * 3.1416))) * P.figure;
         const pores = smooth(0.62, 0.8, fbm(P.seed + 7, u, v, 160, 6, 2));
-        const tone = clamp(0.5 + ring * 0.1 + (fine - 0.5) * 0.3 + (warp - 0.5) * 0.7 - cathedral * 0.15 - pores * 0.1);
+        const tone = clamp(0.5 + ring * (P.ring ?? 0.1) + (fine - 0.5) * (P.fine ?? 0.3) + (warp - 0.5) * (P.warp ?? 0.7) - cathedral * 0.15 - pores * 0.1);
         const c = [0, 1, 2].map(k => mix(P.dark[k], P.light[k], tone));
         return [c[0], c[1], c[2], 0.6 - pores * 0.5 + ring * 0.05, clamp(0.38 + pores * 0.18 + (1 - tone) * 0.06), 1 - pores * 0.3];
       }, { normalStrength: 1.4, repeat: [2, 0.5] });

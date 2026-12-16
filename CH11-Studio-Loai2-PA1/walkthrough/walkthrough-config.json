@@ -231,10 +231,10 @@
     },
     {
       "id": "wardrobe",
-      "name": "Tủ áo 1 m + kệ góc tròn",
+      "name": "Tủ áo 1 m + gương mây",
       "type": "feature",
       "x": 3.25,
-      "y": 0.75,
+      "y": 1.0,
       "floors": [
         1
       ],

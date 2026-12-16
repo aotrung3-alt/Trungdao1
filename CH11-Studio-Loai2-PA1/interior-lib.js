@@ -123,6 +123,7 @@
     walnut:       { dark: [62, 42, 30], light: [118, 84, 58], seed: 11, figure: 1.0 },
     smokedWalnut: { dark: [40, 29, 23], light: [86, 63, 47], seed: 23, figure: 0.9 },
     oakHoney:     { dark: [112, 80, 52], light: [166, 124, 84], seed: 37, figure: 0.6 },
+    oakPale:      { dark: [178, 152, 118], light: [232, 216, 190], seed: 41, figure: 0.45 },
   };
   // Veneer: grain runs along V (vertical on fronts, along the long side on tops). Tile = 0.5 m × 2.0 m.
   function wood(kind = 'walnut', opts = {}) {

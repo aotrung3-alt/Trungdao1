@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Tour Nội Thất 3D — CH-11 Studio Loại 2 — PA1 đồ rời ~12 triệu</title>
-<meta name="claude:search" content="Tour 3D nội thất căn hộ Studio CH-11 Loại 2 (28.9 m² tim tường): sảnh, bếp thẳng, tủ áo 1 m làm vách ngăn bếp, bàn làm việc ngồi mép giường, giường 1m6, thảm 1m6 × 2m + bàn bệt, tranh bộ 3, WC và logia giặt. Đi dạo góc rộng 110° bằng chuột, phím, D-pad hoặc joystick cảm ứng, tham quan tự động, sa bàn, chế độ Bàn giao và Nội thất đồ rời ~12 triệu (đồ lắp ghép, tủ lạnh + máy giặt cũ), đổi ánh sáng ngày, hoàng hôn, tối." />
+<meta name="claude:search" content="Tour 3D nội thất căn hộ Studio CH-11 Loại 2 (28.9 m² tim tường): sảnh, bếp thẳng, tủ áo 1 m làm vách ngăn bếp, bàn làm việc ngồi mép giường, giường 1m6, thảm 1m6 × 2m + bộ bàn trà tròn mặt đá, rèm 2 lớp, tranh bộ 3, WC và logia giặt. Đi dạo góc rộng 110° bằng chuột, phím, D-pad hoặc joystick cảm ứng, tham quan tự động, sa bàn, chế độ Bàn giao và Nội thất đồ rời ~12 triệu (đồ lắp ghép, tủ lạnh + máy giặt cũ), đổi ánh sáng ngày, hoàng hôn, tối." />
 <script src="./tailwind.js"></script>
 <script src="./three.js"></script>
 <script src="./room-finishes.js"></script>
@@ -1603,20 +1603,20 @@
         const x = R() * w; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + (R() - .5) * 8, h * .33, x + (R() - .5) * 8, h * .66, x + (R() - .5) * 5, h); g.stroke();
       }
     });
-    const pack = new THREE.MeshStandardMaterial({ color: 0xffffff, map: packTex, roughness: 0.55 });
+    const pack = InteriorLib.materials.wood('oakPale');                                   // real light-oak veneer PBR (grain, pores, clearcoat)
     const packGap = new THREE.MeshStandardMaterial({ color: 0x8a7f72, roughness: 0.8 });
-    const steelBlack = new THREE.MeshStandardMaterial({ color: 0x232325, roughness: 0.55, metalness: 0.4 });
+    const steelBlack = InteriorLib.materials.metal('blackAlu');
     const steelGrey = new THREE.MeshStandardMaterial({ color: 0x8e9194, roughness: 0.5, metalness: 0.35 });
     const sheet = new THREE.MeshStandardMaterial({ color: 0xf1efe9, roughness: 0.95 });
     const blanket = new THREE.MeshStandardMaterial({ color: 0x8d9298, roughness: 0.95 });
-    const plastic = new THREE.MeshStandardMaterial({ color: 0xeeeeec, roughness: 0.45 });
-    const plasticGrey = new THREE.MeshStandardMaterial({ color: 0x6b6f73, roughness: 0.5 });
+    const plastic = InteriorLib.materials.lacquer(0xefefed, { gloss: true });
+    const plasticGrey = InteriorLib.materials.lacquer(0x6b6f73);
 
     // ===== PA1 BẢN MỚI 2 — đồ rời mua lẻ (~12 tr). Layout from the 2D plan (pa1d) =====
     const FL = InteriorLib.materials, G3 = InteriorLib.geometry;
     const at = (m, x, y, z, par = F) => { const q = to3D(x, y); m.position.set(q.x, z, q.z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
     const oak = FL.wood('oakHoney');
-    const whiteSteel = new THREE.MeshStandardMaterial({ color: 0xf1f0ec, roughness: 0.4, metalness: 0.15 });
+    const whiteSteel = FL.lacquer(0xf4f4f2, { gloss: true });
     const qY = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2);
     const toBed = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 1, 1).normalize(), 2 * Math.PI / 3); // pillow local X→up
     const flatPillow = (w, h, t, mat) => { const p = G3.pillow(w, h, t, mat); p.quaternion.copy(toBed).premultiply(qY); return p; }; // long side along DXF y
@@ -1643,7 +1643,7 @@
     {
       addBox(F, 5.51, 2.62, 5.665, 3.82, 1.18, 1.205, pack);
       for (const y of [2.64, 3.80]) addBox(F, 5.63, y - 0.01, 5.665, y + 0.01, 1.08, 1.18, steelBlack);          // brackets
-      const ceramic = new THREE.MeshStandardMaterial({ color: 0xe9e3d8, roughness: 0.5 });
+      const ceramic = FL.ceramic(0xe9e3d8);
       at(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.16, 24), ceramic), 5.59, 2.80, 1.285);         // vase
       for (const [y, h, c] of [[3.30, 0.20, 0x8a6f55], [3.335, 0.18, 0xb7a58e], [3.365, 0.21, 0x5f6b63]]) addBox(F, 5.53, y - 0.014, 5.65, y + 0.014, 1.205, 1.205 + h, new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 }));
       const lamp = new THREE.MeshStandardMaterial({ color: 0xfff2d8, emissive: 0xffd9a0, emissiveIntensity: 0.6, roughness: 0.6 });
@@ -1658,11 +1658,11 @@
     addBox(F, 3.46, 0.598, 3.464, 0.602, 0.07, 1.99, packGap, false, false);             // door split
     for (const y of [0.55, 0.65]) addBox(F, 3.464, y - 0.006, 3.48, y + 0.006, 0.95, 1.15, steelBlack);   // bar handles
     {   // back decal (slightly darker oak decal) + hook rail with keys / tote
-      const decal = new THREE.MeshStandardMaterial({ color: 0xffffff, map: mfcTex, roughness: 0.5 });
+      const decal = FL.wood('oakHoney');
       addBox(F, 2.856, 0.11, 2.86, 1.09, 0.10, 1.98, decal, false, true);
       addBox(F, 2.835, 0.22, 2.856, 0.98, 1.50, 1.53, steelBlack);                       // hook rail
       for (const y of [0.30, 0.48, 0.66, 0.84]) addBox(F, 2.815, y - 0.006, 2.835, y + 0.006, 1.46, 1.53, steelBlack);
-      const tote = new THREE.MeshStandardMaterial({ color: 0xd9ccb4, roughness: 0.95 });
+      const tote = FL.fabric('linen', 0xd9ccb4);
       addBox(F, 2.80, 0.58, 2.83, 0.92, 1.02, 1.42, tote);                               // canvas tote on a hook
     }
     {   // wicker baskets on top (giỏ cói)
@@ -1688,7 +1688,7 @@
       for (const a of [0.15, 0.85]) {                                                     // two slim posts on the curve
         const t = a * Math.PI / 2; at(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 2.0, 10), pack), 3.18 + r * Math.cos(t) * 0.96, 1.10 + r * Math.sin(t) * 0.96, 1.0);
       }
-      const ceramic = new THREE.MeshStandardMaterial({ color: 0xece6dc, roughness: 0.45 }), terra = new THREE.MeshStandardMaterial({ color: 0xb46e4c, roughness: 0.7 });
+      const ceramic = FL.ceramic(0xece6dc), terra = FL.ceramic(0xb46e4c);
       at(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.22, 24), terra), 3.10, 1.24, 1.68 + 0.11);          // jug
       for (const [x, h, c] of [[2.95, 0.24, 0x6b5a4a], [2.98, 0.22, 0xc8b89c], [3.01, 0.25, 0x56625c]]) addBox(F, x - 0.014, 1.14, x + 0.014, 1.34, 1.28, 1.28 + h, new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 }));
       at(new THREE.Mesh(new THREE.SphereGeometry(0.07, 24, 16), ceramic), 3.22, 1.22, 0.88 + 0.07);                 // ceramic ball
@@ -1697,27 +1697,34 @@
     }
     addCol(1, 2.86, 0.10, 3.46, 1.38, 0.10, true);
 
-    // 3) Work desk 1 m at the old TV spot, on the WC wall (x:[2.89, 3.34], y:[2.85, 3.85]): oak top on a free-standing white frame
-    //    (no drilling into the WC wall). Cork board 90 x 60 + photo light string on removable hooks above.
+    // 3) Work desk "K cong trắng có kệ lửng" 120 x 60 x 75 (bought online) on the WC wall (x:[2.89, 3.49], y:[2.75, 3.95]):
+    //    white melamine top, curved white steel K legs at both ends, low half-depth shelf at the back (feet stay free for the bed seat).
+    //    Cork board 90 x 60 + photo light string on removable hooks above.
     {
-      const r = 0.06, x1 = 2.89 - CX, x2 = 3.34 - CX, z1 = -(2.85 - CY), z2 = -(3.85 - CY);   // shape in (x3D, -z3D)
-      const sh = new THREE.Shape(); sh.moveTo(x1, -z1); sh.lineTo(x2 - r, -z1); sh.quadraticCurveTo(x2, -z1, x2, -z1 + r); sh.lineTo(x2, -z2 - r); sh.quadraticCurveTo(x2, -z2, x2 - r, -z2); sh.lineTo(x1, -z2); sh.lineTo(x1, -z1);
-      const g = new THREE.ExtrudeGeometry(sh, { depth: 0.025, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 2, curveSegments: 12 }); g.rotateX(-Math.PI / 2);
-      const m = new THREE.Mesh(g, oak); m.position.y = 0.722; m.castShadow = m.receiveShadow = true; F.add(m);
-      for (const x of [2.93, 3.29]) for (const y of [2.89, 3.81]) at(new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.013, 0.72, 16), whiteSteel), x, y, 0.36);
-      addBox(F, 2.93, 2.89, 3.29, 2.91, 0.60, 0.62, whiteSteel); addBox(F, 2.93, 3.79, 3.29, 3.81, 0.60, 0.62, whiteSteel);
-      addBox(F, 2.91, 2.89, 2.93, 3.81, 0.60, 0.70, whiteSteel);                             // back modesty rail
-      { const lap = new THREE.Group(); const p = to3D(3.10, 3.30); lap.position.set(p.x, 0.75, p.z); F.add(lap);     // laptop, screen towards the bed side
-        const base = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.012, 0.33), matDarkAlu); base.position.set(0.0, 0, 0); lap.add(base);
-        const scr = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.22, 0.33), matDarkAlu); scr.position.set(-0.13, 0.105, 0); scr.rotation.z = -0.18; lap.add(scr); }
-      const mugM = new THREE.MeshStandardMaterial({ color: 0xe9e3d8, roughness: 0.4 });
-      at(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.036, 0.095, 20), mugM), 3.18, 3.70, 0.745 + 0.047);
-      { // desk lamp
-        const lampM = new THREE.MeshStandardMaterial({ color: 0x2b2b2d, roughness: 0.5, metalness: 0.4 });
-        at(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.015, 20), lampM), 3.00, 2.98, 0.75);
-        at(new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.40, 8), lampM), 3.00, 2.98, 0.95);
-        const sh2 = at(new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.10, 20, 1, true), lampM), 3.05, 2.98, 1.13); sh2.rotation.z = 0.5; sh2.material.side = THREE.DoubleSide;
+      const top = FL.lacquer(0xf3f2ee), frameW = FL.lacquer(0xf6f6f4, { gloss: true });
+      addBox(F, 2.89, 2.75, 3.49, 3.95, 0.725, 0.75, top);
+      addBox(F, 2.89, 2.75, 3.49, 3.95, 0.722, 0.725, packGap, false, false);              // edge-band shadow line
+      for (const y of [2.79, 3.91]) {                                                       // K legs: two curved flat tubes crossing in side view
+        for (const [xa, xb] of [[3.45, 2.95], [2.93, 3.43]]) {
+          const pts = [new THREE.Vector3(xa - CX, 0.02, -(y - CY)), new THREE.Vector3((xa + xb) / 2 - CX + (xa > xb ? -0.05 : 0.05), 0.38, -(y - CY)), new THREE.Vector3(xb - CX, 0.70, -(y - CY))];
+          const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.014, 10, false), frameW); t.castShadow = t.receiveShadow = true; F.add(t);
+        }
+        addBox(F, 2.92, y - 0.015, 3.46, y + 0.015, 0.69, 0.722, frameW);                   // top rail under the desk top
+        addBox(F, 2.91, y - 0.02, 3.00, y + 0.02, 0.0, 0.02, frameW); addBox(F, 3.40, y - 0.02, 3.47, y + 0.02, 0.0, 0.02, frameW);   // feet
       }
+      addBox(F, 2.93, 2.80, 2.96, 3.90, 0.20, 0.23, frameW);                                // back stretcher
+      addBox(F, 2.93, 2.80, 3.24, 3.90, 0.23, 0.248, top);                                  // kệ lửng: half-depth shelf at the back
+      addBox(F, 3.21, 2.80, 3.24, 3.90, 0.20, 0.23, frameW);                                // shelf front rail
+      for (const [y, h, c] of [[3.05, 0.24, 0x6b5a4a], [3.08, 0.22, 0xc8b89c], [3.11, 0.26, 0x56625c], [3.14, 0.21, 0x9c7d62]]) addBox(F, 2.96, y - 0.014, 3.17, y + 0.014, 0.248, 0.248 + h, FL.lacquer(c));
+      addBox(F, 2.97, 3.40, 3.20, 3.70, 0.248, 0.36, new THREE.MeshStandardMaterial({ color: 0xb08a58, roughness: 0.9 }));   // storage box
+      { const lap = new THREE.Group(); const p = to3D(3.22, 3.35); lap.position.set(p.x, 0.756, p.z); F.add(lap);     // laptop, screen towards the wall
+        const base = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.012, 0.33), matDarkAlu); lap.add(base);
+        const scr = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.22, 0.33), matDarkAlu); scr.position.set(-0.13, 0.105, 0); scr.rotation.z = -0.18; lap.add(scr); }
+      at(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.036, 0.095, 20), FL.ceramic(0xe9e3d8)), 3.30, 3.82, 0.75 + 0.047);
+      { const lampM = FL.metal('blackAlu');                                                   // desk lamp
+        at(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.015, 20), lampM), 3.00, 2.86, 0.757);
+        at(new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.40, 8), lampM), 3.00, 2.86, 0.955);
+        const sh2 = at(new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.10, 20, 1, true), lampM.clone()), 3.05, 2.86, 1.13); sh2.rotation.z = 0.5; sh2.material.side = THREE.DoubleSide; }
       const cork = new THREE.MeshStandardMaterial({ color: 0xb98f62, roughness: 0.95, map: canvasTex(128, 128, (gg, w, h) => {
         gg.fillStyle = '#b98f62'; gg.fillRect(0, 0, w, h);
         for (let i = 0; i < 900; i++) { gg.fillStyle = `rgba(${R() > .5 ? '120,84,50' : '214,178,134'},${0.3 + R() * 0.4})`; gg.fillRect(R() * w, R() * h, 1 + R() * 2, 1 + R() * 2); }
@@ -1730,30 +1737,45 @@
         const y = 3.0 + (i % 4) * 0.2 + (i > 3 ? 0.1 : 0), z = i > 3 ? 1.20 : 1.42;
         addBox(F, 2.905, y - 0.06, 2.909, y + 0.06, z, z + 0.14, new THREE.MeshStandardMaterial({ color: paper[i % 4], roughness: 0.9 }), false, true);
       }
-      // warm light string draped across the board with clipped polaroids
       const bulb = new THREE.MeshStandardMaterial({ color: 0xfff1c9, emissive: 0xffc870, emissiveIntensity: 1.4 });
       const wireM = new THREE.MeshStandardMaterial({ color: 0x9a8d78, roughness: 0.6 });
       const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20, y = 2.92 + 0.86 * t; pts.push(new THREE.Vector3(2.915 - CX, 1.62 - 0.12 * Math.sin(Math.PI * t * 2) ** 2, -(y - CY))); }
       F.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.002, 4, false), wireM));
       for (let i = 1; i < 20; i += 2) { const p = pts[i]; const b = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), bulb); b.position.set(p.x + 0.004, p.y - 0.01, p.z); F.add(b); }
     }
-    addCol(1, 2.89, 2.85, 3.34, 3.85, 0.10, true);
+    addCol(1, 2.89, 2.75, 3.49, 3.95, 0.08, true);
 
-    // 4) Rug 1m6 x 2m (x:[3.99, 5.59], y:[0.15, 2.15]) with a round floor table Ø70 on it, by the glass
+    // 4) Rug 1m6 x 2m (x:[3.99, 5.59], y:[0.15, 2.15]) with a nesting pair of round coffee tables (bought online):
+    //    white marble tops, gold ring frames — Ø70 x 45 cm + Ø50 x 38 cm; the small one slides under the open side of the big one.
     {
-      const rt = makeRugTex(); rt.wrapS = rt.wrapT = THREE.RepeatWrapping; rt.repeat.set(1.5, 2);
-      const rugM = new THREE.MeshStandardMaterial({ color: 0xffffff, map: rt, roughness: 0.98 });
-      addBox(F, 3.99, 0.15, 5.59, 2.15, 0.0, 0.012, rugM, false, true);
-      const edge = new THREE.MeshStandardMaterial({ color: 0xa8998a, roughness: 0.95 });
-      for (const [a, b, c, d] of [[3.99, 0.15, 5.59, 0.18], [3.99, 2.12, 5.59, 2.15], [3.99, 0.15, 4.02, 2.15], [5.56, 0.15, 5.59, 2.15]]) addBox(F, a, b, c, d, 0.0, 0.014, edge, false, true);
-      const top = at(new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.025, 48), oak), 4.79, 1.15, 0.32);
-      at(new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.04, 48), oak), 4.79, 1.15, 0.29).scale.set(1, 1, 1);
-      for (let k = 0; k < 4; k++) { const a = Math.PI / 4 + k * Math.PI / 2; const leg = at(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.016, 0.29, 12), oak), 4.79 + 0.24 * Math.cos(a), 1.15 + 0.24 * Math.sin(a), 0.145); leg.rotation.set(0.06 * Math.sin(a), 0, -0.06 * Math.cos(a)); }
-      const tray = new THREE.MeshStandardMaterial({ color: 0xe8e2d6, roughness: 0.5 });
-      at(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.02, 32), tray), 4.86, 1.10, 0.343);
-      for (const [x, y] of [[4.82, 1.06], [4.90, 1.14]]) at(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.08, 20), new THREE.MeshStandardMaterial({ color: 0xc9b9a2, roughness: 0.4 })), x, y, 0.353 + 0.04);
-      at(new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.02, 0.21), new THREE.MeshStandardMaterial({ color: 0x6a7f7a, roughness: 0.8 })), 4.64, 1.25, 0.343).rotation.y = 0.3;   // book
-      addCol(1, 4.44, 0.80, 5.14, 1.50, 0.06, true);
+      addBox(F, 3.99, 0.15, 5.59, 2.15, 0.0, 0.012, FL.fabric('boucle', 0xdcd4c8), false, true);
+      for (const [a, b, c, d] of [[3.99, 0.15, 5.59, 0.19], [3.99, 2.11, 5.59, 2.15], [3.99, 0.15, 4.03, 2.15], [5.55, 0.15, 5.59, 2.15]]) addBox(F, a, b, c, d, 0.0, 0.014, FL.fabric('knit', 0xb9ad9c), false, true);
+      const gold = FL.metal('champagne'), stone = FL.marble(7, { base: 0xf3f1ec, vein: 0x9a948c, gold: 0xc9b48a, scale: 1.2 });
+      const nest = (cx, cy, r, h, gapDir, gap) => {             // round ring-frame side table; gapDir = open side (radians in plan), gap = opening arc
+        at(new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.02, 64), stone), cx, cy, h - 0.01);
+        const arc = Math.PI * 2 - gap, a0 = gapDir + gap / 2;     // ring starts after the opening
+        for (const [z, rr] of [[h - 0.035, r - 0.04], [0.012, r - 0.03]]) {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.010, 10, 72, arc), gold);
+          const q = to3D(cx, cy); ring.position.set(q.x, z, q.z); ring.rotation.x = -Math.PI / 2; ring.rotation.z = a0; ring.castShadow = true; F.add(ring);
+        }
+        const n = gap > 0 ? 4 : 4;
+        for (let k = 0; k < n; k++) {
+          const a = gap > 0 ? a0 + arc * k / (n - 1) : a0 + k * Math.PI / 2;
+          at(new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, h - 0.05, 10), gold), cx + (r - 0.035) * Math.cos(a), cy + (r - 0.035) * Math.sin(a), (h - 0.03) / 2 + 0.01);
+        }
+      };
+      const bx = 4.88, by = 1.18, sx = 4.53, sy = 0.83;
+      nest(bx, by, 0.35, 0.45, Math.atan2(sy - by, sx - bx), Math.PI / 2);
+      nest(sx, sy, 0.25, 0.38, 0, 0);
+      // styling: tray, two cups, a vase of dried grass on the big table; a book on the small one
+      at(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.14, 0.018, 40), FL.wood('oakHoney')), 4.98, 1.25, 0.459);
+      for (const [x, y] of [[4.94, 1.20], [5.03, 1.29]]) at(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.08, 20), FL.ceramic(0xe6dccb)), x, y, 0.468 + 0.04);
+      at(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 0.20, 24), FL.ceramic(0xc9a98a)), 4.76, 1.30, 0.46 + 0.10);
+      { const stemM = new THREE.MeshStandardMaterial({ color: 0xd8c3a0, roughness: 0.9 });
+        for (let k = 0; k < 9; k++) { const a = k * 0.7, s = at(new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.004, 0.42, 5), stemM), 4.76 + 0.04 * Math.cos(a), 1.30 + 0.04 * Math.sin(a), 0.75); s.rotation.set(0.25 * Math.sin(a), 0, 0.25 * Math.cos(a));
+          const plume = at(new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), stemM), 4.76 + 0.09 * Math.cos(a), 1.30 + 0.09 * Math.sin(a), 0.96); plume.scale.set(0.6, 1.6, 0.6); } }
+      at(new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.025, 0.21), FL.lacquer(0x6a7f7a)), 4.50, 0.80, 0.393).rotation.y = 0.4;
+      addCol(1, 4.28, 0.58, 5.23, 1.53, 0.06, true);
     }
 
     // 5) Set of 3 canvas prints 40 x 60 on the bare south wall above the floor table (x:[3.95, 5.40]), hung on removable strips
@@ -1766,27 +1788,35 @@
       });
     }
 
-    // 4b) Fabric curtain (rèm vải may sẵn, ray đơn) on the sliding glass to the logia, hung in the pelmet x:[5.50, 5.67].
-    //     Drawn open: the whole curtain is gathered over the fixed glass (y:[0.36, 1.30]) so the door opening stays clear.
+    // 4b) Two-layer curtain, light colours (rèm 2 lớp, ray đôi) on the sliding glass to the logia, hung in the pelmet x:[5.50, 5.67]:
+    //     white sheer (voan) on the glass-side track covering the fixed glass, ivory linen main curtain stacked at the south end.
+    //     Drawn open so the door opening (y:[1.30, 2.38]) stays clear.
     {
-      const cloth = InteriorLib.materials.fabric('linen', 0xcdbfae).clone(); cloth.side = THREE.DoubleSide;
-      const rail = new THREE.MeshStandardMaterial({ color: 0xdedbd5, roughness: 0.4, metalness: 0.3 });
-      addBox(F, 5.585, 0.32, 5.615, 2.38, H_CEIL_HIGH - 0.235, H_CEIL_HIGH - 0.215, rail, false, false);
-      const y1 = 0.36, y2 = 1.30, zb = 0.015, zt = H_CEIL_HIGH - 0.235, w = y2 - y1, h = zt - zb;
-      const geo = new THREE.PlaneGeometry(w, h, 90, 8), pos = geo.attributes.position;
-      for (let i = 0; i < pos.count; i++) {
-        const u = pos.getX(i) / w + 0.5, v = pos.getY(i) / h + 0.5;
-        pos.setZ(i, 0.045 * Math.sin(u * Math.PI * 2 * 11) * (0.75 + 0.25 * (1 - v)) + 0.006 * Math.sin(u * 97.0));
-      }
-      geo.computeVertexNormals();
-      const m = new THREE.Mesh(geo, cloth), c = to3D(5.60, (y1 + y2) / 2);
-      m.position.set(c.x, (zb + zt) / 2, c.z); m.rotation.y = Math.PI / 2; m.castShadow = true; m.receiveShadow = true; F.add(m);
-      addCol(1, 5.55, 0.34, 5.66, 1.32, 0.05, true);
+      const rail = FL.metal('brushedSteel');
+      for (const x of [5.575, 5.625]) addBox(F, x - 0.012, 0.32, x + 0.012, 2.38, H_CEIL_HIGH - 0.235, H_CEIL_HIGH - 0.215, rail, false, false);
+      const zb = 0.02, zt = H_CEIL_HIGH - 0.235, h = zt - zb;
+      const drape = (x, y1, y2, folds, amp, mat) => {
+        const w = y2 - y1, geo = new THREE.PlaneGeometry(w, h, Math.max(60, folds * 8), 10), pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const u = pos.getX(i) / w + 0.5, v = pos.getY(i) / h + 0.5;
+          pos.setZ(i, amp * Math.sin(u * Math.PI * 2 * folds) * (0.8 + 0.2 * (1 - v)) + amp * 0.12 * Math.sin(u * 97.0 + v * 3));
+        }
+        geo.computeVertexNormals();
+        const m = new THREE.Mesh(geo, mat), c = to3D(x, (y1 + y2) / 2);
+        m.position.set(c.x, (zb + zt) / 2, c.z); m.rotation.y = Math.PI / 2; m.castShadow = true; m.receiveShadow = true; F.add(m);
+        for (let k = 0; k <= folds * 2; k++) { const y = y1 + w * k / (folds * 2); addBox(F, x - 0.006, y - 0.006, x + 0.006, y + 0.006, zt - 0.005, zt + 0.02, rail, false, false); }  // runners
+      };
+      const sheer = FL.fabric('linen', 0xf7f5f1).clone(); sheer.side = THREE.DoubleSide; sheer.transparent = true; sheer.opacity = 0.45; sheer.depthWrite = false;
+      sheer.transmission = 0; sheer.userData = Object.assign({}, sheer.userData, { lib: true });
+      const main = FL.fabric('linen', 0xe9e2d6).clone(); main.side = THREE.DoubleSide; main.userData = Object.assign({}, main.userData, { lib: true });
+      drape(5.625, 0.34, 1.32, 16, 0.022, sheer);
+      drape(5.575, 0.34, 0.80, 7, 0.05, main);
+      addCol(1, 5.52, 0.34, 5.66, 1.32, 0.05, true);
     }
 
     // 5) Fridge, used / display 2-door ~180 L (A-FURN x:[0.12, 0.76], y:[0.11, 0.76]) facing the entry (+Y)
     {
-      const silver = new THREE.MeshStandardMaterial({ color: 0xb4b7b9, roughness: 0.4, metalness: 0.3 });
+      const silver = InteriorLib.materials.metal('brushedSteel');
       addBox(F, 0.14, 0.11, 0.74, 0.70, 0.03, 1.62, silver);
       addBox(F, 0.15, 0.70, 0.73, 0.72, 0.04, 1.08, silver);
       addBox(F, 0.15, 0.70, 0.73, 0.72, 1.10, 1.61, silver);
@@ -2324,7 +2354,7 @@
     { name: 'Góc làm việc', floor: 1, x: 3.45, y: 2.05, yaw: 0.37, pitch: -0.12 },
     { name: 'WC', floor: 1, x: 1.15, y: 3.05, yaw: -0.2, pitch: -0.08 },
     { name: 'Khách + Ngủ', floor: 1, x: 3.85, y: 1.45, yaw: -0.75, pitch: -0.04 },
-    { name: 'Bàn bệt + tranh', floor: 1, x: 4.05, y: 1.85, yaw: -2.56, pitch: -0.12 },
+    { name: 'Bàn trà + tranh', floor: 1, x: 4.05, y: 1.85, yaw: -2.56, pitch: -0.12 },
     { name: 'Logia', floor: 1, x: 6.30, y: 1.90, yaw: -1.57, pitch: 0.0 }
   ];
 

@@ -1,0 +1,380 @@
+{
+  "project": "Masteri Grand Coast — bộ mô-đun mặt ngoài (thử nghiệm sa bàn)",
+  "units": "m",
+  "up": "+Y",
+  "facade_normal": "+Z",
+  "interior": "-Z",
+  "origin": "Mép dưới-trái của mặt đứng, trên mặt phẳng chuẩn (mặt ngoài tường, z=0)",
+  "tower_code": null,
+  "tower_code_note": "Chưa gắn mã tòa L/Z: chưa có mặt bằng hoặc chú thích xác nhận.",
+  "floor_heights": {
+    "typical": 3.6,
+    "ground": 5
+  },
+  "params": {
+    "H": {
+      "v": 3.6,
+      "src": "given",
+      "note": "Chiều cao tầng điển hình"
+    },
+    "H1": {
+      "v": 5,
+      "src": "given",
+      "note": "Chiều cao tầng 1 (tầng đế)"
+    },
+    "BAY": {
+      "v": 7.2,
+      "src": "est",
+      "note": "Bề rộng một nhịp căn (giữa 2 lam champagne)"
+    },
+    "NB": {
+      "v": 3,
+      "src": "model",
+      "note": "Số nhịp mỗi mô-đun thẳng"
+    },
+    "NF": {
+      "v": 3,
+      "src": "model",
+      "note": "Số tầng mỗi mô-đun điển hình / góc cong (chu kỳ lặp của đèn ngang)"
+    },
+    "SLAB": {
+      "v": 0.3,
+      "src": "est",
+      "note": "Bề cao gờ ngang (mép sàn)"
+    },
+    "SLAB_P": {
+      "v": 0.08,
+      "src": "est",
+      "note": "Gờ ngang nhô khỏi mặt tường"
+    },
+    "WALL_T": {
+      "v": 0.2,
+      "src": "est",
+      "note": "Bề dày lớp tường mặt ngoài"
+    },
+    "FIN_W": {
+      "v": 0.24,
+      "src": "est",
+      "note": "Bề rộng lam đứng champagne"
+    },
+    "LED_W": {
+      "v": 0.12,
+      "src": "model",
+      "note": "Bề rộng dải LED (phóng đại so với thực tế ~5–7 cm để không mất nét khi zoom xa)"
+    },
+    "FIN_D": {
+      "v": 0.35,
+      "src": "est",
+      "note": "Lam đứng nhô khỏi mặt tường"
+    },
+    "WIN_X": {
+      "v": [
+        0.6,
+        2.4
+      ],
+      "src": "est",
+      "note": "Ô cửa sổ phòng ngủ trong nhịp (x từ trục nhịp)"
+    },
+    "WIN_Y": {
+      "v": [
+        0.8,
+        3.15
+      ],
+      "src": "est",
+      "note": "Bệ / đầu cửa sổ (so với cao độ đáy tầng)"
+    },
+    "LOG_X": {
+      "v": [
+        2.9,
+        6.6
+      ],
+      "src": "est",
+      "note": "Ô lô gia trong nhịp (x từ trục nhịp)"
+    },
+    "LOG_D": {
+      "v": 1.5,
+      "src": "est",
+      "note": "Chiều sâu lô gia (từ mặt tường vào mặt cửa)"
+    },
+    "RAIL_H": {
+      "v": 1.1,
+      "src": "est",
+      "note": "Chiều cao lan can kính tính từ mặt sàn lô gia"
+    },
+    "DOOR_H": {
+      "v": 2.6,
+      "src": "est",
+      "note": "Chiều cao cửa kính trượt lô gia (từ mặt sàn)"
+    },
+    "R": {
+      "v": 4.5,
+      "src": "est",
+      "note": "Bán kính góc kính cong (mặt kính ngoài)"
+    },
+    "CORNER_PANELS": {
+      "v": 6,
+      "src": "est",
+      "note": "Số tấm kính cong mỗi tầng trên cung 90°"
+    },
+    "STORE_SETBACK": {
+      "v": 0.6,
+      "src": "est",
+      "note": "Kính tầng đế lùi sau mặt cột"
+    },
+    "COL": {
+      "v": 0.8,
+      "src": "est",
+      "note": "Cột tầng đế (vuông)"
+    },
+    "CANOPY": {
+      "v": {
+        "x": [
+          7.6,
+          14
+        ],
+        "y": [
+          4,
+          4.35
+        ],
+        "depth": 3.5
+      },
+      "src": "est",
+      "note": "Mái sảnh: đặt ở nhịp giữa, nhô 3,5 m"
+    },
+    "CROWN_A": {
+      "v": {
+        "x": [
+          0,
+          14.4
+        ],
+        "top": 9
+      },
+      "src": "est",
+      "note": "Đoạn mái cao (2 nhịp trái), đỉnh khung +9,0 m trên đáy mô-đun đỉnh"
+    },
+    "CROWN_B": {
+      "v": {
+        "x": [
+          14.4,
+          21.6
+        ],
+        "top": 5.4
+      },
+      "src": "est",
+      "note": "Đoạn mái thấp (1 nhịp phải), đỉnh khung +5,4 m"
+    },
+    "CROWN_DEPTH": {
+      "v": 4,
+      "src": "est",
+      "note": "Chiều sâu dải mái phủ sau mặt đứng (phần lõi mái do khối sa bàn đảm nhận)"
+    },
+    "LOUVER": {
+      "v": {
+        "w": 0.1,
+        "d": 0.35,
+        "pitch": 0.4
+      },
+      "src": "est",
+      "note": "Lam đứng đỉnh tòa"
+    }
+  },
+  "modules": [
+    {
+      "id": "M1",
+      "file": "glb/mgc_m1_mat_dung_thang.glb",
+      "title": "Mặt đứng thẳng (3 tầng × 3 nhịp)",
+      "triangles": 4148,
+      "bytes": 302408,
+      "dims": {
+        "width": 21.6,
+        "height": 10.8,
+        "depth_back": -1.7,
+        "proj_front": 0.356
+      },
+      "joints": [
+        {
+          "name": "JOIN_BOTTOM",
+          "mgc_joint": "JOIN_BOTTOM",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M3.JOIN_TOP | M1.JOIN_TOP"
+        },
+        {
+          "name": "JOIN_TOP",
+          "mgc_joint": "JOIN_TOP",
+          "position_m": [
+            0,
+            10.8,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M1.JOIN_BOTTOM | M4.JOIN_BOTTOM"
+        },
+        {
+          "name": "JOIN_RIGHT",
+          "mgc_joint": "JOIN_RIGHT",
+          "position_m": [
+            21.6,
+            0,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M1.JOIN_BOTTOM (cùng hướng) | M2.JOIN_START"
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "file": "glb/mgc_m2_goc_kinh_cong.glb",
+      "title": "Góc kính cong 90°",
+      "triangles": 2162,
+      "bytes": 164752,
+      "dims": {
+        "radius": 4.5,
+        "sweep_deg": 90,
+        "height": 10.8,
+        "end_point": [
+          4.5,
+          0,
+          -4.5
+        ]
+      },
+      "joints": [
+        {
+          "name": "JOIN_START",
+          "mgc_joint": "JOIN_START",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M1.JOIN_RIGHT (ẩn M1_CAP_RIGHT)"
+        },
+        {
+          "name": "JOIN_END",
+          "mgc_joint": "JOIN_END",
+          "position_m": [
+            4.5,
+            0,
+            -4.5
+          ],
+          "rotY_deg": 90,
+          "mates": "M1.JOIN_BOTTOM: đặt M1 tại điểm này, quay +90° quanh Y (mặt đứng hướng +X, chạy theo -Z)"
+        },
+        {
+          "name": "JOIN_TOP",
+          "mgc_joint": "JOIN_TOP",
+          "position_m": [
+            0,
+            10.8,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M2.JOIN_BOTTOM"
+        },
+        {
+          "name": "JOIN_BOTTOM",
+          "mgc_joint": "JOIN_BOTTOM",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M2.JOIN_TOP"
+        },
+        {
+          "name": "ARC_CENTER",
+          "mgc_joint": "ARC_CENTER",
+          "position_m": [
+            0,
+            0,
+            -4.5
+          ],
+          "rotY_deg": 0,
+          "radius_m": 4.5,
+          "sweep_deg": 90
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "file": "glb/mgc_m3_tang_de.glb",
+      "title": "Tầng đế (tầng 1, 5 m) + mái sảnh",
+      "triangles": 1106,
+      "bytes": 88800,
+      "dims": {
+        "width": 21.6,
+        "height": 5,
+        "canopy_projection": 3.5
+      },
+      "joints": [
+        {
+          "name": "JOIN_BOTTOM",
+          "mgc_joint": "JOIN_BOTTOM",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "mặt đất sa bàn (cao độ ±0.00 tầng 1)"
+        },
+        {
+          "name": "JOIN_TOP",
+          "mgc_joint": "JOIN_TOP",
+          "position_m": [
+            0,
+            5,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M1.JOIN_BOTTOM"
+        },
+        {
+          "name": "JOIN_RIGHT",
+          "mgc_joint": "JOIN_RIGHT",
+          "position_m": [
+            21.6,
+            0,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M3.JOIN_BOTTOM"
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "file": "glb/mgc_m4_dinh_toa.glb",
+      "title": "Đỉnh tòa: khung champagne, lam đứng, mái lệch cao độ",
+      "triangles": 1628,
+      "bytes": 122128,
+      "dims": {
+        "width": 21.6,
+        "height_high": 9,
+        "height_low": 5.4,
+        "depth": 4,
+        "proj_front": 0.606
+      },
+      "joints": [
+        {
+          "name": "JOIN_BOTTOM",
+          "mgc_joint": "JOIN_BOTTOM",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotY_deg": 0,
+          "mates": "M1.JOIN_TOP"
+        }
+      ]
+    }
+  ]
+}

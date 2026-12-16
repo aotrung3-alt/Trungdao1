@@ -1,0 +1,135 @@
+# Masteri Grand Coast: bộ mô-đun 3D mặt ngoài (bản thử trên sa bàn)
+
+Bốn mô-đun GLB lắp ghép được, dựng theo 4 phối cảnh tham chiếu. Đây là bản đầu để thử trên sa bàn web của Trung Đào Property.
+
+> **Mã tòa:** chưa gắn mã L hoặc Z. Ảnh tham chiếu không có mặt bằng hay chú thích nào xác nhận mã tòa, nên trường `tower_code` trong mọi file để `null`.
+> Mẫu không chứa logo hay nhãn hiệu (MASTERI, NEWWAY REALTY, Masterise Homes). Ảnh tham chiếu cũng không được lưu vào repo.
+
+## File bàn giao
+
+| Mô-đun | File | Kích thước | Tam giác | Draw call | Dung lượng |
+|---|---|---|---|---|---|
+| M1 Mặt đứng thẳng (3 tầng × 3 nhịp) | `glb/mgc_m1_mat_dung_thang.glb` | 21,6 × 10,8 m | 4 148 | 9 | 295 KB |
+| M2 Góc kính cong 90° (3 tầng) | `glb/mgc_m2_goc_kinh_cong.glb` | R 4,5 m × 10,8 m | 2 162 | 6 | 161 KB |
+| M3 Tầng đế (tầng 1) + mái sảnh | `glb/mgc_m3_tang_de.glb` | 21,6 × 5,0 m, mái nhô 3,5 m | 1 106 | 9 | 87 KB |
+| M4 Đỉnh tòa | `glb/mgc_m4_dinh_toa.glb` | 21,6 m; đỉnh 9,0 m / 5,4 m | 1 628 | 6 | 119 KB |
+
+* Số tam giác và draw call lấy từ Khronos glTF‑Validator (`node tools/validate.mjs`). Cả 4 file: **0 lỗi, 0 cảnh báo**.
+* `glb/manifest.json` chứa toàn bộ tham số, điểm nối, kích thước và số liệu trên, ở dạng máy đọc được.
+
+## Quy ước chung
+
+* Đơn vị **mét**, trục **+Y hướng lên**. Mặt đứng nhìn về **+Z**, phía trong nhà là **−Z** (khớp quy ước glTF).
+* **Gốc (0,0,0) của mỗi mô-đun** nằm ở mép dưới bên trái của mặt đứng, trên mặt phẳng chuẩn, tức mặt ngoài tường (z = 0). Đứng trước mặt đứng nhìn vào thì gốc ở bên trái.
+* Mép dưới mỗi tầng có gờ ngang cao 0,30 m. Mỗi mô-đun chỉ mang gờ ở đáy của nó; gờ trên cùng do mô-đun đặt phía trên cung cấp.
+* Chiều cao tầng lấy theo sa bàn: **3,6 m** cho tầng điển hình, **5,0 m** cho tầng 1.
+* Lam champagne + LED trên trục nhịp: mỗi mô-đun **chỉ sở hữu lam ở mép trái (x = 0)**. Lam ở mép phải nằm trong nút tùy chọn `*_CAP_RIGHT`. Khi có mô-đun khác nối vào bên phải thì ẩn nút này để không bị trùng lam.
+
+## Điểm nối
+
+Mỗi điểm nối là một nút rỗng trong GLB (đặt tên `JOIN_*`, có `extras`). Sa bàn đọc trực tiếp bằng `getObjectByName`.
+
+| Mô-đun | Nút | Vị trí (m) | Quay Y | Nối với |
+|---|---|---|---|---|
+| M1 | `JOIN_BOTTOM` | (0, 0, 0) | 0° | `M3.JOIN_TOP` hoặc `M1.JOIN_TOP` |
+| M1 | `JOIN_TOP` | (0, 10,8, 0) | 0° | `M1.JOIN_BOTTOM` hoặc `M4.JOIN_BOTTOM` |
+| M1 | `JOIN_RIGHT` | (21,6, 0, 0) | 0° | `M1.JOIN_BOTTOM` (cùng hướng) hoặc `M2.JOIN_START` |
+| M2 | `JOIN_START` | (0, 0, 0) | 0° | `M1.JOIN_RIGHT` (ẩn `M1_CAP_RIGHT`) |
+| M2 | `JOIN_END` | (4,5, 0, −4,5) | **+90°** | `M1.JOIN_BOTTOM`: M1 tiếp theo chạy theo −Z, mặt đứng nhìn về +X |
+| M2 | `JOIN_TOP` / `JOIN_BOTTOM` | (0, 10,8, 0) / (0, 0, 0) | 0° | M2 chồng lên M2 |
+| M2 | `ARC_CENTER` | (0, 0, −4,5) | — | tâm cung, bán kính 4,5 m |
+| M3 | `JOIN_TOP` | (0, 5,0, 0) | 0° | `M1.JOIN_BOTTOM` |
+| M3 | `JOIN_RIGHT` | (21,6, 0, 0) | 0° | `M3.JOIN_BOTTOM` (ẩn `M3_CAP_RIGHT`) |
+| M4 | `JOIN_BOTTOM` | (0, 0, 0) | 0° | `M1.JOIN_TOP` |
+
+Ví dụ lắp một mặt (các ảnh `lap_*.jpg` dựng đúng theo cách này):
+
+```
+y = 0     M3 (tầng 1)
+y = 5,0   M1 × n (mỗi khối 3 tầng = 10,8 m)
+y = 5,0 + 10,8·n   M4
+Góc cong: M1 tại (0,y,0) → M2 tại (21,6, y, 0) → M1 tại (21,6+4,5, y, −4,5), xoay +90°
+```
+
+## Vật liệu (cùng tên và thông số ở cả 4 file)
+
+| Tên vật liệu | Dùng cho | Thông số PBR |
+|---|---|---|
+| `MGC_Glass_BlueGrey` | kính cửa, kính cong, kính tầng đế | #3E5462, metal 0,45, rough 0,07, đục (phản xạ nhẹ theo envMap) |
+| `MGC_Alu_Graphite` | khung, đố, tay vịn, máng đế lan can, thân mái sảnh | #33363A, metal 0,6, rough 0,4 |
+| `MGC_Wall_WarmGrey_Dark` | mảng tường tối, tường lô gia, mái | #57514B, rough 0,82 |
+| `MGC_Wall_WarmGrey_Light` | gờ ngang, sàn và trần lô gia, trần hiên | #C8C0B3, rough 0,72 |
+| `MGC_Trim_Champagne_Matte` | lam đứng, khung đỉnh, lam mái, diềm mái sảnh | #BBA383, metal 0,7, rough 0,48 |
+| `MGC_Railing_Glass` | kính lan can | #C4DADE, trong suốt (blend), opacity 0,32, hai mặt |
+| `MGC_LED_Strip` | **toàn bộ dải đèn viền** | nền #F3EAD9; emissive #FFDCAE; `KHR_materials_emissive_strength` = 3,0 |
+
+* Các chi tiết lặp được gộp theo vật liệu: mỗi mô-đun chỉ có 1 lưới cho mỗi vật liệu, dùng chung một đối tượng vật liệu. Bản này **không dùng texture** để file nhẹ. UV đã trải theo mét (1 đơn vị UV = 1 m), nên sau này có thể gắn texture lặp dùng chung mà không phải trải lại UV.
+* Kính phản xạ dựa vào `scene.environment` của sa bàn. Cần có envMap (PMREM bầu trời) thì kính mới "đọc" được như ảnh.
+
+### Chế độ ngày / đêm
+
+LED được tách thành vật liệu và lưới riêng, có `extras.mgc_role = "led_strip"`, `emissive_day = 0`, `emissive_night = 3`. Mỗi dải LED nằm trong **rãnh khoét**, không có mặt nào nằm ngay sau nó, nên không bị nhấp nháy (z‑fighting) khi nhìn xa.
+
+```js
+const ledMats = new Set();
+tower.traverse(o => { if (o.isMesh && o.material.userData.mgc_role === 'led_strip') ledMats.add(o.material); });
+function setNight(on) {
+  for (const m of ledMats) m.emissiveIntensity = on ? m.userData.emissive_night : m.userData.emissive_day;
+}
+// Đêm: bật UnrealBloomPass (threshold ~0.85) để dải đèn có quầng sáng như phối cảnh.
+```
+
+## Mức chi tiết
+
+* **Gần (đứng ở lô gia):** cửa trượt 4 cánh có khung, đố và bậu cánh lệch ray; lan can gồm 3 tấm kính có khe, tay vịn nhôm và máng đế; trần và sàn lô gia sáng, tường hai bên tối (xem `m1_can_logia_*.jpg`).
+* **Xa:** gờ ngang sáng màu tạo nhịp tầng; lam champagne 0,24 m tạo nhịp căn; góc cong được chia hình khối thành 24 phân đoạn; khung đỉnh champagne 0,6 m giữ dáng mái lệch cao độ (xem `lap_goc_cong_xa.jpg`).
+* Dải LED đặt rộng **0,12 m**, lớn hơn kích thước thực (khoảng 5–7 cm). Thử nghiệm cho thấy dải 7 cm bị đứt nét ở khoảng cách khoảng 100 m vì mảnh hơn 1 pixel.
+
+## Kích thước: số liệu cho trước và số ước lượng
+
+Số liệu do sa bàn cho trước: tầng điển hình 3,6 m, tầng 1 5,0 m. **Mọi kích thước khác đều ước lượng từ phối cảnh** (không có mặt bằng hay mặt đứng kỹ thuật) và cần đối chiếu khi có hồ sơ:
+
+| Hạng mục | Giá trị ước lượng |
+|---|---|
+| Nhịp căn (giữa 2 lam) | 7,2 m |
+| Cửa sổ phòng ngủ | x 0,6–2,4 m trong nhịp; bệ 0,8 m, đầu cửa 3,15 m (tính từ đáy tầng) |
+| Lô gia | x 2,9–6,6 m trong nhịp; sâu 1,5 m; lan can cao 1,1 m; cửa cao 2,6 m |
+| Gờ ngang | cao 0,30 m, nhô 0,08 m |
+| Lam champagne | rộng 0,24 m, nhô 0,35 m |
+| Góc kính cong | R = 4,5 m (mặt kính), cung 90°, 6 tấm/tầng; dải kính tối dưới bệ 0,6 m |
+| Tầng đế | cột 0,8 × 0,8 m tại trục nhịp; kính lùi 0,6 m; đố ngang ở 3,2 m; dầm đầu 4,2–5,0 m |
+| Mái sảnh | đặt ở nhịp giữa, x 7,6–14,0 m; cao 4,0–4,35 m; nhô 3,5 m; 2 thanh treo xiên |
+| Đỉnh tòa | đoạn cao gồm 2 nhịp trái, đỉnh khung +9,0 m; đoạn thấp gồm 1 nhịp phải, đỉnh +5,4 m; khung 0,6 × 0,6 m; lam 0,10 × 0,35 m, bước 0,4 m; tầng kính sân thượng 3,3 m; dải mái sâu 4,0 m |
+| Vị trí sảnh và chia đoạn mái theo nhịp | ước lượng theo bố cục ảnh, chưa xác định từ mặt bằng |
+
+Mọi tham số nằm trong `P` ở đầu `tools/build-modules.mjs`, mỗi tham số có cờ `src: 'given' | 'est' | 'model'`. Có hồ sơ thì sửa số và chạy lại là ra GLB mới.
+
+## Giới hạn của bản thử
+
+* Các mô-đun là **vỏ mặt đứng**: phía sau để hở và cần khối tòa của sa bàn che. Riêng M4 đã đóng mái và tường sau để nhìn từ trên xuống không bị thủng.
+* Chưa có biến thể tầng đế và đỉnh tòa cho góc cong. Trong ảnh 1, góc cong chạy lên tới đỉnh, nên bản sau cần thêm M3/M4 dạng cong.
+* M1 có chu kỳ 3 tầng vì dải LED ngang xếp so le. Với số tầng không chia hết cho 3, đổi `NF` rồi sinh thêm biến thể.
+* Chưa có LOD riêng, và kính tầng đế chưa có lớp sáng nội thất cho ban đêm.
+
+## Dựng lại, kiểm tra, xem thử
+
+```bash
+cd sa-ban/masteri-grand-coast
+npm install
+node tools/build-modules.mjs   # sinh glb/*.glb + glb/manifest.json
+node tools/validate.mjs        # Khronos glTF-Validator
+node tools/render.mjs 2        # chụp renders/*.jpg (cần Playwright + Chromium)
+# Xem tay: chạy một static server ở thư mục này rồi mở /viewer/index.html (có nút đổi mô-đun và ngày/đêm)
+```
+
+## Ảnh kiểm tra (`renders/`)
+
+| Ảnh | Nội dung |
+|---|---|
+| `m1_chinh_dien`, `m1_goc_cheo`, `m1_goc_cheo_dem` | M1 chính diện, góc chéo ngày và đêm |
+| `m1_can_logia_trong`, `m1_can_logia_ngoai` | cận lô gia, nhìn từ trong (mắt 1,6 m) và từ ngoài |
+| `m2_chinh_dien`, `m2_goc_cheo` | M2 nhìn theo phân giác 45° và góc chéo |
+| `m3_chinh_dien`, `m3_goc_cheo` | M3 |
+| `m4_chinh_dien`, `m4_goc_cheo` | M4 |
+| `lap_dung_ngay`, `lap_dung_dem` | lắp thử M3 + 4×M1 + M4 |
+| `lap_goc_cong`, `lap_goc_cong_xa` | lắp thử M1 → M2 → M1 (3 lớp), nhìn gần và nhìn xa |

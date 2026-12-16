@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MGC – xem thử mô-đun mặt ngoài</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden;font:13px system-ui,sans-serif}
+  #ui{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+  #ui button{background:#222c;color:#eee;border:1px solid #555;border-radius:6px;padding:6px 10px;cursor:pointer}
+  #lbl{position:absolute;left:12px;bottom:10px;color:#fff;text-shadow:0 1px 3px #000;font-size:14px}
+  body.shot #ui{display:none}
+</style>
+<script type="importmap">
+{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="ui"></div>
+<div id="lbl"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const FILES = {
+  M1: '../glb/mgc_m1_mat_dung_thang.glb',
+  M2: '../glb/mgc_m2_goc_kinh_cong.glb',
+  M3: '../glb/mgc_m3_tang_de.glb',
+  M4: '../glb/mgc_m4_dinh_toa.glb',
+};
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 3000);
+const controls = new OrbitControls(camera, renderer.domElement);
+const pmrem = new THREE.PMREMGenerator(renderer);
+
+// ---- môi trường trời (gradient) cho phản xạ kính
+function skyEnv(top, hor, gnd) {
+  const s = new THREE.Scene();
+  const g = new THREE.SphereGeometry(10, 48, 24);
+  const m = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { t: { value: new THREE.Color(top) }, h: { value: new THREE.Color(hor) }, b: { value: new THREE.Color(gnd) } },
+    vertexShader: 'varying vec3 p; void main(){ p=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'uniform vec3 t,h,b; varying vec3 p; void main(){ float y=p.y; vec3 c = y>0. ? mix(h,t,pow(y,.6)) : mix(h,b,pow(-y,.4)); gl_FragColor=vec4(c,1.);}' });
+  s.add(new THREE.Mesh(g, m));
+  return pmrem.fromScene(s).texture;
+}
+const ENV = { day: skyEnv(0x4f86c6, 0xe8eef2, 0x6d6a63), night: skyEnv(0x05080f, 0x1c2433, 0x0b0b0c) };
+const BG = { day: new THREE.Color(0x9cc3e6), night: new THREE.Color(0x070b14) };
+
+const sun = new THREE.DirectionalLight(0xfff1dc, 3.0);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.02;
+scene.add(sun, sun.target);
+const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x6b665d, 0.6);
+scene.add(hemi);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ color: 0x8c9187, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; ground.receiveShadow = true;
+scene.add(ground);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.7, 0.35, 0.85);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// ---- nạp mô-đun
+const loader = new GLTFLoader();
+const SRC = {};
+await Promise.all(Object.entries(FILES).map(async ([k, f]) => { SRC[k] = (await loader.loadAsync(f)).scene; }));
+const ledMats = new Set();
+for (const s of Object.values(SRC)) s.traverse(o => {
+  if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material.userData.mgc_role === 'led_strip') ledMats.add(o.material); }
+});
+const jointOf = (root, name) => { const j = root.getObjectByName(name); return j; };
+function inst(key) { const c = SRC[key].clone(true); return c; }
+function place(obj, pos, rotY = 0) { obj.position.copy(pos); obj.rotation.y = rotY; return obj; }
+
+// ---- chế độ ngày / đêm: chỉ điều khiển vật liệu MGC_LED_Strip
+function setMode(mode) {
+  const night = mode === 'night';
+  scene.environment = ENV[mode]; scene.background = BG[mode];
+  scene.environmentIntensity = night ? 0.25 : 1.0;
+  sun.intensity = night ? 0.15 : 3.0; sun.color.set(night ? 0x8aa0ff : 0xfff1dc);
+  hemi.intensity = night ? 0.08 : 0.6;
+  renderer.toneMappingExposure = night ? 1.1 : 0.9;
+  bloom.enabled = night;
+  for (const m of ledMats) m.emissiveIntensity = night ? m.userData.emissive_night : m.userData.emissive_day;
+}
+
+// ---- dựng cảnh
+const stage = new THREE.Group(); scene.add(stage);
+const H = 3.6, H1 = 5.0, W = 21.6;
+function assembly(kind) {
+  stage.clear();
+  if (['M1', 'M2', 'M3', 'M4'].includes(kind)) { stage.add(inst(kind)); return; }
+  if (kind === 'stack') {
+    // M3 (tầng 1) + 4×M1 (12 tầng điển hình) + M4
+    const p3 = inst('M3'); stage.add(p3);
+    let y = H1;
+    for (let i = 0; i < 4; i++) { stage.add(place(inst('M1'), new THREE.Vector3(0, y, 0))); y += 3 * H; }
+    stage.add(place(inst('M4'), new THREE.Vector3(0, y, 0)));
+  }
+  if (kind === 'corner') {
+    // M1 → M2 → M1 (xoay -90°) chồng 3 lớp; ẩn CAP_RIGHT của M1 phía trước góc
+    for (let i = 0; i < 3; i++) {
+      const y = i * 3 * H;
+      const a = inst('M1'); a.position.y = y; a.getObjectByName('M1_CAP_RIGHT').visible = false; stage.add(a);
+      const jr = jointOf(SRC.M1, 'JOIN_RIGHT').position;
+      const c = inst('M2'); c.position.set(jr.x, y, jr.z); stage.add(c);
+      const je = jointOf(SRC.M2, 'JOIN_END');
+      const b = inst('M1'); b.position.set(jr.x + je.position.x, y, jr.z + je.position.z); b.rotation.y = je.rotation.y; stage.add(b);
+    }
+  }
+}
+
+function shadowFit(box) {
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()).length();
+  sun.target.position.copy(c);
+  sun.position.copy(c).add(new THREE.Vector3(-0.45, 0.75, 0.6).normalize().multiplyScalar(s * 1.5));
+  const cam = sun.shadow.camera; cam.left = cam.bottom = -s * 0.7; cam.right = cam.top = s * 0.7; cam.near = 0.1; cam.far = s * 4;
+  cam.updateProjectionMatrix();
+}
+
+window.setup = async ({ kind, mode = 'day', eye, target, fov = 35, label = '' }) => {
+  assembly(kind); setMode(mode);
+  const box = new THREE.Box3().setFromObject(stage); shadowFit(box);
+  camera.fov = fov; camera.position.set(...eye); controls.target.set(...target); camera.updateProjectionMatrix(); controls.update();
+  document.getElementById('lbl').textContent = label;
+  for (let i = 0; i < 2; i++) composer.render();
+  return true;
+};
+
+// ---- giao diện xem tay
+const PRESETS = {
+  M1: { kind: 'M1', eye: [26, 9, 30], target: [10.8, 5.4, 0] },
+  M2: { kind: 'M2', eye: [16, 9, 14], target: [2.2, 5.4, -2.2] },
+  M3: { kind: 'M3', eye: [28, 6, 26], target: [10.8, 2.5, 0] },
+  M4: { kind: 'M4', eye: [28, 8, 26], target: [10.8, 4.5, 0] },
+  stack: { kind: 'stack', eye: [55, 30, 70], target: [10.8, 27, 0] },
+  corner: { kind: 'corner', eye: [55, 25, 45], target: [22, 16, -6] },
+};
+let curMode = 'day', cur = PRESETS.stack;
+const ui = document.getElementById('ui');
+for (const k of Object.keys(PRESETS)) { const b = document.createElement('button'); b.textContent = k; b.onclick = () => { cur = PRESETS[k]; setup({ ...cur, mode: curMode }); }; ui.appendChild(b); }
+const mb = document.createElement('button'); mb.textContent = 'ngày / đêm'; mb.onclick = () => { curMode = curMode === 'day' ? 'night' : 'day'; setMode(curMode); }; ui.appendChild(mb);
+if (!new URLSearchParams(location.search).has('shot')) {
+  setup({ ...cur, mode: curMode });
+  renderer.setAnimationLoop(() => { controls.update(); composer.render(); });
+} else document.body.classList.add('shot');
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+window.__ready = true;
+</script>
+</body>
+</html>

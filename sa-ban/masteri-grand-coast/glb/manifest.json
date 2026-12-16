@@ -116,6 +116,11 @@
       "src": "est",
       "note": "Số tấm kính cong mỗi tầng trên cung 90°"
     },
+    "PODIUM_INTERIOR_DEPTH": {
+      "v": 6,
+      "src": "model",
+      "note": "Chiều sâu nội thất shop/sảnh dựng sau kính tầng đế (để kính trong suốt có chiều sâu)"
+    },
     "STORE_SETBACK": {
       "v": 0.6,
       "src": "est",
@@ -190,8 +195,8 @@
       "id": "M1",
       "file": "glb/mgc_m1_mat_dung_thang.glb",
       "title": "Mặt đứng thẳng (3 tầng × 3 nhịp)",
-      "triangles": 4148,
-      "bytes": 302408,
+      "triangles": 5776,
+      "bytes": 422100,
       "dims": {
         "width": 21.6,
         "height": 10.8,
@@ -238,8 +243,8 @@
       "id": "M2",
       "file": "glb/mgc_m2_goc_kinh_cong.glb",
       "title": "Góc kính cong 90°",
-      "triangles": 2162,
-      "bytes": 164788,
+      "triangles": 2164,
+      "bytes": 167892,
       "dims": {
         "radius": 4.5,
         "sweep_deg": 90,
@@ -313,8 +318,8 @@
       "id": "M3",
       "file": "glb/mgc_m3_tang_de.glb",
       "title": "Tầng đế (tầng 1, 5 m) + mái sảnh",
-      "triangles": 1106,
-      "bytes": 88816,
+      "triangles": 1428,
+      "bytes": 114420,
       "dims": {
         "width": 21.6,
         "height": 5,
@@ -360,8 +365,8 @@
       "id": "M4",
       "file": "glb/mgc_m4_dinh_toa.glb",
       "title": "Đỉnh tòa: khung champagne, lam đứng, mái lệch cao độ",
-      "triangles": 1628,
-      "bytes": 122296,
+      "triangles": 1664,
+      "bytes": 125060,
       "dims": {
         "width": 21.6,
         "height_high": 9,
@@ -398,8 +403,8 @@
       "id": "M3C",
       "file": "glb/mgc_m3c_tang_de_cong.glb",
       "title": "Tầng đế cong 90° dưới góc kính",
-      "triangles": 1048,
-      "bytes": 82536,
+      "triangles": 1916,
+      "bytes": 147780,
       "dims": {
         "radius": 4.5,
         "glass_radius": 3.9,
@@ -464,7 +469,7 @@
       "file": "glb/mgc_m4c_dinh_toa_cong.glb",
       "title": "Đỉnh tòa cong 90° trên góc kính",
       "triangles": 1680,
-      "bytes": 130880,
+      "bytes": 131128,
       "dims": {
         "radius": 4.5,
         "sweep_deg": 90,

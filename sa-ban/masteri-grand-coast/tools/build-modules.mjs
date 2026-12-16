@@ -39,6 +39,7 @@ export const P = {
   DOOR_H: { v: 2.6,  src: 'est',   note: 'Chiều cao cửa kính trượt lô gia (từ mặt sàn)' },
   R:      { v: 4.5,  src: 'est',   note: 'Bán kính góc kính cong (mặt kính ngoài)' },
   CORNER_PANELS: { v: 6, src: 'est', note: 'Số tấm kính cong mỗi tầng trên cung 90°' },
+  PODIUM_INTERIOR_DEPTH: { v: 6.0, src: 'model', note: 'Chiều sâu nội thất shop/sảnh dựng sau kính tầng đế (để kính trong suốt có chiều sâu)' },
   STORE_SETBACK: { v: 0.6, src: 'est', note: 'Kính tầng đế lùi sau mặt cột' },
   COL:    { v: 0.8,  src: 'est',   note: 'Cột tầng đế (vuông)' },
   CANOPY: { v: { x: [7.6, 14.0], y: [4.0, 4.35], depth: 3.5 }, src: 'est', note: 'Mái sảnh: đặt ở nhịp giữa, nhô 3,5 m' },
@@ -62,14 +63,27 @@ function makeMaterials() {
     m.userData = { mgc_material: key, ...ud };
     M[key] = m;
   };
-  std('glass', 'MGC_Glass_BlueGrey', { color: 0x3e5462, metalness: 0.45, roughness: 0.07 }, { mgc_role: 'glass' });
+  // Kính hộp phản quang nhẹ: sáng hơn bản đầu để phản chiếu trời như phối cảnh (cần envMap của sa bàn)
+  std('glass', 'MGC_Glass_BlueGrey', { color: 0x6b8291, metalness: 0.55, roughness: 0.06 }, { mgc_role: 'glass' });
+  // Cùng màu kính; ban đêm phát sáng ấm = căn hộ bật đèn. Một nửa số ô kính chia đều 3 nhóm A/B/C
+  // (chọn cố định theo hạt giống). Sa bàn bật/tắt từng nhóm cho mỗi khối để tránh lặp mẫu khi xếp chồng.
+  for (const g of ['A', 'B', 'C'])
+    std('glassLit' + g, 'MGC_Glass_WindowLit_' + g, { color: 0x6b8291, metalness: 0.55, roughness: 0.06, emissive: 0xffb877, emissiveIntensity: 0.5 },
+      { mgc_role: 'window_light', window_light_group: g, emissive_day: 0.0, emissive_night: 0.5 });
+  M.glassLit = M.glassLitA;
+  std('glassStore', 'MGC_Glass_Storefront', { color: 0xa9bec8, metalness: 0.1, roughness: 0.04, transparent: true, opacity: 0.4 }, { mgc_role: 'storefront_glass' });
+  // Nội thất tầng đế: tự phát sáng nhẹ để giả lập ánh sáng phản xạ trong shop (emissive không chiếu sáng mặt khác)
+  std('interior', 'MGC_Interior_Warm', { color: 0xd8c9b2, metalness: 0.0, roughness: 0.85, emissive: 0xffd6a0, emissiveIntensity: 0.45 },
+    { mgc_role: 'interior', emissive_day: 0.08, emissive_night: 0.45 });
+  std('ilight', 'MGC_Interior_Light', { color: 0xfff3e0, emissive: 0xffe2b8, emissiveIntensity: 2.2, metalness: 0.0, roughness: 0.6 },
+    { mgc_role: 'interior_light', emissive_day: 0.35, emissive_night: 2.2 });
   std('frame', 'MGC_Alu_Graphite', { color: 0x33363a, metalness: 0.6, roughness: 0.4 }, { mgc_role: 'frame' });
   std('wall', 'MGC_Wall_WarmGrey_Dark', { color: 0x57514b, metalness: 0.0, roughness: 0.82 }, { mgc_role: 'wall' });
   std('wallLight', 'MGC_Wall_WarmGrey_Light', { color: 0xc8c0b3, metalness: 0.0, roughness: 0.72 }, { mgc_role: 'slab_edge_soffit' });
   std('champ', 'MGC_Trim_Champagne_Matte', { color: 0xbba383, metalness: 0.7, roughness: 0.48 }, { mgc_role: 'trim' });
   std('rail', 'MGC_Railing_Glass', { color: 0xc4dade, metalness: 0.0, roughness: 0.04, transparent: true, opacity: 0.32, side: THREE.DoubleSide }, { mgc_role: 'railing_glass' });
   std('led', 'MGC_LED_Strip', { color: 0xf3ead9, emissive: 0xffdcae, emissiveIntensity: 3.0, metalness: 0.0, roughness: 0.5 },
-    { mgc_role: 'led_strip', emissive_day: 0.0, emissive_night: 3.0, note: 'Sa bàn đặt emissiveIntensity = emissive_day / emissive_night' });
+    { mgc_role: 'led_strip', emissive_day: 0.0, emissive_night: 3.0, note: 'Mọi vật liệu có emissive_day/emissive_night: sa bàn đặt emissiveIntensity theo chế độ' });
   return M;
 }
 
@@ -82,9 +96,18 @@ function joint(name, pos, rotYdeg, ud) {
   return o;
 }
 
+// Chọn ô kính sáng đèn ban đêm: băm cố định (cùng kết quả mỗi lần sinh)
+function lit(...k) {
+  let h = 2166136261;
+  for (const c of k.join('|')) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const r = ((h >>> 0) % 1000) / 1000;
+  return r < 0.5 ? 'ABC'[Math.floor(r * 6)] : null;
+}
+const glassOf = (...k) => { const g = lit(...k); return g ? 'glassLit' + g : 'glass'; };
+
 // Lam đứng champagne + dải LED tại trục x = xc, cao [y0,y1]
 function fin(B, xc, y0, y1) {
-  B.inlay('champ', 'led', xc - FW / 2, xc + FW / 2, y0, y1, 0, FD, [{ x0: xc - LH, x1: xc + LH, y0, y1 }], 0.02, 0.006, 'nz');
+  B.inlay('champ', 'led', xc - FW / 2, xc + FW / 2, y0, y1, 0, FD, [{ x0: xc - LH, x1: xc + LH, y0, y1 }], 0.02, 0.006);
 }
 
 // ===================== M1: MẶT ĐỨNG THẲNG =====================
@@ -104,7 +127,10 @@ function buildM1(M) {
     for (let b = 0; b < NB; b++) {
       const x = b * BAY;
       // sàn lô gia (đồng thời là trần lô gia tầng dưới)
-      B.box('wallLight', x + lx0, x + lx1, y, yF, zBack - 0.2, -WT, 'pz');
+      // + đèn ốp trần cho lô gia tầng dưới (khoét rãnh dưới bản sàn, không mặt trùng)
+      const lc = x + (lx0 + lx1) / 2, lz = (zBack - 0.2 - WT) / 2;
+      B.inlayDown('wallLight', 'ilight', x + lx0, x + lx1, zBack - 0.2, -WT, y, SL,
+        [{ x0: lc - 0.6, x1: lc + 0.6, y0: lz - 0.05, y1: lz + 0.05 }], 'py');
       // trụ tường tối
       B.box('wall', x, x + wx0, yF, y + H, -WT, 0);
       B.box('wall', x + wx1, x + lx0, yF, y + H, -WT, 0);
@@ -112,15 +138,17 @@ function buildM1(M) {
       // tường dưới bệ và trên đầu cửa sổ
       B.box('wall', x + wx0, x + wx1, yF, y + wy0, -WT, 0);
       B.box('wall', x + wx0, x + wx1, y + wy1, y + H, -WT, 0);
-      // --- cửa sổ: khung bao, đố đứng giữa, đố ngang, kính
-      const X0 = x + wx0, X1 = x + wx1, Y0 = y + wy0, Y1 = y + wy1;
-      B.box('frame', X0, X0 + FR, Y0, Y1, -0.14, 0.0);
-      B.box('frame', X1 - FR, X1, Y0, Y1, -0.14, 0.0);
-      B.box('frame', X0, X1, Y0, Y0 + FR, -0.14, 0.02);
-      B.box('frame', X0, X1, Y1 - FR, Y1, -0.14, 0.0);
-      B.box('frame', (X0 + X1) / 2 - 0.03, (X0 + X1) / 2 + 0.03, Y0, Y1, -0.12, -0.02);
-      B.box('frame', X0, X1, Y1 - 0.62, Y1 - 0.56, -0.12, -0.02);
-      B.box('glass', X0 + FR, X1 - FR, Y0 + FR, Y1 - FR, -0.12, -0.09);
+      // --- cửa sổ lùi vào ô tường 0,08 m (thấy má tường), bậu nhôm nhô ra, khung bao, đố, kính
+      const X0 = x + wx0, X1 = x + wx1, Y0 = y + wy0, Y1 = y + wy1, zf = -0.08;
+      B.box('frame', X0, X0 + FR, Y0, Y1, zf - 0.11, zf);
+      B.box('frame', X1 - FR, X1, Y0, Y1, zf - 0.11, zf);
+      B.box('frame', X0 + FR, X1 - FR, Y0, Y0 + FR, zf - 0.11, zf);
+      B.box('frame', X0 + FR, X1 - FR, Y1 - FR, Y1, zf - 0.11, zf);
+      B.box('frame', (X0 + X1) / 2 - 0.03, (X0 + X1) / 2 + 0.03, Y0 + FR, Y1 - FR, zf - 0.095, zf - 0.015);
+      B.box('frame', X0 + FR, (X0 + X1) / 2 - 0.03, Y1 - 0.62, Y1 - 0.56, zf - 0.095, zf - 0.015);
+      B.box('frame', (X0 + X1) / 2 + 0.03, X1 - FR, Y1 - 0.62, Y1 - 0.56, zf - 0.095, zf - 0.015);
+      B.box('frame', X0 - 0.03, X1 + 0.03, Y0 - 0.04, Y0 + 0.015, zf - 0.005, 0.05);   // bậu nhôm nhô ra
+      B.box(glassOf('M1', f, b, 'w'), X0 + FR - 0.01, X1 - FR + 0.01, Y0 + FR - 0.01, Y1 - FR + 0.01, zf - 0.065, zf - 0.045);
       // --- lô gia: tường hai bên (sáng), tường trên cửa, cửa trượt 4 cánh
       const L0 = x + lx0, L1 = x + lx1;
       B.box('wall', L0, L0 + 0.15, yF, y + H, zBack, -WT, 'nx');
@@ -131,15 +159,17 @@ function buildM1(M) {
       B.box('frame', D0, D1, DY0, DY0 + 0.04, zd, zd + 0.12);         // ray dưới
       B.box('frame', D0, D0 + FR, DY0, DY1, zd, zd + 0.12);
       B.box('frame', D1 - FR, D1, DY0, DY1, zd, zd + 0.12);
-      const nP = 4, pw = (D1 - D0) / nP;
-      for (let k = 1; k < nP; k++) {
-        const xm = D0 + k * pw;
-        B.box('frame', xm - 0.04, xm + 0.04, DY0, DY1, zd + (k % 2 ? 0.0 : 0.04), zd + (k % 2 ? 0.08 : 0.12));
-      }
+      // 4 cánh trượt trên 2 ray lệch nhau; mỗi cánh có khung riêng, cánh kề nhau chồng 4 cm như cửa thật
+      const nP = 4, pw = (D1 - D0 - 2 * FR) / nP, dGlass = glassOf('M1', f, b, 'd');
       for (let k = 0; k < nP; k++) {
-        const zz = zd + (k === 1 || k === 2 ? 0.02 : 0.06);              // cánh trượt lệch ray
-        B.box('glass', D0 + k * pw + 0.03, D0 + (k + 1) * pw - 0.03, DY0 + 0.04, DY1 - FR, zz, zz + 0.02);
-        B.box('frame', D0 + k * pw + 0.03, D0 + (k + 1) * pw - 0.03, DY0 + 0.04, DY0 + 0.12, zz - 0.01, zz + 0.03); // bậu cánh
+        const a = D0 + FR + k * pw - (k > 0 ? 0.02 : 0.02), c = D0 + FR + (k + 1) * pw + (k < nP - 1 ? 0.02 : 0.02);
+        const t0 = zd + (k === 1 || k === 2 ? 0.008 : 0.064), t1 = t0 + 0.045;      // ray trong / ray ngoài
+        const ly0 = DY0 + 0.02, ly1 = DY1 - FR + 0.02, S = 0.055;
+        B.box('frame', a, a + S, ly0, ly1, t0, t1);
+        B.box('frame', c - S, c, ly0, ly1, t0, t1);
+        B.box('frame', a + S, c - S, ly0, ly0 + 0.09, t0, t1);
+        B.box('frame', a + S, c - S, ly1 - S, ly1, t0, t1);
+        B.box(dGlass, a + S - 0.01, c - S + 0.01, ly0 + 0.08, ly1 - S + 0.01, t0 + 0.017, t0 + 0.029);
       }
       // lan can kính: 3 tấm, tay vịn nhôm, đế máng
       const RX0 = L0 + 0.15, RX1 = L1 - 0.15, rz = -0.06;
@@ -185,7 +215,8 @@ function buildM2(M) {
     B.sector('led', cx, cz, rG, rO + 0.006, 0, A, y + 0.09, y + 0.09 + LW, SEG, { caps: false, inner: false });
     // dải spandrel (kính mờ tối) và kính nhìn
     B.sector('wall', cx, cz, R - 0.2, R - 0.06, 0, A, yF, y + ySp, SEG, { caps: false, inner: false, bottom: false });
-    B.sector('glass', cx, cz, R - 0.06, R - 0.04, 0, A, y + ySp, y + H, NP * GSEG, { caps: false, inner: false, top: false, bottom: false });
+    for (let k = 0; k < NP; k++)
+      B.sector(glassOf('M2', f, k), cx, cz, R - 0.06, R - 0.04, A * k / NP, A * (k + 1) / NP, y + ySp, y + H, GSEG, { caps: false, inner: false, top: false, bottom: false });
     // đố ngang tại chân kính nhìn và đỉnh tầng
     B.sector('frame', cx, cz, R - 0.1, R + 0.0, 0, A, y + ySp - 0.04, y + ySp + 0.04, SEG, { caps: false, inner: false });
     // đố đứng theo từng tấm kính
@@ -218,7 +249,7 @@ function buildM3(M) {
   const yT = 3.2, yH = 4.2;                // đố ngang (ô kính trên), đáy dầm đầu
   const can = P.CANOPY.v;
   const column = (Bd, xc) => {
-    Bd.box('wall', xc - C / 2, xc + C / 2, 0, H1, -C, 0, 'nz');
+    Bd.box('wall', xc - C / 2, xc + C / 2, 0, H1, -C, 0);
     fin(Bd, xc, 0, H1);
   };
   for (let b = 0; b < NB; b++) {
@@ -240,16 +271,16 @@ function buildM3(M) {
       const a = g0 + k * pw + 0.05, c = g0 + (k + 1) * pw - 0.05;
       if (isLobby && (k === 1 || k === 2)) {
         // cửa sảnh: 2 cánh kính, khung dày hơn, cao 2,8 m
-        B.box('glass', a, c, 0.15, 2.95, zg - 0.03, zg - 0.01);
+        B.box('glassStore', a, c, 0.15, 2.95, zg - 0.03, zg - 0.01);
         B.box('frame', a, c, 2.95, 3.03, zg - 0.08, zg + 0.04);
         B.box('frame', (a + c) / 2 - 0.03, (a + c) / 2 + 0.03, 0.15, 2.95, zg - 0.06, zg + 0.03);
         B.box('champ', (a + c) / 2 - 0.1, (a + c) / 2 - 0.06, 0.9, 2.0, zg + 0.03, zg + 0.08);
         B.box('champ', (a + c) / 2 + 0.06, (a + c) / 2 + 0.1, 0.9, 2.0, zg + 0.03, zg + 0.08);
-        B.box('glass', a, c, 3.03, yT - 0.05, zg - 0.03, zg - 0.01);
+        B.box('glassStore', a, c, 3.03, yT - 0.05, zg - 0.03, zg - 0.01);
       } else {
-        B.box('glass', a, c, 0.15, yT - 0.05, zg - 0.03, zg - 0.01);
+        B.box('glassStore', a, c, 0.15, yT - 0.05, zg - 0.03, zg - 0.01);
       }
-      B.box('glass', a, c, yT + 0.05, yH, zg - 0.03, zg - 0.01);
+      B.box('glassStore', a, c, yT + 0.05, yH, zg - 0.03, zg - 0.01);
     }
     // trần hiên (giữa mặt cột và kính) + dầm đầu
     B.box('wallLight', g0, g1, yH - 0.02, yH + 0.15, zg - 0.1, 0, 'nz,py');
@@ -259,6 +290,14 @@ function buildM3(M) {
     B.box('wallLight', g0, g1, 0, 0.02, zg, 0, 'ny');
   }
   column(CAP, W);
+  // --- nội thất shop/sảnh (nút tuỳ chọn M3_INTERIOR): sàn, tường hậu, vách chia theo nhịp, trần có dải đèn
+  const IN = new Builder(), ID = P.PODIUM_INTERIOR_DEPTH.v;
+  IN.box('interior', 0, W, 0, 0.02, -ID, zg - 0.1, 'ny');
+  IN.box('interior', 0, W, 0, yH + 0.15, -ID - 0.2, -ID);
+  for (let b = 1; b < NB; b++) IN.box('interior', b * BAY - 0.075, b * BAY + 0.075, 0.02, yH, -ID, -C);
+  const strips = [];
+  for (let b = 0; b < NB; b++) for (const zz of [-1.6, -3.3, -5.0]) strips.push({ x0: b * BAY + 0.9, x1: (b + 1) * BAY - 0.9, y0: zz - 0.06, y1: zz + 0.06 });
+  IN.inlayDown('interior', 'ilight', 0, W, -ID, zg - 0.1, yH, 0.15, strips);
   // --- mái sảnh nhô ra (nhịp giữa)
   const [cx0, cx1] = can.x, [cy0, cy1] = can.y, cd = can.depth;
   B.box('frame', cx0, cx1, cy0 + 0.05, cy1, 0, cd - 0.15);           // thân mái
@@ -281,10 +320,13 @@ function buildM3(M) {
   const capG = CAP.toGroup(M, 'M3_CAP_RIGHT', { led: { mgc_role: 'led_strip' } });
   capG.userData = { mgc_optional: true, note: 'Cột + lam tại x=W. Ẩn khi nối tiếp mô-đun tầng đế khác.' };
   root.add(capG);
+  const inG = IN.toGroup(M, 'M3_INTERIOR');
+  inG.userData = { mgc_optional: true, note: `Nội thất sâu ${ID} m sau kính. Khối lõi sa bàn phải lùi sau z = -${ID + 0.2}, hoặc ẩn nút này.` };
+  root.add(inG);
   root.add(joint('JOIN_BOTTOM', [0, 0, 0], 0, { mates: 'mặt đất sa bàn (cao độ ±0.00 tầng 1)' }));
   root.add(joint('JOIN_TOP', [0, H1, 0], 0, { mates: 'M1.JOIN_BOTTOM' }));
   root.add(joint('JOIN_RIGHT', [W, 0, 0], 0, { mates: 'M3.JOIN_BOTTOM | M3C.JOIN_START' }));
-  return { root, tris: B.triCount() + CAP.triCount(), dims: { width: W, height: H1, canopy_projection: can.depth } };
+  return { root, tris: B.triCount() + CAP.triCount() + IN.triCount(), dims: { width: W, height: H1, canopy_projection: can.depth } };
 }
 
 // ===================== M4: ĐỈNH TÒA =====================
@@ -307,12 +349,12 @@ function buildM4(M) {
     const zg = -0.3, nM = Math.round((s.x1 - s.x0) / 1.2);
     for (let k = 0; k < nM; k++) {
       const a = s.x0 + k * (s.x1 - s.x0) / nM, c = s.x0 + (k + 1) * (s.x1 - s.x0) / nM;
-      B.box('glass', a + 0.035, c - 0.035, yG1, yG2, zg - 0.03, zg - 0.01);
-      B.box('frame', a - 0.035, a + 0.035, yG1, yG2, zg - 0.1, zg + 0.04);
+      B.box('glassLitA', a + 0.035, c - 0.035, yG1, yG2, zg - 0.03, zg - 0.01);
+      B.box('frame', Math.max(a - 0.035, s.x0), a + 0.035, yG1, yG2, zg - 0.1, zg + 0.04);
     }
-    B.box('frame', s.x1 - 0.035, s.x1 + 0.035, yG1, yG2, zg - 0.1, zg + 0.04);
+    B.box('frame', s.x1 - 0.035, s.x1, yG1, yG2, zg - 0.1, zg + 0.04);
     // dải ngang trên tầng kính
-    B.box('wallLight', s.x0, s.x1, yG2, yG2 + 0.3, -DP, SLP);
+    B.box('wallLight', s.x0, s.x1, yG2, yG2 + 0.3, -DP + 0.2, SLP);   // sau lưng do tường hậu che
     // tường nền tối sau lam
     B.box('wall', s.x0, s.x1, yG2 + 0.3, roofY, -1.2, -1.0);
     // lam đứng champagne
@@ -331,7 +373,9 @@ function buildM4(M) {
     B.box('wall', s.x0, s.x0 + 0.2, yG1, yG2, -DP, zg - 0.03);
     B.box('wall', s.x1 - 0.2, s.x1, yG1, yG2, -DP, zg - 0.03);
     // khung champagne: dầm đỉnh + 2 trụ (trụ trái của đoạn B dùng chung trụ phải của đoạn A)
-    B.inlay('champ', 'led', s.x0, s.x1, beamY0, s.top, -1.2, PD, [
+    // khung ở hai đầu mô-đun nhô 2 cm ra ngoài để che mặt đầu gờ/tường (tránh mặt trùng ở đầu tòa)
+    const e0 = s.x0 === 0 ? -0.02 : 0, e1 = s.x1 === W ? 0.02 : 0;
+    B.inlay('champ', 'led', s.x0 + e0, s.x1 + e1, beamY0, s.top, -1.2, PD, [
       { x0: s.x0 + 0.05, x1: s.x1 - 0.05, y0: beamY0 + 0.06, y1: beamY0 + 0.06 + LW },
       { x0: s.x0 + 0.05, x1: s.x1 - 0.05, y0: s.top - 0.06 - LW, y1: s.top - 0.06 }]);
     B.box('wall', s.x0, s.x1, beamY0, beamY0 + 0.25, -DP, -1.2);   // mái sau dầm
@@ -339,7 +383,10 @@ function buildM4(M) {
     // trụ khung, LED đứng chạy giữa mặt trụ
     for (const px of posts) {
       const xm = px + PW / 2;
-      B.inlay('champ', 'led', px, px + PW, 0, beamY0, -1.0, PD, [{ x0: xm - LH, x1: xm + LH, y0: 0, y1: beamY0 }]);
+      // trụ chia 2 phần: phần sau đứng trên gờ mái (đáy không trùng đáy gờ), phần trước chạm đáy mô-đun
+      const q0 = px + (px === 0 ? -0.02 : 0), q1 = px + PW + (px + PW === W ? 0.02 : 0);
+      B.box('champ', q0, q1, SL, beamY0, -1.0, SLP);
+      B.inlay('champ', 'led', q0, q1, 0, beamY0, SLP, PD, [{ x0: xm - LH, x1: xm + LH, y0: 0, y1: beamY0 }]);
     }
   }
   // tường hông lộ ra giữa hai cao độ mái
@@ -370,14 +417,18 @@ function buildM3C(M) {
   const Rg = R - SB;                       // bán kính mặt kính (lùi sau mặt cột như M3)
   const yT = 3.2, yH = 4.2;
   // cột + lam ở đầu cung (mô-đun sở hữu mép trái; thay cho M3_CAP_RIGHT)
-  B.box('wall', -C / 2, C / 2, 0, H1, -C, 0, 'nz');
+  B.box('wall', -C / 2, C / 2, 0, H1, -C, 0);
   fin(B, 0, 0, H1);
   // sàn hiên + bậc nền + bậu chân kính
   B.sector('wallLight', cx, cz, 0, R, 0, A, 0, 0.02, SEG, { caps: false, bottom: false });
   B.sector('frame', cx, cz, Rg - 0.1, Rg + 0.1, 0, A, 0, 0.15, SEG, { caps: false, bottom: false });
   // kính cong: ô dưới (tới đố ngang) + ô trên
-  B.sector('glass', cx, cz, Rg - 0.03, Rg - 0.01, 0, A, 0.15, yT - 0.05, GS, { caps: false, top: false, bottom: false });
-  B.sector('glass', cx, cz, Rg - 0.03, Rg - 0.01, 0, A, yT + 0.05, yH, GS, { caps: false, top: false, bottom: false });
+  B.sector('glassStore', cx, cz, Rg - 0.03, Rg - 0.01, 0, A, 0.15, yT - 0.05, GS, { caps: false, top: false, bottom: false });
+  B.sector('glassStore', cx, cz, Rg - 0.03, Rg - 0.01, 0, A, yT + 0.05, yH, GS, { caps: false, top: false, bottom: false });
+  // nội thất: trần hình quạt có 2 vòng đèn (đèn thấp hơn trần 1 cm, không chồng mặt)
+  const IN = new Builder(), rc = Rg - 0.1;
+  const rings = [[0, 1.4, 0], [1.4, 1.52, 1], [1.52, 2.8, 0], [2.8, 2.92, 1], [2.92, rc, 0]];
+  for (const [r0, r1, isL] of rings) IN.sector(isL ? 'ilight' : 'interior', cx, cz, r0, r1, 0, A, yH - (isL ? 0.01 : 0), yH + 0.15, SEG, { caps: false });
   B.sector('frame', cx, cz, Rg - 0.1, Rg + 0.06, 0, A, yT - 0.05, yT + 0.05, SEG, { caps: false });
   // đố đứng theo tấm (hai đầu cung do cột của M3 và M3C che)
   for (let k = 1; k < NP; k++) B.radialBox('frame', cx, cz, A * k / NP, -0.05, 0.05, 0.15, yH, Rg - 0.12, Rg + 0.08);
@@ -388,11 +439,14 @@ function buildM3C(M) {
   const root = new THREE.Group();
   root.name = 'MGC_M3C_PodiumCorner';
   root.add(B.toGroup(M, 'M3C_Main', { led: { mgc_role: 'led_strip' } }));
+  const inC = IN.toGroup(M, 'M3C_INTERIOR');
+  inC.userData = { mgc_optional: true, note: 'Trần nội thất có đèn sau kính cong. Ẩn cùng M3_INTERIOR nếu cần.' };
+  root.add(inC);
   root.add(joint('JOIN_START', [0, 0, 0], 0, { mates: 'M3.JOIN_RIGHT (ẩn M3_CAP_RIGHT)' }));
   root.add(joint('JOIN_END', [R, 0, -R], 90, { mates: 'M3.JOIN_BOTTOM: đặt M3 tại điểm này, quay +90° quanh Y' }));
   root.add(joint('JOIN_TOP', [0, H1, 0], 0, { mates: 'M2.JOIN_BOTTOM' }));
   root.add(joint('ARC_CENTER', [cx, 0, cz], 0, { radius_m: R, sweep_deg: 90 }));
-  return { root, tris: B.triCount(), dims: { radius: R, glass_radius: Rg, sweep_deg: 90, height: H1, end_point: [R, 0, -R] } };
+  return { root, tris: B.triCount() + IN.triCount(), dims: { radius: R, glass_radius: Rg, sweep_deg: 90, height: H1, end_point: [R, 0, -R] } };
 }
 
 // ===================== M4C: ĐỈNH TÒA CONG (trên góc kính M2) =====================
@@ -409,7 +463,7 @@ function buildM4C(M) {
   B.sector('wallLight', cx, cz, 0, R + SLP, 0, A, 0, yG1, SEG, pie);
   B.sector('wallLight', cx, cz, 0, R + SLP, 0, A, yG2, yG2 + 0.3, SEG, pie);
   // tầng kính sân thượng cong (lùi 0,3 m như M4)
-  B.sector('glass', cx, cz, rg - 0.03, rg - 0.01, 0, A, yG1, yG2, GS, { caps: false, top: false, bottom: false });
+  B.sector('glassLitA', cx, cz, rg - 0.03, rg - 0.01, 0, A, yG1, yG2, GS, { caps: false, top: false, bottom: false });
   for (let k = 1; k < NP; k++) B.radialBox('frame', cx, cz, A * k / NP, -0.035, 0.035, yG1, yG2, rg - 0.1, rg + 0.04);
   // tường nền tối sau lam + lam đứng champagne xếp theo cung
   B.sector('wall', cx, cz, R - 1.2, R - 1.0, 0, A, yG2 + 0.3, beamY0, SEG, { caps: false });

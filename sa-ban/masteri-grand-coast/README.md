@@ -9,12 +9,14 @@ Sáu mô-đun GLB lắp ghép được (4 mô-đun gốc + tầng đế cong và
 
 | Mô-đun | File | Kích thước | Tam giác | Draw call | Dung lượng |
 |---|---|---|---|---|---|
-| M1 Mặt đứng thẳng (3 tầng × 3 nhịp) | `glb/mgc_m1_mat_dung_thang.glb` | 21,6 × 10,8 m | 4 148 | 9 | 295 KB |
-| M2 Góc kính cong 90° (3 tầng) | `glb/mgc_m2_goc_kinh_cong.glb` | R 4,5 m × 10,8 m | 2 162 | 6 | 161 KB |
-| M3 Tầng đế (tầng 1) + mái sảnh | `glb/mgc_m3_tang_de.glb` | 21,6 × 5,0 m, mái nhô 3,5 m | 1 106 | 9 | 87 KB |
-| M4 Đỉnh tòa | `glb/mgc_m4_dinh_toa.glb` | 21,6 m; đỉnh 9,0 m / 5,4 m | 1 628 | 6 | 119 KB |
-| M3C Tầng đế cong 90° | `glb/mgc_m3c_tang_de_cong.glb` | R 4,5 m (kính R 3,9 m) × 5,0 m | 1 048 | 6 | 81 KB |
+| M1 Mặt đứng thẳng (3 tầng × 3 nhịp) | `glb/mgc_m1_mat_dung_thang.glb` | 21,6 × 10,8 m | 5 776 | 13 | 412 KB |
+| M2 Góc kính cong 90° (3 tầng) | `glb/mgc_m2_goc_kinh_cong.glb` | R 4,5 m × 10,8 m | 2 164 | 8 | 164 KB |
+| M3 Tầng đế (tầng 1) + mái sảnh + nội thất | `glb/mgc_m3_tang_de.glb` | 21,6 × 5,0 m, mái nhô 3,5 m | 1 428 | 11 | 112 KB |
+| M4 Đỉnh tòa | `glb/mgc_m4_dinh_toa.glb` | 21,6 m; đỉnh 9,0 m / 5,4 m | 1 664 | 6 | 122 KB |
+| M3C Tầng đế cong 90° + nội thất | `glb/mgc_m3c_tang_de_cong.glb` | R 4,5 m (kính R 3,9 m) × 5,0 m | 1 916 | 8 | 144 KB |
 | M4C Đỉnh tòa cong 90° | `glb/mgc_m4c_dinh_toa_cong.glb` | R 4,5 m; đỉnh khung +5,4 m | 1 680 | 6 | 128 KB |
+
+Nguyên khối thử nghiệm (M3+M3C+M3, 4 lớp M1+M2+M1, M4+M4C+M4) có khoảng 64 400 tam giác.
 
 * Số tam giác và draw call lấy từ Khronos glTF‑Validator (`node tools/validate.mjs`). Cả 6 file: **0 lỗi, 0 cảnh báo**.
 * `glb/manifest.json` chứa toàn bộ tham số, điểm nối, kích thước và số liệu trên, ở dạng máy đọc được.
@@ -63,11 +65,15 @@ Góc cong (mọi lớp): [thẳng] tại (0,y,0) → [cong] tại (21,6, y, 0) �
   lớp đỉnh:      M4 → M4C → M4
 ```
 
-## Vật liệu (cùng tên và thông số ở cả 4 file)
+## Vật liệu (cùng tên và thông số ở mọi file)
 
 | Tên vật liệu | Dùng cho | Thông số PBR |
 |---|---|---|
-| `MGC_Glass_BlueGrey` | kính cửa, kính cong, kính tầng đế | #3E5462, metal 0,45, rough 0,07, đục (phản xạ nhẹ theo envMap) |
+| `MGC_Glass_BlueGrey` | kính cửa sổ, cửa lô gia, kính cong | #6B8291, metal 0,55, rough 0,06, đục, phản chiếu trời theo envMap |
+| `MGC_Glass_WindowLit_A` / `_B` / `_C` | khoảng 1/2 số ô kính căn hộ (chia đều 3 nhóm) và kính sân thượng | giống kính trên; emissive #FFB877, đêm 0,5 / ngày 0 |
+| `MGC_Glass_Storefront` | kính shop và cửa sảnh tầng đế (thẳng và cong) | #A9BEC8, trong suốt (blend), opacity 0,4 |
+| `MGC_Interior_Warm` | sàn, tường hậu, vách, trần nội thất tầng đế | #D8C9B2; tự phát sáng nhẹ, đêm 0,45 / ngày 0,08 |
+| `MGC_Interior_Light` | dải đèn trần shop, đèn ốp trần lô gia | emissive #FFE2B8, đêm 2,2 / ngày 0,35 |
 | `MGC_Alu_Graphite` | khung, đố, tay vịn, máng đế lan can, thân mái sảnh | #33363A, metal 0,6, rough 0,4 |
 | `MGC_Wall_WarmGrey_Dark` | mảng tường tối, tường lô gia, mái | #57514B, rough 0,82 |
 | `MGC_Wall_WarmGrey_Light` | gờ ngang, sàn và trần lô gia, trần hiên | #C8C0B3, rough 0,72 |
@@ -80,20 +86,52 @@ Góc cong (mọi lớp): [thẳng] tại (0,y,0) → [cong] tại (21,6, y, 0) �
 
 ### Chế độ ngày / đêm
 
-LED được tách thành vật liệu và lưới riêng, có `extras.mgc_role = "led_strip"`, `emissive_day = 0`, `emissive_night = 3`. Mỗi dải LED nằm trong **rãnh khoét**, không có mặt nào nằm ngay sau nó, nên không bị nhấp nháy (z‑fighting) khi nhìn xa.
+Mọi vật liệu phát sáng đều có `extras.emissive_day` và `extras.emissive_night`, gồm LED, ô kính sáng đèn, đèn và lòng nội thất. Sa bàn chỉ cần một vòng lặp. File GLB lưu sẵn giá trị đêm.
+
+LED nằm trong **rãnh khoét** và đèn ốp trần cũng được khoét rãnh dưới bản sàn, nên không có mặt nào nằm ngay sau dải đèn và không bị nhấp nháy khi nhìn xa.
+
+Để các khối xếp chồng không lặp cùng một mẫu cửa sáng, mỗi khối nên nhân bản 3 vật liệu `MGC_Glass_WindowLit_A/B/C` và tắt ngẫu nhiên 0–1 nhóm. Trình xem `viewer/index.html` làm đúng như vậy.
 
 ```js
-const ledMats = new Set();
-tower.traverse(o => { if (o.isMesh && o.material.userData.mgc_role === 'led_strip') ledMats.add(o.material); });
-function setNight(on) {
-  for (const m of ledMats) m.emissiveIntensity = on ? m.userData.emissive_night : m.userData.emissive_day;
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+function prepareInstance(root) {             // gọi cho mỗi bản clone của mô-đun
+  const off = rnd() < 0.75 ? 'ABC'[Math.floor(rnd() * 3)] : null, cache = {};
+  root.traverse(o => {
+    const g = o.isMesh && o.material.userData.window_light_group;
+    if (!g) return;
+    cache[g] ??= o.material.clone();
+    cache[g].userData = { ...o.material.userData, instance_on: g !== off };
+    o.material = cache[g];
+  });
 }
-// Đêm: bật UnrealBloomPass (threshold ~0.85) để dải đèn có quầng sáng như phối cảnh.
+function setNight(tower, on) {
+  tower.traverse(o => {
+    const u = o.isMesh && o.material.userData;
+    if (u && 'emissive_night' in u) o.material.emissiveIntensity = on && u.instance_on !== false ? u.emissive_night : u.emissive_day;
+  });
+}
+// Đêm: bật UnrealBloomPass (strength ~0.45, threshold ~0.9). Ngày: nên có AO màn hình (GTAOPass/N8AO) để khe lô gia và ô cửa có chiều sâu.
 ```
+
+### Nút tuỳ chọn
+
+| Nút | Nội dung | Khi nào ẩn |
+|---|---|---|
+| `M1_CAP_RIGHT`, `M3_CAP_RIGHT` | lam (và cột) ở mép phải | khi có mô-đun khác nối vào bên phải |
+| `M3_INTERIOR` | nội thất shop/sảnh sâu 6 m sau kính tầng đế | khi khối lõi sa bàn chiếm chỗ đó (lõi phải lùi sau z = −6,2 m ở tầng 1) |
+| `M3C_INTERIOR` | trần nội thất có 2 vòng đèn sau kính cong | ẩn cùng `M3_INTERIOR` |
 
 ## Mức chi tiết
 
-* **Gần (đứng ở lô gia):** cửa trượt 4 cánh có khung, đố và bậu cánh lệch ray; lan can gồm 3 tấm kính có khe, tay vịn nhôm và máng đế; trần và sàn lô gia sáng, tường hai bên tối (xem `m1_can_logia_*.jpg`).
+* **Gần (đứng ở lô gia):**
+  * cửa trượt 4 cánh, mỗi cánh có khung riêng, chạy trên 2 ray lệch nhau, cánh kề chồng 4 cm;
+  * lan can gồm 3 tấm kính có khe, tay vịn nhôm và máng đế;
+  * đèn ốp trần lô gia;
+  * cửa sổ lùi 8 cm vào ô tường (thấy má tường), có bậu nhôm nhô ra và đố chữ thập;
+  * trần và sàn lô gia sáng, tường hai bên tối.
+
+  Xem `m1_can_logia_*.jpg`.
+* **Tầng đế:** kính shop trong suốt, phía sau có nội thất (sàn, tường hậu, vách chia theo nhịp, trần có 3 dải đèn mỗi nhịp). Ban đêm shop sáng như phối cảnh (`lap_toa_goc_chan_dem.jpg`).
 * **Xa:** gờ ngang sáng màu tạo nhịp tầng; lam champagne 0,24 m tạo nhịp căn; góc cong được chia hình khối thành 24 phân đoạn; khung đỉnh champagne 0,6 m giữ dáng mái lệch cao độ (xem `lap_goc_cong_xa.jpg`).
 * Dải LED đặt rộng **0,12 m**, lớn hơn kích thước thực (khoảng 5–7 cm). Thử nghiệm cho thấy dải 7 cm bị đứt nét ở khoảng cách khoảng 100 m vì mảnh hơn 1 pixel.
 
@@ -123,7 +161,26 @@ Mọi tham số nằm trong `P` ở đầu `tools/build-modules.mjs`, mỗi tham
 * M3C: kính cong lùi 0,6 m sau mặt cột như M3, chia 6 tấm, có đố ngang ở 3,2 m; dầm đầu, trần hiên và diềm champagne chạy theo cung. Chỉ có một cột ở đầu cung; cột ở cuối cung là cột trái của khối M3 kế tiếp. Không đặt cột giữa cung (ước lượng, ảnh không cho thấy rõ).
 * M4C: dầm khung champagne cong nối liền dầm đoạn thấp B của M4 (cao độ +5,4 m) và chạm trụ trái của đoạn cao A ở khối M4 kế tiếp, tạo bậc mái lệch ngay sau góc. Lam đứng xếp theo cung (17 lam, bước ~0,4 m), có 2 dải LED trong rãnh trên dầm. Cao độ +5,4 m là **ước lượng** (tham số `CROWN_C`). Nếu hồ sơ cho thấy góc cong lên cao như đoạn A thì đổi thành 9,0 và chạy lại.
 * M1 có chu kỳ 3 tầng vì dải LED ngang xếp so le. Với số tầng không chia hết cho 3, đổi `NF` rồi sinh thêm biến thể.
-* Chưa có LOD riêng, và kính tầng đế chưa có lớp sáng nội thất cho ban đêm.
+* Chưa có LOD riêng. Chưa dùng texture (vân tấm ốp, vân đá) và chưa có cây, cảnh quan; ảnh kiểm tra chỉ có nền cỏ và sân lát đơn giản.
+* Ô cửa sáng đèn là kính tự phát sáng, chưa có rèm hay đồ đạc phía sau. Nhìn rất gần vào ban đêm sẽ thấy phẳng.
+
+## Kiểm tra kỹ thuật (`node tools/audit.mjs`)
+
+Bộ kiểm tra đọc lại chính các file GLB đã xuất, không dùng dữ liệu nội bộ của bộ sinh:
+
+1. Tìm tam giác suy biến.
+2. Tìm các cặp mặt trùng hoặc gần trùng (cách nhau < 4 mm) cùng hướng và chồng lên nhau, nguyên nhân gây nhấp nháy (z‑fighting). Với mỗi cặp khác vật liệu, bắn 48 tia từ vùng chồng để xem mặt đó có thực sự lộ ra ngoài không. Cặp cùng vật liệu không gây nhấp nháy nên chỉ được đếm.
+3. Kiểm tra vật liệu cùng tên có cùng thông số ở mọi file.
+4. Lắp nguyên khối có góc cong, đặt thêm khối lõi giả lập và mặt đất, rồi kiểm tra mặt trùng tại các mối nối.
+5. Kiểm tra cao độ mặt sàn ở mặt thẳng và mặt cong trùng khít nhau.
+
+Kết quả hiện tại: **không phát hiện lỗi**. Các lỗi đã tìm thấy và đã sửa trong lần kiểm tra này:
+
+* kính cánh cửa trượt lô gia trùng mặt với đố nhôm: lộ đúng ở góc nhìn gần;
+* mặt lưng và hai đầu khối đỉnh có tường trùng với gờ và trụ champagne, khoảng 13 m²;
+* đáy trụ khung đỉnh trùng đáy gờ mái;
+* mặt lưng lam đứng và cột tầng đế bị để trống, lộ ra ở đầu tòa;
+* đố kính sân thượng thò 1,5 cm ra ngoài trụ khung ở đầu tòa.
 
 ## Dựng lại, kiểm tra, xem thử
 
@@ -132,6 +189,7 @@ cd sa-ban/masteri-grand-coast
 npm install
 node tools/build-modules.mjs   # sinh glb/*.glb + glb/manifest.json
 node tools/validate.mjs        # Khronos glTF-Validator
+node tools/audit.mjs           # kiểm tra mặt trùng / mối nối / cao độ
 node tools/render.mjs 2        # chụp renders/*.jpg (cần Playwright + Chromium)
 # Xem tay: chạy một static server ở thư mục này rồi mở /viewer/index.html (có nút đổi mô-đun và ngày/đêm)
 ```
@@ -150,4 +208,6 @@ node tools/render.mjs 2        # chụp renders/*.jpg (cần Playwright + Chromi
 | `m3c_chinh_dien`, `m3c_goc_cheo` | M3C |
 | `m4c_goc_cheo`, `m4c_goc_cheo_dem` | M4C ngày và đêm |
 | `lap_toa_goc_ngay`, `lap_toa_goc_dem` | lắp nguyên khối có góc cong từ chân lên đỉnh |
-| `lap_toa_goc_chan`, `lap_toa_goc_dinh` | cận chân tòa (M3 → M3C → M3) và đỉnh tòa (M4 → M4C → M4) |
+| `lap_toa_goc_chan`, `lap_toa_goc_chan_dem`, `lap_toa_goc_dinh` | cận chân tòa (M3 → M3C → M3) ngày và đêm, đỉnh tòa (M4 → M4C → M4) |
+
+Ảnh được dựng trong `viewer/index.html` với bầu trời nắng chiều, AO màn hình (GTAO), bóng đổ mềm và bloom ban đêm. Trên sa bàn, kết quả sẽ phụ thuộc vào ánh sáng và envMap của sa bàn.

@@ -41,6 +41,7 @@ export const SHOTS = [
   { name: 'lap_toa_goc_ngay', kind: 'tower', eye: [82, 30, 72], target: [22, 27, -8], fov: 38, label: 'Lắp nguyên khối: M3+M3C · 4×(M1+M2) · M4+M4C · ngày' },
   { name: 'lap_toa_goc_dem', kind: 'tower', mode: 'night', eye: [82, 30, 72], target: [22, 27, -8], fov: 38, label: 'Lắp nguyên khối có góc cong · đêm' },
   { name: 'lap_toa_goc_chan', kind: 'tower', eye: [40, 4, 22], target: [22, 4.5, -3], fov: 50, label: 'Chân tòa: M3 → M3C → M3 + mái sảnh' },
+  { name: 'lap_toa_goc_chan_dem', kind: 'tower', mode: 'night', eye: [40, 4, 22], target: [22, 4.5, -3], fov: 50, label: 'Chân tòa · đêm: shop sáng đèn sau kính, đèn trần lô gia' },
   { name: 'lap_toa_goc_dinh', kind: 'tower', eye: [48, 58, 30], target: [22, 50, -4], fov: 45, label: 'Đỉnh tòa: M4 → M4C → M4, mái lệch cao độ' },
   { name: 'lap_goc_cong', kind: 'corner', eye: [72, 26, 48], target: [22, 15, -8], fov: 35, label: 'Lắp thử: M1 → M2 → M1 (xoay +90°), 3 lớp' },
   { name: 'lap_goc_cong_xa', kind: 'corner', eye: [150, 70, 130], target: [22, 15, -8], fov: 30, label: 'Lắp thử góc cong · nhìn xa' },

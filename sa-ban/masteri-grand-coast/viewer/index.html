@@ -25,6 +25,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 
 const FILES = {
   M1: '../glb/mgc_m1_mat_dung_thang.glb',
@@ -48,34 +49,52 @@ const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 30
 const controls = new OrbitControls(camera, renderer.domElement);
 const pmrem = new THREE.PMREMGenerator(renderer);
 
-// ---- môi trường trời (gradient) cho phản xạ kính
-function skyEnv(top, hor, gnd) {
-  const s = new THREE.Scene();
-  const g = new THREE.SphereGeometry(10, 48, 24);
-  const m = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { t: { value: new THREE.Color(top) }, h: { value: new THREE.Color(hor) }, b: { value: new THREE.Color(gnd) } },
-    vertexShader: 'varying vec3 p; void main(){ p=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'uniform vec3 t,h,b; varying vec3 p; void main(){ float y=p.y; vec3 c = y>0. ? mix(h,t,pow(y,.6)) : mix(h,b,pow(-y,.4)); gl_FragColor=vec4(c,1.);}' });
-  s.add(new THREE.Mesh(g, m));
-  return pmrem.fromScene(s).texture;
+// ---- bầu trời: gradient + quầng mặt trời; dùng chung cho nền (sky dome) và phản xạ kính (PMREM)
+const SUN_DIR = new THREE.Vector3(-0.5, 0.5, 0.7).normalize();     // nắng chiều chếch trước-trái
+const SKY = {
+  day:   { top: 0x3f78c0, hor: 0xdfe8ee, gnd: 0x77746c, sun: 0xfff0d6, glow: 1.0, fog: 0xd6e0e7 },
+  night: { top: 0x03060d, hor: 0x17202f, gnd: 0x0a0b0d, sun: 0x334466, glow: 0.0, fog: 0x0f1520 },
+};
+function skyMaterial(k) {
+  const c = SKY[k];
+  return new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { t: { value: new THREE.Color(c.top) }, h: { value: new THREE.Color(c.hor) }, b: { value: new THREE.Color(c.gnd) }, sc: { value: new THREE.Color(c.sun) }, sd: { value: SUN_DIR }, g: { value: c.glow } },
+    vertexShader: 'varying vec3 p; void main(){ p=normalize(position); vec4 q=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position=q.xyww; }',
+    fragmentShader: `uniform vec3 t,h,b,sc,sd; uniform float g; varying vec3 p;
+      void main(){ float y=p.y; vec3 c = y>0. ? mix(h,t,pow(y,.55)) : mix(h,b,pow(-y,.35));
+        float s=max(dot(p,sd),0.); c += g*sc*(pow(s,800.)*6. + pow(s,24.)*.35 + pow(s,4.)*.08);
+        gl_FragColor=vec4(c,1.); }` });
 }
-const ENV = { day: skyEnv(0x4f86c6, 0xe8eef2, 0x6d6a63), night: skyEnv(0x05080f, 0x1c2433, 0x0b0b0c) };
-const BG = { day: new THREE.Color(0x9cc3e6), night: new THREE.Color(0x070b14) };
+const ENV = {}, SKYMESH = {};
+for (const k of ['day', 'night']) {
+  const es = new THREE.Scene(); es.add(new THREE.Mesh(new THREE.SphereGeometry(10, 64, 32), skyMaterial(k)));
+  ENV[k] = pmrem.fromScene(es).texture;
+  SKYMESH[k] = new THREE.Mesh(new THREE.SphereGeometry(2500, 48, 24), skyMaterial(k)); SKYMESH[k].frustumCulled = false; SKYMESH[k].renderOrder = -1;
+  scene.add(SKYMESH[k]);
+}
 
-const sun = new THREE.DirectionalLight(0xfff1dc, 3.0);
+const sun = new THREE.DirectionalLight(0xffe4c4, 3.2);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.bias = -0.0004;
-sun.shadow.normalBias = 0.02;
+sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.bias = -0.0003;
+sun.shadow.normalBias = 0.03;
 scene.add(sun, sun.target);
-const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x6b665d, 0.6);
+const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x7a7466, 0.55);
 scene.add(hemi);
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ color: 0x8c9187, roughness: 1 }));
-ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; ground.receiveShadow = true;
-scene.add(ground);
+// mặt nền: cỏ + sân lát quanh chân tòa (chỉ để xem thử; sa bàn có nền riêng)
+const lawn = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ color: 0x6d7a55, roughness: 1 }));
+lawn.rotation.x = -Math.PI / 2; lawn.position.y = -0.02; lawn.receiveShadow = true;
+const paving = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshStandardMaterial({ color: 0x9e978b, roughness: 0.9 }));
+paving.rotation.x = -Math.PI / 2; paving.position.set(13, -0.01, -13); paving.receiveShadow = true;
+scene.add(lawn, paving);
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.7, 0.35, 0.85);
+const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+gtao.updateGtaoMaterial({ radius: 1.4, distanceExponent: 1.5, thickness: 1.5, scale: 1.0, samples: 16 });
+gtao.blendIntensity = 0.85;
+composer.addPass(gtao);
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.45, 0.35, 0.9);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
@@ -83,24 +102,48 @@ composer.addPass(new OutputPass());
 const loader = new GLTFLoader();
 const SRC = {};
 await Promise.all(Object.entries(FILES).map(async ([k, f]) => { SRC[k] = (await loader.loadAsync(f)).scene; }));
-const ledMats = new Set();
+// mọi vật liệu có emissive_day / emissive_night (LED, ô kính sáng đèn, đèn nội thất) đều theo chế độ ngày/đêm
+const glowMats = new Set();
 for (const s of Object.values(SRC)) s.traverse(o => {
-  if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material.userData.mgc_role === 'led_strip') ledMats.add(o.material); }
+  if (!o.isMesh) return;
+  o.castShadow = !o.material.transparent; o.receiveShadow = true;
+  if ('emissive_night' in o.material.userData) glowMats.add(o.material);
 });
 const jointOf = (root, name) => { const j = root.getObjectByName(name); return j; };
-function inst(key) { const c = SRC[key].clone(true); return c; }
+// Mỗi khối lắp vào sa bàn: nhân bản vật liệu đèn cửa sổ theo nhóm A/B/C và tắt ngẫu nhiên 0–1 nhóm
+// → các khối xếp chồng không lặp cùng một mẫu cửa sáng.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+function inst(key) {
+  const c = SRC[key].clone(true);
+  const off = rnd() < 0.75 ? 'ABC'[Math.floor(rnd() * 3)] : null, cache = {};
+  c.traverse(o => {
+    const g = o.isMesh && o.material.userData.window_light_group;
+    if (!g) return;
+    cache[g] = cache[g] || Object.assign(o.material.clone(), {});
+    cache[g].userData = { ...o.material.userData, instance_on: g !== off };
+    o.material = cache[g];
+  });
+  return c;
+}
 function place(obj, pos, rotY = 0) { obj.position.copy(pos); obj.rotation.y = rotY; return obj; }
 
-// ---- chế độ ngày / đêm: chỉ điều khiển vật liệu MGC_LED_Strip
+// ---- chế độ ngày / đêm
 function setMode(mode) {
   const night = mode === 'night';
-  scene.environment = ENV[mode]; scene.background = BG[mode];
-  scene.environmentIntensity = night ? 0.25 : 1.0;
-  sun.intensity = night ? 0.15 : 3.0; sun.color.set(night ? 0x8aa0ff : 0xfff1dc);
-  hemi.intensity = night ? 0.08 : 0.6;
-  renderer.toneMappingExposure = night ? 1.1 : 0.9;
+  scene.environment = ENV[mode]; scene.background = null;
+  SKYMESH.day.visible = !night; SKYMESH.night.visible = night;
+  scene.fog = new THREE.Fog(SKY[mode].fog, night ? 150 : 260, night ? 900 : 1600);
+  scene.environmentIntensity = night ? 0.2 : 1.0;
+  sun.intensity = night ? 0.12 : 3.2; sun.color.set(night ? 0x7f95d0 : 0xffe4c4);
+  hemi.intensity = night ? 0.06 : 0.55;
+  lawn.material.color.set(night ? 0x2a3122 : 0x6d7a55);
+  renderer.toneMappingExposure = night ? 1.05 : 0.95;
   bloom.enabled = night;
-  for (const m of ledMats) m.emissiveIntensity = night ? m.userData.emissive_night : m.userData.emissive_day;
+  stage.traverse(o => {
+    const u = o.isMesh && o.material.userData;
+    if (u && 'emissive_night' in u) o.material.emissiveIntensity = night && u.instance_on !== false ? u.emissive_night : u.emissive_day;
+  });
 }
 
 // ---- dựng cảnh
@@ -146,13 +189,13 @@ function assembly(kind) {
 function shadowFit(box) {
   const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()).length();
   sun.target.position.copy(c);
-  sun.position.copy(c).add(new THREE.Vector3(-0.45, 0.75, 0.6).normalize().multiplyScalar(s * 1.5));
+  sun.position.copy(c).add(SUN_DIR.clone().multiplyScalar(s * 1.5));
   const cam = sun.shadow.camera; cam.left = cam.bottom = -s * 0.7; cam.right = cam.top = s * 0.7; cam.near = 0.1; cam.far = s * 4;
   cam.updateProjectionMatrix();
 }
 
 window.setup = async ({ kind, mode = 'day', eye, target, fov = 35, label = '' }) => {
-  assembly(kind); setMode(mode);
+  seed = 7; assembly(kind); setMode(mode);
   const box = new THREE.Box3().setFromObject(stage); shadowFit(box);
   camera.fov = fov; camera.position.set(...eye); controls.target.set(...target); camera.updateProjectionMatrix(); controls.update();
   document.getElementById('lbl').textContent = label;

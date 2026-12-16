@@ -116,6 +116,14 @@ export class Builder {
     for (const h of holes) this.box(matInlay, h.x0, h.x1, h.y0, h.y1, zFront - depth, zFront + proud, 'nz');
   }
 
+  // inlay() quay mặt xuống dưới (đèn ốp trần dưới bản sàn). Vùng: x[x0,x1] × z[z0,z1];
+  // bản dày `thick`, đáy tại yBottom. holes: {x0,x1,y0,y1} với y = toạ độ Z thế giới. skipBase dùng trục cục bộ
+  // (py = mặt +Z thế giới, ny = mặt −Z thế giới).
+  inlayDown(matBase, matInlay, x0, x1, z0, z1, yBottom, thick, holes, skipBase = '') {
+    const m = new THREE.Matrix4().makeRotationX(Math.PI / 2);   // cục bộ (x,y,z) → thế giới (x, −z, y)
+    this.withMatrix(m, () => this.inlay(matBase, matInlay, x0, x1, z0, z1, -(yBottom + thick), -yBottom, holes, 0.02, 0.006, skipBase));
+  }
+
   // Phiên bản cong của inlay(): khối vành khuyên có rãnh LED chạy theo cung.
   // bands: [[yA,yB], ...] các dải đèn theo cao độ.
   sectorInlay(matBase, matInlay, cx, cz, r0, rO, a0, a1, y0, y1, bands, n, depth = 0.02, proud = 0.006) {

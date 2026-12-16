@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Tour Nội Thất 3D — CH-11 Studio Loại 2 (28.9 m²)</title>
-<meta name="claude:search" content="Tour 3D nội thất căn hộ Studio CH-11 Loại 2 (28.9 m² tim tường): sảnh, bếp thẳng, khu ăn, khách + ngủ, WC và logia giặt. Đi dạo góc rộng 110° bằng chuột, phím, D-pad hoặc joystick cảm ứng, tham quan tự động, sa bàn, chế độ Bàn giao và Full Nội thất, đổi ánh sáng ngày, hoàng hôn, tối." />
+<meta name="claude:search" content="Tour 3D nội thất căn hộ Studio CH-11 Loại 2 (28.9 m² tim tường): sảnh, bếp thẳng, bàn đa năng làm việc / trang điểm / ăn, khách + ngủ, WC và logia giặt. Đi dạo góc rộng 110° bằng chuột, phím, D-pad hoặc joystick cảm ứng, tham quan tự động, sa bàn, chế độ Bàn giao và Full Nội thất, đổi ánh sáng ngày, hoàng hôn, tối." />
 <script src="./tailwind.js"></script>
 <script src="./three.js"></script>
 <script src="./room-finishes.js"></script>
@@ -1192,10 +1192,13 @@
         pendant(s * (hz + 0.32), 'black');
       }
     } else if (style === 'walnut') {                         // image 2: walnut panel wall, grey fabric bed, framed art
-      B(hx, hx + 0.04, 0, H - 0.02, wz0, wz1, matWalnutCab);
-      for (let k = 1; k < 5; k++) B(hx + 0.04, hx + 0.045, 0.02, H - 0.04, wz0 + k * (wz1 - wz0) / 5 - 0.004, wz0 + k * (wz1 - wz0) / 5 + 0.004, matInteriorDark, false);
-      const art = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.86), M.warmArt); art.rotation.y = Math.PI / 2; art.position.set(hx + 0.075, 1.9, 0); g.add(art);
-      B(hx + 0.04, hx + 0.07, 1.44, 2.36, -0.61, 0.61, matBronze);
+      const pw = o.plainWall ? -0.04 : 0;                    // plainWall: no walnut panel, art hung on the painted wall
+      if (!o.plainWall) {
+        B(hx, hx + 0.04, 0, H - 0.02, wz0, wz1, matWalnutCab);
+        for (let k = 1; k < 5; k++) B(hx + 0.04, hx + 0.045, 0.02, H - 0.04, wz0 + k * (wz1 - wz0) / 5 - 0.004, wz0 + k * (wz1 - wz0) / 5 + 0.004, matInteriorDark, false);
+      }
+      const art = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.86), M.warmArt); art.rotation.y = Math.PI / 2; art.position.set(hx + 0.075 + pw, 1.9, 0); g.add(art);
+      B(hx + 0.04 + pw, hx + 0.07 + pw, 1.44, 2.36, -0.61, 0.61, matBronze);
       rug(M.rugs.walnut);
       for (const sx of [hx + 0.2, fx - 0.1]) for (const s of [-1, 1]) {
         const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.008, 0.14, 8), M.matteBlack); leg.position.set(sx, 0.07, s * (hz - 0.04)); g.add(leg);
@@ -1536,8 +1539,8 @@
   function buildFullInteriors() {
     const F = groupFull;
     // 1) Khách + Ngủ: bed (A-FURN x:[4.02, 5.56], y:[1.98, 4.03]), headboard on the north wall, nightstand west only
-    //    (local +Z of the rotated bed = DXF west). Walnut panel wall runs from the wardrobe (3.47) to the logia wall (5.67).
-    buildStyledBed(1, 4.02, 1.98, 5.56, 4.03, 'N', 'walnut', { sides: [1], wallZ: [-0.88, 1.32], rugZ: [-0.84, 1.28] });
+    //    (local +Z of the rotated bed = DXF west). Plain painted wall behind the bed (no wood cladding).
+    buildStyledBed(1, 4.02, 1.98, 5.56, 4.03, 'N', 'walnut', { sides: [1], plainWall: true, rugZ: [-0.84, 1.28] });
     addCol(1, 3.54, 3.60, 3.96, 4.03, 0.12, true);                                   // nightstand (A-FURN)
 
     // 2) Wardrobe against the WC wall (A-FURN x:[2.89, 3.47], y:[2.44, 4.05]), reeded-glass doors facing the bed
@@ -1563,42 +1566,43 @@
     }
     addCol(1, 4.04, 0.10, 5.62, 0.44, 0.15, true);
 
-    // 4) Dining corner: banquette (A-FURN x:[2.86, 3.90], y:[0.11, 0.58]), round table D660 at (3.38, 0.92),
-    //    one velvet barrel chair (A-FURN x:[3.18, 3.58], y:[1.28, 1.58])
-    upholsteredSeat(3.38, 0.345, 1.04, 0.47, Math.PI, 2, matFabricTaupe, 1);
-    addBox(F, 2.86, 0.10, 3.90, 0.13, 0.95, 1.85, matWalnutCab);                       // walnut back panel + ledge
-    addBox(F, 2.86, 0.10, 3.90, 0.20, 1.85, 1.88, matWalnutCab);
+    // 4) Multi-purpose desk on the south wall (work + make-up + meals), in the drawn dining zone x:[2.86, 3.90]:
+    //    cream lacquer floating desk 1040 x 520 mm with Calacatta top, wall vanity mirror with LED halo, one chair.
     {
-      const c = to3D(3.38, 0.92), champ = InteriorLib.materials.metal('champagne');
-      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.03, 48), matCalacatta); top.position.set(c.x, 0.745, c.z); top.castShadow = top.receiveShadow = true; F.add(top);
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.70, 24), champ); stem.position.set(c.x, 0.38, c.z); F.add(stem);
-      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.03, 40), champ); foot.position.set(c.x, 0.015, c.z); F.add(foot);
-      // place setting for two
-      for (const [dx, dz] of [[-0.12, 0.17], [0.12, -0.17]]) {
-        const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.095, 0.014, 32), matCeramic); pl.position.set(c.x + dx, 0.767, c.z + dz); F.add(pl);
-      }
-      const vase = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.22, 24, 1, true), matGlassClear); vase.position.set(c.x, 0.87, c.z); F.add(vase);
-      // smoked globe pendant over the table
+      const cream = new THREE.MeshStandardMaterial({ color: 0xe9e2d6, roughness: 0.42 });
+      const champ = InteriorLib.materials.metal('champagne');
+      addBox(F, 2.88, 0.10, 3.88, 0.60, 0.60, 0.72, cream);                            // drawer apron (wall-fixed)
+      addBox(F, 3.10, 0.599, 3.66, 0.601, 0.64, 0.66, champ, false, false);             // slim pull
+      addBox(F, 2.86, 0.10, 3.90, 0.62, 0.72, 0.75, matCalacatta);                      // stone top
+      for (const x of [2.89, 3.85]) addBox(F, x - 0.015, 0.56, x + 0.015, 0.59, 0, 0.60, champ);   // two front legs
+      // vanity mirror with LED halo (doubles as a make-up mirror)
+      addBox(F, 3.08, 0.10, 3.68, 0.106, 0.93, 1.77, matLedWarm, false, false);
+      addBox(F, 3.10, 0.10, 3.66, 0.118, 0.95, 1.75, matMirror, false, false);
+      // on the desk: closed laptop (left), make-up tray (right), small vase
+      addBox(F, 2.95, 0.22, 3.27, 0.44, 0.75, 0.765, matDarkAlu);
+      addBox(F, 3.62, 0.18, 3.84, 0.34, 0.75, 0.76, matBrass);
+      const place = (m, x, y, z) => { const p = to3D(x, y); m.position.set(p.x, z, p.z); F.add(m); return m; };
+      for (const [x, h, r] of [[3.67, 0.10, 0.018], [3.72, 0.07, 0.022], [3.78, 0.12, 0.015]]) place(new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 16), matGlassClear), x, 0.26, 0.76 + h / 2);
+      place(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.18, 24, 1, true), matGlassClear), 3.45, 0.20, 0.84);
+      // pendant over the desk
       const smoke = new THREE.MeshPhysicalMaterial({ color: 0x9a7a5c, transparent: true, opacity: 0.45, roughness: 0.05, clearcoat: 1, depthWrite: false });
       const black = new THREE.MeshStandardMaterial({ color: 0x18181a, roughness: 0.45, metalness: 0.5 });
-      const h = 1.72;
+      const c = to3D(3.38, 0.62), h = 1.95;
       const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, H_CEIL_HIGH - h - 0.16, 6), black); cord.position.set(c.x, (H_CEIL_HIGH + h + 0.16) / 2, c.z); F.add(cord);
-      const globe = new THREE.Mesh(new THREE.SphereGeometry(0.17, 28, 20), smoke); globe.position.set(c.x, h, c.z); F.add(globe);
-      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 10), matLedWarm); bulb.position.set(c.x, h, c.z); F.add(bulb);
-      // velvet barrel chair facing the table (south)
-      const velvet = new THREE.MeshPhysicalMaterial({ color: 0x102640, roughness: 0.75, side: THREE.DoubleSide, bumpMap: weaveBump, bumpScale: 0.002 });
-      const ch = new THREE.Group(), p = to3D(3.38, 1.43); ch.position.set(p.x, 0, p.z); ch.rotation.y = Math.PI; F.add(ch);
-      const backGeo = new THREE.CylinderGeometry(0.21, 0.20, 0.30, 32, 1, true, -0.58 * Math.PI, 1.16 * Math.PI);
-      const back = new THREE.Mesh(backGeo, velvet); back.position.set(0, 0.64, 0.02); back.castShadow = true; ch.add(back);
+      const globe = new THREE.Mesh(new THREE.SphereGeometry(0.15, 28, 20), smoke); globe.position.set(c.x, h, c.z); F.add(globe);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.04, 14, 10), matLedWarm); bulb.position.set(c.x, h, c.z); F.add(bulb);
+      // one upholstered chair facing the desk (south)
+      const velvet = new THREE.MeshPhysicalMaterial({ color: 0x8a7a68, roughness: 0.8, side: THREE.DoubleSide, bumpMap: weaveBump, bumpScale: 0.002 });
+      const ch = new THREE.Group(), p = to3D(3.38, 0.98); ch.position.set(p.x, 0, p.z); ch.rotation.y = Math.PI; F.add(ch);
+      const back = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.20, 0.28, 32, 1, true, -0.58 * Math.PI, 1.16 * Math.PI), velvet); back.position.set(0, 0.63, 0.02); back.castShadow = true; ch.add(back);
       const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.19, 0.08, 32), velvet); seat.position.y = 0.47; seat.castShadow = true; ch.add(seat);
       for (const a of [0.25, 0.75, 1.25, 1.75]) {
         const lx = Math.cos(a * Math.PI) * 0.15, lz = Math.sin(a * Math.PI) * 0.15;
         const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.009, 0.42, 8), black); leg.position.set(lx, 0.23, lz); ch.add(leg);
-        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 8), matBrass); tip.position.set(lx, 0.02, lz); ch.add(tip);
       }
     }
-    addCol(1, 3.05, 0.59, 3.71, 1.25, 0.12, true);                                     // table
-    addCol(1, 3.18, 1.28, 3.58, 1.58, 0.12, true);                                     // chair
+    addCol(1, 2.86, 0.10, 3.90, 0.62, 0.12, true);                                     // desk
+    addCol(1, 3.17, 0.77, 3.59, 1.19, 0.12, true);                                     // chair
 
     // 5) Fridge (A-FURN x:[0.12, 0.76], y:[0.11, 0.76]) facing the entry (+Y), walnut tall unit above
     {
@@ -1676,7 +1680,6 @@
       const glow = new THREE.Mesh(new THREE.BoxGeometry(w * 0.56, 0.004, 0.012), matLedWarm); glow.position.set(0, h / 2 + 0.083, 0.11); g.add(glow);
       groupFull.add(g);
     }
-    addArt(1, 3.38, 0.13, 0.62, 0.48, 1.42, '+Y', 2);
     addArt(1, 0.50, 2.43, 0.50, 0.66, 1.50, '-Y', 4);          // entry: WC wall face beside the WC door
   }
 
@@ -2184,7 +2187,7 @@
   const ROOMS = [
     { name: 'Sảnh & cửa chính', floor: 1, x: 0.60, y: 1.50, yaw: -1.35, pitch: 0.0 },
     { name: 'Bếp', floor: 1, x: 1.85, y: 1.55, yaw: 3.14, pitch: -0.08 },
-    { name: 'Khu ăn', floor: 1, x: 2.75, y: 1.75, yaw: -2.6, pitch: -0.06 },
+    { name: 'Bàn đa năng', floor: 1, x: 3.38, y: 1.55, yaw: 3.14, pitch: -0.1 },
     { name: 'WC', floor: 1, x: 1.15, y: 3.05, yaw: -0.2, pitch: -0.08 },
     { name: 'Khách + Ngủ', floor: 1, x: 4.30, y: 1.25, yaw: -0.25, pitch: -0.04 },
     { name: 'Góc TV', floor: 1, x: 4.80, y: 1.65, yaw: 3.14, pitch: -0.04 },
@@ -2222,7 +2225,7 @@
     if (x < 2.84 && y > 2.48) return 'WC';
     if (x < 1.0 && y > 0.8 && y < 2.3) return 'Sảnh vào';
     if (x < 2.84) return 'Bếp';
-    if (x < 3.95 && y < 1.9) return 'Khu ăn';
+    if (x < 3.95 && y < 1.9) return 'Bàn đa năng';
     return 'Khách + Ngủ';
   }
 

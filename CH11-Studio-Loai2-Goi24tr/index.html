@@ -841,12 +841,19 @@
 
     // === MAIN ENTRANCE DOOR (west wall, opening y:[0.95, 2.03]; hinge on the south jamb, swings in) ===
     addBox(groupBase, -0.10, 0.95, 0.10, 2.03, z0 + 2.34, zTop + H_SLAB_THICK, matWall, true, true); // wall above door
-    addBox(handoverFixtures, -0.09, 0.95, 0.09, 1.01, z0, z0 + 2.34, matMainDoor);   // south jamb (hinge)
-    addBox(handoverFixtures, -0.09, 1.97, 0.09, 2.03, z0, z0 + 2.34, matMainDoor);   // north jamb
-    addBox(handoverFixtures, -0.09, 1.01, 0.09, 1.97, z0 + 2.28, z0 + 2.34, matMainDoor);
-    addBox(handoverFixtures, -0.035, 1.01, 0.035, 1.97, z0, z0 + 2.28, matMainDoor); // closed fire-rated leaf
-    addBox(handoverFixtures, 0.035, 1.84, 0.075, 1.92, z0 + 0.96, z0 + 1.24, matDarkAlu); // smart lock (latch side, north)
-    addBox(handoverFixtures, 0.075, 1.78, 0.095, 1.90, z0 + 1.07, z0 + 1.10, matBrass);
+    {   // CĐT door as on site: mid-brown wood-laminate leaf with vertical grooves, dark brown frame, black smart lock + lever
+      const leafWood = new THREE.MeshStandardMaterial({ color: 0x3b271b, roughness: 0.55 });
+      const frameDark = new THREE.MeshStandardMaterial({ color: 0x1c130e, roughness: 0.6 });
+      const groove = new THREE.MeshStandardMaterial({ color: 0x1a110c, roughness: 0.8 });
+      const lockBlack = new THREE.MeshStandardMaterial({ color: 0x151516, roughness: 0.35, metalness: 0.4 });
+      addBox(handoverFixtures, -0.09, 0.95, 0.10, 1.01, z0, z0 + 2.34, frameDark);    // south jamb (hinge)
+      addBox(handoverFixtures, -0.09, 1.97, 0.10, 2.03, z0, z0 + 2.34, frameDark);    // north jamb
+      addBox(handoverFixtures, -0.09, 1.01, 0.10, 1.97, z0 + 2.28, z0 + 2.34, frameDark);
+      addBox(handoverFixtures, -0.035, 1.01, 0.035, 1.97, z0, z0 + 2.28, leafWood);   // closed fire-rated leaf
+      for (let y = 1.13; y < 1.95; y += 0.12) addBox(handoverFixtures, 0.035, y - 0.004, 0.038, y + 0.004, z0 + 0.02, z0 + 2.26, groove, false, false);
+      addBox(handoverFixtures, 0.035, 1.86, 0.06, 1.93, z0 + 0.88, z0 + 1.32, lockBlack);   // smart lock body (latch side, north)
+      addBox(handoverFixtures, 0.06, 1.74, 0.085, 1.92, z0 + 1.04, z0 + 1.07, lockBlack);   // lever handle
+    }
     {   // Full: walnut entrance door. Interior side = DXF +x = local +Z; hinge on local -X = DXF south jamb.
       const door = TrungDaoLuxury3D.createEntranceDoor({ width: 1.08, height: 2.34, wallThickness: 0.20, hingeSide: -1, lockOffset: 0.09 }).group;
       const c = to3D(0.0, 1.49); door.position.set(c.x, z0, c.z); door.rotation.y = Math.PI / 2; if (false) groupFull.add(door);   // Gói 24tr: keep the CĐT door
@@ -889,32 +896,49 @@
     addBox(groupBase, 1.735, 3.03, 1.745, 3.05, z0 + 0.85, z0 + 1.25, matChrome, false, false);   // pull handle
     addCol(floor, 1.74, 2.53, 1.78, 3.63, 0.18, false);
 
-    // === WALL-MOUNTED AC UNIT above the TV wall (south) ===
-    addBox(groupBase, 4.35, 0.10, 5.30, 0.36, 2.56, 2.84, matCeramic, true, false);
-    addBox(groupBase, 4.40, 0.35, 5.25, 0.37, 2.59, 2.64, matDarkAlu, false, false);
+    // === WALL-MOUNTED AC UNIT at the kitchen / living junction (south wall, beside the lowered-ceiling edge x = 2.85) ===
+    addBox(groupBase, 2.92, 0.10, 3.84, 0.34, 2.36, 2.64, matCeramic, true, false);
+    addBox(groupBase, 2.97, 0.33, 3.79, 0.35, 2.39, 2.44, matDarkAlu, false, false);
   }
 
   // === 7. (single-level unit: no void / staircase) ===
 
   // === 8. CĐT HANDOVER FIXTURES (KITCHEN RUN + WC) ===
   function buildHandoverFixtures() {
-    // --- KITCHEN straight run on the south wall (A-FURN x:[0.84, 2.78], y:[0.11, 0.71]) ---
-    addBox(handoverFixtures, 0.84, 0.10, 2.78, 0.70, 0, 0.86, matWalnutCab);
-    addBox(handoverFixtures, 0.83, 0.10, 2.79, 0.72, 0.86, 0.90, roomFinishes.kitchenStone);
-    addBox(handoverFixtures, 0.84, 0.10, 2.78, 0.13, 0.90, 1.55, roomFinishes.kitchenStone, false, true);   // splashback
-    addBox(handoverFixtures, 0.84, 0.10, 2.78, 0.45, 1.55, H_CEIL_LOW, matWalnutCab);                      // uppers
-    addBox(handoverFixtures, 0.90, 0.46, 2.72, 0.48, 1.53, 1.55, matLedWarm, false, false);
-    for (let hx = 1.0; hx <= 2.6; hx += 0.48) {
-      addBox(handoverFixtures, hx, 0.70, hx + 0.14, 0.72, 0.74, 0.76, matBrass, false, false);
-      addBox(handoverFixtures, hx, 0.45, hx + 0.14, 0.47, 1.62, 1.64, matBrass, false, false);
+    // --- KITCHEN straight run on the south wall (A-FURN x:[0.84, 2.78], y:[0.11, 0.71]) — CĐT finishes as on site:
+    //     handleless wood-laminate lowers + black J-pull line, white quartz top, taupe-grey glass splashback,
+    //     white matt handleless uppers, slim steel hood, black glass hob, undermount steel sink, chrome pull-down tap.
+    {
+      const H = handoverFixtures;
+      const lowerWood = new THREE.MeshStandardMaterial({ color: 0x34231a, roughness: 0.55 });
+      const jPull = new THREE.MeshStandardMaterial({ color: 0x1c1b1a, roughness: 0.5 });
+      const quartz = new THREE.MeshStandardMaterial({ color: 0xf1f0ec, roughness: 0.22 });
+      const backGlass = new THREE.MeshPhysicalMaterial({ color: 0x1d1917, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.5 });
+      const upperWhite = new THREE.MeshStandardMaterial({ color: 0xf2f0eb, roughness: 0.5 });
+      const seam = new THREE.MeshStandardMaterial({ color: 0x9c9890, roughness: 0.8 });
+      const steel = new THREE.MeshStandardMaterial({ color: 0xa9adb0, roughness: 0.3, metalness: 0.7 });
+      const blackGlass = new THREE.MeshPhysicalMaterial({ color: 0x050506, roughness: 0.15, clearcoat: 0.6, envMapIntensity: 0.35 });
+      addBox(H, 0.84, 0.10, 2.78, 0.64, 0, 0.10, jPull, false, true);                    // recessed plinth
+      addBox(H, 0.84, 0.10, 2.78, 0.70, 0.10, 0.80, lowerWood);                          // flat lower doors
+      addBox(H, 0.84, 0.10, 2.78, 0.66, 0.80, 0.86, lowerWood);
+      addBox(H, 0.84, 0.66, 2.78, 0.70, 0.80, 0.86, jPull, false, false);                // black J-profile pull line
+      for (let x = 1.32; x < 2.78; x += 0.485) addBox(H, x - 0.002, 0.698, x + 0.002, 0.703, 0.11, 0.80, jPull, false, false);
+      addBox(H, 0.83, 0.10, 2.79, 0.72, 0.86, 0.90, quartz);                             // white quartz worktop
+      addBox(H, 0.84, 0.10, 2.78, 0.115, 0.90, 1.50, backGlass, false, true);            // taupe-grey glass splashback
+      addBox(H, 0.84, 0.10, 2.78, 0.45, 1.50, H_CEIL_LOW, upperWhite);                    // white handleless uppers
+      for (let x = 1.32; x < 2.78; x += 0.485) addBox(H, x - 0.002, 0.45, x + 0.002, 0.455, 1.51, H_CEIL_LOW - 0.01, seam, false, false);
+      addBox(H, 1.90, 0.12, 2.48, 0.46, 1.455, 1.50, steel);                              // slim pull-out hood
+      // undermount steel sink (A-FURN x:[1.00, 1.54], y:[0.17, 0.64]) + chrome pull-down tap
+      addBox(H, 1.02, 0.20, 1.52, 0.60, 0.900, 0.903, steel, false, false);
+      addBox(H, 1.05, 0.23, 1.49, 0.57, 0.903, 0.905, jPull, false, false);
+      const place = (m, x, y, z) => { const q = to3D(x, y); m.position.set(q.x, z, q.z); H.add(m); return m; };
+      place(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.34, 16), matChrome), 1.27, 0.15, 1.07);
+      const arc = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.011, 10, 28, Math.PI), matChrome);
+      arc.rotation.y = Math.PI / 2; place(arc, 1.27, 0.24, 1.24);
+      place(new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.016, 0.10, 12), matChrome), 1.27, 0.33, 1.19);
+      // black glass induction hob (A-FURN x:[1.92, 2.46], y:[0.18, 0.64])
+      addBox(H, 1.92, 0.18, 2.46, 0.64, 0.90, 0.906, blackGlass, false, false);
     }
-    // Sink (A-FURN x:[1.00, 1.54], y:[0.17, 0.64]) + tap on the back edge
-    addBox(handoverFixtures, 1.00, 0.17, 1.54, 0.64, 0.895, 0.915, matChrome, false, false);
-    addBox(handoverFixtures, 1.25, 0.13, 1.29, 0.17, 0.90, 1.24, matChrome, false, false);
-    addBox(handoverFixtures, 1.25, 0.15, 1.29, 0.33, 1.20, 1.24, matChrome, false, false);
-    // 2-zone hob (A-FURN x:[1.92, 2.46], y:[0.18, 0.64]) + hood
-    addBox(handoverFixtures, 1.92, 0.18, 2.46, 0.64, 0.90, 0.915, matDarkAlu, false, false);
-    addBox(handoverFixtures, 1.92, 0.13, 2.46, 0.50, 1.50, 1.55, matChrome, false, false);
     addCol(1, 0.84, 0.10, 2.78, 0.72, 0.18, false);
 
     // --- WC (x:[0.10, 2.79], y:[2.53, 4.05]) ---
@@ -1583,17 +1607,13 @@
     for (let k = 1; k < 4; k++) { const y = 2.44 + k * dw; addBox(F, 3.47, y - 0.002, 3.476, y + 0.002, 0.08, H_CEIL_HIGH, mfcEdge, false, false); }
     for (const y of [2.44 + dw - 0.04, 2.44 + 2 * dw + 0.02, 2.44 + 3 * dw + 0.02]) addBox(F, 3.47, y, 3.478, y + 0.02, 1.00, 1.35, mfcEdge, false, false);   // routed finger pulls
 
-    // 3) TV wall: CĐT paint kept, 43" TV hung directly on the wall + flat-pack floating shelf (x:[4.04, 5.62], y:[0.10, 0.40])
-    addBox(F, 4.04, 0.10, 5.62, 0.40, 0.30, 0.48, mfc);
-    addBox(F, 4.05, 0.40, 5.61, 0.405, 0.32, 0.46, mfcEdge, false, false);
-    addBox(F, 5.10, 0.16, 5.30, 0.30, 0.48, 0.52, plasticGrey);                          // wifi router
+    // 3) TV wall: CĐT paint kept, 43" TV hung directly on the wall (no TV shelf)
     {
       const tv = TrungDaoLuxury3D.createOLEDTV({ width: 0.96, height: 0.56, wallGap: 0.0, image: filmTexture, brightness: 0.7 });
       const pos = to3D(4.83, 0.135);
       tv.group.position.set(pos.x, 1.22, pos.z); tv.group.rotation.y = Math.PI;           // screen faces DXF +y (the bed)
       F.add(tv.group); oledTVs.push(tv);
     }
-    addCol(1, 4.04, 0.10, 5.62, 0.40, 0.15, true);
 
     // 4) Multi-purpose desk (work + make-up + meals): MFC top on a black steel frame, plain mirror, simple chair
     addBox(F, 2.86, 0.10, 3.90, 0.62, 0.725, 0.75, mfc);
@@ -1624,18 +1644,12 @@
     }
     addCol(1, 0.12, 0.11, 0.76, 0.76, 0.16, true);
 
-    // 6) Logia: used top-load washer 8 kg (x:[5.86, 6.42], y:[3.02, 3.58]) + 5-tier steel rack (x:[6.52, 6.82], y:[3.05, 3.95])
+    // 6) Logia: used top-load washer 8 kg (x:[5.86, 6.42], y:[3.02, 3.58]); no storage rack
     addBox(F, 5.88, 3.04, 6.40, 3.56, 0, 0.88, plastic);
     addBox(F, 5.92, 3.07, 6.36, 3.42, 0.88, 0.895, plasticGrey);                         // lid
     addBox(F, 5.88, 3.44, 6.40, 3.56, 0.88, 0.99, plastic);                              // rear control panel
     addBox(F, 5.95, 3.435, 6.33, 3.44, 0.92, 0.97, plasticGrey, false, false);
-    for (const x of [6.535, 6.805]) for (const y of [3.065, 3.935]) addBox(F, x - 0.012, y - 0.012, x + 0.012, y + 0.012, 0, 1.80, steelBlack);
-    for (const z of [0.06, 0.48, 0.90, 1.32, 1.74]) addBox(F, 6.525, 3.055, 6.815, 3.945, z, z + 0.02, steelGrey);
-    addBox(F, 6.55, 3.15, 6.79, 3.55, 0.08, 0.30, plastic);                              // storage boxes / detergent
-    addBox(F, 6.55, 3.60, 6.79, 3.90, 0.50, 0.70, plasticGrey);
-    addBox(F, 6.58, 3.20, 6.74, 3.36, 0.92, 1.18, plastic);
     addCol(1, 5.86, 3.02, 6.42, 3.58, 0.14, true);
-    addCol(1, 6.52, 3.05, 6.82, 3.95, 0.14, true);
   }
 
 

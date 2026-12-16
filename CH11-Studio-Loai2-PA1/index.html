@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Tour Nội Thất 3D — CH-11 Studio Loại 2 — PA1 đồ rời ~12 triệu</title>
-<meta name="claude:search" content="Tour 3D nội thất căn hộ Studio CH-11 Loại 2 (28.9 m² tim tường): sảnh, bếp thẳng, tủ áo 1 m làm vách ngăn bếp, bàn làm việc ngồi mép giường, giường 1m6, thảm 1m6 × 2m + bộ bàn trà tròn mặt đá, rèm 2 lớp, tranh bộ 3, WC và logia giặt. Đi dạo góc rộng 110° bằng chuột, phím, D-pad hoặc joystick cảm ứng, tham quan tự động, sa bàn, chế độ Bàn giao và Nội thất đồ rời ~12 triệu (đồ lắp ghép, tủ lạnh + máy giặt cũ), đổi ánh sáng ngày, hoàng hôn, tối." />
+<meta name="claude:search" content="Tour 3D nội thất căn hộ Studio CH-11 Loại 2 (28.9 m² tim tường): sảnh, bếp thẳng, tủ áo 1 m làm vách ngăn bếp, bàn làm việc ngồi mép giường, giường 1m6, thảm 1m6 × 2m + bàn trà đám mây ngồi bệt, kệ góc 5 tầng, rèm 2 lớp, tranh bộ 3, WC và logia giặt. Đi dạo góc rộng 110° bằng chuột, phím, D-pad hoặc joystick cảm ứng, tham quan tự động, sa bàn, chế độ Bàn giao và Nội thất đồ rời ~12 triệu (đồ lắp ghép, tủ lạnh + máy giặt cũ), đổi ánh sáng ngày, hoàng hôn, tối." />
 <script src="./tailwind.js"></script>
 <script src="./three.js"></script>
 <script src="./room-finishes.js"></script>
@@ -1650,16 +1650,17 @@
       at(new THREE.Mesh(new THREE.SphereGeometry(0.06, 24, 16), lamp), 5.59, 3.64, 1.27);                         // small glow lamp
     }
 
-    // 2) Wardrobe 1 m, flat-pack 2-door, 2.0 m high, standing behind the end of the kitchen run (x:[2.86, 3.46], y:[0.10, 1.10]),
+    // 2) Wardrobe 1 m, flat-pack 2-door, 1.8 m high, standing behind the end of the kitchen run (x:[2.86, 3.46], y:[0.10, 1.10]),
     //    doors facing the balcony (+X). Back (HDF) faces the kitchen: wood-grain decal + hook rail.
     addBox(F, 2.88, 0.12, 3.44, 1.08, 0, 0.06, packGap);                                 // plinth
-    addBox(F, 2.86, 0.10, 3.46, 1.10, 0.06, 2.00, pack);                                 // carcass + doors
-    addBox(F, 2.855, 0.095, 3.465, 1.105, 2.00, 2.025, pack);                            // top panel
-    addBox(F, 3.46, 0.598, 3.464, 0.602, 0.07, 1.99, packGap, false, false);             // door split
-    for (const y of [0.55, 0.65]) addBox(F, 3.464, y - 0.006, 3.48, y + 0.006, 0.95, 1.15, steelBlack);   // bar handles
+    // Matched to the corner shelf: MDF melamine light-oak, 1.0 x 0.6 x 1.80 m, small round wooden knobs (same as the shelf door)
+    addBox(F, 2.86, 0.10, 3.46, 1.10, 0.06, 1.80, pack);                                 // carcass + doors
+    addBox(F, 2.855, 0.095, 3.465, 1.105, 1.80, 1.825, pack);                            // top panel
+    addBox(F, 3.46, 0.598, 3.464, 0.602, 0.07, 1.79, packGap, false, false);             // door split
+    for (const y of [0.55, 0.65]) at(new THREE.Mesh(new THREE.SphereGeometry(0.016, 16, 12), FL.wood('oakHoney')), 3.474, y, 1.00);   // wooden knobs
     {   // back decal (slightly darker oak decal) + hook rail with keys / tote
       const decal = FL.wood('oakHoney');
-      addBox(F, 2.856, 0.11, 2.86, 1.09, 0.10, 1.98, decal, false, true);
+      addBox(F, 2.856, 0.11, 2.86, 1.09, 0.10, 1.78, decal, false, true);
       addBox(F, 2.835, 0.22, 2.856, 0.98, 1.50, 1.53, steelBlack);                       // hook rail
       for (const y of [0.30, 0.48, 0.66, 0.84]) addBox(F, 2.815, y - 0.006, 2.835, y + 0.006, 1.46, 1.53, steelBlack);
       const tote = FL.fabric('linen', 0xd9ccb4);
@@ -1672,30 +1673,43 @@
         for (let i = 0; i < w; i += 8) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); }
       }), roughness: 0.9 });
       for (const [y, s] of [[0.30, 0.34], [0.66, 0.30], [0.95, 0.22]]) {
-        at(new THREE.Mesh(new THREE.CylinderGeometry(s / 2, s / 2 * 0.9, s * 0.8, 28), wick), 3.16, y, 2.025 + s * 0.4);
-        at(new THREE.Mesh(new THREE.CylinderGeometry(s / 2 + 0.01, s / 2 + 0.01, 0.025, 28), wick), 3.16, y, 2.025 + s * 0.8 + 0.012);
+        at(new THREE.Mesh(new THREE.CylinderGeometry(s / 2, s / 2 * 0.9, s * 0.8, 28), wick), 3.16, y, 1.825 + s * 0.4);
+        at(new THREE.Mesh(new THREE.CylinderGeometry(s / 2 + 0.01, s / 2 + 0.01, 0.025, 28), wick), 3.16, y, 1.825 + s * 0.8 + 0.012);
       }
     }
-    // Rounded corner shelf at the walkway end of the wardrobe (kệ góc tròn, 5 tiers, y:[1.10, 1.38]) — softens the square corner
+    // Corner display shelf bought online (kệ góc MDF melamine vân sồi, 5 tầng, cao 1,5 m, rộng 40, sâu 20) at the walkway end
+    // of the wardrobe (x:[3.06, 3.46], y:[1.10, 1.30]): straight cubby column (4 open + 1 door) + a lower quarter-round tower
+    // on the balcony side that rounds off the wardrobe corner. Back rests on the wardrobe side panel.
     {
-      const r = 0.28, x1 = 2.86 - CX, x2 = 3.46 - CX, ya = -(1.10 - CY), yb = -(1.38 - CY);   // shape in (x3D, -z3D)
-      const sh = new THREE.Shape(); sh.moveTo(x1, -ya); sh.lineTo(x2, -ya); sh.absarc(x2 - r, -ya, r, 0, Math.PI / 2, false); sh.lineTo(x1, -yb); sh.lineTo(x1, -ya);
-      for (const z of [0.06, 0.46, 0.86, 1.26, 1.66, 1.98]) {
-        const g = new THREE.ExtrudeGeometry(sh, { depth: 0.02, bevelEnabled: false, curveSegments: 16 }); g.rotateX(-Math.PI / 2);
+      const T = 0.016, cx1 = 3.06, cx2 = 3.26, y1 = 1.10, y2 = 1.30, H = 1.50, qr = 0.20, qH = 1.36;
+      addBox(F, cx1, y1, cx1 + T, y2, 0, H, pack); addBox(F, cx2 - T, y1, cx2, y2, 0, H, pack);       // column sides
+      addBox(F, cx1, y1, cx2, y1 + 0.006, 0, H, pack);                                              // back panel
+      for (const z of [0.0, 0.30, 0.60, 0.90, 1.20]) addBox(F, cx1 + T, y1, cx2 - T, y2, z, z + T, pack);
+      addBox(F, cx1, y1, cx2, y2, H - T, H, pack);                                                  // top
+      addBox(F, cx1 + T + 0.002, y2 - 0.016, cx2 - T - 0.002, y2, T + 0.002, 0.298, pack);          // bottom door
+      at(new THREE.Mesh(new THREE.SphereGeometry(0.014, 16, 12), FL.wood('oakHoney')), 3.16, y2 + 0.012, 0.22);   // wooden knob
+      // quarter-round tower (centre on the column's east face, back on the wardrobe)
+      const qc = { x: cx2 - CX, y: y1 - CY };
+      const sh = new THREE.Shape(); sh.moveTo(qc.x, qc.y); sh.lineTo(qc.x + qr, qc.y); sh.absarc(qc.x, qc.y, qr, 0, Math.PI / 2, false); sh.lineTo(qc.x, qc.y);
+      for (const z of [0.0, 0.27, 0.54, 0.81, 1.08, qH - T]) {
+        const g = new THREE.ExtrudeGeometry(sh, { depth: T, bevelEnabled: false, curveSegments: 20 }); g.rotateX(-Math.PI / 2);
         const m = new THREE.Mesh(g, pack); m.position.y = z; m.castShadow = m.receiveShadow = true; F.add(m);
       }
-      addBox(F, 2.86, 1.10, 2.88, 1.38, 0.0, 2.00, pack);                                 // closed side panel towards the kitchen
-      for (const a of [0.15, 0.85]) {                                                     // two slim posts on the curve
-        const t = a * Math.PI / 2; at(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 2.0, 10), pack), 3.18 + r * Math.cos(t) * 0.96, 1.10 + r * Math.sin(t) * 0.96, 1.0);
-      }
+      const qp = new THREE.Mesh(new THREE.CylinderGeometry(qr, qr, 1, 32, 1, true, Math.PI / 2, Math.PI / 2), pack.clone()); qp.material.side = THREE.DoubleSide;
+      [[0.0, 0.14], [0.27, 0.40], [0.54, 0.62], [0.81, 0.93], [1.08, 1.16]].forEach(([za, zb], i) => {     // staggered curved lips like the photo
+        const m = qp.clone(); const q = to3D(cx2, y1); m.position.set(q.x, (za + zb) / 2, q.z); m.scale.y = zb - za; m.castShadow = true; F.add(m);
+      });
+      addBox(F, cx2, y1, cx2 + qr, y1 + 0.006, 0, qH, pack);                                        // tower back
+      // styling
       const ceramic = FL.ceramic(0xece6dc), terra = FL.ceramic(0xb46e4c);
-      at(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.22, 24), terra), 3.10, 1.24, 1.68 + 0.11);          // jug
-      for (const [x, h, c] of [[2.95, 0.24, 0x6b5a4a], [2.98, 0.22, 0xc8b89c], [3.01, 0.25, 0x56625c]]) addBox(F, x - 0.014, 1.14, x + 0.014, 1.34, 1.28, 1.28 + h, new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 }));
-      at(new THREE.Mesh(new THREE.SphereGeometry(0.07, 24, 16), ceramic), 3.22, 1.22, 0.88 + 0.07);                 // ceramic ball
-      addBox(F, 2.94, 1.14, 3.20, 1.34, 0.08, 0.30, new THREE.MeshStandardMaterial({ color: 0xb08a58, roughness: 0.9 }));  // basket on the bottom tier
-      at(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.12, 20), ceramic), 3.30, 1.20, 0.48 + 0.06);    // candle jar
+      at(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.055, 0.18, 24), terra), 3.31, 1.16, qH + 0.09);           // jug on the tower top
+      for (const [x, h, c] of [[3.09, 0.22, 0x6b5a4a], [3.115, 0.20, 0xc8b89c], [3.14, 0.23, 0x56625c]]) addBox(F, x - 0.011, 1.12, x + 0.011, 1.28, 0.916, 0.916 + h, FL.lacquer(c));   // books
+      at(new THREE.Mesh(new THREE.SphereGeometry(0.055, 24, 16), ceramic), 3.16, 1.20, 0.616 + 0.055);               // ceramic ball
+      at(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.11, 20), ceramic), 3.30, 1.16, 0.826 + 0.055);    // candle jar
+      at(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.12, 20), FL.ceramic(0xd8cbb6)), 3.32, 1.17, 0.286 + 0.06);
+      addBox(F, 3.09, 1.12, 3.23, 1.27, 1.216, 1.33, new THREE.MeshStandardMaterial({ color: 0xb08a58, roughness: 0.9 }));   // small rattan box
     }
-    addCol(1, 2.86, 0.10, 3.46, 1.38, 0.10, true);
+    addCol(1, 2.86, 0.10, 3.46, 1.30, 0.10, true);
 
     // 3) Work desk "K cong trắng có kệ lửng" 120 x 60 x 75 (bought online) on the WC wall (x:[2.89, 3.49], y:[2.75, 3.95]):
     //    white melamine top, curved white steel K legs at both ends, low half-depth shelf at the back (feet stay free for the bed seat).
@@ -1745,37 +1759,37 @@
     }
     addCol(1, 2.89, 2.75, 3.49, 3.95, 0.08, true);
 
-    // 4) Rug 1m6 x 2m (x:[3.99, 5.59], y:[0.15, 2.15]) with a nesting pair of round coffee tables (bought online):
-    //    white marble tops, gold ring frames — Ø70 x 45 cm + Ø50 x 38 cm; the small one slides under the open side of the big one.
+    // 4) Rug 1m6 x 2m (x:[3.99, 5.59], y:[0.15, 2.15]) with a low cloud-shaped coffee table for floor seating
     {
       addBox(F, 3.99, 0.15, 5.59, 2.15, 0.0, 0.012, FL.fabric('boucle', 0xdcd4c8), false, true);
       for (const [a, b, c, d] of [[3.99, 0.15, 5.59, 0.19], [3.99, 2.11, 5.59, 2.15], [3.99, 0.15, 4.03, 2.15], [5.55, 0.15, 5.59, 2.15]]) addBox(F, a, b, c, d, 0.0, 0.014, FL.fabric('knit', 0xb9ad9c), false, true);
-      const gold = FL.metal('champagne'), stone = FL.marble(7, { base: 0xf3f1ec, vein: 0x9a948c, gold: 0xc9b48a, scale: 1.2 });
-      const nest = (cx, cy, r, h, gapDir, gap) => {             // round ring-frame side table; gapDir = open side (radians in plan), gap = opening arc
-        at(new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.02, 64), stone), cx, cy, h - 0.01);
-        const arc = Math.PI * 2 - gap, a0 = gapDir + gap / 2;     // ring starts after the opening
-        for (const [z, rr] of [[h - 0.035, r - 0.04], [0.012, r - 0.03]]) {
-          const ring = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.010, 10, 72, arc), gold);
-          const q = to3D(cx, cy); ring.position.set(q.x, z, q.z); ring.rotation.x = -Math.PI / 2; ring.rotation.z = a0; ring.castShadow = true; F.add(ring);
+      // Cloud-shaped coffee table bought online (bàn trà đám mây 100 x 50, cao 30 — ngồi bệt), walnut-grain top on light-oak
+      // splayed legs, long side along the rug.
+      {
+        const cx = 4.79 - CX, cy = 1.15 - CY, top = FL.wood('walnut'), legM = FL.wood('oakPale');
+        const sh = new THREE.Shape(), N = 96;
+        for (let i = 0; i <= N; i++) {
+          const t = i / N * Math.PI * 2, u = Math.cos(t), s = Math.sin(t);
+          const lobe = u > 0 ? 0.26 : 0.235;                                   // one end a little fuller
+          const waist = 1 - 0.20 * Math.exp(-Math.pow((u - (s > 0 ? 0.05 : -0.12)) / 0.32, 2));   // soft pinch on both long sides
+          const v = lobe * s * waist * Math.sqrt(Math.max(0, 1 - 0.08 * u * u));
+          const px = cx + v, py = cy + 0.50 * u;                               // long axis along DXF y
+          if (i === 0) sh.moveTo(px, py); else sh.lineTo(px, py);
         }
-        const n = gap > 0 ? 4 : 4;
-        for (let k = 0; k < n; k++) {
-          const a = gap > 0 ? a0 + arc * k / (n - 1) : a0 + k * Math.PI / 2;
-          at(new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, h - 0.05, 10), gold), cx + (r - 0.035) * Math.cos(a), cy + (r - 0.035) * Math.sin(a), (h - 0.03) / 2 + 0.01);
+        const g = new THREE.ExtrudeGeometry(sh, { depth: 0.022, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.005, bevelSegments: 3, curveSegments: 8 }); g.rotateX(-Math.PI / 2);
+        const m = new THREE.Mesh(g, top); m.position.y = 0.274; m.castShadow = m.receiveShadow = true; F.add(m);
+        for (const [dx, dy] of [[-0.12, -0.34], [0.12, -0.34], [-0.11, 0.33], [0.11, 0.33]]) {
+          const leg = at(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.012, 0.28, 14), legM), 4.79 + dx * 1.08, 1.15 + dy * 1.06, 0.14);
+          leg.rotation.set(-0.10 * Math.sign(dy), 0, -0.10 * Math.sign(dx));      // splay outwards
         }
-      };
-      const bx = 4.88, by = 1.18, sx = 4.53, sy = 0.83;
-      nest(bx, by, 0.35, 0.45, Math.atan2(sy - by, sx - bx), Math.PI / 2);
-      nest(sx, sy, 0.25, 0.38, 0, 0);
-      // styling: tray, two cups, a vase of dried grass on the big table; a book on the small one
-      at(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.14, 0.018, 40), FL.wood('oakHoney')), 4.98, 1.25, 0.459);
-      for (const [x, y] of [[4.94, 1.20], [5.03, 1.29]]) at(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.08, 20), FL.ceramic(0xe6dccb)), x, y, 0.468 + 0.04);
-      at(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 0.20, 24), FL.ceramic(0xc9a98a)), 4.76, 1.30, 0.46 + 0.10);
-      { const stemM = new THREE.MeshStandardMaterial({ color: 0xd8c3a0, roughness: 0.9 });
-        for (let k = 0; k < 9; k++) { const a = k * 0.7, s = at(new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.004, 0.42, 5), stemM), 4.76 + 0.04 * Math.cos(a), 1.30 + 0.04 * Math.sin(a), 0.75); s.rotation.set(0.25 * Math.sin(a), 0, 0.25 * Math.cos(a));
-          const plume = at(new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), stemM), 4.76 + 0.09 * Math.cos(a), 1.30 + 0.09 * Math.sin(a), 0.96); plume.scale.set(0.6, 1.6, 0.6); } }
-      at(new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.025, 0.21), FL.lacquer(0x6a7f7a)), 4.50, 0.80, 0.393).rotation.y = 0.4;
-      addCol(1, 4.28, 0.58, 5.23, 1.53, 0.06, true);
+        // styling like the listing: wooden tray with fruit + cups, white vase, tissue box
+        addBox(F, 4.66, 1.24, 4.90, 1.44, 0.30, 0.318, FL.wood('oakHoney'));
+        for (const [x, y, c] of [[4.71, 1.30, 0xe0781e], [4.75, 1.36, 0xd2641a], [4.70, 1.39, 0xc23a22]]) at(new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 12), FL.lacquer(c, { gloss: true })), x, y, 0.345);
+        for (const [x, y] of [[4.83, 1.29], [4.84, 1.38]]) at(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.026, 0.05, 18), FL.ceramic(0xf2efe9)), x, y, 0.343);
+        at(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.16, 24), FL.ceramic(0xf3f1ec)), 4.86, 1.58, 0.378);
+        addBox(F, 4.74, 0.80, 4.87, 1.04, 0.296, 0.36, FL.lacquer(0xf4f3f0, { gloss: true }));
+      }
+      addCol(1, 4.52, 0.64, 5.06, 1.66, 0.06, true);
     }
 
     // 5) Set of 3 canvas prints 40 x 60 on the bare south wall above the floor table (x:[3.95, 5.40]), hung on removable strips

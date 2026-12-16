@@ -277,6 +277,17 @@
         "logia"
       ],
       "priority": 0.6
+    },
+    {
+      "id": "washer",
+      "name": "Máy giặt (logia)",
+      "type": "amenity",
+      "x": 6.14,
+      "y": 3.3,
+      "floors": [
+        1
+      ],
+      "radius": 0.35
     }
   ],
   "viewpoints": [
@@ -448,7 +459,7 @@
     },
     {
       "id": "logia",
-      "name": "Logia & khoảng view",
+      "name": "Logia, view & máy giặt",
       "room": "logia",
       "floor": 1,
       "x": 6.3,
@@ -467,8 +478,15 @@
             ]
           ],
           "pitch": -0.02,
-          "dur": 9.0,
+          "dur": 8.0,
           "fov": 120
+        },
+        {
+          "lookAt": [
+            6.14,
+            3.3
+          ],
+          "pitch": -0.35
         }
       ],
       "flow": {
@@ -476,6 +494,35 @@
         "after": 0.8,
         "pass": 0.22,
         "fade": 1.6
+      }
+    },
+    {
+      "id": "balcony-in",
+      "name": "Từ cửa ban công nhìn vào",
+      "room": "logia",
+      "floor": 1,
+      "x": 6.05,
+      "y": 1.8,
+      "fov": 115,
+      "shots": [
+        {
+          "yaw": 1.45,
+          "pitch": -0.06
+        },
+        {
+          "yaw": 1.1,
+          "pitch": -0.08
+        },
+        {
+          "yaw": 1.85,
+          "pitch": -0.08
+        }
+      ],
+      "flow": {
+        "before": 1.0,
+        "after": 1.0,
+        "pass": 0.25,
+        "fade": 1.2
       }
     },
     {
@@ -513,6 +560,7 @@
       "wc",
       "living",
       "logia",
+      "balcony-in",
       "living-final"
     ],
     "floor1": [
@@ -521,6 +569,7 @@
       "wc",
       "living",
       "logia",
+      "balcony-in",
       "living-final"
     ]
   },
@@ -572,6 +621,30 @@
       ],
       "pitch": -0.1,
       "fov": 110
+    },
+    "washer": {
+      "name": "Camera máy giặt",
+      "floor": 1,
+      "x": 6.3,
+      "y": 2.1,
+      "lookAt": [
+        6.14,
+        3.3
+      ],
+      "pitch": -0.35,
+      "fov": 110
+    },
+    "balconyIn": {
+      "name": "Camera từ ban công nhìn vào",
+      "floor": 1,
+      "x": 6.05,
+      "y": 1.8,
+      "lookAt": [
+        2.8,
+        1.8
+      ],
+      "pitch": -0.06,
+      "fov": 115
     }
   }
 }

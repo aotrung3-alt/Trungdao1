@@ -40,7 +40,7 @@ h2{font-weight:500;font-size:22px;margin:34px 0 14px}
 <body>
 <header class="band">
   <h1>Đồ rời cần mua cho studio CH-11, bố trí mới</h1>
-  <p class="lead">Theo mặt bằng PA1 bản mới 2: giường đầu áp tường logia, bàn làm việc ngồi mép giường, tủ 2 cánh 1 m cao 2m2 quay ra ban công, gương mây dán hông tủ, bàn trà đám mây ngồi bệt trên thảm sát kính. Khớp với tour 3D PA1. Bấm nút để xem mẫu thật trên sàn, kích thước ghi là kích thước cần chọn cho vừa bản vẽ. Giá là giá tham khảo.</p>
+  <p class="lead">Theo mặt bằng PA1 bản mới 2: giường đầu áp tường logia, bàn làm việc ngồi mép giường, tủ 2 cánh 1 m cao 2m2 quay ra ban công, gương mây dán hông tủ, bàn trà đám mây ngồi bệt trên thảm sát kính. Khớp với tour 3D PA1. Bấm nút để xem mẫu thật trên sàn, kích thước ghi là kích thước cần chọn cho vừa bản vẽ. Mỗi món chốt một giá theo mẫu phổ thông đang bán (món mày đã chọn thì lấy đúng giá mày gửi); mua shop khác chênh khoảng ±10%.</p>
   <div class="tot">
     <div><b id="t1">—</b>Đồ nội thất rời</div>
     <div><b id="t2">—</b>Tủ lạnh + máy giặt cũ</div>
@@ -89,32 +89,32 @@ const D = {
 const L = q => `https://shopee.vn/search?keyword=${encodeURIComponent(q)}`, Z = q => `https://www.lazada.vn/catalog/?q=${encodeURIComponent(q)}`;
 const ITEMS = {
   'g-ngu':[
-    ['bed','Giường gỗ lắp ghép 1m6 × 2m','Đầu giường phẳng, có chân. Phủ bì ≤ 1,70 × 2,10 m để vừa tường',1.5,2.0,'Chọn loại có dát giường gỗ, không dát lưới sắt','giường gỗ lắp ghép 1m6x2m'],
-    ['mat','Đệm foam cuộn 1m6 × 2m, dày 10 cm','Hút chân không, cuộn tròn giao tận nhà',0.9,1.3,'Mặt đệm khoảng 47 cm cao — đúng tầm ngồi bàn làm việc','đệm foam cuộn 1m6x2m 10cm'],
-    ['linen','Bộ chăn ga gối 1m6','Cotton poly: ga bọc, 2 vỏ gối, chăn hè',0.35,0.45,'Màu be / ghi sáng cho phòng nhỏ trông rộng','bộ chăn ga gối cotton poly 1m6x2m'],
-    ['shelf','Kệ gỗ treo tường đầu giường','Dài 1,2–1,4 m, sâu 15–20 cm — thay tab đầu giường',0.15,0.25,'Bắt vào tường logia, không phải tường WC','kệ gỗ treo tường đầu giường'],
+    ['bed','Giường gỗ lắp ghép 1m6 × 2m','Đầu giường phẳng, có chân. Phủ bì ≤ 1,70 × 2,10 m để vừa tường',1.7,1.7,'Chọn loại có dát giường gỗ, không dát lưới sắt','giường gỗ lắp ghép 1m6x2m'],
+    ['mat','Đệm foam cuộn 1m6 × 2m, dày 10 cm','Hút chân không, cuộn tròn giao tận nhà',1.0,1.0,'Mặt đệm khoảng 47 cm cao — đúng tầm ngồi bàn làm việc','đệm foam cuộn 1m6x2m 10cm'],
+    ['linen','Bộ chăn ga gối 1m6','Cotton poly: ga bọc, 2 vỏ gối, chăn hè',0.4,0.4,'Màu be / ghi sáng cho phòng nhỏ trông rộng','bộ chăn ga gối cotton poly 1m6x2m'],
+    ['shelf','Kệ gỗ treo tường đầu giường','Dài 1,2–1,4 m, sâu 15–20 cm — thay tab đầu giường',0.2,0.2,'Bắt vào tường logia, không phải tường WC','kệ gỗ treo tường đầu giường'],
   ],
   'g-tu':[
-    ['ward','Tủ quần áo 2 cánh 1 m, cao 2m2','MDF phủ melamine vân sồi sáng, sâu 55–60 cm, núm gỗ tròn nhỏ',1.5,2.0,'Không làm kịch trần: nóc 2m2 cách khe gió điều hoà âm trần ~50 cm. Tủ đứng giữa sàn: xin thêm ke góc để bắt cố định','tủ quần áo MDF 2 cánh 1m cao 2m2 vân sồi'],
-    ['basket','Giỏ cói có nắp, bộ 3','Đặt trên nóc tủ: chăn, đồ trái mùa',0.2,0.3,'Chọn bộ lồng vào nhau cho gọn khi giao','giỏ cói đựng đồ có nắp bộ 3'],
-    ['back','Decal vân gỗ dán lưng tủ + thanh móc','Lưng tủ lắp ghép là tấm HDF mộc quay ra bếp: dán decal cùng màu tủ, gắn thanh móc treo chìa khoá, túi',0.1,0.2,'Chọn decal chống thấm, lau được dầu mỡ','decal giấy dán gỗ chống thấm'],
-    ['cloudmir','Gương mây toàn thân dán hông tủ','Khoảng 45 × 150 cm, không viền, dán hông tủ phía lối đi — quay về WC, không chiếu cửa chính, không chiếu giường',0.2,0.4,'Gương thật tráng bạc, dán bằng keo hoặc băng dính 2 mặt chịu lực','gương mây dán tường toàn thân 45x150'],
-    ['guard','Nẹp bo góc 2 cạnh tủ','2 thanh dài ~2,2 m màu gỗ sáng, dán 2 cạnh đứng của tủ phía lối đi',0.03,0.05,'Nẹp nhựa giả gỗ dán keo, đi qua không bị cạnh vuông','nẹp bo góc tường gỗ'],
+    ['ward','Tủ quần áo 2 cánh 1 m, cao 2m2','MDF phủ melamine vân sồi sáng, sâu 55–60 cm, núm gỗ tròn nhỏ',1.7,1.7,'Không làm kịch trần: nóc 2m2 cách khe gió điều hoà âm trần ~50 cm. Tủ đứng giữa sàn: xin thêm ke góc để bắt cố định','tủ quần áo MDF 2 cánh 1m cao 2m2 vân sồi'],
+    ['basket','Giỏ cói có nắp, bộ 3','Đặt trên nóc tủ: chăn, đồ trái mùa',0.25,0.25,'Chọn bộ lồng vào nhau cho gọn khi giao','giỏ cói đựng đồ có nắp bộ 3'],
+    ['back','Decal vân gỗ dán lưng tủ + thanh móc','Lưng tủ lắp ghép là tấm HDF mộc quay ra bếp: dán decal cùng màu tủ, gắn thanh móc treo chìa khoá, túi',0.15,0.15,'Chọn decal chống thấm, lau được dầu mỡ','decal giấy dán gỗ chống thấm'],
+    ['cloudmir','Gương mây toàn thân dán hông tủ','Khoảng 45 × 150 cm, không viền, dán hông tủ phía lối đi — quay về WC, không chiếu cửa chính, không chiếu giường',0.3,0.3,'Gương thật tráng bạc, dán bằng keo hoặc băng dính 2 mặt chịu lực','gương mây dán tường toàn thân 45x150'],
+    ['guard','Nẹp bo góc 2 cạnh tủ','2 thanh dài ~2,2 m màu gỗ sáng, dán 2 cạnh đứng của tủ phía lối đi',0.04,0.04,'Nẹp nhựa giả gỗ dán keo, đi qua không bị cạnh vuông','nẹp bo góc tường gỗ'],
   ],
   'g-ngoi':[
     ['deskk','Bàn làm việc chân K cong trắng, có kệ lửng','120 × 60 × 75 cm, đặt áp tường WC — mép bàn cách chân giường 10 cm, kệ lửng nửa sau nên chân vẫn thò vào gầm',0.43,0.43,'Mẫu mày chọn: 432.648đ (flash sale, freeship). Ngồi mép giường làm việc','bàn làm việc chân K cong trắng 120x60 kệ lửng'],
     ['cloud','Bàn trà đám mây ngồi bệt','100 × 50 cm, cao 30 cm, vân gỗ nâu (có màu trắng, vân gỗ sáng)',0.37,0.37,'319.000đ + 46.600đ ship. Chọn bản cao 30 cm, bản 42 cm là để ngồi ghế/sofa','bàn trà đám mây ngồi bệt 100x50 cao 30cm'],
-    ['rug','Thảm chữ nhật 1m6 × 2m lót ngồi bàn trà','Trải dọc từ tường nam lên, lông ngắn hoặc dệt phẳng, đế chống trượt',0.4,0.7,'Lông ngắn dễ hút bụi; tránh lông dài vì hay rơi vụn đồ ăn','thảm trải sàn 1m6x2m lông ngắn chống trượt'],
+    ['rug','Thảm chữ nhật 1m6 × 2m lót ngồi bàn trà','Trải dọc từ tường nam lên, lông ngắn hoặc dệt phẳng, đế chống trượt',0.55,0.55,'Lông ngắn dễ hút bụi; tránh lông dài vì hay rơi vụn đồ ăn','thảm trải sàn 1m6x2m lông ngắn chống trượt'],
   ],
   'g-tuong':[
-    ['art','Bộ 3 tranh canvas khung mỏng','3 tấm 40 × 60 cm, treo tường nam phía trên bàn trà — tường đang trống hoàn toàn',0.35,0.6,'Tông be, đất nung, xanh rêu cho hợp gỗ sáng; thay bằng vải treo tường 1,5 × 1 m nếu muốn rẻ hơn (~0,15–0,25 tr)','tranh canvas bộ 3 tối giản'],
-    ['cork','Bảng ghim gỗ bần + dây đèn kẹp ảnh','Bảng 60 × 90 cm trên bàn làm việc, dây đèn LED 3 m kẹp ảnh polaroid',0.18,0.35,'Treo bằng móc dán, không khoan tường WC (sau tường là khu tắm, có ống nước)','bảng ghim gỗ bần 60x90'],
-    ['hooks','Móc dán treo tranh không khoan','Bộ dải dán chịu lực 5–7 kg, dùng cho tranh và bảng ghim',0.05,0.1,'Lau sạch tường, ấn giữ 30 giây, chờ 1 giờ rồi mới treo','móc dán treo tranh không khoan chịu lực'],
+    ['art','Bộ 3 tranh canvas khung mỏng','3 tấm 40 × 60 cm, treo tường nam phía trên bàn trà — tường đang trống hoàn toàn',0.45,0.45,'Tông be, đất nung, xanh rêu cho hợp gỗ sáng; thay bằng vải treo tường 1,5 × 1 m nếu muốn rẻ hơn (~0,15–0,25 tr)','tranh canvas bộ 3 tối giản'],
+    ['cork','Bảng ghim gỗ bần + dây đèn kẹp ảnh','Bảng 60 × 90 cm trên bàn làm việc, dây đèn LED 3 m kẹp ảnh polaroid',0.25,0.25,'Treo bằng móc dán, không khoan tường WC (sau tường là khu tắm, có ống nước)','bảng ghim gỗ bần 60x90'],
+    ['hooks','Móc dán treo tranh không khoan','Bộ dải dán chịu lực 5–7 kg, dùng cho tranh và bảng ghim',0.07,0.07,'Lau sạch tường, ấn giữ 30 giây, chờ 1 giờ rồi mới treo','móc dán treo tranh không khoan chịu lực'],
   ],
   'g-rem':[
-    ['strings','Rèm sợi chắn lối vào','Rộng 1,1–1,3 m, cao 2,6 m, ray trần — chắn cửa chính thông ban công',0.15,0.3,'Màu be / gỗ, sợi dày để che tầm nhìn','rèm sợi trang trí ngăn phòng'],
-    ['drape','Rèm 2 lớp cửa ra logia: voan trắng + vải linen màu ngà','Ray đôi 2,06 m, cao 2,7 m, may sẵn — tính theo mét dài',0.8,1.05,'Lớp voan sát kính, lớp vải ở ngoài; màu sáng cho phòng nhỏ trông rộng','rèm 2 lớp voan vải may sẵn ray đôi'],
-    ['light','Đèn downlight âm trần 7W, 8 cái','Ánh sáng vàng 3000K cho phòng ngủ',0.4,0.55,'Kiểm tra lỗ khoét trần của CĐT trước khi mua','đèn downlight âm trần 7w'],
+    ['strings','Rèm sợi chắn lối vào','Rộng 1,1–1,3 m, cao 2,6 m, ray trần — chắn cửa chính thông ban công',0.2,0.2,'Màu be / gỗ, sợi dày để che tầm nhìn','rèm sợi trang trí ngăn phòng'],
+    ['drape','Rèm 2 lớp cửa ra logia: voan trắng + vải linen màu ngà','Ray đôi 2,06 m, cao 2,7 m, may sẵn — tính theo mét dài',0.9,0.9,'Lớp voan sát kính, lớp vải ở ngoài; màu sáng cho phòng nhỏ trông rộng','rèm 2 lớp voan vải may sẵn ray đôi'],
+    ['light','Đèn downlight âm trần 7W, 8 cái','Ánh sáng vàng 3000K cho phòng ngủ',0.45,0.45,'Kiểm tra lỗ khoét trần của CĐT trước khi mua','đèn downlight âm trần 7w'],
   ],
   'g-dien':[
     ['fridge','Tủ lạnh 2 cánh ~180 L, cũ / trưng bày','Ô đặt 64 × 65 cm, cao ≤ 1,6 m',1.9,1.9,'Cắm chạy 15 phút, ngăn đá phải đóng tuyết','tủ lạnh 2 cánh cũ 180 lít'],
@@ -132,9 +132,9 @@ for (const [gid, list] of Object.entries(ITEMS)) {
       <div class="lk"><a href="${L(q)}" target="_blank" rel="noopener">Xem mẫu Shopee</a><a href="${Z(q)}" target="_blank" rel="noopener">Lazada</a></div></div></article>`;
   }).join('');
 }
-document.getElementById('t1').textContent = `${f(lo1)}–${f(hi1)} tr`;
+document.getElementById('t1').textContent = Math.abs(lo1 - hi1) < 1e-6 ? `${f(lo1)} tr` : `${f(lo1)}–${f(hi1)} tr`;
 document.getElementById('t2').textContent = lo2 === hi2 ? `${f(lo2)} tr` : `${f(lo2)}–${f(hi2)} tr`;
-document.getElementById('t3').textContent = `${f(lo1 + lo2)}–${f(hi1 + hi2)} tr`;
+document.getElementById('t3').textContent = Math.abs(lo1 + lo2 - hi1 - hi2) < 1e-6 ? `${f(lo1 + lo2)} tr` : `${f(lo1 + lo2)}–${f(hi1 + hi2)} tr`;
 }
 </script>
 </body>

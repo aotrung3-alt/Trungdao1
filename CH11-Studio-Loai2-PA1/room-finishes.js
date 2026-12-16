@@ -1,6 +1,6 @@
 // Shared finishes for the Grand Coast interior tours.
 const roomFinishes = (() => {
-  function tile(base, vein, joint) {
+  function tile(base, vein, joint, rough = .54) {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 256;
     const ctx = canvas.getContext('2d');
@@ -22,11 +22,12 @@ const roomFinishes = (() => {
     const map = new THREE.CanvasTexture(canvas);
     map.encoding = THREE.sRGBEncoding;
     map.wrapS = map.wrapT = THREE.RepeatWrapping;
-    return new THREE.MeshStandardMaterial({map, roughness: .54});
+    // glazed porcelain: grout lines give a little relief through the bump map
+    return new THREE.MeshStandardMaterial({map, bumpMap: map, bumpScale: .0015, roughness: rough, envMapIntensity: .9});
   }
   const wood = new THREE.MeshStandardMaterial({color: 0x584538, roughness: .5});
-  const floor = tile('#958a80', 'rgba(236,228,216,.45)', '#b7aca0');
-  const wall = tile('#e1d9ce', 'rgba(145,135,126,.26)', '#c3b9ad');
+  const floor = tile('#958a80', 'rgba(236,228,216,.45)', '#b7aca0', .42);   // matt-glazed floor tile (anti-slip)
+  const wall = tile('#e1d9ce', 'rgba(145,135,126,.26)', '#c3b9ad', .22);    // glossy wall tile
   // Tile only overlaps between the bathroom perimeter and solid wall faces.
   function clad(group, rooms, walls, height) {
     for (const room of rooms) {

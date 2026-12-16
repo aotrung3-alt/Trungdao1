@@ -916,13 +916,14 @@
     //     white matt handleless uppers, slim steel hood, black glass hob, undermount steel sink, chrome pull-down tap.
     {
       const H = handoverFixtures;
-      const lowerWood = laminateMat('#4a3324', '#2a1a10', '#6e5040', 611);
-      const jPull = new THREE.MeshStandardMaterial({ color: 0x1c1b1a, roughness: 0.5 });
-      const quartz = new THREE.MeshStandardMaterial({ color: 0xf1f0ec, roughness: 0.22 });
+      const L = InteriorLib.materials;
+      const lowerWood = L.wood('walnut', { clearcoat: 0.05 });                               // dark walnut-grain laminate (as on site)
+      const jPull = L.metal('graphite');                                                    // black anodised J-profile
+      const quartz = L.marble(31, { base: 0xf3f2ee, vein: 0xd9d6cf, gold: 0xe4e0d8, scale: 1.4 });   // white quartz, faint veining
       const backGlass = new THREE.MeshPhysicalMaterial({ color: 0x1d1917, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.5 });
-      const upperWhite = new THREE.MeshStandardMaterial({ color: 0xf2f0eb, roughness: 0.5 });
+      const upperWhite = L.lacquer(0xf2f0eb);                                               // matt white handleless uppers
       const seam = new THREE.MeshStandardMaterial({ color: 0x9c9890, roughness: 0.8 });
-      const steel = new THREE.MeshStandardMaterial({ color: 0xa9adb0, roughness: 0.3, metalness: 0.7 });
+      const steel = L.metal('brushedSteel');
       const blackGlass = new THREE.MeshPhysicalMaterial({ color: 0x050506, roughness: 0.15, clearcoat: 0.6, envMapIntensity: 0.35 });
       addBox(H, 0.84, 0.10, 2.78, 0.64, 0, 0.10, jPull, false, true);                    // recessed plinth
       addBox(H, 0.84, 0.10, 2.78, 0.70, 0.10, 0.80, lowerWood);                          // flat lower doors
@@ -936,7 +937,9 @@
       addBox(H, 1.90, 0.12, 2.48, 0.46, 1.455, 1.50, steel);                              // slim pull-out hood
       // undermount steel sink (A-FURN x:[1.00, 1.54], y:[0.17, 0.64]) + chrome pull-down tap
       addBox(H, 1.02, 0.20, 1.52, 0.60, 0.900, 0.903, steel, false, false);
-      addBox(H, 1.05, 0.23, 1.49, 0.57, 0.903, 0.905, jPull, false, false);
+      { const bowl = steel.clone(); bowl.color = new THREE.Color(0x8d9195); bowl.userData = steel.userData;   // shaded bowl floor + drain
+        addBox(H, 1.05, 0.23, 1.49, 0.57, 0.903, 0.905, bowl, false, false); }
+      { const q = to3D(1.27, 0.40); const d = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.004, 24), L.metal('chrome')); d.position.set(q.x, 0.906, q.z); H.add(d); }
       const place = (m, x, y, z) => { const q = to3D(x, y); m.position.set(q.x, z, q.z); H.add(m); return m; };
       place(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.34, 16), matChrome), 1.27, 0.15, 1.07);
       const arc = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.011, 10, 28, Math.PI), matChrome);
@@ -944,24 +947,57 @@
       place(new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.016, 0.10, 12), matChrome), 1.27, 0.33, 1.19);
       // black glass induction hob (A-FURN x:[1.92, 2.46], y:[0.18, 0.64])
       addBox(H, 1.92, 0.18, 2.46, 0.64, 0.90, 0.906, blackGlass, false, false);
+      { const ringM = new THREE.MeshBasicMaterial({ color: 0x4a4a4e });                    // printed cooking zones + touch strip
+        for (const [x, y, r] of [[2.07, 0.36, 0.09], [2.31, 0.36, 0.09]]) { const q = to3D(x, y); const ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.004, r, 48), ringM); ring.rotation.x = -Math.PI / 2; ring.position.set(q.x, 0.9065, q.z); H.add(ring); }
+        addBox(H, 2.00, 0.56, 2.38, 0.60, 0.906, 0.907, ringM, false, false); }
+      // realism pass for the handover fixtures: box UVs in metres + small rounded edges on library materials
+      InteriorLib.upgrade(H, { material: () => null, bevel: (mesh, m) => m.metalness === 1 ? 0.002 : 0.003 });
     }
     addCol(1, 0.84, 0.10, 2.78, 0.72, 0.18, false);
 
     // --- WC (x:[0.10, 2.79], y:[2.53, 4.05]) ---
-    // Toilet on the north wall facing south (A-FURN cistern [0.26..0.64, 3.84..4.03], bowl [0.29..0.61, 3.42..3.84])
-    addBox(handoverFixtures, 0.26, 3.84, 0.64, 4.03, 0.36, 0.82, matCeramic);
-    addBox(handoverFixtures, 0.29, 3.42, 0.61, 3.86, 0.0, 0.42, matCeramic);
-    addCol(1, 0.26, 3.42, 0.64, 4.05, 0.16, false);
-    // Vanity on the north wall (A-FURN [0.92..1.68, 3.52..4.03]) with basin [1.08..1.52, 3.60..3.96]
-    addBox(handoverFixtures, 0.92, 3.52, 1.68, 4.03, 0.42, 0.82, matWalnutCab);
-    addBox(handoverFixtures, 0.90, 3.50, 1.68, 4.05, 0.82, 0.86, matMarbleWhite);
-    addBox(handoverFixtures, 1.08, 3.60, 1.52, 3.96, 0.86, 0.93, matCeramic);
-    addBox(handoverFixtures, 0.98, 4.02, 1.62, 4.05, 1.08, 2.05, matChrome, false, false);   // mirror
-    addBox(handoverFixtures, 0.96, 4.01, 1.64, 4.03, 1.06, 1.09, matLedWarm, false, false);
-    addCol(1, 0.92, 3.52, 1.68, 4.05, 0.16, false);
-    // Shower (x:[1.76, 2.79], y:[2.53, 3.63]): riser on the shaft wall at x = 2.28, head at y = 3.40
-    addBox(handoverFixtures, 2.25, 3.57, 2.31, 3.63, 1.0, 2.15, matChrome);
-    addBox(handoverFixtures, 2.16, 3.30, 2.40, 3.62, 2.12, 2.16, matChrome);
+    {
+      const L = InteriorLib.materials, W = handoverFixtures;
+      const sanitary = L.ceramic(0xf7f6f3), chrome = L.metal('chrome');
+      const put = (m, x, y, z) => { const q = to3D(x, y); m.position.set(q.x, z, q.z); m.castShadow = m.receiveShadow = true; W.add(m); return m; };
+      // Wall-standing toilet on the north wall facing south: rounded cistern, tapered pedestal, oval bowl, soft-close seat + lid
+      { const cis = new THREE.Mesh(InteriorLib.geometry.roundedBlock(0.38, 0.40, 0.17, 0.03), sanitary); put(cis, 0.45, 3.945, 0.62);
+        put(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.012, 24), chrome), 0.45, 3.945, 0.826);           // dual flush button
+        const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.10, 0.30, 40), sanitary); ped.scale.set(1, 1, 1.35); put(ped, 0.45, 3.66, 0.15);
+        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.13, 0.12, 48), sanitary); bowl.scale.set(1, 1, 1.25); put(bowl, 0.45, 3.64, 0.36);
+        const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.025, 48), sanitary); seat.scale.set(1, 1, 1.24); put(seat, 0.45, 3.64, 0.432);
+        const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.02, 48), L.lacquer(0xf9f9f7, { gloss: true })); lid.scale.set(1, 1, 1.2); put(lid, 0.45, 3.645, 0.455);
+        put(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.05, 16), sanitary), 0.45, 3.85, 0.43); }      // seat hinge block
+      addCol(1, 0.26, 3.42, 0.64, 4.05, 0.16, false);
+      // Vanity: walnut-grain wall cabinet, white quartz top, oval semi-recessed ceramic basin, chrome mixer; mirror with warm LED
+      addBox(W, 0.92, 3.52, 1.68, 4.03, 0.42, 0.82, L.wood('walnut', { clearcoat: 0.05 }));
+      addBox(W, 0.93, 3.515, 1.67, 3.52, 0.43, 0.81, L.metal('graphite'), false, false);       // door gap shadow line
+      addBox(W, 1.299, 3.515, 1.301, 4.03, 0.43, 0.81, L.metal('graphite'), false, false);
+      addBox(W, 0.90, 3.50, 1.68, 4.05, 0.82, 0.86, L.marble(31, { base: 0xf3f2ee, vein: 0xd9d6cf, gold: 0xe4e0d8, scale: 1.4 }));
+      { const basin = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.17, 0.12, 56), sanitary); basin.scale.set(1, 1, 0.8); put(basin, 1.30, 3.78, 0.88);
+        const inner = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.15, 0.004, 56), L.ceramic(0xe9e7e2)); inner.scale.set(1, 1, 0.8); put(inner, 1.30, 3.78, 0.937);
+        put(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.004, 16), chrome), 1.30, 3.80, 0.940);         // drain
+        put(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.20, 20), chrome), 1.30, 3.99, 0.96);            // mixer body
+        const sp = put(new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.12, 12), chrome), 1.30, 3.94, 1.05); sp.rotation.x = Math.PI / 2;
+        const lever = put(new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.08), chrome), 1.30, 4.01, 1.075); lever.rotation.x = -0.4; }
+      const wcRT = new THREE.WebGLCubeRenderTarget(256, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+      const wcCam = new THREE.CubeCamera(0.05, 10, wcRT); { const c = to3D(1.30, 3.30); wcCam.position.set(c.x, 1.55, c.z); scene.add(wcCam); }
+      const glassMir = new THREE.MeshStandardMaterial({ color: 0xe8edf0, metalness: 1, roughness: 0.02, envMap: wcRT.texture, envMapIntensity: 1.0 });
+      glassMir.userData.keep = true;
+      const wcMirror = addBox(W, 0.98, 4.025, 1.62, 4.05, 1.08, 2.05, glassMir, false, false);  // mirror (real-looking reflection of the WC)
+      const wcSnap = () => { if (wcMirror) wcMirror.visible = false; wcCam.update(renderer, scene); if (wcMirror) wcMirror.visible = true; };
+      setTimeout(wcSnap, 2200); setTimeout(wcSnap, 5200);
+      addBox(W, 0.96, 4.01, 1.64, 4.03, 1.06, 1.09, matLedWarm, false, false);                  // LED under-light
+      addCol(1, 0.92, 3.52, 1.68, 4.05, 0.16, false);
+      // shower: chrome riser + rain head, thermostatic mixer, hand shower, slot drain
+      addBox(W, 2.25, 3.57, 2.31, 3.63, 1.0, 2.15, chrome);
+      addBox(W, 2.16, 3.30, 2.40, 3.62, 2.12, 2.16, chrome);
+      addBox(W, 2.20, 3.60, 2.36, 3.63, 0.98, 1.06, chrome);
+      for (const x of [2.22, 2.34]) { const k = put(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 20), chrome), x, 3.585, 1.02); k.rotation.x = Math.PI / 2; }
+      { const hs = put(new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.012, 0.22, 14), chrome), 2.38, 3.60, 1.30); hs.rotation.z = 0.2; }
+      addBox(W, 1.85, 2.60, 2.70, 2.65, 0.0, 0.006, L.metal('brushedSteel'), false, false);
+      InteriorLib.upgrade(W, { material: () => null, bevel: (mesh, m) => m.metalness === 1 ? 0.002 : 0.003 });
+    }
     addCol(1, 1.78, 2.53, 2.79, 3.63, 0.12, false);
   }
 
@@ -1836,10 +1872,29 @@
     addCol(1, 0.12, 0.11, 0.76, 0.76, 0.16, true);
 
     // 6) Logia: used top-load washer 8 kg (x:[5.86, 6.42], y:[3.02, 3.58]); no storage rack
-    addBox(F, 5.88, 3.04, 6.40, 3.56, 0, 0.88, plastic);
-    addBox(F, 5.92, 3.07, 6.36, 3.42, 0.88, 0.895, plasticGrey);                         // lid
-    addBox(F, 5.88, 3.44, 6.40, 3.56, 0.88, 0.99, plastic);                              // rear control panel
-    addBox(F, 5.95, 3.435, 6.33, 3.44, 0.92, 0.97, plasticGrey, false, false);
+    {   // rounded white body, smoked-glass lid showing the steel drum, rear console with display + dial, wall tap + hose
+      const L = InteriorLib.materials, G3 = InteriorLib.geometry;
+      const at2 = (m, x, y, z) => { const q = to3D(x, y); m.position.set(q.x, z, q.z); m.castShadow = m.receiveShadow = true; F.add(m); return m; };
+      at2(new THREE.Mesh(G3.roundedBlock(0.52, 0.84, 0.52, 0.03), plastic), 6.14, 3.30, 0.44);                  // body
+      addBox(F, 5.90, 3.06, 6.38, 3.54, 0.0, 0.03, plasticGrey);                                                 // feet / base
+      at2(new THREE.Mesh(G3.roundedBlock(0.52, 0.03, 0.40, 0.012), plastic), 6.14, 3.23, 0.875);                // top deck
+      const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.02, 48), L.metal('brushedSteel')); at2(drum, 6.14, 3.22, 0.885);
+      const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.004, 40), new THREE.MeshStandardMaterial({ color: 0x2b2d30, roughness: 0.5, metalness: 0.6 })); at2(hole, 6.14, 3.22, 0.896);
+      const lid = new THREE.Mesh(G3.roundedBlock(0.46, 0.012, 0.34, 0.005), L.glass('smoke', { key: 'washerLid', params: { transmission: 0.55, roughness: 0.08 } })); at2(lid, 6.14, 3.22, 0.902);
+      addBox(F, 5.93, 3.06, 6.35, 3.07, 0.893, 0.91, plasticGrey);                                               // lid handle lip
+      at2(new THREE.Mesh(G3.roundedBlock(0.52, 0.12, 0.12, 0.02), plastic), 6.14, 3.50, 0.95);                  // rear console
+      const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.06), new THREE.MeshStandardMaterial({ color: 0x1f2226, roughness: 0.2 }));
+      const q = to3D(6.14, 3.439); panel.position.set(q.x, 0.95, q.z); panel.rotation.x = -0.35; F.add(panel);
+      const disp = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.025), new THREE.MeshBasicMaterial({ color: 0x7fd4ff }));
+      disp.position.set(q.x + 0.06, 0.952, q.z - 0.002); disp.rotation.x = -0.35; F.add(disp);
+      const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 24), L.metal('chrome')); dial.rotation.x = Math.PI / 2 - 0.35; dial.position.set(q.x - 0.09, 0.952, q.z - 0.01); F.add(dial);
+      // wall tap above the washer (shaft wall face y = 3.65) + inlet hose
+      const tap = L.metal('chrome');
+      addBox(F, 6.32, 3.62, 6.36, 3.65, 1.12, 1.16, tap);
+      { const sp = at2(new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.06, 12), tap), 6.34, 3.59, 1.14); sp.rotation.x = Math.PI / 2; }
+      { const pts = [[6.34, 3.57, 1.12], [6.36, 3.58, 1.06], [6.33, 3.58, 1.0]].map(([x, y, z]) => new THREE.Vector3(x - CX, z, -(y - CY)));
+        const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.008, 8, false), new THREE.MeshStandardMaterial({ color: 0xd9d9d6, roughness: 0.6 })); F.add(hose); }
+    }
     addCol(1, 5.86, 3.02, 6.42, 3.58, 0.14, true);
   }
 
@@ -2364,7 +2419,8 @@
     { name: 'WC', floor: 1, x: 1.15, y: 3.05, yaw: -0.2, pitch: -0.08 },
     { name: 'Khách + Ngủ', floor: 1, x: 3.85, y: 1.45, yaw: -0.75, pitch: -0.04 },
     { name: 'Bàn trà + tranh', floor: 1, x: 4.05, y: 1.85, yaw: -2.56, pitch: -0.12 },
-    { name: 'Logia', floor: 1, x: 6.30, y: 1.90, yaw: -1.57, pitch: 0.0 }
+    { name: 'Logia + máy giặt', floor: 1, x: 6.30, y: 2.10, yaw: 0.11, pitch: -0.35 },
+    { name: 'Từ ban công nhìn vào', floor: 1, x: 6.05, y: 1.80, yaw: 1.45, pitch: -0.06 }
   ];
 
   // Helper: compute exact yaw looking from (x, y) toward target (tx, ty) in DXF coords

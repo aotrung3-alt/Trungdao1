@@ -205,8 +205,9 @@ def outro():
     l2 = text_layer('đã viết nên hòa bình hôm nay', font('cormorant.ttf', 58), (236, 214, 170, 255), tracking=1)
     l2e = text_layer('In gratitude to the soldiers who wrote the peace we live in today',
                      font('cormorant.ttf', 36), (200, 186, 160, 255), tracking=1)
-    l3 = text_layer('CẢM ƠN THẦY CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE', font('bvp600.ttf', 34), GOLD, tracking=8)
-    l3e = text_layer('Thank you, teachers and classmates, for listening',
+    l3t = text_layer('TẬP THỂ LỚP 4A1  ·  TRƯỜNG TIỂU HỌC GIA LÂM', font('bvp300.ttf', 26), (226, 206, 165, 255), tracking=7)
+    l3 = text_layer('XIN CẢM ƠN THẦY CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE', font('bvp600.ttf', 34), GOLD, tracking=8)
+    l3e = text_layer('Class 4A1 · Gia Lam Primary School thanks our teachers and classmates for listening',
                      font('cormorant.ttf', 38), (226, 206, 165, 255), tracking=1)
     l4e = text_layer('Film footage: “Colorful Marbles” – Vietnam Animation Studio',
                      font('bvp300.ttf', 20), (160, 148, 128, 255), tracking=2, shadow=False)
@@ -229,8 +230,9 @@ def outro():
         blit(fr, l1, W / 2, 470, a1, scale=1.03 - 0.03 * ramp(t, 1.6, 3.5))
         blit(fr, l2, W / 2, 565, ramp(t, 2.2, 3.4) * (1 - ramp(t, 5.0, 5.7)))
         blit(fr, l2e, W / 2, 635, ramp(t, 2.6, 3.8) * (1 - ramp(t, 5.0, 5.7)))
-        blit(fr, l3, W / 2, 490, ramp(t, 5.7, 6.6) * out)
-        blit(fr, l3e, W / 2, 548, ramp(t, 5.9, 6.8) * out)
+        blit(fr, l3t, W / 2, 440, ramp(t, 5.6, 6.4) * out)
+        blit(fr, l3, W / 2, 492, ramp(t, 5.8, 6.6) * out)
+        blit(fr, l3e, W / 2, 548, ramp(t, 6.0, 6.8) * out)
         blit(fr, l4, W / 2, 640, ramp(t, 6.2, 7.0) * out)
         blit(fr, l4e, W / 2, 674, ramp(t, 6.3, 7.1) * out)
         p.stdin.write(finish(fr, t).tobytes())

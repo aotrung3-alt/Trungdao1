@@ -3,7 +3,7 @@
 Video affiliate 9:16 – Xịt tẩy mốc Astonish Mould Blast 750 ml (nhà tắm, ron gạch mốc đen)
 
   clip1.mp4 (hook + ron gạch mốc trước khi xịt) + clip2.mp4 (xịt – đợi – xả nước)
-  + clip3.mp4 (tường sau khi làm + giá + CTA)  [+ bgm.mp3 nếu có, không có thì tự tổng hợp lo-fi]
+  + clip3.mp4 (tường sau khi làm + CTA, không lộ giá)  [+ bgm.mp3 nếu có, không có thì tự tổng hợp lo-fi]
   -> final_astonish_9x16.mp4  (1080x1920, 30fps, H.264, AAC 48kHz, -14 LUFS)
   -> final_astonish_9x16.srt  (phụ đề riêng để chỉnh tay)
 
@@ -47,7 +47,7 @@ SUB_Y = 1450                     # tâm phụ đề giữa-dưới: dưới hộ
 WHITE, BLACK = (255, 255, 255), (0, 0, 0)
 YELLOW = (0xFF, 0xD4, 0x00)      # #FFD400
 KEYWORDS = ["mốc đen", "tết đón khách", "ron gạch", "chà mãi vẫn thâm", "bẩn kinh khủng", "astonish",
-            "xịt trực tiếp", "đợi đủ thời gian", "không cần chà mạnh", "khác hẳn", "130k", "bấm giỏ hàng"]
+            "xịt trực tiếp", "đợi đủ thời gian", "không cần chà mạnh", "khác hẳn", "bấm giỏ hàng"]
 
 # --------------------------------------------------------------------------------------------
 # EDL – mỗi đoạn lấy hình + tiếng cùng một chỗ (không lệch tiếng). Mốc đo bằng năng lượng âm
@@ -69,9 +69,9 @@ EDL = [
     dict(name="c2c", clip=2, a=(4.40, 5.46)),                               # đợi đủ thời gian,
     dict(name="c2d", clip=2, a=(5.54, 6.44)),                               # rồi xả nước (bọt bám ron)
     dict(name="c2e", clip=2, a=(7.54, 8.95)),                               # Không cần chà mạnh (xả vòi sen)
-    # ĐOẠN 3 – clip3: kết quả + giá + CTA (bỏ câu giá nói lặp 4.9–6.7s)
+    # ĐOẠN 3 – clip3: kết quả + CTA (bỏ toàn bộ câu nói giá: 2.88–6.86s)
     dict(name="clean", clip=3, a=(0.04, 1.18)),                             # HARD CUT -> tường sau khi làm: Nhìn khác hẳn luôn.
-    dict(name="price", clip=3, a=(1.56, 4.56)),                             # Chai 750 ml, giá tham khảo 130k.
+    dict(name="price", clip=3, a=(1.56, 2.88)),                             # Chai 750 ml, (cắt bỏ "giá tham khảo 130k" – không lộ giá)
     dict(name="cta", clip=3, a=(6.86, 9.62), delogo=(7.65, (66, 1630, 176, 150))),  # nhà ai đang bị mốc… bấm giỏ hàng
 ]
 LEFT_OF_BOTTLE = dict(align="left", max_w=520)   # cảnh CTA: chai ở x≈590–950 -> phụ đề căn trái
@@ -91,8 +91,7 @@ SUBS = [
     (2, 5.64, 6.34, "rồi xả nước."),
     (2, 7.76, 8.54, "Không cần chà mạnh."),
     (3, 0.10, 1.10, "Nhìn khác hẳn luôn."),
-    (3, 1.62, 2.80, "Chai 750 ml,"),
-    (3, 2.96, 4.48, "giá tham khảo 130k."),
+    (3, 1.62, 2.80, "Chai 750 ml."),
     (3, 6.94, 7.82, "Nhà ai đang bị mốc", LEFT_OF_BOTTLE),
     (3, 7.82, 8.72, "thì bấm giỏ hàng", LEFT_OF_BOTTLE),
     (3, 8.72, 9.50, "xem thử nhé!", LEFT_OF_BOTTLE),
@@ -255,11 +254,6 @@ def prepare_overlays(total, cues):
     add("steps", img, sh, PX - sh, PY - sh, seg("c2c")["t0"], seg("c2e")["t1"], anim="none")
     img, sh = pill("Sau khi xịt & xả nước", (40, 200, 90))
     add("after", img, sh, PX - sh, PY - sh, seg("clean")["t0"], seg("price")["t1"], anim="pop")
-    # GIÁ – pop đúng lúc nói "giá tham khảo 130k", giữ qua cảnh CTA
-    t_price = src2out(3, 2.96)
-    img, sh = render_lines([([("Giá tham khảo 130k", BLACK)], "x", 56)], box=YELLOW + (250,), pad=(30, 12))
-    add("price", img, sh, SAFE_CX - img.width // 2, 420 - sh, t_price, seg("price")["t1"], anim="pop")
-
     # CTA 3 giây cuối: pill "Bấm giỏ hàng" + mũi tên nhún chỉ góc dưới-trái (chừa nút giỏ gốc)
     t_cta = total - 3.0
     # mũi tên sát góc dưới-trái vùng an toàn, pill nằm ngay bên phải mũi tên (dưới phụ đề)
@@ -632,8 +626,7 @@ def main():
 
     print("1/4 Chữ + kiểm tra vùng an toàn…")
     items = prepare_overlays(total, cues)
-    sfx = [("thump", 0.0), ("whoosh", seg("c2a")["t0"]), ("ding", t_clean + 0.05),
-           ("click", src2out(3, 2.96))]
+    sfx = [("thump", 0.0), ("whoosh", seg("c2a")["t0"]), ("ding", t_clean + 0.05)]
     print("   SFX:", ", ".join(f"{k}@{t:.2f}s" for k, t in sfx))
     print("2/4 Âm thanh… nhạc nền:", {None: "tự tổng hợp lo-fi", "none": "tắt"}.get(bgm, bgm))
     audio = build_audio(tmp, total, bgm, sfx)

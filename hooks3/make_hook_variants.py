@@ -6,7 +6,8 @@
                         final_grease_V2_cauhoi.mp4    hook "talking-head": host hỏi, punch-in mạnh + rung
                         final_grease_V3_truocsau.mp4  hook "trước/sau trong 1 khung": lưới nửa lau – nửa chưa
   (+ file .srt riêng cho từng bản)   1080x1920, 30fps, H.264, AAC 48kHz, -14 LUFS
-  Thân video giống nhau, đã cắt khoảng lặng và BỎ HẲN câu nói giá (24.4–27.8s nguồn chỉ giữ "Chai 750 ml").
+  Chống trùng lặp: mỗi bản có THỨ TỰ CẢNH, bộ cảnh, độ dài, kiểu phụ đề, kiểu pill, chuyển động khung,
+  tông màu và nhạc nền khác nhau (không lật/crop đổi khung). Đã cắt khoảng lặng và BỎ HẲN câu nói giá.
 
 Cần: ffmpeg >= 5, Python 3.8+, numpy, scipy, Pillow (có libraqm)
 Chạy:  python3 make_hook_variants.py                # cả 3 bản
@@ -58,39 +59,54 @@ HOOK_Q = [(0.30, 1.50), (1.74, 2.52)]          # "Máy hút mùi bẩn thế nà
 FACE_FILTER = (480, 900)                        # điểm giữa mặt host và tấm lưới bẩn (punch-in V2)
 WIPE = (560, 1000)                              # vệt khăn lau (V1)
 
-def body(with_reveal=True, short_wipe=False):
-    b = [
-        dict(name="b1", a=[(3.92, 7.12)], pill="before"),                 # Dầu mỡ đóng thành từng lớp, lau mãi vẫn nhớp nháp!
-        dict(name="b2", a=[(10.22, 11.72)], pill="product"),              # Em dùng Astonish của Anh này,
-        dict(name="b3", a=[(12.00, 13.88)], pill="product"),              # xịt lên, đợi 1 đến 2 phút.
-        dict(name="b4", a=[(15.36, 17.46 if short_wipe else 18.50)], pill="wait"),  # Đây, các chị nhìn đường khăn lau này.
-    ]
-    if with_reveal:
-        b.append(dict(name="b6", a=[(18.58, 19.50)], pill="wait", reveal=True))     # lưới nửa sạch (không lời)
-    b += [
-        dict(name="b7", a=[(20.45, 23.55)], pill="uses"),                 # Dùng cả cho mặt bếp, kính bếp và vết cháy khét.
-        dict(name="b8", a=[(24.28, 25.66)], cta=True),                    # Chai 750 ml,   (cắt "khoảng 150k, 150k")
-        dict(name="b9", a=[(27.85, 29.60)], cta=True),                    # host cười, giơ chai (không lời) – CTA
-    ]
-    return b
+SEG = {
+    "b1": dict(a=[(3.92, 7.12)], pill="before"),                 # Dầu mỡ đóng thành từng lớp, lau mãi vẫn nhớp nháp!
+    "b2": dict(a=[(10.22, 11.72)], pill="product"),              # Em dùng Astonish của Anh này,
+    "b3": dict(a=[(12.00, 13.88)], pill="product"),              # xịt lên, đợi 1 đến 2 phút.
+    "b4": dict(a=[(15.36, 18.50)], pill="wait"),                 # Đây, các chị nhìn đường khăn lau này.
+    "b6": dict(a=[(18.58, 19.50)], pill="wait", reveal=True),    # lưới nửa sạch (không lời)
+    "b7": dict(a=[(20.45, 23.55)], pill="uses"),                 # Dùng cả cho mặt bếp, kính bếp và vết cháy khét.
+    "b8": dict(a=[(24.28, 25.66)], cta=True),                    # Chai 750 ml,   (cắt "khoảng 150k, 150k")
+    "b9": dict(a=[(27.85, 29.60)], cta=True),                    # host cười, giơ chai (không lời) – CTA
+}
+
+
+def seq(*items):
+    out = []
+    for it in items:
+        name, kw = (it, {}) if isinstance(it, str) else it
+        out.append(dict(SEG[name], name=name, **kw))
+    return out
+
 
 VARIANTS = {
+    # V1 – NGẮN & NHANH (~12s): kết quả lên đầu -> tên SP -> cách dùng -> công dụng -> CTA. Khung tĩnh, màu gốc.
     "V1": dict(slug="ketqua",
                hook=[dict(name="hook", a=HOOK_Q, v=16.55, v_end=18.52, fx=("zoom", 1.0, 1.08, WIPE))],
                title=[("MỠ BÁM CẢ LỚP", WHITE), ("LAU 1 ĐƯỜNG THẾ NÀY", YELLOW)],
-               body=body(with_reveal=True, short_wipe=True),
+               body=seq("b2", "b3", "b7", "b8", ("b9", dict(a=[(27.85, 28.95)]))),
+               subs="stroke", pill="dark-left", body_fx=None, grade="",
+               music=dict(bpm=100, prog=0, seed=11),
                sfx=[("whoosh", 0.0), ("click", 0.05)]),
+    # V2 – KỂ CHUYỆN (~17s): host hỏi -> vấn đề -> SP -> xịt -> lau -> kết quả để CUỐI làm cao trào -> CTA.
+    #      Không có đoạn công dụng. Mỗi cảnh đẩy vào chậm, tông ấm, phụ đề hộp trắng chữ đen.
     "V2": dict(slug="cauhoi",
                hook=[dict(name="hook", a=[HOOK_Q[0]], fx="punch"),
                      dict(name="hook2", a=[HOOK_Q[1]], fx=("zoom", 1.18, 1.18, FACE_FILTER))],
                title=[("MÁY HÚT MÙI BẨN THẾ NÀY", WHITE), ("CHÀ BAO GIỜ SẠCH?", YELLOW)],
-               body=body(with_reveal=True),
+               body=seq("b1", "b2", "b3", "b4", "b6", "b8", "b9"),
+               subs="box", pill="light-left", body_fx=("push",), grade="colorbalance=rm=0.025:bm=-0.03",
+               music=dict(bpm=76, prog=1, seed=23),
                sfx=[("thump", 0.0)]),
+    # V3 – TRƯỚC/SAU (~15s): lưới nửa lau -> vấn đề -> xịt -> lau -> "Chai 750 ml, dùng cả cho bếp..." + CTA.
+    #      Không có câu tên SP & cảnh cười cuối. Khung đẩy/kéo xen kẽ, tông mát, phụ đề CHỮ IN, pill bên phải.
     "V3": dict(slug="truocsau",
                hook=[dict(name="hook", a=HOOK_Q, v=18.56, v_end=20.15, fx=("zoom", 1.0, 1.04, (540, 960)),
                           tags=True)],
                title=[("CÙNG 1 TẤM LƯỚI", WHITE), ("NỬA LAU – NỬA CHƯA", YELLOW)],
-               body=body(with_reveal=False),
+               body=seq("b1", "b3", "b4", "b8", ("b7", dict(a=[(20.45, 24.00)], cta=True))),
+               subs="caps", pill="dark-right", body_fx=("alt",), grade="eq=saturation=1.05,colorbalance=rm=-0.02:bm=0.025",
+               music=dict(bpm=92, prog=2, seed=37),
                sfx=[("whoosh", 0.0), ("ding", 0.45)]),
 }
 
@@ -103,8 +119,9 @@ SUBS = [
     (12.08, 12.50, "xịt lên,"), (12.82, 13.76, "đợi 1 đến 2 phút."),
     (15.66, 16.60, "Đây, các chị nhìn"), (16.60, 17.40, "đường khăn lau này."),
     (20.60, 21.60, "Dùng cả cho mặt bếp,"), (21.86, 22.50, "kính bếp"), (22.50, 23.44, "và vết cháy khét."),
-    (24.40, 25.58, "Chai 750 ml."),
+    (24.40, 25.58, "Chai 750 ml,"),
 ]
+SUB_LEFT = {"kính bếp", "và vết cháy khét."}
 PILLS = {"before": ("Trước khi xịt", (235, 50, 40)), "product": ("Astonish Grease Lifter 750 ml", None),
          "wait": ("Xịt – đợi 1–2 phút – lau", None), "uses": ("Mặt bếp · kính bếp · vết cháy khét", None)}
 
@@ -127,7 +144,7 @@ def get_font(kind, size):
     return _fonts[(path, size)]
 
 
-def highlight_spans(text):
+def highlight_spans(text, base=WHITE, hi=YELLOW):
     low = text.lower()
     marks = [False] * len(text)
     for kw in sorted(KEYWORDS, key=len, reverse=True):
@@ -136,7 +153,7 @@ def highlight_spans(text):
                 marks[i] = True
     spans = []
     for ch, mk in zip(text, marks):
-        col = YELLOW if mk else WHITE
+        col = hi if mk else base
         if spans and spans[-1][1] == col:
             spans[-1][0] += ch
         else:
@@ -254,15 +271,19 @@ def midi(m):
     return 440 * 2 ** ((m - 69) / 12)
 
 
-def synth_lofi(dur):
+PROGS = [([[62, 65, 69, 72], [55, 59, 62, 65], [60, 64, 67, 71], [57, 60, 64, 67]], [38, 31, 36, 33]),
+         ([[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65]], [33, 29, 36, 31]),
+         ([[64, 67, 71, 74], [60, 64, 67, 71], [62, 65, 69, 72], [59, 62, 67, 69]], [40, 36, 38, 31])]
+
+
+def synth_lofi(dur, bpm=88, prog=0, seed=7):
     """Nhạc nền lo-fi nhẹ tự tổng hợp (không bản quyền): pad hợp âm + bass + pluck + hi-hat mềm."""
-    rng = np.random.default_rng(7)
+    rng = np.random.default_rng(seed)
     n = int(dur * SR)
     L, R = np.zeros(n), np.zeros(n)
-    beat = 60 / 88
+    beat = 60 / bpm
     bar = 4 * beat
-    prog = [[62, 65, 69, 72], [55, 59, 62, 65], [60, 64, 67, 71], [57, 60, 64, 67]]
-    bass = [38, 31, 36, 33]
+    prog, bass = PROGS[prog]
     t0, k = 0.0, 0
     while t0 < dur:
         ch, bn = prog[k % 4], bass[k % 4]
@@ -430,7 +451,9 @@ def prepare_overlays(var, segs, total, cues):
                 add("tag:" + txt, img, sh, x - sh, 640 - sh, h["t0"] + t0, h["t1"], anim="pop")
 
     # pill góc trên trái – gộp các đoạn liền nhau cùng pill
-    PX, PY = SAFE["left"], 300
+    PY = 300
+    pst = var["pill"]
+    pbox, pcol = ((255, 255, 255, 235), BLACK) if pst.startswith("light") else ((0, 0, 0, 166), WHITE)
     runs_ = []
     for s in segs:
         p = s.get("pill")
@@ -440,8 +463,9 @@ def prepare_overlays(var, segs, total, cues):
             runs_.append([p, s["t0"], s["t1"]])
     for p, t0, t1 in runs_:
         txt, dot = PILLS[p]
-        img, sh = render_lines([([(txt, WHITE)], "b", 44)], box=(0, 0, 0, 166), pad=(26, 12), dot=dot)
-        add("pill:" + txt, img, sh, PX - sh, PY - sh, t0, t1)
+        img, sh = render_lines([([(txt, pcol)], "b", 44)], box=pbox, pad=(26, 12), dot=dot)
+        px = SAFE["left"] - sh if pst.endswith("left") else SAFE["right"] - img.width + sh
+        add("pill:" + txt, img, sh, px, PY - sh, t0, t1)
 
     # CTA: pill "Bấm giỏ hàng" + mũi tên nhún chỉ góc dưới-trái
     t_cta = min(s["t0"] for s in segs if s.get("cta"))
@@ -452,8 +476,18 @@ def prepare_overlays(var, segs, total, cues):
     add("cta", img, sh, ax + asz + 14 - sh, ay + asz // 2 - img.height // 2, t_cta, total, anim="pop", fade_out=False)
 
     for t0, t1, text in cues:
-        img, sh = render_lines([(highlight_spans(text), "x", SUB_SIZE)], max_w=SAFE["right"] - SAFE["left"])
-        add("sub:" + text, img, sh, SAFE_CX - img.width // 2, int(SUB_Y - img.height / 2), t0, t1, anim="sub")
+        st = var["subs"]
+        if st == "box":          # hộp trắng, chữ đen, từ khoá đỏ
+            img, sh = render_lines([(highlight_spans(text, BLACK, (215, 25, 25)), "x", 56)], box=(255, 255, 255, 238),
+                                   pad=(28, 8), max_w=SAFE["right"] - SAFE["left"])
+        elif st == "caps":       # CHỮ IN, vàng – từ khoá trắng
+            img, sh = render_lines([(highlight_spans(text.upper(), YELLOW, WHITE), "x", 64)],
+                                   max_w=SAFE["right"] - SAFE["left"])
+        else:
+            img, sh = render_lines([(highlight_spans(text), "x", SUB_SIZE)], max_w=SAFE["right"] - SAFE["left"])
+        # cảnh bếp từ có chai đứng bên phải -> dồn phụ đề sang trái để không che sản phẩm
+        x = SAFE["left"] - sh if text in SUB_LEFT else SAFE_CX - img.width // 2
+        add("sub:" + text, img, sh, x, int(SUB_Y - img.height / 2), t0, t1, anim="sub")
     return items
 
 
@@ -486,7 +520,7 @@ def build_voice(tmp, segs, gain):
     return out
 
 
-def build_audio(tmp, segs, total, bgm_path, sfx, gain):
+def build_audio(tmp, segs, total, bgm_path, sfx, gain, music):
     voice = wavfile.read(build_voice(tmp, segs, gain))[1].astype(np.float64)
     n = int(round(total * SR))
     mix = np.zeros((n, 2))
@@ -498,7 +532,7 @@ def build_audio(tmp, segs, total, bgm_path, sfx, gain):
         fn, rel = lib[kind]
         place(mix, at_level(fn(), ref, rel), t - (0.21 if kind == "whoosh" and t > 0.3 else 0))
     if bgm_path != "none":
-        bgm = load_bgm(bgm_path, total, tmp) if bgm_path else synth_lofi(total)
+        bgm = load_bgm(bgm_path, total, tmp) if bgm_path else synth_lofi(total, **music)
         bgm = bgm[:n] if len(bgm) >= n else np.pad(bgm, ((0, n - len(bgm)), (0, 0)))
         t = np.arange(n) / SR
         lvl = np.where(t < total - 2.6, BGM_REL_DB,
@@ -533,13 +567,13 @@ def zoom_chain(s):
             f"crop={W}:{H}:x='clip({fx}*(iw/{W}-1)+{sx},0,iw-{W})':y='clip({fy}*(ih/{H}-1)+{sy},0,ih-{H})'")
 
 
-def build_base(tmp, segs, nf):
+def build_base(tmp, segs, nf, grade=""):
     fc, labels = [], []
     for s in segs:
         sp = s["vspeed"]
         fc.append(f"[0:v]trim=start={s['v']:.4f}:duration={s['n'] / FPS * sp + 0.2:.4f},"
                   f"setpts=(PTS-STARTPTS)/{sp:.4f},fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1"
-                  f"{zoom_chain(s)},setsar=1,trim=end_frame={s['n']},setpts=PTS-STARTPTS[v{s['name']}]")
+                  f"{zoom_chain(s)},setsar=1{',' + grade if grade else ''},trim=end_frame={s['n']},setpts=PTS-STARTPTS[v{s['name']}]")
         labels.append(f"[v{s['name']}]")
     fc.append("".join(labels) + f"concat=n={len(labels)}:v=1:a=0,format=yuv420p[v]")
     out = os.path.join(tmp, "base.mp4")
@@ -550,6 +584,10 @@ def build_base(tmp, segs, nf):
 
 def render_variant(key, var, bgm, gain):
     segs = [dict(s) for s in var["hook"] + var["body"]]
+    if var["body_fx"]:           # chuyển động khung riêng của từng bản cho phần thân
+        for i, s in enumerate(s for s in segs if s["name"].startswith("b")):
+            push = var["body_fx"][0] == "push" or i % 2 == 0
+            s.setdefault("fx", ("zoom", 1.0, 1.06, (540, 900)) if push else ("zoom", 1.06, 1.0, (540, 900)))
     nf = build_timeline(segs)
     total = nf / FPS
     out = OUT_FMT.format(key=key, slug=var["slug"])
@@ -572,11 +610,11 @@ def render_variant(key, var, bgm, gain):
             f.write(f"{i}\n{srt_time(t0)} --> {srt_time(t1)}\n{txt}\n\n")
     items = prepare_overlays(var, segs, total, cues)
     hook_end = var["hook"][-1]
-    sfx = list(var["sfx"]) + [("whoosh", next(s for s in segs if s["name"] == "b1")["t0"])]
+    sfx = list(var["sfx"]) + [("whoosh", s["t0"]) for s in segs if s["name"] == "b1"]
     sfx += [("ding", s["t0"] + 0.05) for s in segs if s.get("reveal")]
     tmp = tempfile.mkdtemp(prefix=f"grease_{key}_")
-    audio = build_audio(tmp, segs, total, bgm, sfx, gain)
-    base = build_base(tmp, segs, nf)
+    audio = build_audio(tmp, segs, total, bgm, sfx, gain, var["music"])
+    base = build_base(tmp, segs, nf, var["grade"])
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", base, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                            stdout=subprocess.PIPE)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",

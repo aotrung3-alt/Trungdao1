@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sa bàn tương tác – Đô thị Thể thao Olympic</title>
+<link rel="stylesheet" href="lib/leaflet.css">
+<style>
+:root{--bg:#0f1720;--panel:#ffffff;--ink:#14212b;--mut:#5b6b78;--line:#e3e8ec;--acc:#c8102e;
+--A:#2f6fe4;--B:#e23b3b;--C:#f2b705;--D:#22a35a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+#app{display:flex;height:100%}
+#side{width:360px;max-width:92vw;background:var(--panel);display:flex;flex-direction:column;border-right:1px solid var(--line);z-index:1000;transition:margin .25s}
+#side.hide{margin-left:-360px}
+#map{flex:1;background:#1b2a36}
+header{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0 0 2px;letter-spacing:.2px}
+header p{margin:0;color:var(--mut);font-size:12px}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;padding:10px 4px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.pane{display:none;overflow:auto;padding:12px 16px 20px;flex:1}.pane.on{display:block}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.card:hover{border-color:#b9c4cc;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card.on{border-color:var(--ink)}
+.card h3{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+.card .meta{color:var(--mut);font-size:12px}
+.card p{margin:4px 0 0;font-size:13px}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0}
+.row label{flex:1;cursor:pointer}
+h4{margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut)}
+.btn{border:1px solid var(--line);background:#f6f8f9;border-radius:8px;padding:7px 10px;font:inherit;cursor:pointer}
+.btn:hover{background:#eef2f4}.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+input[type=range]{width:100%}
+.note{font-size:12px;color:var(--mut);background:#f6f8f9;border-radius:8px;padding:8px 10px;margin-top:10px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal img{width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:zoom-in;border:1px solid var(--line)}
+.gal figcaption{font-size:11px;color:var(--mut);margin-top:2px}
+.gal figure{margin:0}
+#toggle{position:absolute;top:10px;left:10px;z-index:1100;display:none}
+#side.hide~#toggle{display:block}
+#lb{position:fixed;inset:0;background:rgba(5,10,15,.92);display:none;z-index:3000;align-items:center;justify-content:center;cursor:zoom-out}
+#lb img{max-width:96vw;max-height:94vh}
+.lbl{background:none;border:0;box-shadow:none;font-weight:800;font-size:22px;color:#fff;text-shadow:0 0 4px #000,0 0 10px #000;white-space:nowrap}
+.lbl small{display:block;font-size:11px;font-weight:600;text-align:center}
+.vx{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2px solid #111}
+.hd{width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:4px;background:var(--acc);border:2px solid #fff;box-shadow:0 0 4px #000}
+.poi{font-size:20px;line-height:28px;text-align:center;width:30px;height:30px;margin:-15px 0 0 -15px;background:#fff;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.leaflet-popup-content{font-size:13px;margin:10px 12px}
+.leaflet-popup-content b{font-size:14px}
+.leaflet-popup-content a{color:#1a62d6}
+#legend{position:absolute;right:10px;bottom:24px;z-index:900;background:rgba(255,255,255,.95);border-radius:10px;padding:8px 10px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#legend{max-width:300px}#legend>div:not(#roadLegend),#roadLegend>div{display:flex;align-items:center;gap:6px;margin:2px 0}
+#legend i{display:inline-block;width:18px;height:4px;border-radius:2px}
+#status{position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:900;background:var(--ink);color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;display:none}
+@media(max-width:700px){#side{position:absolute;height:100%}#legend{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="side">
+  <header>
+    <h1>Sa bàn Đô thị Thể thao Olympic</h1>
+    <p>Phía Nam Hà Nội · Khu A · B · C · D · SVĐ Trống Đồng</p>
+  </header>
+  <div class="tabs"><button data-t="t1" class="on">Tổng quan</button><button data-t="t2">Lớp &amp; công cụ</button><button data-t="t3">Hình ảnh</button></div>
+
+  <div class="pane on" id="t1">
+    <div class="btns" style="margin-bottom:10px">
+      <button class="btn pri" id="tourBtn">▶ Tour tự động</button>
+      <button class="btn" id="allBtn">Toàn cảnh</button>
+      <button class="btn" id="hideSide">◀ Ẩn bảng</button>
+    </div>
+    <div id="cards"></div>
+    <h4>Điểm nhấn</h4>
+    <div id="poiList"></div>
+    <div class="note">Ranh giới Khu C được số hóa từ bản đồ quy hoạch tổng mặt bằng 1/2.000 (bản dự thảo). Khu A, B, D và các tuyến đường được dựng theo sơ đồ định hướng nên chỉ mang tính minh họa vị trí tương đối. Có thể căn chỉnh lại trong tab <b>Lớp &amp; công cụ</b>.</div>
+  </div>
+
+  <div class="pane" id="t2">
+    <h4>Nền bản đồ Google</h4>
+    <div class="row"><input type="radio" name="base" id="b1" value="y" checked><label for="b1">Vệ tinh + nhãn</label></div>
+    <div class="row"><input type="radio" name="base" id="b2" value="s"><label for="b2">Vệ tinh</label></div>
+    <div class="row"><input type="radio" name="base" id="b3" value="m"><label for="b3">Bản đồ đường</label></div>
+    <div class="row"><input type="radio" name="base" id="b4" value="p"><label for="b4">Địa hình</label></div>
+
+    <h4>Lớp hiển thị</h4>
+    <div class="row"><input type="checkbox" id="lZones" checked><label for="lZones">Ranh giới 4 khu</label></div>
+    <div class="row"><input type="checkbox" id="lPlan" checked><label for="lPlan">Mặt bằng quy hoạch Khu C (1/2.000)</label></div>
+    <div class="row" style="padding-left:24px"><span style="font-size:12px;color:var(--mut);width:70px">Độ mờ</span><input type="range" id="op" min="0" max="100" value="75"></div>
+    <div class="row"><input type="checkbox" id="lRoads" checked><label for="lRoads">Giao thông chính</label></div>
+    <div class="row"><input type="checkbox" id="lPoi" checked><label for="lPoi">Điểm nhấn</label></div>
+    <div class="row"><input type="checkbox" id="lLbl" checked><label for="lLbl">Nhãn tên khu</label></div>
+
+    <h4>Công cụ</h4>
+    <div class="btns">
+      <button class="btn" id="measureBtn">📏 Đo khoảng cách</button>
+      <button class="btn" id="alignBtn">🧭 Căn chỉnh mặt bằng</button>
+      <button class="btn" id="editBtn">✏️ Chỉnh ranh giới</button>
+    </div>
+    <div class="note" id="toolHelp">Nhấp bất kỳ điểm nào trên bản đồ để xem tọa độ và mở vị trí đó trong Google Maps.</div>
+
+    <h4>Xuất dữ liệu</h4>
+    <div class="btns">
+      <button class="btn" id="kmlBtn">⬇ KML (Google Earth / My Maps)</button>
+      <button class="btn" id="gjBtn">⬇ GeoJSON</button>
+      <button class="btn" id="resetBtn">↺ Khôi phục mặc định</button>
+    </div>
+    <div class="note">File KML có thể nhập vào <b>Google My Maps</b> (Tạo bản đồ → Nhập) hoặc mở bằng <b>Google Earth</b> để xem sa bàn ngay trên Google.</div>
+  </div>
+
+  <div class="pane" id="t3">
+    <div class="gal">
+      <figure><img src="img/so-do-4-khu.jpg" alt=""><figcaption>Sơ đồ 4 khu &amp; trục giao thông</figcaption></figure>
+      <figure><img src="img/tong-the.jpg" alt=""><figcaption>Phạm vi tổng thể trên nền vệ tinh</figcaption></figure>
+      <figure><img src="img/khu-c-ve-tinh.jpg" alt=""><figcaption>Ranh giới Khu C (Google Earth)</figcaption></figure>
+      <figure><img src="img/khu-c-mat-bang.jpg" alt=""><figcaption>Tổng mặt bằng SDĐ Khu C 1/2.000</figcaption></figure>
+    </div>
+  </div>
+</aside>
+<button class="btn pri" id="toggle">☰ Bảng điều khiển</button>
+<div id="map" style="position:relative"></div>
+</div>
+<div id="status"></div>
+<div id="legend">
+  <div><span class="sw" style="background:var(--A)"></span>Khu A</div>
+  <div><span class="sw" style="background:var(--B)"></span>Khu B · SVĐ</div>
+  <div><span class="sw" style="background:var(--C)"></span>Khu C</div>
+  <div><span class="sw" style="background:var(--D)"></span>Khu D</div>
+  <hr style="border:0;border-top:1px solid #ddd;margin:5px 0">
+  <div id="roadLegend"></div>
+</div>
+<div id="lb"><img alt=""></div>
+
+<script src="lib/leaflet.js"></script>
+<script>
+const GEO = {"A":[[20.959,105.78721],[20.962,105.83262],[20.95,105.84026],[20.92121,105.84566],[20.91505,105.84669],[20.90144,105.84945],[20.908,105.78482],[20.938,105.78482]],"B":[[20.908,105.78482],[20.90144,105.84945],[20.89172,105.85014],[20.85932,105.85117],[20.836,105.84313],[20.827,105.82306],[20.833,105.7896],[20.86,105.7743],[20.9008,105.77621]],"C":[[20.94,105.87671],[20.93028,105.8874],[20.92218,105.8874],[20.91116,105.89844],[20.90663,105.90534],[20.90144,105.91224],[20.89496,105.91397],[20.88524,105.91293],[20.87552,105.9119],[20.8658,105.91121],[20.85803,105.91259],[20.8522,105.91017],[20.84701,105.90637],[20.84183,105.90707],[20.84118,105.90465],[20.84636,105.89775],[20.84507,105.88809],[20.84248,105.87429],[20.84053,105.86049],[20.83924,105.85394],[20.83988,105.85117],[20.89172,105.85014],[20.90144,105.84945],[20.91505,105.84669],[20.92121,105.84566],[20.92412,105.85394],[20.92121,105.85635],[20.92412,105.86049],[20.93287,105.86808]],"D":[[20.929,105.73702],[20.932,105.77287],[20.908,105.78482],[20.9008,105.77621],[20.86,105.7743],[20.833,105.7896],[20.8252,105.77526],[20.839,105.74419],[20.878,105.73224]],"roads":{"ct01":[[20.975,105.848],[20.94616,105.85359],[20.92542,105.85566],[20.91505,105.86049],[20.90468,105.86739],[20.89691,105.87222],[20.88848,105.87567],[20.87228,105.87843],[20.85932,105.88119],[20.83535,105.88326],[20.8,105.888]],"ql1a":[[20.975,105.842],[20.94616,105.84497],[20.92412,105.846],[20.90468,105.84945],[20.88524,105.85049],[20.85932,105.85117],[20.83016,105.85394],[20.8,105.857]],"r120":[[20.9032,105.70834],[20.90339,105.84221],[20.90533,105.85359],[20.90468,105.86739],[20.90274,105.88119],[20.90209,105.89223],[20.90468,105.89706],[20.91116,105.90189],[20.92024,105.90879],[20.92542,105.91293]],"ql21b":[[20.98,105.76809],[20.908,105.76426],[20.83,105.76092],[20.794,105.75709]],"vensong":[[20.968,105.78004],[20.92,105.77765],[20.878,105.76809],[20.83,105.77526],[20.8,105.78243]],"ql21c":[[20.806,105.694],[20.8108,105.73702],[20.815,105.78482],[20.812,105.84696],[20.8072,105.91388]]},"pois":{"stadium":[20.875,105.80633],"lakeN":[20.93514,105.87567],"lakeS":[20.8684,105.8874],"meso":[20.92024,105.90879],"ngochoi":[20.90468,105.85014]}};
+const STORE = 'sabanOlympic.v1';
+
+const ZONES = {
+  A:{name:'Khu A',color:'#2f6fe4',desc:'Phía Bắc, giáp Ngọc Hồi – Đại Thanh, kẹp giữa Quốc lộ 1A và tuyến ven sông Olympic. Định hướng đô thị ở, dịch vụ, cửa ngõ phía Bắc.'},
+  B:{name:'Khu B',color:'#e23b3b',desc:'Khu trung tâm, nơi đặt Sân vận động VinFast Trống Đồng. Hạt nhân thể thao – sự kiện, kết nối QL1A qua trục quy hoạch 120m tới cổng chính SVĐ.'},
+  C:{name:'Khu C',color:'#f2b705',desc:'Phía Đông, từ QL1A ra sông Hồng; địa bàn các xã Ngọc Hồi, Nam Phù, Hồng Vân, Chương Dương, Thượng Phúc, Thường Tín. Có cao tốc Pháp Vân – Cầu Giẽ, Vành đai 4 – cầu Mễ Sở, 2 hồ điều hòa lớn.'},
+  D:{name:'Khu D',color:'#22a35a',desc:'Phía Tây, dọc QL21B và tuyến ven sông Olympic, hướng Thanh Oai. Định hướng đô thị sinh thái, cây xanh, mặt nước.'}
+};
+const ROADS = {
+  ct01:{name:'Cao tốc Pháp Vân – Cầu Giẽ (CT01)',color:'#16d9c5',w:5},
+  ql1a:{name:'Quốc lộ 1A (90m)',color:'#ff2d55',w:5},
+  r120:{name:'Trục quy hoạch 120m / Vành đai 4 – cầu Mễ Sở',color:'#b45cff',w:6},
+  vensong:{name:'Tuyến đường ven sông Olympic',color:'#7cfc4a',w:4},
+  ql21b:{name:'Quốc lộ 21B',color:'#ff9f1c',w:4},
+  ql21c:{name:'Quốc lộ 21C',color:'#ffe14d',w:4}
+};
+const POIS = {
+  stadium:{name:'Sân vận động VinFast Trống Đồng',icon:'🏟️',desc:'Công trình biểu tượng của Khu B (vị trí minh họa theo sơ đồ định hướng).'},
+  ngochoi:{name:'Nút giao QL1A – Vành đai 4',icon:'🔀',desc:'Nút giao thông thực hiện theo dự án riêng.'},
+  meso:{name:'Cầu Mễ Sở (Vành đai 4)',icon:'🌉',desc:'Kết nối Khu C sang Văn Giang – Hưng Yên qua sông Hồng.'},
+  lakeN:{name:'Hồ điều hòa phía Bắc Khu C',icon:'💧',desc:'Mặt nước – công viên cây xanh đô thị.'},
+  lakeS:{name:'Hồ điều hòa trung tâm Khu C',icon:'💧',desc:'Lõi cảnh quan, bao quanh là đơn vị ở mới.'}
+};
+// Ảnh mặt bằng Khu C – khung georeference mặc định (có thể căn chỉnh)
+const PLAN_BOUNDS = [[20.8282,105.8422],[20.9462,105.9350]];
+
+// ---- trạng thái (lưu localStorage) ----
+const def = ()=>({zones:{A:GEO.A,B:GEO.B,C:GEO.C,D:GEO.D},plan:PLAN_BOUNDS,pois:GEO.pois});
+let state;
+try{ state = JSON.parse(localStorage.getItem(STORE)) || def(); }catch(e){ state = def(); }
+const save = ()=>{ try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){} };
+
+// ---- bản đồ ----
+const map = L.map('map',{zoomControl:true,preferCanvas:false}).setView([20.89,105.83],12);
+const gTile = l => L.tileLayer(`https://mt{s}.google.com/vt/lyrs=${l}&hl=vi&x={x}&y={y}&z={z}`,{subdomains:'0123',maxZoom:21,attribution:'Bản đồ © Google'});
+let base = gTile('y').addTo(map);
+document.querySelectorAll('input[name=base]').forEach(r=>r.onchange=()=>{map.removeLayer(base);base=gTile(r.value).addTo(map);base.bringToBack();});
+L.control.scale({imperial:false}).addTo(map);
+
+const planLayer = L.imageOverlay('img/khu-c-overlay.webp', state.plan, {opacity:.75,interactive:false}).addTo(map);
+const zoneLayer = L.layerGroup().addTo(map), lblLayer = L.layerGroup().addTo(map),
+      roadLayer = L.layerGroup().addTo(map), poiLayer = L.layerGroup().addTo(map);
+
+// diện tích đa giác (ha) – công thức cầu
+function areaHa(ll){const R=6378137,r=Math.PI/180;let s=0;for(let i=0;i<ll.length;i++){const p=ll[i],q=ll[(i+1)%ll.length];s+=(q[1]-p[1])*r*(2+Math.sin(p[0]*r)+Math.sin(q[0]*r));}return Math.abs(s*R*R/2)/1e4;}
+const fmt = n => n.toLocaleString('vi-VN',{maximumFractionDigits:0});
+const gmaps = (lat,lng)=>`https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+const centroid = ll => { const b=L.latLngBounds(ll); return b.getCenter(); };
+
+const polys = {}, labels = {};
+function drawZones(){
+  zoneLayer.clearLayers(); lblLayer.clearLayers();
+  for(const k in ZONES){
+    const z=ZONES[k], ll=state.zones[k];
+    const p=L.polygon(ll,{color:z.color,weight:k==='C'?3:2.5,fillColor:z.color,fillOpacity:k==='C'?.08:.28,dashArray:k==='C'?null:'6 5'});
+    p.on('click',e=>{L.DomEvent.stop(e);focusZone(k,true);});
+    p.on('mouseover',()=>p.setStyle({fillOpacity:k==='C'?.2:.42}));
+    p.on('mouseout',()=>p.setStyle({fillOpacity:k==='C'?.08:.28}));
+    p.addTo(zoneLayer); polys[k]=p;
+    labels[k]=L.marker(centroid(ll),{interactive:false,icon:L.divIcon({className:'lbl',html:`${z.name}<small>${fmt(areaHa(ll))} ha</small>`,iconSize:[100,40],iconAnchor:[50,20]})}).addTo(lblLayer);
+  }
+  renderCards();
+}
+function zonePopup(k){
+  const z=ZONES[k], c=centroid(state.zones[k]);
+  return `<b>${z.name}</b><br>${z.desc}<br><br>Diện tích ranh giới ≈ <b>${fmt(areaHa(state.zones[k]))} ha</b><br><a href="${gmaps(c.lat,c.lng)}" target="_blank" rel="noopener">Mở trên Google Maps ↗</a>`;
+}
+function focusZone(k,popup){
+  map.flyToBounds(polys[k].getBounds(),{padding:[40,40],duration:1.2});
+  if(popup) polys[k].bindPopup(zonePopup(k),{maxWidth:300}).openPopup(centroid(state.zones[k]));
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
+}
+function renderCards(){
+  const el=document.getElementById('cards'); el.innerHTML='';
+  for(const k in ZONES){
+    const z=ZONES[k], d=document.createElement('div'); d.className='card'; d.dataset.k=k;
+    d.innerHTML=`<h3><span class="sw" style="background:${z.color}"></span>${z.name}<span class="meta" style="margin-left:auto">${fmt(areaHa(state.zones[k]))} ha</span></h3><p>${z.desc}</p>`;
+    d.onclick=()=>focusZone(k,true); el.appendChild(d);
+  }
+}
+
+// đường
+const rl=document.getElementById('roadLegend');
+for(const k in ROADS){
+  const r=ROADS[k], ll=GEO.roads[k];
+  L.polyline(ll,{color:'#000',weight:r.w+3,opacity:.35}).addTo(roadLayer);
+  L.polyline(ll,{color:r.color,weight:r.w,opacity:.95}).bindTooltip(r.name,{sticky:true}).addTo(roadLayer);
+  rl.insertAdjacentHTML('beforeend',`<div><i style="background:${r.color}"></i>${r.name}</div>`);
+}
+
+// điểm nhấn
+const poiMarkers={};
+function drawPois(){
+  poiLayer.clearLayers(); const list=document.getElementById('poiList'); list.innerHTML='';
+  for(const k in POIS){
+    const p=POIS[k], ll=state.pois[k];
+    const m=L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="poi">${p.icon}</div>`,iconSize:[0,0]}),title:p.name,draggable:false})
+      .bindPopup(()=>{const q=m.getLatLng();return `<b>${p.icon} ${p.name}</b><br>${p.desc}<br><a href="${gmaps(q.lat,q.lng)}" target="_blank" rel="noopener">Mở trên Google Maps ↗</a>`;})
+      .addTo(poiLayer);
+    m.on('dragend',()=>{const q=m.getLatLng();state.pois[k]=[q.lat,q.lng];save();});
+    poiMarkers[k]=m;
+    const d=document.createElement('div'); d.className='card'; d.innerHTML=`<h3>${p.icon} ${p.name}</h3>`;
+    d.onclick=()=>{map.flyTo(m.getLatLng(),15,{duration:1.2});setTimeout(()=>m.openPopup(),1250);}; list.appendChild(d);
+  }
+}
+
+drawZones(); drawPois();
+const allBounds=()=>L.featureGroup(Object.values(polys)).getBounds();
+map.fitBounds(allBounds(),{padding:[20,20]});
+
+// ---- tab, lớp ----
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button,.pane').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); document.getElementById(b.dataset.t).classList.add('on');});
+const tog=(id,layer)=>document.getElementById(id).onchange=e=>e.target.checked?layer.addTo(map):map.removeLayer(layer);
+tog('lZones',zoneLayer);tog('lPlan',planLayer);tog('lRoads',roadLayer);tog('lPoi',poiLayer);tog('lLbl',lblLayer);
+document.getElementById('op').oninput=e=>planLayer.setOpacity(e.target.value/100);
+document.getElementById('allBtn').onclick=()=>map.flyToBounds(allBounds(),{padding:[20,20]});
+document.getElementById('hideSide').onclick=()=>{document.getElementById('side').classList.add('hide');setTimeout(()=>map.invalidateSize(),300);};
+document.getElementById('toggle').onclick=()=>{document.getElementById('side').classList.remove('hide');setTimeout(()=>map.invalidateSize(),300);};
+
+// lightbox
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gal img').forEach(i=>i.onclick=()=>{lb.firstElementChild.src=i.src;lb.style.display='flex';});
+lb.onclick=()=>lb.style.display='none';
+
+// status
+const st=document.getElementById('status');
+const say=t=>{st.textContent=t;st.style.display=t?'block':'none';};
+
+// ---- tour ----
+let touring=false,tourTimer;
+const TOUR=[()=>map.flyToBounds(allBounds(),{duration:2}),
+  ...['A','B','C','D'].map(k=>()=>focusZone(k,true)),
+  ()=>{map.flyTo(state.pois.stadium,15,{duration:2});setTimeout(()=>poiMarkers.stadium.openPopup(),2100);},
+  ()=>{map.flyTo(state.pois.meso,15,{duration:2});setTimeout(()=>poiMarkers.meso.openPopup(),2100);},
+  ()=>{map.closePopup();map.flyToBounds(allBounds(),{duration:2});}];
+document.getElementById('tourBtn').onclick=function(){
+  if(touring){touring=false;clearTimeout(tourTimer);this.textContent='▶ Tour tự động';say('');return;}
+  touring=true;this.textContent='■ Dừng tour';let i=0;
+  const step=()=>{if(!touring)return; if(i>=TOUR.length){touring=false;this.textContent='▶ Tour tự động';say('');return;}
+    say(`Tour ${i+1}/${TOUR.length}`);TOUR[i++]();tourTimer=setTimeout(step,5200);};
+  step();
+};
+
+// ---- công cụ: click xem tọa độ / đo ----
+let mode=null; const help=document.getElementById('toolHelp');
+const HELP={null:'Nhấp bất kỳ điểm nào trên bản đồ để xem tọa độ và mở vị trí đó trong Google Maps.',
+ measure:'Nhấp liên tiếp để đo. Nhấp đúp để kết thúc. Nhấn lại nút để thoát.',
+ align:'Kéo ô đỏ góc Tây Bắc / Đông Nam để co giãn ảnh, ô giữa để di chuyển ảnh mặt bằng cho khớp nền vệ tinh. Vị trí được lưu tự động.',
+ edit:'Kéo các điểm trắng để chỉnh ranh giới 4 khu và kéo biểu tượng điểm nhấn. Diện tích cập nhật khi thả. Thay đổi được lưu tự động.'};
+function setMode(m){
+  const prev=mode; mode=(mode===m)?null:m;
+  if(prev==='measure')stopMeasure(); if(prev==='align')stopAlign(); if(prev==='edit')stopEdit();
+  ['measureBtn','alignBtn','editBtn'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  if(mode==='measure')startMeasure(); if(mode==='align')startAlign(); if(mode==='edit')startEdit();
+  if(mode)document.getElementById(mode+'Btn').classList.add('on');
+  help.textContent=HELP[mode]; say(mode?HELP[mode].split('.')[0]:'');
+}
+document.getElementById('measureBtn').onclick=()=>setMode('measure');
+document.getElementById('alignBtn').onclick=()=>setMode('align');
+document.getElementById('editBtn').onclick=()=>setMode('edit');
+
+map.on('click',e=>{
+  if(mode==='measure')return addMeasure(e.latlng);
+  if(mode)return;
+  const {lat,lng}=e.latlng;
+  L.popup().setLatLng(e.latlng).setContent(`<b>Tọa độ</b><br>${lat.toFixed(6)}, ${lng.toFixed(6)}<br><a href="${gmaps(lat,lng)}" target="_blank" rel="noopener">Mở trên Google Maps ↗</a>`).openOn(map);
+});
+
+// đo
+let mPts=[],mLine,mTip;
+function startMeasure(){mPts=[];map.doubleClickZoom.disable();map.getContainer().style.cursor='crosshair';}
+function stopMeasure(){if(mLine)map.removeLayer(mLine);mLine=null;mPts=[];map.doubleClickZoom.enable();map.getContainer().style.cursor='';}
+function addMeasure(ll){
+  mPts.push(ll); if(!mLine)mLine=L.polyline([],{color:'#fff',weight:3,dashArray:'6 6'}).addTo(map);
+  mLine.setLatLngs(mPts); let d=0; for(let i=1;i<mPts.length;i++)d+=mPts[i-1].distanceTo(mPts[i]);
+  mLine.bindTooltip(d>1000?(d/1000).toFixed(2)+' km':Math.round(d)+' m',{permanent:true,direction:'right'}).openTooltip(ll);
+}
+map.on('dblclick',()=>{if(mode==='measure'){mPts=[];mLine=null;}});
+
+// căn chỉnh ảnh
+let hNW,hSE,hC;
+const hIcon=()=>L.divIcon({className:'',html:'<div class="hd"></div>',iconSize:[0,0]});
+function startAlign(){
+  if(!map.hasLayer(planLayer)){planLayer.addTo(map);document.getElementById('lPlan').checked=true;}
+  const b=L.latLngBounds(state.plan);
+  hNW=L.marker(b.getNorthWest(),{draggable:true,icon:hIcon()}).addTo(map);
+  hSE=L.marker(b.getSouthEast(),{draggable:true,icon:hIcon()}).addTo(map);
+  hC=L.marker(b.getCenter(),{draggable:true,icon:L.divIcon({className:'',html:'<div class="hd" style="border-radius:50%;background:#111"></div>',iconSize:[0,0]})}).addTo(map);
+  const upd=()=>{const a=hNW.getLatLng(),c=hSE.getLatLng();state.plan=[[c.lat,a.lng],[a.lat,c.lng]];planLayer.setBounds(L.latLngBounds(state.plan));hC.setLatLng(L.latLngBounds(state.plan).getCenter());};
+  hNW.on('drag',upd);hSE.on('drag',upd);hNW.on('dragend',save);hSE.on('dragend',save);
+  let start;hC.on('dragstart',()=>start={c:hC.getLatLng(),b:state.plan.map(x=>x.slice())});
+  hC.on('drag',()=>{const q=hC.getLatLng(),dl=q.lat-start.c.lat,dg=q.lng-start.c.lng;
+    state.plan=start.b.map(p=>[p[0]+dl,p[1]+dg]);planLayer.setBounds(L.latLngBounds(state.plan));
+    const b=L.latLngBounds(state.plan);hNW.setLatLng(b.getNorthWest());hSE.setLatLng(b.getSouthEast());});
+  hC.on('dragend',save);
+}
+function stopAlign(){[hNW,hSE,hC].forEach(m=>m&&map.removeLayer(m));}
+
+// chỉnh ranh giới
+let vtx=[];
+function startEdit(){
+  if(!map.hasLayer(zoneLayer)){zoneLayer.addTo(map);document.getElementById('lZones').checked=true;}
+  for(const k in ZONES){
+    state.zones[k].forEach((p,i)=>{
+      const m=L.marker(p,{draggable:true,icon:L.divIcon({className:'',html:`<div class="vx" style="border-color:${ZONES[k].color}"></div>`,iconSize:[0,0]})}).addTo(map);
+      m.on('drag',()=>{const q=m.getLatLng();state.zones[k][i]=[+q.lat.toFixed(6),+q.lng.toFixed(6)];polys[k].setLatLngs(state.zones[k]);});
+      m.on('dragend',()=>{save();labels[k].setLatLng(centroid(state.zones[k]));renderCards();
+        labels[k].setIcon(L.divIcon({className:'lbl',html:`${ZONES[k].name}<small>${fmt(areaHa(state.zones[k]))} ha</small>`,iconSize:[100,40],iconAnchor:[50,20]}));});
+      vtx.push(m);
+    });
+  }
+  Object.values(poiMarkers).forEach(m=>m.dragging.enable());
+}
+function stopEdit(){vtx.forEach(m=>map.removeLayer(m));vtx=[];Object.values(poiMarkers).forEach(m=>m.dragging.disable());drawZones();}
+
+// ---- xuất ----
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const kc=(hex,a)=>a+hex.slice(5,7)+hex.slice(3,5)+hex.slice(1,3);
+const ring=ll=>[...ll,ll[0]].map(p=>`${p[1]},${p[0]},0`).join(' ');
+document.getElementById('kmlBtn').onclick=()=>{
+  let k=`<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Sa bàn Đô thị Thể thao Olympic</name>`;
+  for(const z in ZONES)k+=`<Style id="z${z}"><LineStyle><color>${kc(ZONES[z].color,'ff')}</color><width>3</width></LineStyle><PolyStyle><color>${kc(ZONES[z].color,'55')}</color></PolyStyle></Style>`;
+  for(const r in ROADS)k+=`<Style id="r${r}"><LineStyle><color>${kc(ROADS[r].color,'ff')}</color><width>${ROADS[r].w}</width></LineStyle></Style>`;
+  k+='<Folder><name>Ranh giới các khu</name>';
+  for(const z in ZONES)k+=`<Placemark><name>${ZONES[z].name}</name><description>${esc(ZONES[z].desc)} Diện tích ≈ ${fmt(areaHa(state.zones[z]))} ha</description><styleUrl>#z${z}</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>${ring(state.zones[z])}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`;
+  k+='</Folder><Folder><name>Giao thông</name>';
+  for(const r in ROADS)k+=`<Placemark><name>${esc(ROADS[r].name)}</name><styleUrl>#r${r}</styleUrl><LineString><tessellate>1</tessellate><coordinates>${GEO.roads[r].map(p=>`${p[1]},${p[0]},0`).join(' ')}</coordinates></LineString></Placemark>`;
+  k+='</Folder><Folder><name>Điểm nhấn</name>';
+  for(const p in POIS)k+=`<Placemark><name>${esc(POIS[p].name)}</name><description>${esc(POIS[p].desc)}</description><Point><coordinates>${state.pois[p][1]},${state.pois[p][0]},0</coordinates></Point></Placemark>`;
+  k+='</Folder></Document></kml>';
+  dl('sa-ban-olympic.kml',k,'application/vnd.google-earth.kml+xml');
+};
+document.getElementById('gjBtn').onclick=()=>{
+  const F=[];
+  for(const z in ZONES)F.push({type:'Feature',properties:{name:ZONES[z].name,kind:'zone',color:ZONES[z].color,area_ha:Math.round(areaHa(state.zones[z]))},geometry:{type:'Polygon',coordinates:[[...state.zones[z],state.zones[z][0]].map(p=>[p[1],p[0]])]}});
+  for(const r in ROADS)F.push({type:'Feature',properties:{name:ROADS[r].name,kind:'road',color:ROADS[r].color},geometry:{type:'LineString',coordinates:GEO.roads[r].map(p=>[p[1],p[0]])}});
+  for(const p in POIS)F.push({type:'Feature',properties:{name:POIS[p].name,kind:'poi'},geometry:{type:'Point',coordinates:[state.pois[p][1],state.pois[p][0]]}});
+  dl('sa-ban-olympic.geojson',JSON.stringify({type:'FeatureCollection',features:F},null,1),'application/geo+json');
+};
+document.getElementById('resetBtn').onclick=()=>{
+  if(!confirm('Khôi phục ranh giới, điểm nhấn và vị trí ảnh mặt bằng về mặc định?'))return;
+  if(mode)setMode(mode); localStorage.removeItem(STORE); state=def();
+  planLayer.setBounds(L.latLngBounds(state.plan)); drawZones(); drawPois();
+};
+</script>
+</body>
+</html>

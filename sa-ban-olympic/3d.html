@@ -12,6 +12,7 @@
   #ui p.sub{margin:0 0 10px;color:#5b6775;font-size:12.5px}
   .row{display:flex;align-items:center;gap:8px;margin:7px 0}
   .row label{flex:1}
+  select{font:inherit;font-size:13px;padding:2px 4px}
   input[type=range]{width:100%}
   .btns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
   .btn{border:1px solid #cfd6de;background:#f4f6f8;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;color:#1d2733;text-decoration:none}
@@ -43,7 +44,9 @@
     <input type="range" id="roof" min="0" max="100" value="0">
     <div class="row"><input type="checkbox" id="night"><label for="night">Chế độ ban đêm</label></div>
     <div class="row"><input type="checkbox" id="cut"><label for="cut">Cắt lớp (soi siêu trụ, khán đài, giàn mái)</label></div>
-    <div class="row"><input type="checkbox" id="plan" checked><label for="plan">Nền mặt bằng sử dụng đất 4 khu</label></div>
+    <div class="row"><input type="checkbox" id="s2" checked><label for="s2">Ảnh vệ tinh Sentinel-2 (28/11/2026)</label></div>
+    <div class="row"><label for="hires">Ảnh vệ tinh chi tiết</label><select id="hires"><option value="esri">Esri World Imagery</option><option value="google">Google</option><option value="none">Tắt</option></select></div>
+    <div class="row"><input type="checkbox" id="plan"><label for="plan">Phủ mặt bằng sử dụng đất 4 khu</label><input type="range" id="planOp" min="10" max="100" value="70" style="width:80px"></div>
     <div class="row"><input type="checkbox" id="zones" checked><label for="zones">Ranh giới khu &amp; giao thông</label></div>
     <div class="note">
       <span class="sw" style="background:#C8943A"></span>Vỏ vàng đồng
@@ -55,9 +58,10 @@
       <span class="sw" style="background:#1A2B4C"></span>Tầng 3
       <span class="sw" style="background:#142D42"></span>Kính VIP
     </div>
-    <div class="note">Tâm công trình đặt đúng vị trí lòng sân đang thi công trên ảnh vệ tinh Sentinel-2 (28/11/2026). Khối kiến trúc dựng theo bộ thông số trong yêu cầu: Ø 408 m, mái cao ~80 m, 8 siêu trụ 72 m, khán đài 3 tầng chính, sân 105 × 68 m. Đây là mô hình minh họa, chưa phải hồ sơ thiết kế. Hướng trục sân giả định Bắc – Nam. Nền là mặt bằng sử dụng đất 4 khu; ranh giới và đường lấy từ sa bàn 2D.</div>
+    <div class="note">Tâm công trình đặt đúng vị trí lòng sân đang thi công trên ảnh vệ tinh Sentinel-2 (28/11/2026). Khối kiến trúc dựng theo bộ thông số trong yêu cầu: Ø 408 m, mái cao ~80 m, 8 siêu trụ 72 m, khán đài 3 tầng chính, sân 105 × 68 m. Đây là mô hình minh họa, chưa phải hồ sơ thiết kế. Hướng trục sân giả định Bắc – Nam. Nền ảnh vệ tinh: Sentinel-2 L2A ngày 28/11/2026 (10 m/px, thấy rõ lòng sân đang thi công) đóng gói sẵn; quanh SVĐ tải thêm ảnh chi tiết Esri hoặc Google (có thể là ảnh chụp trước khi khởi công). Ranh giới và đường lấy từ sa bàn 2D.</div>
   </div>
 </div>
+<div id="attr" style="position:fixed;right:8px;bottom:6px;font-size:11px;color:#fff;text-shadow:0 1px 2px #000"></div>
 <script src="js/geo.js"></script>
 <script type="module" src="js/3d.js"></script>
 </body>

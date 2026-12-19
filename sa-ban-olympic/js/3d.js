@@ -37,18 +37,70 @@ sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6;
 scene.add(sun, sun.target);
 
 // nền
-const base = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000), new THREE.MeshStandardMaterial({ color: '#5d6b58', roughness: 1 }));
-base.rotation.x = -Math.PI / 2; base.receiveShadow = true; scene.add(base);
+// mặt nền chia lưới mịn và hạ thấp 3 m để không tranh độ sâu với ảnh vệ tinh (log depth)
+const GROUND_TINT = new THREE.Color(1, 1, 1);
+const groundMat = map => { const m = new THREE.MeshBasicMaterial({ map, toneMapped: false }); m.color = GROUND_TINT; return m; };
+const base = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000, 60, 60), groundMat(null));
+base.material.color = new THREE.Color('#55634f'); base.userData.day = base.material.color.clone();
+base.rotation.x = -Math.PI / 2; base.position.y = -3; scene.add(base);
+// lớp nhận bóng đổ của SVĐ trên nền ảnh
+const shadowCatcher = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.ShadowMaterial({ opacity: 0.45 }));
+shadowCatcher.rotation.x = -Math.PI / 2; shadowCatcher.position.y = 0.28; shadowCatcher.receiveShadow = true; scene.add(shadowCatcher);
 
-// mặt bằng sử dụng đất tổng thể (đã nắn theo lat/lng)
+// ---- nền ảnh vệ tinh ----
+function groundPlane(S, W, N, E, mat, y) {
+  const [ax, az] = xz(N, W), [bx, bz] = xz(S, E);
+  const sw = Math.max(1, Math.ceil((bx - ax) / 400)), sh = Math.max(1, Math.ceil((bz - az) / 400)); // chia lưới cho log depth
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(bx - ax, bz - az, sw, sh), mat);
+  m.rotation.x = -Math.PI / 2; m.position.set((ax + bx) / 2, y, (az + bz) / 2); m.receiveShadow = true;
+  return m;
+}
+const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+// 1) Sentinel-2 L2A ngày 28/11/2026, 10 m/px, đã nắn theo lat/lng – luôn có, không cần mạng ngoài
+const s2Tex = loader.load('img/ve-tinh-s2-20261128.jpg'); s2Tex.colorSpace = THREE.SRGBColorSpace; s2Tex.anisotropy = 8;
+const s2 = groundPlane(20.7795, 105.7480, 20.9605, 105.9245, groundMat(s2Tex), 0.08);
+scene.add(s2);
+
+// 2) ảnh vệ tinh độ phân giải cao dạng tile (tải trực tiếp trong trình duyệt), dày dần về phía SVĐ
+const PROVIDERS = {
+  esri: { url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`, attr: 'Ảnh chi tiết © Esri, Maxar, Earthstar Geographics' },
+  google: { url: (z, x, y) => `https://mt${(x + y) % 4}.google.com/vt/lyrs=s&x=${x}&y=${y}&z=${z}`, attr: 'Ảnh chi tiết © Google' },
+};
+const LEVELS = [{ z: 14, r: 13000, y: 0.14 }, { z: 16, r: 2600, y: 0.2 }, { z: 17, r: 900, y: 0.24 }];
+const tileGroup = new THREE.Group(); scene.add(tileGroup);
+let tileGen = 0;
+const lon2x = (lon, n) => (lon + 180) / 360 * n, lat2y = (lat, n) => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n;
+const x2lon = (x, n) => x / n * 360 - 180, y2lat = (y, n) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI;
+function clearTiles() { tileGen++; for (const m of [...tileGroup.children]) { m.material.map?.dispose(); m.material.dispose(); m.geometry.dispose(); tileGroup.remove(m); } }
+function loadTiles(key) {
+  clearTiles(); const P = PROVIDERS[key]; const gen = tileGen;
+  setAttr(key === 'none' ? '' : 'Đang tải ảnh chi tiết…');
+  if (!P) return;
+  let ok = 0, fail = 0, total = 0;
+  const done = () => { if (gen !== tileGen) return; if (ok + fail === total) setAttr(ok ? P.attr : 'Không tải được ảnh chi tiết (bị chặn hoặc mất mạng) – đang dùng Sentinel-2'); };
+  for (const L of LEVELS) {
+    const n = 2 ** L.z, dLat = L.r / KZ, dLng = L.r / KX;
+    const xa = Math.floor(lon2x(LNG0 - dLng, n)), xb = Math.floor(lon2x(LNG0 + dLng, n));
+    const ya = Math.floor(lat2y(LAT0 + dLat, n)), yb = Math.floor(lat2y(LAT0 - dLat, n));
+    for (let x = xa; x <= xb; x++) for (let y = ya; y <= yb; y++) {
+      total++;
+      loader.load(P.url(L.z, x, y), tex => {
+        if (gen !== tileGen) { tex.dispose(); return; }
+        tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+        tileGroup.add(groundPlane(y2lat(y + 1, n), x2lon(x, n), y2lat(y, n), x2lon(x + 1, n), groundMat(tex), L.y));
+        ok++; done();
+      }, undefined, () => { fail++; done(); });
+    }
+  }
+}
+function setAttr(t) { const el = document.getElementById('attr'); if (el) el.textContent = t; }
+
+// 3) mặt bằng sử dụng đất tổng thể (đã nắn theo lat/lng), phủ lên ảnh vệ tinh
 const PB = [[20.779881, 105.748634], [20.959929, 105.923872]];
-const [x0, z0] = xz(PB[1][0], PB[0][1]), [x1, z1] = xz(PB[0][0], PB[1][1]);
-const planTex = new THREE.TextureLoader().load('img/tong-the-overlay.webp');
+const planTex = loader.load('img/tong-the-overlay.webp');
 planTex.colorSpace = THREE.SRGBColorSpace; planTex.anisotropy = 8;
-const plan = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0),
-  new THREE.MeshStandardMaterial({ map: planTex, transparent: true, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
-plan.rotation.x = -Math.PI / 2; plan.position.set((x0 + x1) / 2, 0.15, (z0 + z1) / 2); plan.receiveShadow = true;
-scene.add(plan);
+const plan = groundPlane(PB[0][0], PB[0][1], PB[1][0], PB[1][1], Object.assign(groundMat(planTex), { transparent: true, opacity: 0.7, depthWrite: false }), 0.27);
+plan.visible = false; scene.add(plan);
 
 // ranh giới khu + đường: dải phẳng
 function ribbon(pts, w, color, y, opacity = 1) {
@@ -97,11 +149,15 @@ const $ = id => document.getElementById(id);
 $('roof').oninput = e => { stadium.setRoofOpen(e.target.value / 100); $('roofV').textContent = e.target.value + '%'; };
 $('cut').onchange = e => stadium.setCutaway(e.target.checked);
 $('plan').onchange = e => plan.visible = e.target.checked;
+$('planOp').oninput = e => plan.material.opacity = e.target.value / 100;
+$('s2').onchange = e => s2.visible = e.target.checked;
+$('hires').onchange = e => loadTiles(e.target.value);
+loadTiles($('hires').value);
 $('zones').onchange = e => overlay.visible = e.target.checked;
 $('night').onchange = e => {
   const n = e.target.checked; stadium.setNightMode(n);
   scene.background.copy(n ? NIGHT.bg : DAY.bg); scene.fog.color.copy(n ? NIGHT.fog : DAY.fog);
-  hemi.intensity = n ? 0.18 : 1.1; scene.environmentIntensity = n ? 0.12 : 0.9; sun.intensity = n ? 0.25 : 2.6; sun.color.set(n ? '#9fb4ff' : '#fff1d6');
+  hemi.intensity = n ? 0.18 : 1.1; GROUND_TINT.setScalar(n ? 0.16 : 1); base.material.color.copy(base.userData.day).multiplyScalar(n ? 0.16 : 1); shadowCatcher.material.opacity = n ? 0.15 : 0.45; scene.environmentIntensity = n ? 0.12 : 0.9; sun.intensity = n ? 0.25 : 2.6; sun.color.set(n ? '#9fb4ff' : '#fff1d6');
   renderer.toneMappingExposure = n ? 1.25 : 1.0;
 };
 $('tog').onclick = () => { $('ui').classList.toggle('min'); $('tog').textContent = $('ui').classList.contains('min') ? '▸' : '▾'; };
@@ -131,3 +187,4 @@ renderer.setAnimationLoop(() => {
   controls.update(); stadium.update(dt); renderer.render(scene, camera);
 });
 $('load').remove();
+window.sa3d = { scene, camera, renderer, s2, base, plan, tileGroup, stadium };

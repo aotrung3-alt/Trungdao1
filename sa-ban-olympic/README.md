@@ -9,3 +9,9 @@ Mở `index.html` bằng trình duyệt (cần Internet để tải nền vệ t
 - Xuất KML (nhập vào Google My Maps / Google Earth) và GeoJSON
 
 Khu C được số hóa từ bản đồ quy hoạch (dự thảo). Khu A, B, D và các tuyến đường dựng theo sơ đồ định hướng, chỉ mang tính minh họa.
+
+## Mô hình 3D Sân vận động Trống Đồng
+
+- `3d.html`: sa bàn 3D (three.js) đặt SVĐ đúng vị trí thật, nền mặt bằng sử dụng đất 4 khu, ranh giới khu và giao thông.
+- `js/trong-dong-stadium.js`: module độc lập `createTrongDongStadium({radius, height, scale})`, trả về `{ group, setRoofOpen, setNightMode, setCutaway, update }`. Toàn bộ texture vẽ bằng CanvasTexture.
+- `js/geo.js`: dữ liệu ranh giới và tuyến đường dùng chung cho bản 2D và 3D.

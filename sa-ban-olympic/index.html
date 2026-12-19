@@ -91,6 +91,7 @@ input[type=range]{width:100%}
     <h4>Lớp hiển thị</h4>
     <div class="row"><input type="checkbox" id="lZones" checked><label for="lZones">Ranh giới 4 khu</label></div>
     <div class="row"><input type="checkbox" id="lPlan" checked><label for="lPlan">Mặt bằng quy hoạch Khu C (1/2.000)</label></div>
+    <div class="row"><input type="checkbox" id="lPlanB"><label for="lPlanB">Quy hoạch chi tiết 1/500 Khu B</label></div>
     <div class="row"><input type="checkbox" id="lPlanT"><label for="lPlanT">Mặt bằng sử dụng đất tổng thể 4 khu</label></div>
     <div class="row"><input type="checkbox" id="lPlanA" checked><label for="lPlanA">Sơ đồ tiểu khu &amp; đơn vị ở Khu A</label></div>
     <div class="row"><input type="checkbox" id="lSubA" checked><label for="lSubA">Ranh giới tiểu khu, nhãn A1–A11</label></div>
@@ -122,6 +123,7 @@ input[type=range]{width:100%}
       <figure><img src="img/tong-the.jpg" alt=""><figcaption>Phạm vi tổng thể trên nền vệ tinh</figcaption></figure>
       <figure><img src="img/khu-c-ve-tinh.jpg" alt=""><figcaption>Ranh giới Khu C (Google Earth)</figcaption></figure>
       <figure><img src="img/khu-c-mat-bang.jpg" alt=""><figcaption>Tổng mặt bằng SDĐ Khu C 1/2.000</figcaption></figure>
+      <figure><img src="img/khu-b-1-500.jpg" alt=""><figcaption>Khu B – Bản đồ quy hoạch tổng mặt bằng sử dụng đất tỷ lệ 1/500 (Thông tin Quy hoạch Quốc gia)</figcaption></figure>
       <figure><img src="img/mat-bang-tong-the.jpg" alt=""><figcaption>Mặt bằng sử dụng đất tổng thể 4 phân khu A, B, C, D (Thông tin Quy hoạch Quốc gia)</figcaption></figure>
       <figure><img src="img/so-do-4-khu-chinh-thuc.jpg" alt=""><figcaption>Sơ đồ 4 phân khu (thuyết minh Khu A – HUPI)</figcaption></figure>
       <figure><img src="img/khu-a-don-vi-o.jpg" alt=""><figcaption>Khu A: tiểu khu &amp; đơn vị ở (HUPI)</figcaption></figure>
@@ -190,6 +192,7 @@ L.control.scale({imperial:false}).addTo(map);
 const planLayer = L.imageOverlay('img/khu-c-overlay.webp', state.plan, {opacity:.75,interactive:false}).addTo(map);
 map.createPane('planT').style.zIndex=395;
 const planTLayer = L.imageOverlay('img/tong-the-overlay.webp', [[20.779881, 105.748634], [20.959929, 105.923872]], {opacity:.75,interactive:false,pane:'planT'});
+const planBLayer = L.imageOverlay('img/khu-b-1-500-overlay.webp', [[20.785634, 105.786026], [20.914863, 105.883506]], {opacity:.75,interactive:false,pane:'planT'});
 const planALayer = L.imageOverlay('img/khu-a-overlay.webp', [[20.884009, 105.781763], [20.960453, 105.859845]], {opacity:.75,interactive:false}).addTo(map);
 const subALayer = L.layerGroup().addTo(map);
 const TKC={TK1:'#d35fd3',TK2:'#2f8f8a',TK3:'#f08a24'};
@@ -270,8 +273,8 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs button,.pane').forEach(x=>x.classList.remove('on'));
   b.classList.add('on'); document.getElementById(b.dataset.t).classList.add('on');});
 const tog=(id,layer)=>document.getElementById(id).onchange=e=>e.target.checked?layer.addTo(map):map.removeLayer(layer);
-tog('lZones',zoneLayer);tog('lPlan',planLayer);tog('lPlanA',planALayer);tog('lPlanT',planTLayer);tog('lSubA',subALayer);tog('lRoads',roadLayer);tog('lPoi',poiLayer);tog('lLbl',lblLayer);
-document.getElementById('op').oninput=e=>{planLayer.setOpacity(e.target.value/100);planALayer.setOpacity(e.target.value/100);planTLayer.setOpacity(e.target.value/100);};
+tog('lZones',zoneLayer);tog('lPlan',planLayer);tog('lPlanA',planALayer);tog('lPlanT',planTLayer);tog('lPlanB',planBLayer);tog('lSubA',subALayer);tog('lRoads',roadLayer);tog('lPoi',poiLayer);tog('lLbl',lblLayer);
+document.getElementById('op').oninput=e=>{planLayer.setOpacity(e.target.value/100);planALayer.setOpacity(e.target.value/100);planTLayer.setOpacity(e.target.value/100);planBLayer.setOpacity(e.target.value/100);};
 document.getElementById('allBtn').onclick=()=>map.flyToBounds(allBounds(),{padding:[20,20]});
 document.getElementById('hideSide').onclick=()=>{document.getElementById('side').classList.add('hide');setTimeout(()=>map.invalidateSize(),300);};
 document.getElementById('toggle').onclick=()=>{document.getElementById('side').classList.remove('hide');setTimeout(()=>map.invalidateSize(),300);};

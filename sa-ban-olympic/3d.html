@@ -47,6 +47,9 @@
     <div class="row"><input type="checkbox" id="s2" checked><label for="s2">Ảnh vệ tinh Sentinel-2 (28/11/2026)</label></div>
     <div class="row"><label for="hires">Ảnh vệ tinh chi tiết</label><select id="hires"><option value="esri">Esri World Imagery</option><option value="google">Google</option><option value="none">Tắt</option></select></div>
     <div class="row"><input type="checkbox" id="plan"><label for="plan">Phủ mặt bằng sử dụng đất 4 khu</label><input type="range" id="planOp" min="10" max="100" value="70" style="width:80px"></div>
+    <div class="row"><input type="checkbox" id="bldQH" checked><label for="bldQH">Khối nhà quy hoạch (minh họa)</label></div>
+    <div class="row"><input type="checkbox" id="bldHT" checked><label for="bldHT">Nhà hiện trạng (OpenStreetMap)</label></div>
+    <div class="row" style="margin-top:-2px"><small id="bldSt" style="color:#5b6775"></small></div>
     <div class="row"><input type="checkbox" id="zones" checked><label for="zones">Ranh giới khu &amp; giao thông</label></div>
     <div class="note">
       <span class="sw" style="background:#C8943A"></span>Vỏ vàng đồng
@@ -59,6 +62,7 @@
       <span class="sw" style="background:#142D42"></span>Kính VIP
     </div>
     <div class="note">Tâm công trình đặt đúng vị trí lòng sân đang thi công trên ảnh vệ tinh Sentinel-2 (28/11/2026). Khối kiến trúc dựng theo bộ thông số trong yêu cầu: Ø 408 m, mái cao ~80 m, 8 siêu trụ 72 m, khán đài 3 tầng chính, sân 105 × 68 m. Đây là mô hình minh họa, chưa phải hồ sơ thiết kế. Hướng trục sân giả định Bắc – Nam. Nền ảnh vệ tinh: Sentinel-2 L2A ngày 28/11/2026 (10 m/px, thấy rõ lòng sân đang thi công) đóng gói sẵn; quanh SVĐ tải thêm ảnh chi tiết Esri hoặc Google (có thể là ảnh chụp trước khi khởi công). Ranh giới và đường lấy từ sa bàn 2D.</div>
+    <div class="note"><b>Khối nhà.</b> Hiện trạng: ~121.000 công trình trong 4 khu theo footprint OpenStreetMap/Overture Maps (12/2026); dữ liệu gần như không có chiều cao nên chiều cao được ước tính theo diện tích và loại công trình (nhà ở 1–5 tầng, xưởng ~10 m). Quy hoạch: khối nhà minh họa dựng theo màu đất trên mặt bằng sử dụng đất 4 khu (vàng = ở: chung cư 6–15 tầng / liền kề / tháp 20–30 tầng; đỏ = thương mại – dịch vụ: tháp 90–150 m; tím = hỗn hợp; hồng = công cộng). Bỏ qua khu làng xóm hiện có, cây xanh, mặt nước. Đây không phải phương án kiến trúc được duyệt.</div>
   </div>
 </div>
 <div id="attr" style="position:fixed;right:8px;bottom:6px;font-size:11px;color:#fff;text-shadow:0 1px 2px #000"></div>

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createTrongDongStadium } from './trong-dong-stadium.js';
+import { loadBuildings, nightUniform } from './buildings.js';
 
 const GEO = window.GEO;
 const [LAT0, LNG0] = GEO.pois.stadium;                  // vị trí SVĐ thật
@@ -157,9 +158,24 @@ $('zones').onchange = e => overlay.visible = e.target.checked;
 $('night').onchange = e => {
   const n = e.target.checked; stadium.setNightMode(n);
   scene.background.copy(n ? NIGHT.bg : DAY.bg); scene.fog.color.copy(n ? NIGHT.fog : DAY.fog);
-  hemi.intensity = n ? 0.18 : 1.1; GROUND_TINT.setScalar(n ? 0.16 : 1); base.material.color.copy(base.userData.day).multiplyScalar(n ? 0.16 : 1); shadowCatcher.material.opacity = n ? 0.15 : 0.45; scene.environmentIntensity = n ? 0.12 : 0.9; sun.intensity = n ? 0.25 : 2.6; sun.color.set(n ? '#9fb4ff' : '#fff1d6');
+  hemi.intensity = n ? 0.18 : 1.1; nightUniform.value = n ? 1 : 0; GROUND_TINT.setScalar(n ? 0.16 : 1); base.material.color.copy(base.userData.day).multiplyScalar(n ? 0.16 : 1); shadowCatcher.material.opacity = n ? 0.15 : 0.45; scene.environmentIntensity = n ? 0.12 : 0.9; sun.intensity = n ? 0.25 : 2.6; sun.color.set(n ? '#9fb4ff' : '#fff1d6');
   renderer.toneMappingExposure = n ? 1.25 : 1.0;
 };
+// khối nhà 3D: hiện trạng (Overture/OSM) và quy hoạch (minh họa theo mặt bằng sử dụng đất)
+const bld = {};
+async function bldLayer(key, url, cb) {
+  const st = $('bldSt');
+  if (!bld[key]) {
+    st.textContent = 'Đang dựng khối nhà…';
+    try { bld[key] = await loadBuildings(url); scene.add(bld[key]); }
+    catch (e) { st.textContent = 'Không tải được dữ liệu nhà: ' + e.message; return; }
+  }
+  bld[key].visible = cb.checked;
+  st.textContent = Object.entries(bld).filter(([, g]) => g.visible).map(([k, g]) => (k === 'ht' ? 'Hiện trạng ' : 'Quy hoạch ') + g.userData.count.toLocaleString('vi-VN') + ' khối').join(' · ');
+}
+$('bldQH').onchange = e => bldLayer('qh', 'data/bld-quyhoach.bin.gz', e.target);
+$('bldHT').onchange = e => bldLayer('ht', 'data/bld-hientrang.bin.gz', e.target);
+(async () => { if ($('bldQH').checked) await bldLayer('qh', 'data/bld-quyhoach.bin.gz', $('bldQH')); if ($('bldHT').checked) await bldLayer('ht', 'data/bld-hientrang.bin.gz', $('bldHT')); })();
 $('tog').onclick = () => { $('ui').classList.toggle('min'); $('tog').textContent = $('ui').classList.contains('min') ? '▸' : '▾'; };
 let spin = false; $('bSpin').onclick = () => { spin = !spin; controls.autoRotate = spin; controls.autoRotateSpeed = 0.6; };
 

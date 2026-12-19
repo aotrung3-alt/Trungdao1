@@ -15,3 +15,4 @@ Khu C được số hóa từ bản đồ quy hoạch (dự thảo). Khu A, B, D
 - `3d.html`: sa bàn 3D (three.js) đặt SVĐ đúng vị trí thật, nền mặt bằng sử dụng đất 4 khu, ranh giới khu và giao thông.
 - `js/trong-dong-stadium.js`: module độc lập `createTrongDongStadium({radius, height, scale})`, trả về `{ group, setRoofOpen, setNightMode, setCutaway, update }`. Toàn bộ texture vẽ bằng CanvasTexture.
 - `js/geo.js`: dữ liệu ranh giới và tuyến đường dùng chung cho bản 2D và 3D.
+- `js/buildings.js` + `data/bld-hientrang.bin.gz`, `data/bld-quyhoach.bin.gz`: khối nhà 3D. Hiện trạng ~121.000 công trình (footprint Overture Maps/OSM 2026-12, chiều cao ước tính); quy hoạch là khối minh họa sinh theo màu đất trên mặt bằng sử dụng đất 4 khu.

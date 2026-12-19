@@ -93,6 +93,50 @@ function corridorIndex(roads, cell = 60) {
     return false; };
 }
 
+// ---------- nối đường nội khu: kéo dài đầu cụt theo hướng tuyến tới tuyến đường gần nhất ----------
+// trả về các đoạn nối dài (để không đặt nhà đè lên)
+function connectStreets(streets, mainRoads, excl, reach = 320) {
+  const segs = [];   // [ax, az, bx, bz, owner]
+  mainRoads.forEach(r => { for (let k = 0; k < r.points.length - 1; k++) segs.push([...r.points[k], ...r.points[k + 1], -1]); });
+  for (const e of excl || []) { const n = 72, r = e.radius - 20; for (let k = 0; k < n; k++) { const a0 = k / n * 2 * Math.PI, a1 = (k + 1) / n * 2 * Math.PI;
+    segs.push([e.center[0] + r * Math.cos(a0), e.center[1] + r * Math.sin(a0), e.center[0] + r * Math.cos(a1), e.center[1] + r * Math.sin(a1), -1]); } }
+  const own = streets.map((s, i) => { const sg = [...s.points[0], ...s.points[1], i]; segs.push(sg); return sg; });
+  const orig = streets.map(s => s.points.map(p => p.slice()));
+  // lưới tra cứu theo ô 100 m
+  const CELL = 100, grid = new Map(), key = (i, j) => i * 100003 + j;
+  const addSeg = sg => { for (let i = Math.floor(Math.min(sg[0], sg[2]) / CELL); i <= Math.floor(Math.max(sg[0], sg[2]) / CELL); i++) for (let j = Math.floor(Math.min(sg[1], sg[3]) / CELL); j <= Math.floor(Math.max(sg[1], sg[3]) / CELL); j++) { const k = key(i, j); let L = grid.get(k); if (!L) grid.set(k, L = []); L.push(sg); } };
+  segs.forEach(addSeg);
+  const near = (x0, z0, x1, z1) => { const out = new Set(); for (let i = Math.floor(Math.min(x0, x1) / CELL); i <= Math.floor(Math.max(x0, x1) / CELL); i++) for (let j = Math.floor(Math.min(z0, z1) / CELL); j <= Math.floor(Math.max(z0, z1) / CELL); j++) for (const s of grid.get(key(i, j)) || []) out.add(s); return out; };
+  const rayHit = (px, pz, dx, dz, s) => { const ex = s[2] - s[0], ez = s[3] - s[1], den = dx * ez - dz * ex; if (Math.abs(den) < 1e-9) return Infinity;
+    const wx = s[0] - px, wz = s[1] - pz, t = (wx * ez - wz * ex) / den, u = (wx * dz - wz * dx) / den; return (u >= -0.01 && u <= 1.01 && t > 0.3) ? t : Infinity; };
+  const distSeg = (x, z, s) => { const ex = s[2] - s[0], ez = s[3] - s[1], l2 = ex * ex + ez * ez || 1; let t = ((x - s[0]) * ex + (z - s[1]) * ez) / l2; t = Math.max(0, Math.min(1, t)); return Math.hypot(x - s[0] - t * ex, z - s[1] - t * ez); };
+  const dangling = new Array(streets.length).fill(0);
+  for (let pass = 0; pass < 3; pass++) {
+    streets.forEach((st, i) => {
+      dangling[i] = 0;
+      for (const end of [0, 1]) {
+        const p = st.points[end], q = st.points[1 - end]; let dx = p[0] - q[0], dz = p[1] - q[1]; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+        const cand = near(p[0] - 3, p[1] - 3, p[0] + 3, p[1] + 3);
+        let joined = false; for (const s of cand) if (s[4] !== i && distSeg(p[0], p[1], s) < 1.5) { joined = true; break; }
+        if (joined) continue;
+        let best = Infinity;
+        for (const s of near(p[0], p[1], p[0] + dx * reach, p[1] + dz * reach)) if (s[4] !== i) { const t = rayHit(p[0], p[1], dx, dz, s); if (t < best) best = t; }
+        if (best > reach) {   // không gặp tuyến nào phía trước → lùi về điểm cắt gần nhất phía sau (cắt mẩu thừa ≤ 70 m)
+          const back = Math.min(70, L * 0.45); let bb = Infinity;
+          for (const s of near(p[0], p[1], p[0] - dx * back, p[1] - dz * back)) if (s[4] !== i) { const t = rayHit(p[0], p[1], -dx, -dz, s); if (t < bb) bb = t; }
+          if (bb <= back) best = -bb;
+        }
+        if (Math.abs(best) <= reach) { st.points[end] = [+(p[0] + dx * best).toFixed(1), +(p[1] + dz * best).toFixed(1)]; const sg = own[i]; sg[0] = st.points[0][0]; sg[1] = st.points[0][1]; sg[2] = st.points[1][0]; sg[3] = st.points[1][1]; addSeg(sg); }
+        else dangling[i]++;
+      }
+    });
+  }
+  const ext = [];
+  streets.forEach((st, i) => { for (const e of [0, 1]) { const a = orig[i][e], b = st.points[e], o = orig[i][1 - e]; if (Math.hypot(b[0] - o[0], b[1] - o[1]) > Math.hypot(a[0] - o[0], a[1] - o[1]) + 1) ext.push({ width: st.width, points: [a, b] }); } });
+  for (let i = streets.length - 1; i >= 0; i--) { const s = streets[i]; if (dangling[i] === 2 && Math.hypot(s.points[1][0] - s.points[0][0], s.points[1][1] - s.points[0][1]) < 80) streets.splice(i, 1); }
+  return ext;
+}
+
 // ---------- bố cục mặc định quanh SVĐ (khi chưa có parcels) ----------
 function defaultParcels(seed) {
   const r = rng(seed), out = [];
@@ -112,7 +156,7 @@ function defaultParcels(seed) {
 export function createLowRiseZones(options = {}) {
   const seed = options.seed ?? 2026;
   const parcels = options.parcels?.length ? options.parcels : defaultParcels(seed);
-  const avoid = corridorIndex(options.avoidRoads || []);
+  let avoid = corridorIndex(options.avoidRoads || []);
   const excl = options.exclude || [{ center: [0, 0], radius: 280 }];
   const CHUNK = options.chunkSize ?? 600;
   const R = rng(seed);
@@ -168,6 +212,8 @@ export function createLowRiseZones(options = {}) {
   const stats = { LK: 0, BT: 0 };
   const okLot = (P, pts) => pts.every(([x, z]) => pointInPoly(x, z, P) && !avoid(x, z, 1.5) && !excl.some(e => Math.hypot(x - e.center[0], z - e.center[1]) < e.radius));
 
+  // ----- 1) bố cục từng ô đất: các dải lô đôi + đường nội khu chạy dọc cạnh dài, đường ngang theo bước crossEvery -----
+  const layouts = [];
   for (const pc of parcels) {
     const type = pc.type === 'BT' ? 'BT' : 'LK';            // 'SH' (shophouse) dựng như liền kề
     const P = pc.polygon; if (!P || P.length < 3) continue;
@@ -176,10 +222,36 @@ export function createLowRiseZones(options = {}) {
     const front = type === 'LK' ? [5, 7] : [9, 12], depthR = type === 'LK' ? [15, 20] : [16, 18];
     const streetW = type === 'LK' ? 13 : 15, crossEvery = type === 'LK' ? 140 : 110;
     const gap0 = ax.u0 + 2 + crossEvery, gapStep = crossEvery + streetW;
-    // các dải lô đôi (quay lưng vào nhau) xen đường nội khu song song cạnh dài
+    const strips = [];
     let v = ax.v0 + 2;
     while (v < ax.v1 - 10) {
       const D = depthR[0] + R() * (depthR[1] - depthR[0]);
+      strips.push({ v, D });
+      v += 2 * D;
+      // đường nội khu (tim đường) chạy dọc cạnh dài
+      const sv = v + streetW / 2, seg = []; let run = [];
+      for (let u = ax.u0; u <= ax.u1; u += 10) { const x = u * ux + sv * vx, z = u * uz + sv * vz; if (pointInPoly(x, z, P)) run.push([+x.toFixed(1), +z.toFixed(1)]); else { if (run.length > 3) seg.push(run); run = []; } }
+      if (run.length > 3) seg.push(run);
+      for (const s of seg) streets.push({ width: streetW, points: [s[0], s[s.length - 1]], hasMedian: false, hasCrosswalk: true, kind: type });
+      v += streetW;
+    }
+    // đường ngang nội khu (theo bước crossEvery) – mọi đoạn nằm trong ô đất
+    for (let u = gap0 + streetW / 2; u < ax.u1 - 20; u += gapStep) {
+      let run = [];
+      const flush = () => { if (run.length > 4) streets.push({ width: streetW, points: [run[0], run[run.length - 1]], hasMedian: false, hasCrosswalk: true, kind: type }); run = []; };
+      for (let vv = ax.v0; vv <= ax.v1; vv += 8) { const x = u * ux + vv * vx, z = u * uz + vv * vz; if (pointInPoly(x, z, P)) run.push([+x.toFixed(1), +z.toFixed(1)]); else flush(); }
+      flush();
+    }
+    layouts.push({ type, P, ax, ux, uz, vx, vz, front, gap0, gapStep, streetW, strips });
+  }
+
+  // ----- 2) nối đầu cụt của đường nội khu vào mạng đường chính / đường nội khu lân cận -----
+  const ext = connectStreets(streets, options.avoidRoads || [], excl);
+  avoid = corridorIndex([...(options.avoidRoads || []), ...ext]);   // đoạn nối dài cắt qua ô đất khác → không đặt nhà lên
+
+  // ----- 3) rải lô dọc các dải -----
+  for (const { type, P, ax, ux, uz, vx, vz, front, gap0, gapStep, streetW, strips } of layouts) {
+    for (const { v, D } of strips) {
       for (const facing of [-1, 1]) {                         // −1: mặt tiền nhìn về v nhỏ; +1: nhìn về v lớn
         const v0 = facing < 0 ? v : v + D;
         let u = ax.u0 + 2;
@@ -202,19 +274,6 @@ export function createLowRiseZones(options = {}) {
           u += F;
         }
       }
-      v += 2 * D;
-      // đường nội khu (tim đường) chạy dọc cạnh dài
-      const sv = v + streetW / 2, seg = []; let run = [];
-      for (let u = ax.u0; u <= ax.u1; u += 10) { const x = u * ux + sv * vx, z = u * uz + sv * vz; if (pointInPoly(x, z, P)) run.push([+x.toFixed(1), +z.toFixed(1)]); else { if (run.length > 3) seg.push(run); run = []; } }
-      if (run.length > 3) seg.push(run);
-      for (const s of seg) streets.push({ width: streetW, points: [s[0], s[s.length - 1]], hasMedian: false, hasCrosswalk: true, kind: type });
-      v += streetW;
-    }
-    // đường ngang nội khu (theo bước crossEvery)
-    for (let u = gap0 + streetW / 2; u < ax.u1 - 20; u += gapStep) {
-      let run = [];
-      for (let vv = ax.v0; vv <= ax.v1; vv += 8) { const x = u * ux + vv * vx, z = u * uz + vv * vz; if (pointInPoly(x, z, P)) run.push([+x.toFixed(1), +z.toFixed(1)]); else if (run.length) break; }
-      if (run.length > 4) streets.push({ width: streetW, points: [run[0], run[run.length - 1]], hasMedian: false, hasCrosswalk: true, kind: type });
     }
   }
 

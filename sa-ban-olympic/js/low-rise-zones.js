@@ -14,7 +14,7 @@
 import * as THREE from 'three';
 
 const PAL = {
-  wall: ['#EDE9E2', '#D8DAD9', '#C5C8CC'], stoneDark: '#5C6066', stoneWarm: '#B5A894',
+  wall: ['#E8E2D8', '#DCD6CC', '#E2DCD2'], roofLK: ['#8F8A82', '#7D7870', '#9C9386'], roofBT: ['#3A4048', '#5A4638'], sky: '#2E3A44', stoneDark: '#5C6066', stoneWarm: '#B5A894',
   alu: '#2B2F36', wood: '#7A5334', glass: '#1D3242', rail: '#BBD0DC', roof: '#8B9097', tile: '#3A3F47',
   lawn: '#4B7F42', fence: '#E3E0DA', litUp: '#FFD080', litShop: '#FFF2CC',
 };
@@ -176,8 +176,10 @@ export function createLowRiseZones(options = {}) {
   keep('glassUp', new THREE.MeshStandardMaterial({ color: PAL.glass, map: gT, metalness: 0.88, roughness: 0.08, emissive: 0xffffff, emissiveMap: winUp, emissiveIntensity: 0 }));
   keep('glassShop', new THREE.MeshStandardMaterial({ color: PAL.glass, map: gT, metalness: 0.88, roughness: 0.08, emissive: 0xffffff, emissiveMap: winShop, emissiveIntensity: 0 }));
   keep('rail', new THREE.MeshStandardMaterial({ color: PAL.rail, transparent: true, opacity: 0.45, roughness: 0.1, metalness: 0.2, depthWrite: false }));
-  keep('roof', new THREE.MeshStandardMaterial({ color: PAL.roof, roughness: 0.90, metalness: 0.02 }));
-  keep('tile', new THREE.MeshStandardMaterial({ color: PAL.tile, roughness: 0.65, metalness: 0.12, side: THREE.DoubleSide }));
+  keep('roof', new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.90, metalness: 0.02 }));   // màu mái theo instance
+  keep('tile', new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65, metalness: 0.12, side: THREE.DoubleSide }));
+  keep('slab', new THREE.MeshStandardMaterial({ color: PAL.roof, roughness: 0.85, metalness: 0.03 }));
+  keep('sky', new THREE.MeshStandardMaterial({ color: PAL.sky, roughness: 0.12, metalness: 0.7 }));   // giếng trời / mái kính
   keep('lawn', new THREE.MeshStandardMaterial({ map: lawnTex(), roughness: 0.94 }));
   keep('fence', new THREE.MeshStandardMaterial({ color: PAL.fence, roughness: 0.8 }));
   // mỗi instance kính dịch tọa độ texture theo gl_InstanceID → các căn sáng đèn khác nhau
@@ -189,8 +191,8 @@ export function createLowRiseZones(options = {}) {
   const PARTS = {
     body: { geo: box, mat: 'wall', shadow: true, lod: 0 }, base: { geo: box, mat: 'stone', shadow: true, lod: 0 }, cap: { geo: box, mat: 'roof', shadow: true, lod: 0 },
     pitched: { geo: prism, mat: 'tile', shadow: true, lod: 0 }, flatroof: { geo: box, mat: 'roof', shadow: true, lod: 0 },
-    tum: { geo: box, mat: 'wall', shadow: true, lod: 1 }, glassUp: { geo: box, mat: 'glassUp', shadow: false, lod: 0 }, glassShop: { geo: box, mat: 'glassShop', shadow: false, lod: 0 },
-    balcony: { geo: box, mat: 'roof', shadow: true, lod: 1 }, rail: { geo: box, mat: 'rail', shadow: false, lod: 1 }, louver: { geo: box, mat: 'alu', shadow: true, lod: 1 },
+    tum: { geo: box, mat: 'wall', shadow: true, lod: 1 }, glassUp: { geo: box, mat: 'glassUp', shadow: false, lod: 1 }, glassShop: { geo: box, mat: 'glassShop', shadow: false, lod: 1 }, sky: { geo: box, mat: 'sky', shadow: false, lod: 1 },
+    balcony: { geo: box, mat: 'slab', shadow: true, lod: 1 }, rail: { geo: box, mat: 'rail', shadow: false, lod: 1 }, louver: { geo: box, mat: 'alu', shadow: true, lod: 1 },
     wood: { geo: box, mat: 'wood', shadow: false, lod: 1 }, canopy: { geo: box, mat: 'alu', shadow: true, lod: 1 }, fence: { geo: box, mat: 'fence', shadow: false, lod: 1 }, lawn: { geo: box, mat: 'lawn', shadow: false, lod: 1 },
   };
 
@@ -205,8 +207,9 @@ export function createLowRiseZones(options = {}) {
     V.set(ox + ux * u + vx * v, y + sy / 2, oz + uz * u + vz * v);
     if (part === 'pitched') V.y = y;
     Q.setFromAxisAngle(Y, ang); Sc.set(su, sy, sv); M.compose(V, Q, Sc);
-    const p = cur.parts[part] || (cur.parts[part] = { m: [], c: [] });
-    p.m.push(M.clone()); p.c.push(color || null);
+    const p = cur.parts[part] || (cur.parts[part] = { m: [], c: [], hasC: false });
+    for (let k = 0; k < 16; k++) p.m.push(M.elements[k]);   // mảng số phẳng – nhẹ hơn nhiều so với clone Matrix4
+    if (color) { p.c.push(color.r, color.g, color.b); p.hasC = true; } else p.c.push(1, 1, 1);
   };
 
   const stats = { LK: 0, BT: 0 };
@@ -283,14 +286,18 @@ export function createLowRiseZones(options = {}) {
     const setF = 2.5 + R() * 0.8, setB = 1.2 + R() * 0.6, BD = D - setF - setB;   // mật độ ~75–85 %
     const wall = col.set(PAL.wall[Math.floor(R() * 3)]).clone();
     const stone = col.set(R() < 0.5 ? PAL.stoneDark : PAL.stoneWarm).clone();
+    const roofC = col.set(PAL.roofLK[Math.floor(R() * 3)]).clone();
     const W = F - 0.04;                                                         // khe 4 cm giữa các căn
     put('base', 0, setF + 0.6 + (BD - 0.6) / 2, 0, W, BD - 0.6, H1, stone);       // khối đế lùi 0.6 m tạo hiên
     put('glassShop', 0, setF + 0.6 - 0.12, 0.25, W - 0.8, 0.06, H1 - 0.55);       // cửa kính kịch trần (cách mặt đá 9 cm)
     put('body', 0, setF + BD / 2, H1, W, BD, H - H1, wall);
-    put('cap', 0, setF + BD / 2, H, W - 0.3, BD - 0.3, 0.25);
+    put('cap', 0, setF + BD / 2, H, W - 0.3, BD - 0.3, 0.25, roofC);                 // sàn mái tông đá/bê tông ấm
     put('glassUp', 0, setF - 0.12, H1 + 0.35, W * 0.62, 0.06, H - H1 - 0.9);
-    const tumD = Math.min(6, BD * 0.4);
-    put('tum', 0, setF + BD * 0.45 + tumD / 2, H, W - 1.2, tumD, 3.0, wall);
+    // tum thang nhỏ, lệch về một bên + giếng trời kính → nhịp khối mái
+    const tumD = Math.min(5, BD * 0.32), tumW = Math.max(2.4, W * 0.55), tumU = (W - tumW) / 2 * (R() < 0.5 ? 1 : -1) * 0.8;
+    put('tum', tumU, setF + BD * 0.42 + tumD / 2, H + 0.25, tumW, tumD, 2.7, wall);
+    put('cap', tumU, setF + BD * 0.42 + tumD / 2, H + 2.95, tumW + 0.3, tumD + 0.3, 0.18, roofC);
+    put('sky', -tumU * 0.9, setF + BD * 0.72, H + 0.25, Math.min(2.2, W * 0.4), Math.min(3, BD * 0.18), 0.35);
     // ban công giật cấp + lan can kính
     for (let f = 1; f < floors; f += 2) {
       const y = H1 + (f - 1) * Hu, dep = 1.1 + (f % 4 === 1 ? 0.3 : 0);
@@ -314,8 +321,9 @@ export function createLowRiseZones(options = {}) {
     put('canopy', BW * 0.3, setF - 1.1, 3.0, BW * 0.32, 2.2, 0.18);                     // mái hiên sảnh
     put('rail', 0, setF - 1.05, 3.9 + 0.2, BW * 0.7, 0.04, 1.1);
     put('balcony', 0, setF - 0.55, 3.9 - 0.2, BW * 0.72, 1.0, 0.2);
-    if (R() < 0.5) put('pitched', 0, setF + BD / 2, H, BW + 1.2, BD + 1.2, 2.6);           // mái dốc nhẹ ngói xám than
-    else put('flatroof', 0, setF + BD / 2, H, BW + 2.4, BD + 2.0, 0.35);                   // mái bằng đua rộng
+    const roofC = col.set(PAL.roofBT[R() < 0.6 ? 0 : 1]).clone();                            // ngói xám than / nâu trầm
+    if (R() < 0.5) put('pitched', 0, setF + BD / 2, H, BW + 1.2, BD + 1.2, 2.6, roofC);    // mái dốc nhẹ
+    else put('flatroof', 0, setF + BD / 2, H, BW + 2.4, BD + 2.0, 0.35, roofC);            // mái bằng đua rộng
     put('louver', BW / 2 - 0.2, setF - 0.3, 3.9, 0.2, 0.5, H - 4.2);
     // hàng rào thấp bao quanh lô
     put('fence', 0, 0.1, 0, F - 0.2, 0.15, 1.2); put('fence', 0, D - 0.1, 0, F - 0.2, 0.15, 1.2);
@@ -328,15 +336,19 @@ export function createLowRiseZones(options = {}) {
     const g = new THREE.Group(); g.position.set(0, 0, 0); g.userData = { cx: b.cx, cz: b.cz, detail: [] };
     for (const [name, p] of Object.entries(b.parts)) {
       const def = PARTS[name];
-      const im = new THREE.InstancedMesh(def.geo, mats[def.mat], p.m.length);
-      p.m.forEach((m, i) => im.setMatrixAt(i, m));
-      if (p.c.some(c => c)) p.c.forEach((c, i) => im.setColorAt(i, c || new THREE.Color(1, 1, 1)));
+      const n = p.m.length / 16;
+      const im = new THREE.InstancedMesh(def.geo, mats[def.mat], n);
+      im.instanceMatrix = new THREE.InstancedBufferAttribute(new Float32Array(p.m), 16);
+      if (p.hasC) im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(p.c), 3);
+      p.m = p.c = null;
+      for (const a of [im.instanceMatrix, im.instanceColor]) if (a) a.onUpload(function () { this.array = null; });
       im.castShadow = def.shadow; im.receiveShadow = def.shadow || name === 'lawn';
       im.computeBoundingSphere();
       g.add(im); if (def.lod) g.userData.detail.push(im);
     }
     layers[b.type].add(g); chunks.push(g);
   }
+  buckets.clear(); layouts.length = 0;   // giải phóng bộ đệm tạm
 
   return {
     group, streets, stats,

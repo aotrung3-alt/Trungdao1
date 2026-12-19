@@ -22,7 +22,7 @@ const NIGHT = { bg: new THREE.Color('#070b14'), fog: new THREE.Color('#0a1020') 
 scene.background = DAY.bg.clone();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.9;
+scene.environmentIntensity = 0.6;
 scene.fog = new THREE.Fog(DAY.fog.clone(), 9000, 30000);
 
 const camera = new THREE.PerspectiveCamera(45, 1, 1, 60000);
@@ -30,11 +30,14 @@ const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 30; controls.maxDistance = 30000;
 
 // ánh sáng
-const hemi = new THREE.HemisphereLight('#dfeeff', '#4a4636', 1.1); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#fff1d6', 2.6);
-sun.position.set(-420, 620, 260); sun.castShadow = true;
+const hemi = new THREE.HemisphereLight('#dfeeff', '#4a4636', 0.62); scene.add(hemi);   // giảm ánh sáng nền → tăng tương phản khối
+const sun = new THREE.DirectionalLight('#fff1d6', 3.4);
+// nắng xiên ~35° so với mặt đất, hướng Đông Nam; hộp bóng đổ bám theo điểm nhìn (xem followSun)
+const SUN_DIR = new THREE.Vector3(Math.cos(THREE.MathUtils.degToRad(35)) * Math.SQRT1_2, Math.sin(THREE.MathUtils.degToRad(35)), Math.cos(THREE.MathUtils.degToRad(35)) * Math.SQRT1_2);
+sun.position.copy(SUN_DIR).multiplyScalar(1500); sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
-Object.assign(sun.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300, near: 10, far: 2000 });
+Object.assign(sun.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300, near: 10, far: 4000 });
+sun.shadow.radius = 2.5;   // r187 đã bỏ PCFSoftShadowMap → dùng PCF + bán kính lọc mềm mép bóng
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6;
 scene.add(sun, sun.target);
 
@@ -133,7 +136,7 @@ const overlay = new THREE.Group(); scene.add(overlay);
 const ZC = { A: '#2f6fe4', B: '#e53935', C: '#f2b705', D: '#2ea44f' };
 for (const k of 'ABCD') {
   const pts = GEO[k].map(([a, b]) => xz(a, b)); pts.push(pts[0]);
-  overlay.add(ribbon(pts, 28, ZC[k], 0.6, 0.95));
+  overlay.add(ribbon(pts, 14, ZC[k], 1.5, 0.9));   // đặt trên mọi lớp đường/nhà thấp (≤ 1,0 m) để không đè xuyên mặt đường
   let sx = 0, sz = 0; for (const p of pts) { sx += p[0]; sz += p[1]; }
   const lb = label('Khu ' + k, '#fff', 1.1); lb.position.set(sx / pts.length, 350, sz / pts.length); overlay.add(lb);
 }
@@ -141,7 +144,7 @@ const RC = { ct01: ['#18d1c4', 40], ql1a: ['#ff2a55', 36], r120: ['#b45cff', 45]
 for (const [k, [col, w]] of Object.entries(RC)) {
   const r = GEO.roads[k]; if (!r) continue;
   const parts = Array.isArray(r[0][0]) ? r : [r];
-  for (const p of parts) overlay.add(ribbon(p.map(([a, b]) => xz(a, b)), w, col, 0.8));
+  for (const p of parts) overlay.add(ribbon(p.map(([a, b]) => xz(a, b)), Math.max(5, w * 0.22), col, 1.6, 0.75));   // nét chỉ dẫn mảnh, nổi trên mặt đường thật
 }
 
 // sân vận động
@@ -150,29 +153,49 @@ stadium.group.rotation.y = Math.PI / 2;   // trục dọc sân Bắc – Nam (gi
 scene.add(stadium.group);
 
 const $ = id => document.getElementById(id);
-// ---- Phân khu B: nhà liền kề / biệt thự (theo bản đồ 1/500) + hạ tầng ----
-const KB = { lowRise: null, infra: null };
+// Các phân khu A, B, C, D: nhà liền kề / biệt thự (createLowRiseZones) + hạ tầng (createInfrastructure)
+// B theo bản đồ 1/500, C theo bản đồ 1/2000, A & D theo mặt bằng sử dụng đất tổng thể (thô hơn)
+const ZONES = {};
+const KB = ZONES;   // tương thích debug cũ
+const forZones = f => { for (const z of Object.values(ZONES)) f(z); };
+async function buildZone(key) {
+  const k = key.toLowerCase();
+  const [parcels, infraData] = await Promise.all([fetch(`data/khu-${k}-parcels.json`).then(r => r.json()), fetch(`data/khu-${k}-infra.json`).then(r => r.json())]);
+  await new Promise(r => setTimeout(r, 30));
+  const lowRise = createLowRiseZones({ parcels, avoidRoads: infraData.roads, exclude: [{ center: [0, 0], radius: 285 }], seed: 2026 + key.charCodeAt(0) });
+  await new Promise(r => setTimeout(r, 0));
+  const infra = createInfrastructure({ roads: [...infraData.roads, ...lowRise.streets], water: infraData.water, green: infraData.green,
+    plaza: key === 'B' ? { center: [0, 0], rIn: 204, rOut: 265 } : false, seed: 7 + key.charCodeAt(0) });
+  lowRise.group.position.y = LIFT; infra.group.position.y = LIFT;
+  const z = ZONES[key] = { key, lowRise, infra, group: new THREE.Group() };
+  z.group.add(lowRise.group, infra.group); scene.add(z.group);
+  const n = $('night').checked; lowRise.setNightMode(n); infra.setNightMode(n);
+  for (const [id, f] of Object.entries(KB_TOGGLES)) f($(id).checked);
+  z.group.visible = $('zone' + key).checked;
+  return z;
+}
 const LIFT = 0.6;  // nâng lớp hạ tầng/nhà thấp tầng lên trên các lớp ảnh nền (0.08–0.27 m)
+function zoneStatus(loading) {
+  let lk = 0, bt = 0, rd = 0; forZones(z => { lk += z.lowRise.stats.LK; bt += z.lowRise.stats.BT; rd += z.infra.roads.length; });
+  $('kbSt').textContent = (loading ? `Đang dựng Khu ${loading}… · ` : '') + `Liền kề ${lk.toLocaleString('vi-VN')} lô · Biệt thự ${bt.toLocaleString('vi-VN')} lô · ${rd.toLocaleString('vi-VN')} tuyến đường`;
+}
 (async () => {
-  const st = $('kbSt'); st.textContent = 'Đang dựng Phân khu B…';
-  try {
-    const [parcels, infraData] = await Promise.all([fetch('data/khu-b-parcels.json').then(r => r.json()), fetch('data/khu-b-infra.json').then(r => r.json())]);
-    await new Promise(r => setTimeout(r, 30));
-    KB.lowRise = createLowRiseZones({ parcels, avoidRoads: infraData.roads, exclude: [{ center: [0, 0], radius: 285 }] });
-    KB.lowRise.group.position.y = LIFT; scene.add(KB.lowRise.group);
-    KB.infra = createInfrastructure({ roads: [...infraData.roads, ...KB.lowRise.streets], water: infraData.water, green: infraData.green, plaza: { center: [0, 0], rIn: 204, rOut: 265 } });
-    KB.infra.group.position.y = LIFT; scene.add(KB.infra.group);
-    const n = $('night').checked; KB.lowRise.setNightMode(n); KB.infra.setNightMode(n);
-    for (const [id, f] of Object.entries(KB_TOGGLES)) f($(id).checked);
-    st.textContent = `Liền kề ${KB.lowRise.stats.LK.toLocaleString('vi-VN')} lô · Biệt thự ${KB.lowRise.stats.BT.toLocaleString('vi-VN')} lô · ${KB.infra.roads.length.toLocaleString('vi-VN')} tuyến đường`;
-  } catch (e) { st.textContent = 'Lỗi dựng Phân khu B: ' + e.message; console.error(e); }
+  const want = new URLSearchParams(location.search).get('zones');   // ?zones=B,C – chỉ dựng một số khu
+  const order = ['B', 'C', 'A', 'D'].filter(k => !want || want.toUpperCase().includes(k));
+  for (let i = 0; i < order.length; i++) {
+    const key = order[i];
+    if (i === 0) $('kbSt').textContent = 'Đang dựng Khu B…'; else zoneStatus(key);
+    try { await buildZone(key); } catch (e) { console.error(e); $('kbSt').textContent = `Lỗi dựng Khu ${key}: ` + e.message; return; }
+    zoneStatus(order[i + 1] || null);
+  }
 })();
 const KB_TOGGLES = {
-  kbLK: v => KB.lowRise?.setVisible('LK', v), kbBT: v => KB.lowRise?.setVisible('BT', v),
-  kbRoads: v => KB.infra?.setVisible('roads', v), kbPlaza: v => KB.infra?.setVisible('plaza', v), kbGreen: v => KB.infra?.setVisible('greenery', v),
-  kbLights: v => KB.infra?.setVisible('lights', v), kbWater: v => KB.infra?.setVisible('water', v), kbPlan: v => kbPlan.visible = v,
+  kbLK: v => forZones(z => z.lowRise.setVisible('LK', v)), kbBT: v => forZones(z => z.lowRise.setVisible('BT', v)),
+  kbRoads: v => forZones(z => z.infra.setVisible('roads', v)), kbPlaza: v => forZones(z => z.infra.setVisible('plaza', v)), kbGreen: v => forZones(z => z.infra.setVisible('greenery', v)),
+  kbLights: v => forZones(z => z.infra.setVisible('lights', v)), kbWater: v => forZones(z => z.infra.setVisible('water', v)), kbPlan: v => kbPlan.visible = v,
 };
 for (const [id, f] of Object.entries(KB_TOGGLES)) $(id).onchange = e => f(e.target.checked);
+for (const key of 'ABCD') $('zone' + key).onchange = e => { if (ZONES[key]) ZONES[key].group.visible = e.target.checked; };
 const lbS = label('SVĐ Trống Đồng', '#ffd36b', 1.2); lbS.position.set(0, 160, 0); overlay.add(lbS);
 
 // UI
@@ -185,9 +208,9 @@ $('hires').onchange = e => loadTiles(e.target.value);
 loadTiles($('hires').value);
 $('zones').onchange = e => overlay.visible = e.target.checked;
 $('night').onchange = e => {
-  const n = e.target.checked; stadium.setNightMode(n); KB.lowRise?.setNightMode(n); KB.infra?.setNightMode(n);
+  const n = e.target.checked; stadium.setNightMode(n); forZones(z => { z.lowRise.setNightMode(n); z.infra.setNightMode(n); });
   scene.background.copy(n ? NIGHT.bg : DAY.bg); scene.fog.color.copy(n ? NIGHT.fog : DAY.fog);
-  hemi.intensity = n ? 0.18 : 1.1; GROUND_TINT.setScalar(n ? 0.16 : 1); base.material.color.copy(base.userData.day).multiplyScalar(n ? 0.16 : 1); shadowCatcher.material.opacity = n ? 0.15 : 0.45; scene.environmentIntensity = n ? 0.12 : 0.9; sun.intensity = n ? 0.25 : 2.6; sun.color.set(n ? '#9fb4ff' : '#fff1d6');
+  hemi.intensity = n ? 0.18 : 0.62; GROUND_TINT.setScalar(n ? 0.16 : 1); base.material.color.copy(base.userData.day).multiplyScalar(n ? 0.16 : 1); shadowCatcher.material.opacity = n ? 0.15 : 0.45; scene.environmentIntensity = n ? 0.12 : 0.6; sun.intensity = n ? 0.25 : 3.4; sun.color.set(n ? '#9fb4ff' : '#fff1d6');
   renderer.toneMappingExposure = n ? 1.25 : 1.0;
 };
 $('tog').onclick = () => { $('ui').classList.toggle('min'); $('tog').textContent = $('ui').classList.contains('min') ? '▸' : '▾'; };
@@ -209,12 +232,19 @@ if (qs.has('cam')) { const v = qs.get('cam').split(',').map(Number); camera.posi
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 
+// hộp bóng đổ của mặt trời bám theo tâm nhìn, cỡ hộp theo khoảng cách camera (gần: bóng sắc nét từng dãy nhà)
+let shadowHalf = 0;
+function followSun() {
+  const t = controls.target, d = camera.position.distanceTo(t), half = Math.min(1800, Math.max(260, d * 0.75));
+  sun.target.position.set(t.x, 0, t.z); sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 2000); sun.target.updateMatrixWorld();
+  if (Math.abs(half - shadowHalf) > shadowHalf * 0.15) { shadowHalf = half; Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half }); sun.shadow.camera.updateProjectionMatrix(); }
+}
 const timer = new THREE.Timer();
 renderer.setAnimationLoop(() => {
   timer.update(); const dt = Math.min(timer.getDelta(), 0.1);
   if (fly) { let t = (performance.now() - fly.s) / fly.ms; if (t >= 1) { t = 1; } const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (t === 1) fly = null; }
-  controls.update(); stadium.update(dt); KB.infra?.update(dt); KB.lowRise?.update(camera); renderer.render(scene, camera);
+  controls.update(); followSun(); stadium.update(dt); forZones(z => { if (z.group.visible) { z.infra.update(dt, camera); z.lowRise.update(camera); } }); renderer.render(scene, camera);
 });
 $('load').remove();
 window.sa3d = { scene, camera, renderer, s2, base, plan, tileGroup, stadium, KB };

@@ -3,6 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createTrongDongStadium } from './trong-dong-stadium.js';
 import { loadBuildings, nightUniform } from './buildings.js';
+import { createLowRiseZones } from './low-rise-zones.js';
+import { createInfrastructure } from './infrastructure.js';
 
 const GEO = window.GEO;
 const [LAT0, LNG0] = GEO.pois.stadium;                  // vị trí SVĐ thật
@@ -102,6 +104,10 @@ const planTex = loader.load('img/tong-the-overlay.webp');
 planTex.colorSpace = THREE.SRGBColorSpace; planTex.anisotropy = 8;
 const plan = groundPlane(PB[0][0], PB[0][1], PB[1][0], PB[1][1], Object.assign(groundMat(planTex), { transparent: true, opacity: 0.7, depthWrite: false }), 0.27);
 plan.visible = false; scene.add(plan);
+// mặt bằng quy hoạch chi tiết 1/500 Khu B (đã nắn theo ảnh vệ tinh)
+const kbTex = loader.load('img/khu-b-1-500-overlay.webp'); kbTex.colorSpace = THREE.SRGBColorSpace; kbTex.anisotropy = 8;
+const kbPlan = groundPlane(20.785634, 105.786026, 20.914863, 105.883506, Object.assign(groundMat(kbTex), { transparent: true, opacity: 0.85, depthWrite: false }), 0.27);
+kbPlan.visible = false; scene.add(kbPlan);
 
 // ranh giới khu + đường: dải phẳng
 function ribbon(pts, w, color, y, opacity = 1) {
@@ -143,10 +149,34 @@ for (const [k, [col, w]] of Object.entries(RC)) {
 const stadium = createTrongDongStadium({ radius: 204, height: 80, scale: 1 });
 stadium.group.rotation.y = Math.PI / 2;   // trục dọc sân Bắc – Nam (giả định)
 scene.add(stadium.group);
+
+const $ = id => document.getElementById(id);
+// ---- Phân khu B: nhà liền kề / biệt thự (theo bản đồ 1/500) + hạ tầng ----
+const KB = { lowRise: null, infra: null };
+const LIFT = 0.6;  // nâng lớp hạ tầng/nhà thấp tầng lên trên các lớp ảnh nền (0.08–0.27 m)
+(async () => {
+  const st = $('kbSt'); st.textContent = 'Đang dựng Phân khu B…';
+  try {
+    const [parcels, infraData] = await Promise.all([fetch('data/khu-b-parcels.json').then(r => r.json()), fetch('data/khu-b-infra.json').then(r => r.json())]);
+    await new Promise(r => setTimeout(r, 30));
+    KB.lowRise = createLowRiseZones({ parcels, avoidRoads: infraData.roads, exclude: [{ center: [0, 0], radius: 285 }] });
+    KB.lowRise.group.position.y = LIFT; scene.add(KB.lowRise.group);
+    KB.infra = createInfrastructure({ roads: [...infraData.roads, ...KB.lowRise.streets], water: infraData.water, green: infraData.green, plaza: { center: [0, 0], rIn: 204, rOut: 265 } });
+    KB.infra.group.position.y = LIFT; scene.add(KB.infra.group);
+    const n = $('night').checked; KB.lowRise.setNightMode(n); KB.infra.setNightMode(n);
+    for (const [id, f] of Object.entries(KB_TOGGLES)) f($(id).checked);
+    st.textContent = `Liền kề ${KB.lowRise.stats.LK.toLocaleString('vi-VN')} lô · Biệt thự ${KB.lowRise.stats.BT.toLocaleString('vi-VN')} lô · ${KB.infra.roads.length.toLocaleString('vi-VN')} tuyến đường`;
+  } catch (e) { st.textContent = 'Lỗi dựng Phân khu B: ' + e.message; console.error(e); }
+})();
+const KB_TOGGLES = {
+  kbLK: v => KB.lowRise?.setVisible('LK', v), kbBT: v => KB.lowRise?.setVisible('BT', v),
+  kbRoads: v => KB.infra?.setVisible('roads', v), kbPlaza: v => KB.infra?.setVisible('plaza', v), kbGreen: v => KB.infra?.setVisible('greenery', v),
+  kbLights: v => KB.infra?.setVisible('lights', v), kbWater: v => KB.infra?.setVisible('water', v), kbPlan: v => kbPlan.visible = v,
+};
+for (const [id, f] of Object.entries(KB_TOGGLES)) $(id).onchange = e => f(e.target.checked);
 const lbS = label('SVĐ Trống Đồng', '#ffd36b', 1.2); lbS.position.set(0, 160, 0); overlay.add(lbS);
 
 // UI
-const $ = id => document.getElementById(id);
 $('roof').oninput = e => { stadium.setRoofOpen(e.target.value / 100); $('roofV').textContent = e.target.value + '%'; };
 $('cut').onchange = e => stadium.setCutaway(e.target.checked);
 $('plan').onchange = e => plan.visible = e.target.checked;
@@ -156,7 +186,7 @@ $('hires').onchange = e => loadTiles(e.target.value);
 loadTiles($('hires').value);
 $('zones').onchange = e => overlay.visible = e.target.checked;
 $('night').onchange = e => {
-  const n = e.target.checked; stadium.setNightMode(n);
+  const n = e.target.checked; stadium.setNightMode(n); KB.lowRise?.setNightMode(n); KB.infra?.setNightMode(n);
   scene.background.copy(n ? NIGHT.bg : DAY.bg); scene.fog.color.copy(n ? NIGHT.fog : DAY.fog);
   hemi.intensity = n ? 0.18 : 1.1; nightUniform.value = n ? 1 : 0; GROUND_TINT.setScalar(n ? 0.16 : 1); base.material.color.copy(base.userData.day).multiplyScalar(n ? 0.16 : 1); shadowCatcher.material.opacity = n ? 0.15 : 0.45; scene.environmentIntensity = n ? 0.12 : 0.9; sun.intensity = n ? 0.25 : 2.6; sun.color.set(n ? '#9fb4ff' : '#fff1d6');
   renderer.toneMappingExposure = n ? 1.25 : 1.0;
@@ -200,7 +230,7 @@ renderer.setAnimationLoop(() => {
   timer.update(); const dt = Math.min(timer.getDelta(), 0.1);
   if (fly) { let t = (performance.now() - fly.s) / fly.ms; if (t >= 1) { t = 1; } const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (t === 1) fly = null; }
-  controls.update(); stadium.update(dt); renderer.render(scene, camera);
+  controls.update(); stadium.update(dt); KB.infra?.update(dt); KB.lowRise?.update(camera); renderer.render(scene, camera);
 });
 $('load').remove();
 window.sa3d = { scene, camera, renderer, s2, base, plan, tileGroup, stadium };

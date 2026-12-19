@@ -77,7 +77,7 @@ input[type=range]{width:100%}
     <div id="cards"></div>
     <h4>Điểm nhấn</h4>
     <div id="poiList"></div>
-    <div class="note">Đường bao toàn khu lấy từ bản đồ quy hoạch tổng thể; Khu C và mặt bằng 1/2.000 số hóa từ bản vẽ quy hoạch (dự thảo). Tất cả đã căn khớp theo ảnh vệ tinh (sai số ước ~50–150 m). QL1A, cao tốc Pháp Vân – Cầu Giẽ, QL21B, QL21C, Vành đai 4 (trục 120m) và tuyến ven sông Olympic (dọc sông Nhuệ) lấy theo hình học đường thật (OpenStreetMap/Overture). Ranh giới chia giữa Khu A, B, D dựng theo sơ đồ định hướng nên chỉ mang tính tương đối. Có thể chỉnh tay trong tab <b>Lớp &amp; công cụ</b>.</div>
+    <div class="note">Đồ án quy hoạch phân khu gồm 4 khu, tổng diện tích nghiên cứu khoảng 16.081 ha. Dự án đầu tư Khu đô thị thể thao Olympic (~9.171 ha, 11 xã) là một phần nằm trong phạm vi này.<br><br>Đường bao toàn khu lấy từ bản đồ quy hoạch tổng thể; Khu C và mặt bằng 1/2.000 số hóa từ bản vẽ quy hoạch (dự thảo). Tất cả đã căn khớp theo ảnh vệ tinh (sai số ước ~50–150 m). QL1A, cao tốc Pháp Vân – Cầu Giẽ, QL21B, QL21C, Vành đai 4 (trục 120m) và tuyến ven sông Olympic (dọc sông Nhuệ) lấy theo hình học đường thật (OpenStreetMap/Overture). Ranh giới chia giữa Khu A, B, D dựng theo sơ đồ định hướng nên chỉ mang tính tương đối. Có thể chỉnh tay trong tab <b>Lớp &amp; công cụ</b>.</div>
   </div>
 
   <div class="pane" id="t2">
@@ -141,10 +141,10 @@ const GEO = {"A":[[20.9122,105.785592],[20.916838,105.787231],[20.917385,105.791
 const STORE = 'sabanOlympic.v5';
 
 const ZONES = {
-  A:{name:'Khu A',color:'#2f6fe4',desc:'Phía Bắc, giáp Ngọc Hồi – Đại Thanh, giữa QL21C và Quốc lộ 1A, có sông Nhuệ và tuyến ven sông Olympic chạy qua. Định hướng đô thị ở, dịch vụ, cửa ngõ phía Bắc.'},
-  B:{name:'Khu B',color:'#e23b3b',desc:'Khu trung tâm, nơi đặt Sân vận động VinFast Trống Đồng. Hạt nhân thể thao – sự kiện, kết nối QL1A qua trục quy hoạch 120m tới cổng chính SVĐ.'},
-  C:{name:'Khu C',color:'#f2b705',desc:'Phía Đông, từ QL1A ra sông Hồng; địa bàn các xã Ngọc Hồi, Nam Phù, Hồng Vân, Chương Dương, Thượng Phúc, Thường Tín. Có cao tốc Pháp Vân – Cầu Giẽ, Vành đai 4 – cầu Mễ Sở, 2 hồ điều hòa lớn.'},
-  D:{name:'Khu D',color:'#22a35a',desc:'Phía Tây, kẹp giữa QL21B và QL21C (đường trục phía Nam), hướng Thanh Oai. Định hướng đô thị sinh thái, cây xanh, mặt nước.'}
+  A:{name:'Khu A',color:'#2f6fe4',desc:'Phía Bắc, giáp Ngọc Hồi – Đại Thanh, giữa QL21C và Quốc lộ 1A, có sông Nhuệ và tuyến ven sông Olympic chạy qua. Định hướng đô thị ở, dịch vụ, cửa ngõ phía Bắc. Diện tích theo nhiệm vụ quy hoạch: 3.280 ha.'},
+  B:{name:'Khu B',color:'#e23b3b',desc:'Khu trung tâm, nơi đặt Sân vận động VinFast Trống Đồng. Hạt nhân thể thao – sự kiện, kết nối QL1A qua trục quy hoạch 120m tới cổng chính SVĐ. Diện tích theo nhiệm vụ quy hoạch: 4.560 ha.'},
+  C:{name:'Khu C',color:'#f2b705',desc:'Phía Đông, từ QL1A ra sông Hồng; địa bàn các xã Ngọc Hồi, Nam Phù, Hồng Vân, Chương Dương, Thượng Phúc, Thường Tín. Có cao tốc Pháp Vân – Cầu Giẽ, Vành đai 4 – cầu Mễ Sở, 2 hồ điều hòa lớn. Diện tích theo nhiệm vụ quy hoạch: 4.498 ha.'},
+  D:{name:'Khu D',color:'#22a35a',desc:'Phía Tây, kẹp giữa QL21B và QL21C (đường trục phía Nam), hướng Thanh Oai. Định hướng đô thị sinh thái, cây xanh, mặt nước. Diện tích theo nhiệm vụ quy hoạch: 3.743 ha.'}
 };
 const ROADS = {
   ct01:{name:'Cao tốc Pháp Vân – Cầu Giẽ (CT01)',color:'#16d9c5',w:5},

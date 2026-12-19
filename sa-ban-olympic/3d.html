@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sa bàn 3D · Sân vận động VinFast Trống Đồng</title>
+<style>
+  html,body{margin:0;height:100%;background:#0e1620;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2733;overflow:hidden}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #ui{position:fixed;top:12px;left:12px;width:300px;max-height:calc(100% - 24px);overflow:auto;background:rgba(255,255,255,.95);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.3);padding:14px 16px}
+  #ui h1{font-size:17px;margin:0 0 2px}
+  #ui p.sub{margin:0 0 10px;color:#5b6775;font-size:12.5px}
+  .row{display:flex;align-items:center;gap:8px;margin:7px 0}
+  .row label{flex:1}
+  input[type=range]{width:100%}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .btn{border:1px solid #cfd6de;background:#f4f6f8;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;color:#1d2733;text-decoration:none}
+  .btn.pri{background:#1d2733;color:#fff;border-color:#1d2733}
+  .btn:hover{filter:brightness(.95)}
+  .note{font-size:12px;color:#5b6775;border-top:1px solid #e3e7eb;padding-top:8px;margin-top:8px}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  #ui.min .body{display:none}
+  #tog{position:absolute;top:10px;right:12px;border:0;background:none;cursor:pointer;font-size:16px}
+  #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load">Đang dựng mô hình 3D…</div>
+<div id="ui">
+  <button id="tog" title="Thu gọn">▾</button>
+  <h1>🏟️ SVĐ VinFast Trống Đồng – 3D</h1>
+  <p class="sub">Phân khu B · xã Thượng Phúc · 20.8465° N, 105.8311° E</p>
+  <div class="body">
+    <div class="btns">
+      <button class="btn pri" id="bClose">Cận cảnh SVĐ</button>
+      <button class="btn" id="bAll">Toàn khu</button>
+      <button class="btn" id="bSpin">⟳ Quay</button>
+      <a class="btn" href="index.html">← Sa bàn 2D</a>
+    </div>
+    <div class="row"><label for="roof">Mái đóng ↔ mở</label><span id="roofV">0%</span></div>
+    <input type="range" id="roof" min="0" max="100" value="0">
+    <div class="row"><input type="checkbox" id="night"><label for="night">Chế độ ban đêm</label></div>
+    <div class="row"><input type="checkbox" id="cut"><label for="cut">Cắt lớp (soi siêu trụ, khán đài, giàn mái)</label></div>
+    <div class="row"><input type="checkbox" id="plan" checked><label for="plan">Nền mặt bằng sử dụng đất 4 khu</label></div>
+    <div class="row"><input type="checkbox" id="zones" checked><label for="zones">Ranh giới khu &amp; giao thông</label></div>
+    <div class="note">
+      <span class="sw" style="background:#C8943A"></span>Vỏ vàng đồng
+      <span class="sw" style="background:#D4A346"></span>Mặt trống
+      <span class="sw" style="background:#E8EEF2;border:1px solid #bbb"></span>Mái màng
+      <span class="sw" style="background:#B5BAC0"></span>Siêu trụ<br>
+      <span class="sw" style="background:#B71C1C"></span>Ghế tầng 1
+      <span class="sw" style="background:#D4A017"></span>Tầng 2
+      <span class="sw" style="background:#1A2B4C"></span>Tầng 3
+      <span class="sw" style="background:#142D42"></span>Kính VIP
+    </div>
+    <div class="note">Tâm công trình đặt đúng vị trí lòng sân đang thi công trên ảnh vệ tinh Sentinel-2 (28/11/2026). Khối kiến trúc dựng theo bộ thông số trong yêu cầu: Ø 408 m, mái cao ~80 m, 8 siêu trụ 72 m, khán đài 3 tầng chính, sân 105 × 68 m. Đây là mô hình minh họa, chưa phải hồ sơ thiết kế. Hướng trục sân giả định Bắc – Nam. Nền là mặt bằng sử dụng đất 4 khu; ranh giới và đường lấy từ sa bàn 2D.</div>
+  </div>
+</div>
+<script src="js/geo.js"></script>
+<script type="module" src="js/3d.js"></script>
+</body>
+</html>

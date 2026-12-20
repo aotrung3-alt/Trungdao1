@@ -1735,7 +1735,7 @@ function buildUnitBalconies(key) {
 //   (1) tại chỗ tiếp giáp giữa 2 căn kề nhau trên mặt dựng; (2) giữa lô gia và vách kính phòng ngủ (căn ≥ 65 m², phía còn rộng của căn).
 //   Không bao giờ chồng lên lô gia; các tầng liền nhau cùng vị trí được gộp thành 1 đoạn trụ liền.
 function buildPilasters(key, items) {
-  const T = TOWERS[key], geos = [], PW = 0.38, PD = 0.32;
+  const T = TOWERS[key], geos = [], PW = 0.38, PD = 0.32, MULL = 19.2 / 8, MOFF = T.cfg.uOff * 19.2 + 0.05;   // bước & lệch đố kính theo UV mặt dựng
   const byF = {}; for (const b of items) (byF[b.f] ||= []).push(b);
   const outl = {}, getO = (s) => {
     if (outl[s]) return outl[s];
@@ -1778,8 +1778,13 @@ function buildPilasters(key, items) {
       spots.push(pb + sg * (b.w / 2 + 0.16 + PW / 2 + 0.12));
     }
     const live = new Set();
-    for (const u of spots) {
-      const q = O.point(u); if (nearTip(q, s) || q.edgeD < 0.5 || !clear(q, f)) continue;
+    for (const u0 of spots) {
+      // canh trụ trùng đố kính đứng của mặt dựng (tấm 2,4 m) → trụ ốp lên đố, không cắt ngang tấm kính
+      const k0 = Math.round((u0 + MOFF) / MULL);
+      const u = [k0, k0 - 1, k0 + 1].map((k) => k * MULL - MOFF).sort((a, b) => Math.abs(a - u0) - Math.abs(b - u0))
+        .find((uu) => { const q = O.point(uu); return !nearTip(q, s) && q.edgeD >= 0.5 && clear(q, f); });
+      if (u === undefined) continue;
+      const q = O.point(u);
       const k = `${s}|${Math.round(((u % O.L) + O.L) % O.L * 10)}`;
       if (live.has(k)) continue; live.add(k);
       const r = runs.get(k);

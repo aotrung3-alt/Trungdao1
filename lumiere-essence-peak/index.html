@@ -372,6 +372,11 @@ body.portrait.balc-on #tape{height:44px}
   #bvCard dd{text-align:left;margin-bottom:3px}
   #bvCard .ti{font-size:13px}
   body.balc-on #panel{display:none}
+  body.balc-on #presets{display:none}
+  body.balc-on #bvSun{bottom:calc(8px + env(safe-area-inset-bottom))}
+  body.balc-on #bvFloor,body.balc-on #bvMap,body.balc-on #bvCard{bottom:calc(124px + env(safe-area-inset-bottom))}
+  #bvSun .qs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  #bvSun .qs button{flex:none}
 }
 @media (max-height:500px) and (min-width:761px){
   #balcony{width:430px;padding:6px 10px}
@@ -1647,9 +1652,13 @@ function buildTower(key, cfg) {
     for (let i = 0; i < 6; i++) { const eq = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.1, 0.8), M.dark); eq.position.set(B.d[0] * (10 + i * 2.2) + B.n[0] * 2, fy(13) + 0.6, B.d[1] * (10 + i * 2.2) + B.n[1] * 2); eq.rotation.y = -others[0] * DEG; g.add(eq); }
     for (let i = 0; i < 4; i++) { const so = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.7, 1.0), M.gold); so.position.set(C.d[0] * (11 + i * 3) - C.n[0] * 2.5, fy(13) + 0.4, C.d[1] * (11 + i * 3) - C.n[1] * 2.5); so.rotation.y = -others[1] * DEG; g.add(so); }
     // vườn cây nội thất (sky garden) ngay sau lớp kính
-    const shr = samplePerimeter(S(0.9), 1.5);
+    // chừa khoảng trống quanh chỗ đứng ban công kính tầng 13 (mặt bên cánh hướng hồ) để cây không che camera
+    const LA13 = cfg.arms.find((x) => x.a === cfg.lakeArm), d13 = [Math.cos(LA13.a * DEG), Math.sin(LA13.a * DEG)], n13 = [-d13[1], d13[0]], sg13 = n13[0] >= 0 ? 1 : -1, s13 = wallScaleFor(13);
+    const bx13 = d13[0] * LA13.L * 0.6 * s13 + n13[0] * (LA13.W / 2) * s13 * sg13, bz13 = d13[1] * LA13.L * 0.6 * s13 + n13[1] * (LA13.W / 2) * s13 * sg13;
+    const clear13 = (pts) => pts.filter((p) => Math.hypot(p.x - bx13, p.z - bz13) > 6.5);
+    const shr = clear13(samplePerimeter(S(0.9), 1.5));
     g.add(instanced(new THREE.IcosahedronGeometry(0.75, 0), HERO.plant, shr, (d, p) => { d.position.set(p.x, fy(13) + 0.65, p.z); d.scale.set(R(0.8, 1.2), R(0.9, 1.5), R(0.8, 1.2)); }));
-    const tall = samplePerimeter(S(0.86), 5.5, 2);
+    const tall = clear13(samplePerimeter(S(0.86), 5.5, 2));
     g.add(instanced(new THREE.ConeGeometry(1.0, 3.6, 7).translate(0, 1.8, 0), HERO.plant, tall, (d, p) => { d.position.set(p.x, fy(13) + 0.6, p.z); d.scale.setScalar(R(0.8, 1.15)); }));
   }
   // đèn fill ấm tầng 13 (1 đèn/tòa, chỉ bật khi Hoàng hôn & Đêm)
@@ -1698,7 +1707,7 @@ function buildTower(key, cfg) {
   // ma trận đặt hình vẽ trong mặt phẳng đầu cánh: X = ngang (n), Y = đứng, Z = vào trong (−d)
   const tipM = (a, dist, y, lean = 0) => new THREE.Matrix4().makeRotationY(-a * DEG - Math.PI / 2 + lean).setPosition(Math.cos(a * DEG) * dist, y, Math.sin(a * DEG) * dist);
   const rrPath = (s, x0, y0, x1, y1, r) => { s.moveTo(x0 + r, y0); s.lineTo(x1 - r, y0); s.quadraticCurveTo(x1, y0, x1, y0 + r); s.lineTo(x1, y1 - r); s.quadraticCurveTo(x1, y1, x1 - r, y1); s.lineTo(x0 + r, y1); s.quadraticCurveTo(x0, y1, x0, y1 - r); s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0); return s; };
-  const yP = ROOF - 5;                       // chân 2 cánh mái vương miện
+  const yP = ROOF + 0.3;                     // chân 2 cánh mái vương miện — đặt trên mái, không cắt qua lô gia tầng 44–45
   const tsArm = cfg.arms.filter((A) => A.a !== cfg.lakeArm).reduce((p, q) => (Math.sin(q.a * DEG) < Math.sin(p.a * DEG) ? q : p));
   const PHI = 0.36;                           // độ mở của cánh sen
   for (const A of cfg.arms) {
@@ -2689,7 +2698,7 @@ const viewOf = (key, f, u) => u.view || derivedView(key, unitGeom(key, f, u).ang
 let balc = null, balcRigOn = true, arOn = false;
 // ---- Khung ban công 3D ở tiền cảnh (sàn gỗ ấm, lan can kính, tay vịn champagne, vách 2 bên, trần ban công tầng trên)
 const RIG = {
-  wood: std(0xA9784C, 0.58, 0.05), plaster: std(0xE7E0D4, 0.85, 0), wallSide: std(0x4C433E, 0.7, 0.12),
+  wood: std(0xA9784C, 0.58, 0.05), plaster: std(0xE7E0D4, 0.85, 0), stone: std(0xDCC6A6, 0.6, 0.02), wallSide: std(0x4C433E, 0.7, 0.12),
   glass: new THREE.MeshPhysicalMaterial({ color: 0xd6eaee, transparent: true, opacity: 0.16, roughness: 0.03, metalness: 0.1, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }),
   champ: std(0xC9AD7F, 0.28, 0.85),
   light: std(0xfff3dc, 0.5, 0),
@@ -2707,9 +2716,14 @@ function buildRig({ w, H, rail, full, D = 1.6 }) {
     add(new THREE.BoxGeometry(w, 0.05, 0.05), RIG.champ, 0, 0.04, rail);
     for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.05, 1.1, 0.05), RIG.champ, sx * (w / 2 - 0.03), 0.55, rail);
   }
-  for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.24, H, L + 0.1), full ? RIG.plaster : RIG.wallSide, sx * (w / 2 + 0.12), H / 2, zc);   // vách / cột 2 bên
-  add(new THREE.BoxGeometry(w + 0.48, 0.2, L + 0.1), RIG.plaster, 0, H - 0.1, zc);               // trần ban công tầng trên
-  add(new THREE.CylinderGeometry(0.09, 0.09, 0.02, 16), RIG.light, 0, H - 0.21, zc);              // đèn downlight
+  // trần thật = mặt dưới dải sàn tầng trên (dày 0,34 m; mái tầng 45 dày 0,5 m) → trần lô gia đặt thấp hơn để không bị tấm sàn vàng che
+  const Hc = H - 0.56;
+  for (const sx of [-1, 1]) {
+    add(new THREE.BoxGeometry(0.24, Hc, L + 0.1), full ? RIG.plaster : RIG.stone, sx * (w / 2 + 0.12), Hc / 2, zc);   // vách 2 bên lô gia (đá sáng ấm)
+    add(new THREE.BoxGeometry(0.05, Hc, 0.05), RIG.champ, sx * (w / 2 + 0.005), Hc / 2, rail + 0.02);                 // nẹp góc champagne mép vách
+  }
+  add(new THREE.BoxGeometry(w + 0.48, 0.1, L + 0.1), RIG.plaster, 0, Hc + 0.05, zc);              // trần lô gia
+  add(new THREE.CylinderGeometry(0.09, 0.09, 0.02, 16), RIG.light, 0, Hc - 0.01, zc);              // đèn downlight
 }
 // ---- Mốc địa danh cho la bàn, radar & nhãn AR (tọa độ hệ site)
 const nearestOnPoly = (poly, x, z) => { let best = null; for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], ex = b[0] - a[0], ez = b[1] - a[1], l2 = ex * ex + ez * ez || 1, t = clamp(((x - a[0]) * ex + (z - a[1]) * ez) / l2, 0, 1), px = a[0] + ex * t, pz = a[1] + ez * t, d = (px - x) ** 2 + (pz - z) ** 2; if (!best || d < best.d) best = { d, x: px, z: pz }; } return best; };
@@ -2878,7 +2892,7 @@ function drawTape(brg) {
   }
   // mốc địa danh
   x.font = `600 ${9.5 * k}px Be Vietnam Pro, sans-serif`;
-  const placed = [], shown = [];
+  const placed = [], cw = 24 * k, shown = [[cx - cw, cx + cw]]; let ahead = null;   // chừa ô giữa cho số độ
   for (const L of [...(balc.lms || [])].sort((a, b) => Math.abs(angDiff(a.brg, brg)) < 87 ? -1 : 1)) {
     if (L.tape === false) continue;
     const rel = angDiff(L.brg, brg);
@@ -2890,12 +2904,16 @@ function drawTape(brg) {
     }
     const px = cx + rel * ppd, tw = x.measureText(L.short).width / 2 + 4 * k;
     x.fillStyle = '#ffd98e'; x.beginPath(); x.arc(px, 25 * k, 3 * k, 0, 6.3); x.fill();
+    if (Math.abs(px - cx) < cw) { if (!ahead || Math.abs(rel) < Math.abs(ahead.rel)) ahead = { ...L, rel }; continue; }
     if (!shown.some(([a, b]) => px + tw > a && px - tw < b)) { shown.push([px - tw, px + tw]); x.fillStyle = '#fff'; x.fillText(L.short, px, 15 * k); }
   }
   // kim giữa
   x.fillStyle = '#C5A059'; x.beginPath(); x.moveTo(cx - 6 * k, 0); x.lineTo(cx + 6 * k, 0); x.lineTo(cx, 8 * k); x.fill();
   x.fillRect(cx - 0.75 * k, 0, 1.5 * k, H - 30 * k);
-  x.fillStyle = '#fff'; x.font = `700 ${10 * k}px Be Vietnam Pro, sans-serif`; x.fillText(`${brg.toFixed(0)}°`, cx, H - 32 * k + 0 * k);
+  x.font = `700 ${10 * k}px Be Vietnam Pro, sans-serif`;
+  const rt = ahead ? `${brg.toFixed(0)}° · ${ahead.short}` : `${brg.toFixed(0)}°`, rw = x.measureText(rt).width / 2 + 5 * k;
+  if (ahead) { const yy = 15 * k; x.fillStyle = 'rgba(6,24,44,.92)'; x.fillRect(cx - rw, yy - 10 * k, rw * 2, 13 * k); x.fillStyle = '#ffd98e'; x.fillText(rt, cx, yy); }
+  else { x.fillStyle = '#fff'; x.fillText(rt, cx, H - 32 * k); }
 }
 let mapGeo = null;
 function radarGeo() {
@@ -3075,7 +3093,7 @@ let projLabelsOn = true, railOn = true;
 function refreshLabels() {
   const tierT = activePreset === 'p1' ? 'P1' : activePreset === 'p2' ? 'P2' : activePreset === '' ? sel.tower : null;
   labelObjs.forEach(({ obj, cat }) => {
-    obj.visible = cat === 'ar' ? arOn && mode === 'balcony' && !!balc : labelsOn && (cat === 'f13' ? f13On : cat === 'poi' ? !f13On : cat.startsWith('tier') ? cat === 'tier-' + tierT
+    obj.visible = cat === 'ar' ? arOn && mode === 'balcony' && !!balc : mode !== 'balcony' && labelsOn && (cat === 'f13' ? f13On : cat === 'poi' ? !f13On : cat.startsWith('tier') ? cat === 'tier-' + tierT
       : cat === 'rail' ? railOn : cat === 'proj' ? projLabelsOn : cat === 'projc' ? projLabelsOn && ctxMode !== 'hide' : true);
   });
 }

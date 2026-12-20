@@ -1906,7 +1906,8 @@ const POIS = [
   [22, 'Chòi nghỉ gia đình', [[-4.2, 19.5]], 'Giàn pergola gỗ cho gia đình nghỉ chân, cuối trục cụm hồ bơi.'],
   [23, 'Vườn thiên nhiên', [[71, -26.5]], 'Vườn cây nhiều tầng tán với suối nhỏ ở góc phía Đông khu đất, giáp Trường Sa và hướng Hồ Thiên Nga.']
 ];
-POIS.forEach(([id, name, list, desc]) => {
+const SHOW_POI_NUMBERS = false;   // ẩn các số đánh dấu tiện ích cho gọn mô hình (dữ liệu vẫn giữ)
+if (SHOW_POI_NUMBERS) POIS.forEach(([id, name, list, desc]) => {
   list.forEach((p, k) => {
     const el = document.createElement('div'); el.className = 'poi'; el.innerHTML = `${id}<span class="tip">${name}</span>`;
     el.addEventListener('click', (e) => { e.stopPropagation(); showPoi(id, k); });

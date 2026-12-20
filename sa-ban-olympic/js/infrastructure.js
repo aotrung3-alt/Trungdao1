@@ -16,7 +16,7 @@
 import * as THREE from 'three';
 
 // thứ tự lớp (m, so với mặt ảnh vệ tinh của group): cỏ công viên < nước < kè < vỉa hè < lòng nhựa < vạch < dải phân cách nổi < quảng trường
-const Y = { grass: 0.08, water: 0.10, bankHi: 0.13, walk: 0.18, guide: 0.21, asphalt: 0.24, mark: 0.27, median: 0.40, plaza: 0.32, glow: 0.25 };
+const Y = { ground: 0.05, grass: 0.08, water: 0.10, bankHi: 0.13, walk: 0.18, guide: 0.21, asphalt: 0.24, mark: 0.27, median: 0.40, plaza: 0.32, glow: 0.25 };
 const C = {
   asphalt: '#2F343C', white: '#F0F2F5', yellow: '#E5A91C', curb: '#A6ABB2', walk: '#A8A49B', guideDark: '#8C9096', guideCream: '#DED9CE',
   plaza: '#D2CBC0', bronze: '#9C8464', blueGrey: '#7B828A', grass: '#3A5F35', grass2: '#466E3E', mulch: '#4A3A2B', water: '#1C4E63',
@@ -41,6 +41,10 @@ function pavingTex(base, joint, w = 2, h = 1) { const [c, g] = cnv(256, 256); g.
 function grassTex() { const [c, g] = cnv(256, 256); g.fillStyle = C.grass; g.fillRect(0, 0, 256, 256); const r = rng(3);
   for (let i = 0; i < 200; i++) { g.fillStyle = `rgba(70,110,62,${.15 + r() * .3})`; g.beginPath(); g.arc(r() * 256, r() * 256, 6 + r() * 20, 0, 7); g.fill(); }
   for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${r() < .5 ? '25,55,22' : '110,160,80'},.3)`; g.fillRect(r() * 256, r() * 256, 1, 2); }
+  return mkTex(c); }
+function groundTex() { const [c, g] = cnv(256, 256); g.fillStyle = '#5E7B4D'; g.fillRect(0, 0, 256, 256); const r = rng(5);   // nền cỏ hoàn thiện trong khu ở
+  for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(${r() < .5 ? '84,112,66' : '104,132,80'},${.2 + r() * .3})`; g.beginPath(); g.arc(r() * 256, r() * 256, 8 + r() * 26, 0, 7); g.fill(); }
+  for (let i = 0; i < 7000; i++) { g.fillStyle = `rgba(${r() < .5 ? '40,62,34' : '130,160,96'},.25)`; g.fillRect(r() * 256, r() * 256, 1, 2); }
   return mkTex(c); }
 function waterBump() { const [c, g] = cnv(256, 256); g.fillStyle = '#808080'; g.fillRect(0, 0, 256, 256); const r = rng(4);
   for (let i = 0; i < 500; i++) { g.strokeStyle = `rgba(${r() < .5 ? '255,255,255' : '0,0,0'},.25)`; g.lineWidth = 1 + r() * 2; g.beginPath(); const x = r() * 256, y = r() * 256; g.moveTo(x, y); g.quadraticCurveTo(x + 10, y - 4, x + 22, y); g.stroke(); }
@@ -93,6 +97,7 @@ export function createInfrastructure(options = {}) {
     curb: new THREE.MeshStandardMaterial({ color: C.curb, roughness: 0.82, metalness: 0.05 }),
     walk: new THREE.MeshStandardMaterial({ map: pavingTex(C.walk, 'rgba(90,88,84,.45)'), roughness: 0.80, metalness: 0.05 }),
     guide: new THREE.MeshStandardMaterial({ map: pavingTex(C.guideCream, 'rgba(110,112,118,.8)', 1, 1), color: '#e8e4dc', roughness: 0.8 }),
+    ground: new THREE.MeshStandardMaterial({ map: groundTex(), roughness: 0.95, metalness: 0 }),
     grass: new THREE.MeshStandardMaterial({ map: grassTex(), roughness: 0.94, metalness: 0 }),
     mulch: new THREE.MeshStandardMaterial({ color: C.mulch, roughness: 0.96 }),
     water: new THREE.MeshStandardMaterial({ color: C.water, metalness: 0.75, roughness: 0.12, transparent: true, opacity: 0.90, bumpMap: waterBump(), bumpScale: 0.6 }),
@@ -271,13 +276,24 @@ export function createInfrastructure(options = {}) {
   }
 
   const inWater = (x, z) => water.some(W => pip(x, z, W));
+  // ----- nền hoàn thiện khu ở (phủ kín đất trống giữa lô và đường bao) -----
+  for (const g of options.ground || []) {
+    const P = smoothPoly(g.outer, 1); if (P.length < 3) continue;
+    const shp = new THREE.Shape(P.map(([x, z]) => new THREE.Vector2(x, -z)));
+    for (const h of g.holes || []) { const H = smoothPoly(h, 1); if (H.length >= 3) shp.holes.push(new THREE.Path(H.map(([x, z]) => new THREE.Vector2(x, -z)))); }
+    const geo = new THREE.ShapeGeometry(shp); geo.rotateX(-Math.PI / 2);
+    { const p = geo.attributes.position, uv = []; for (let i = 0; i < p.count; i++) uv.push(p.getX(i) / 24, p.getZ(i) / 24); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); }
+    const m = new THREE.Mesh(geo, mats.ground); m.position.y = Y.ground; m.receiveShadow = true; L.greenery.add(m);
+  }
+  // cây xanh lấp khoảng trống trong ô phố (danh sách từ createLowRiseZones)
+  for (const [x, z, s] of options.trees || []) if (!inWater(x, z) && !inPlaza(x, z, 4) && !inOtherCarriage(x, z, -1, 3)) tree(x, z, Y.ground, s || 0.9 + R() * 0.4);
   // ----- cây xanh công viên (biên làm mượt Chaikin 2 lượt) -----
   for (const P0 of green) {
     const P = smoothPoly(P0); if (P.length < 3) continue;
     const shp = new THREE.Shape(P.map(([x, z]) => new THREE.Vector2(x, -z))); const geo = new THREE.ShapeGeometry(shp); geo.rotateX(-Math.PI / 2);
     const m = new THREE.Mesh(geo, mats.grass); m.position.y = Y.grass; m.receiveShadow = true; L.greenery.add(m);
     let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of P) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
-    const big = Math.abs(area2(P)) / 2 > 10000, stp = big ? 13 : 16, pr = big ? 0.72 : 0.55;   // ô công viên lớn: tán cây dày hơn
+    const big = Math.abs(area2(P)) / 2 > 10000, stp = big ? 11 : 14, pr = big ? 0.78 : 0.6;   // ô công viên lớn: tán cây dày hơn
     for (let x = x0; x < x1; x += stp) for (let z = z0; z < z1; z += stp) { const px = x + R() * stp * 0.8, pz = z + R() * stp * 0.8; if (R() < pr && pip(px, pz, P) && !inWater(px, pz) && !inPlaza(px, pz, 4) && !inOtherCarriage(px, pz, -1, 4)) tree(px, pz, Y.grass, 0.9 + R() * 0.6); }
   }
   // ----- mặt hồ + viền kè đá (biên làm mượt) -----

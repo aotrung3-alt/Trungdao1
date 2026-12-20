@@ -162,10 +162,12 @@ async function buildZone(key) {
   const k = key.toLowerCase();
   const [parcels, infraData] = await Promise.all([fetch(`data/khu-${k}-parcels.json`).then(r => r.json()), fetch(`data/khu-${k}-infra.json`).then(r => r.json())]);
   await new Promise(r => setTimeout(r, 30));
-  const lowRise = createLowRiseZones({ parcels, avoidRoads: infraData.roads, exclude: [{ center: [0, 0], radius: 285 }], seed: 2026 + key.charCodeAt(0) });
+  const civic = infraData.civic || [], civicBig = civic.filter(c => c.area >= 12000), pocket = civic.filter(c => c.area < 12000).map(c => c.polygon);
+  const lowRise = createLowRiseZones({ parcels, civic: civicBig, avoidRoads: infraData.roads, exclude: [{ center: [0, 0], radius: 285 }], seed: 2026 + key.charCodeAt(0), debug: new URLSearchParams(location.search).has('debug') });
   await new Promise(r => setTimeout(r, 0));
-  const infra = createInfrastructure({ roads: [...infraData.roads, ...lowRise.streets], water: infraData.water, green: infraData.green,
+  const infra = createInfrastructure({ roads: [...infraData.roads, ...lowRise.streets], water: infraData.water, green: [...infraData.green, ...pocket], ground: infraData.ground, trees: [...(infraData.trees || []), ...lowRise.trees],
     plaza: key === 'B' ? { center: [0, 0], rIn: 204, rOut: 265 } : false, seed: 7 + key.charCodeAt(0) });
+  lowRise.trees.length = 0;
   lowRise.group.position.y = LIFT; infra.group.position.y = LIFT;
   const z = ZONES[key] = { key, lowRise, infra, group: new THREE.Group() };
   z.group.add(lowRise.group, infra.group); scene.add(z.group);
@@ -176,8 +178,8 @@ async function buildZone(key) {
 }
 const LIFT = 0.6;  // nâng lớp hạ tầng/nhà thấp tầng lên trên các lớp ảnh nền (0.08–0.27 m)
 function zoneStatus(loading) {
-  let lk = 0, bt = 0, rd = 0; forZones(z => { lk += z.lowRise.stats.LK; bt += z.lowRise.stats.BT; rd += z.infra.roads.length; });
-  $('kbSt').textContent = (loading ? `Đang dựng Khu ${loading}… · ` : '') + `Liền kề ${lk.toLocaleString('vi-VN')} lô · Biệt thự ${bt.toLocaleString('vi-VN')} lô · ${rd.toLocaleString('vi-VN')} tuyến đường`;
+  let lk = 0, bt = 0, cv = 0, rd = 0; forZones(z => { lk += z.lowRise.stats.LK; bt += z.lowRise.stats.BT; cv += z.lowRise.stats.CV; rd += z.infra.roads.length; });
+  $('kbSt').textContent = (loading ? `Đang dựng Khu ${loading}… · ` : '') + `Liền kề ${lk.toLocaleString('vi-VN')} lô · Biệt thự ${bt.toLocaleString('vi-VN')} lô · ${cv} công trình công cộng · ${rd.toLocaleString('vi-VN')} tuyến đường`;
 }
 (async () => {
   const want = new URLSearchParams(location.search).get('zones');   // ?zones=B,C – chỉ dựng một số khu
@@ -190,7 +192,7 @@ function zoneStatus(loading) {
   }
 })();
 const KB_TOGGLES = {
-  kbLK: v => forZones(z => z.lowRise.setVisible('LK', v)), kbBT: v => forZones(z => z.lowRise.setVisible('BT', v)),
+  kbLK: v => forZones(z => { z.lowRise.setVisible('LK', v); z.lowRise.setVisible('CV', v); }), kbBT: v => forZones(z => z.lowRise.setVisible('BT', v)),
   kbRoads: v => forZones(z => z.infra.setVisible('roads', v)), kbPlaza: v => forZones(z => z.infra.setVisible('plaza', v)), kbGreen: v => forZones(z => z.infra.setVisible('greenery', v)),
   kbLights: v => forZones(z => z.infra.setVisible('lights', v)), kbWater: v => forZones(z => z.infra.setVisible('water', v)), kbPlan: v => kbPlan.visible = v,
 };

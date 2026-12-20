@@ -1565,18 +1565,8 @@ function buildTower(key, cfg) {
 
   // ===== Trụ biên xám than ấm #47464A — ốp gân sọc ngang (fluted), gộp 1 draw call, UV theo mét =====
   const nearTip = (p) => cfg.arms.some((A) => { const d = arm(A.a).d; return p.x * d[0] + p.z * d[1] > A.L - 0.6; });
-  const pilG = [];
-  cfg.pil = [];
-  for (const p of samplePerimeter(P, PIL, 1.2)) {
-    if (nearTip(p)) continue;
-    cfg.pil.push(p);
-    for (const [y0, y1] of [[fy(2), fy(13)], [ft(13), ROOF]]) {
-      const hh = y1 - y0, bg = new THREE.BoxGeometry(0.9, hh, 0.75), uv = bg.attributes.uv;
-      for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 0.9, uv.getY(i) * hh / 1.2);
-      bg.translate(0, y0 + hh / 2, 0.3); bg.rotateY(Math.atan2(p.nx, p.nz)); bg.translate(p.x, 0, p.z); pilG.push(bg);
-    }
-  }
-  { const pm = new THREE.Mesh(mergeGeometries(pilG), HERO.charcoal); pm.castShadow = true; pm.receiveShadow = true; g.add(pm); }
+  // (dựng sau khi có vị trí lô gia — xem buildPilasters: trụ trang trí tự dịch né lô gia, lô gia giữ nguyên)
+  cfg.pil = samplePerimeter(P, PIL, 1.2).filter((p) => !nearTip(p));
 
   // ===== Đầu cánh chữ Y: trục xanh lá sen, cặp gờ cánh sen + LED, khung gờ bo tròn theo khối tầng =====
   const BK = { lotus: [], champ: [], led: [], logo: [] };
@@ -1677,20 +1667,6 @@ function balconyOf(key, f, u) {
       cx = d[0] * at + n[0] * uu; cz = d[1] * at + n[1] * uu; nx = d[0]; nz = d[1];
     }
   }
-  // lô gia nằm gọn trong khoang giữa 2 trụ biên xám than → không trụ nào cắt qua lan can
-  if (!tip) {
-    const tx = nz, tz = -nx; let lo = -Infinity, hi = Infinity;
-    for (const p of g.T.cfg.pil) {
-      const dx = p.x - cx, dz = p.z - cz;
-      if (Math.abs(dx * nx + dz * nz) > 2.5) continue;   // trụ sát mặt dựng của lô gia (kể cả trụ ở góc gãy)
-      const t = dx * tx + dz * tz;
-      if (t < 0) lo = Math.max(lo, t + 0.45 + 0.35); else hi = Math.min(hi, t - 0.45 - 0.35);
-    }
-    if (hi - lo < 1.6) { const m = (lo + hi) / 2; lo = m - 0.8; hi = m + 0.8; }
-    w = Math.min(w, hi - lo);
-    const sh = clamp(0, lo + w / 2, hi - w / 2);
-    cx += tx * sh; cz += tz * sh;
-  }
   return { ...g, cx, cz, nx, nz, w, up: /↑/.test(u.code) };
 }
 function buildUnitBalconies(key) {
@@ -1699,6 +1675,7 @@ function buildUnitBalconies(key) {
     if (f === 13) continue;
     for (const u of layoutFor(key, f).list) { const b = balconyOf(key, f, u); if (!b.up) items.push({ ...b, f }); }
   }
+  buildPilasters(key, items);
   const W0 = 4;
   // Lớp trong: cửa kính lùa 4 cánh khung nhôm (lùi trong lô gia) — texture vẽ khung, ô kính, ray dưới & ô fix phía trên
   const doorTex = (() => {
@@ -1753,6 +1730,43 @@ function buildUnitBalconies(key) {
   const slide = (d, b, o) => { base(d, b); const tx = b.nz, tz = -b.nx; d.position.x += tx * o; d.position.z += tz * o; };
   T.group.add(instanced(postG, inox, posts, (d, { b, o }) => slide(d, b, o)));
   T.group.add(instanced(finG, HERO.champ, fins, (d, { b, o }) => { slide(d, b, o); d.scale.set(1, hOf(b.f), 1); }));
+}
+// Trụ trang trí xám than (gân sọc): dịch dọc mặt dựng để né lô gia từng tầng; gom các tầng liền nhau cùng độ dịch thành 1 đoạn trụ
+function buildPilasters(key, items) {
+  const T = TOWERS[key], P = T.P, geos = [];
+  const byF = {}; for (const b of items) (byF[b.f] ||= []).push(b);
+  const clear = (q, f) => (byF[f] || []).every((b) => {
+    const dx = q.x - b.cx, dz = q.z - b.cz;
+    return Math.abs(dx * b.nx + dz * b.nz) > 2.5 || Math.abs(dx * b.nz - dz * b.nx) > b.w / 2 + 0.16 + 0.45 + 0.1;
+  });
+  const SH = [0]; for (let k = 1; k <= 36; k++) SH.push(k * 0.1, -k * 0.1);   // ưu tiên dịch ít nhất, tối đa ±3,6 m (nửa bước trụ)
+  const at = (p, t) => { const h = projectToOutline(P, p.x + p.tx * t, p.z + p.tz * t); return { x: h.x, z: h.z, nx: h.nx, nz: h.nz }; };
+  const floors = []; for (let n = 2; n <= 45; n++) if (n !== 13) floors.push(n);
+  const top = (n) => (n === 12 ? fy(13) : n === 45 ? ROOF : fy(n + 1));
+  const seg = (q, y0, y1) => {
+    const hh = y1 - y0, bg = new THREE.BoxGeometry(0.9, hh, 0.75), uv = bg.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 0.9, uv.getY(i) * hh / 1.2);
+    bg.translate(0, y0 + hh / 2, 0.3); bg.rotateY(Math.atan2(q.nx, q.nz)); bg.translate(q.x, 0, q.z); geos.push(bg);
+  };
+  let moved = 0, dropped = 0;
+  for (const p0 of T.cfg.pil) {
+    const h0 = projectToOutline(P, p0.x, p0.z), p = { x: p0.x, z: p0.z, tx: h0.tx, tz: h0.tz };
+    const ok = (t, n) => { const q = at(p, t); return Math.abs((q.x - p.x) * p.tz - (q.z - p.z) * p.tx) < 0.05 && clear(q, n); };   // không vượt qua góc gãy
+    // trụ nào không có chỗ né lô gia ở quá 3 tầng → bỏ hẳn cả trụ (tránh trụ đứt quãng)
+    if (floors.filter((n) => !SH.some((t) => ok(t, n))).length > 3) { dropped++; continue; }
+    let run = null;
+    const flush = () => { if (run) { seg(at(p, run.t), fy(run.a), top(run.b)); if (run.t) moved++; run = null; } };
+    for (const n of floors) {
+      if (run && run.b === n - 1 && ok(run.t, n)) { run.b = n; continue; }   // tầng 13 (kính sky garden) luôn tách đoạn
+      flush();
+      const t = SH.find((t) => ok(t, n));
+      if (t === undefined) continue;   // ≤3 tầng: để trống đoạn trụ tại tầng đó
+      run = { t, a: n, b: n };
+    }
+    flush();
+  }
+  const pm = new THREE.Mesh(mergeGeometries(geos), HERO.charcoal); pm.castShadow = true; pm.receiveShadow = true; T.group.add(pm);
+  T.pilStat = { moved, dropped };
 }
 buildUnitBalconies('P1'); buildUnitBalconies('P2');
 const inTower = (x, z, s = 1.25) => ['P1', 'P2'].some((k) => { const T = TOWERS[k]; return pointInPoly(scalePts(T.P, s), x - T.cfg.x, z - T.cfg.z); });

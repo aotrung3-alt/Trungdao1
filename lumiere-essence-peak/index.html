@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>LUMIÈRE Essence Peak — Sa bàn 3D tương tác</title>
-<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Người xem xoay quanh mô hình có cầu cạn đường sắt tốc độ cao trên dải phân cách đại lộ với hai đoàn tàu 6 toa chạy ngược chiều có thể dừng hoặc ẩn, chọn tòa, tầng và mã căn để xem thông số, đứng trong lô gia của từng căn (lô gia lõm theo mặt bằng tầng với lan can kính song inox và cửa kính lùa bên trong) nhìn toàn cảnh 160°, soi cận cảnh vương miện cánh sen xanh lá sen với lam đồng và LED kiến trúc, xem 23 tiện ích ngoại thất, theo tàu cao tốc hoặc xem góc thấp trục đại lộ khi tàu lướt qua trước hai tháp, xem các cụm tòa cao tầng lân cận trong đại đô thị ở chế độ kính thật, khối trắng mờ hoặc ẩn kèm thẻ so sánh, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
+<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Mặt ngoài vàng đồng và nâu espresso với dải sàn ban công vàng mỗi tầng, cặp gờ sống uốn cong tách nhánh ở tầng 13 và 27, vương miện cánh sen có logo. Người xem xoay quanh mô hình có cầu cạn đường sắt tốc độ cao trên dải phân cách đại lộ với hai đoàn tàu 6 toa chạy ngược chiều có thể dừng hoặc ẩn, chọn tòa, tầng và mã căn để xem thông số, đứng trong lô gia của từng căn (lô gia lõm theo mặt bằng tầng với lan can kính song inox và cửa kính lùa bên trong) nhìn toàn cảnh 160°, soi cận cảnh vương miện cánh sen xanh lá sen với lam đồng và LED kiến trúc, xem 23 tiện ích ngoại thất, theo tàu cao tốc hoặc xem góc thấp trục đại lộ khi tàu lướt qua trước hai tháp, xem các cụm tòa cao tầng lân cận trong đại đô thị ở chế độ kính thật, khối trắng mờ hoặc ẩn kèm thẻ so sánh, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -404,6 +404,7 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
       <button data-preset="park">Nội khu &amp; Hồ bơi</button>
       <button data-preset="f13">Tầng 13 Tiện ích</button>
       <button data-preset="lake">Hồ Thiên Nga</button>
+      <button data-preset="ts">Góc Phối Cảnh Trường Sa</button>
       <button data-preset="rail">Trục Trường Sa &amp; Tàu cao tốc</button>
       <button data-preset="train">Tàu cao tốc</button>
       <button data-preset="balcony" class="balc">Đứng Ban Công</button>
@@ -688,7 +689,7 @@ const facComm = makeFacade({ gA: '#b4c4cc', gB: '#5d7286', frame: '#e8e2d4', spa
 
 // ---- Mặt dựng HERO (Peak 1 & Peak 2): kính Low-E #5E7382, đố nhôm #36373B, 3 tấm kính / bước trụ 7,2 m
 //      Ban đêm: phòng sáng 3000K (#FFE0A3 → #F3C172) ~50% số phòng, có trần sáng, rèm, bóng nội thất → chiều sâu
-function makeHeroFacade({ cols = 8, rows = 16, cw = 72, ch = 56, dbl = false, lit = 0.5, seed = 7, top = '#6f8594', bot = '#46596a' }) {
+function makeHeroFacade({ cols = 8, rows = 16, cw = 72, ch = 56, dbl = false, lit = 0.5, seed = 7, top = '#8d9fad', bot = '#4f6170' }) {
   const W = cols * cw, H = rows * ch;
   const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   const e = document.createElement('canvas'); e.width = W; e.height = H; const y = e.getContext('2d');
@@ -696,20 +697,21 @@ function makeHeroFacade({ cols = 8, rows = 16, cw = 72, ch = 56, dbl = false, li
   y.fillStyle = '#000'; y.fillRect(0, 0, W, H);
   const step = dbl ? 2 : 1;
   for (let r = 0; r < rows; r += step) {
-    const cellH = ch * step, t0 = H - (r + step) * ch, sh = Math.round(ch * 0.13), gh = cellH - sh;
+    const cellH = ch * step, t0 = H - (r + step) * ch, sh = Math.round(ch * 0.3), gh = cellH - sh;
     // một "phòng" kéo dài 1–3 tấm kính → đèn bật theo phòng, không theo từng tấm
     let k = 0;
     while (k < cols) {
       const span = Math.min(cols - k, 1 + ((rnd() * 3) | 0)), px = k * cw, pw = span * cw;
       for (let j = 0; j < span; j++) {
         const qx = px + j * cw, gr = x.createLinearGradient(0, t0, 0, t0 + gh);
-        gr.addColorStop(0, top); gr.addColorStop(0.55, '#5E7382'); gr.addColorStop(1, bot);
+        gr.addColorStop(0, top); gr.addColorStop(0.55, '#6f8494'); gr.addColorStop(1, bot);
         x.fillStyle = gr; x.fillRect(qx, t0, cw, gh);
         x.fillStyle = `rgba(230,240,248,${(rnd() * 0.08).toFixed(3)})`; x.fillRect(qx, t0, cw, gh * 0.45);
-        x.fillStyle = '#36373B'; x.fillRect(qx, t0, 3, gh);                    // đố đứng mảnh
+        x.fillStyle = '#433A35'; x.fillRect(qx, t0, 20, gh);                   // trụ biên nâu espresso giữa các ô kính
+        x.fillStyle = '#2f2926'; x.fillRect(qx + 20, t0, 2, gh);
       }
-      x.fillStyle = '#3d3e42'; x.fillRect(px, t0 + gh, pw, sh);                // dải sàn (spandrel)
-      x.fillStyle = '#36373B'; x.fillRect(px, t0 + gh * 0.08, pw, 2);          // đố ngang ô thoáng
+      x.fillStyle = '#463C37'; x.fillRect(px, t0 + gh, pw, sh);                // dải sàn espresso (spandrel)
+      x.fillStyle = '#3E3632'; x.fillRect(px, t0 + gh * 0.08, pw, 2);          // đố ngang ô thoáng
       if (dbl) { x.fillStyle = 'rgba(54,55,59,.8)'; x.fillRect(px, t0 + ch - 2, pw, 3); }
       const p = rnd();
       if (p < lit) {
@@ -730,8 +732,8 @@ function makeHeroFacade({ cols = 8, rows = 16, cw = 72, ch = 56, dbl = false, li
   return { map: canvasTex(c), emi: canvasTex(e) };
 }
 const facHero = makeHeroFacade({ lit: 0.5, seed: 11 });
-const facHeroDuplex = makeHeroFacade({ dbl: true, lit: 0.55, seed: 23, top: '#7d93a2' });
-const facHeroPH = makeHeroFacade({ lit: 0.6, seed: 31, top: '#80949f', bot: '#4c5d6a' });
+const facHeroDuplex = makeHeroFacade({ dbl: true, lit: 0.55, seed: 23, top: '#a6b8c4' });
+const facHeroPH = makeHeroFacade({ lit: 0.6, seed: 31, top: '#a9bac5', bot: '#5c6f7d' });
 // Gân sọc ngang mảnh (fluted/ribbed cladding) cho trụ biên xám than
 function flutedTex(bump = false) {
   const c = document.createElement('canvas'); c.width = 32; c.height = 64; const x = c.getContext('2d');
@@ -829,7 +831,7 @@ const cityMat = reg('glass', reg('win', new THREE.MeshStandardMaterial({ map: fa
 const commMat = reg('glass', reg('win', new THREE.MeshStandardMaterial({ map: facComm.map, emissiveMap: facComm.emi, emissive: 0xffffff, emissiveIntensity: 0, metalness: 0.5, roughness: 0.25 }), 1.0), 0.9);
 const warmGlass = reg('warm', new THREE.MeshStandardMaterial({ color: 0xf3e6cc, metalness: 0.25, roughness: 0.05, transparent: true, opacity: 0.38, emissive: 0xffc77a, emissiveIntensity: 0.1, depthWrite: false }), 0.18);
 const ceilingWarm = reg('warm', new THREE.MeshStandardMaterial({ color: 0xfff1d6, emissive: 0xffd39a, emissiveIntensity: 0.5, roughness: 0.6 }), 1.0);
-const refugeMat = new THREE.MeshStandardMaterial({ map: louverTex(), metalness: 0.5, roughness: 0.5 });
+const refugeMat = new THREE.MeshStandardMaterial({ map: louverTex(), color: 0x9a8678, metalness: 0.3, roughness: 0.6 });   // tầng 27: lam espresso
 const ledMat = reg('led', new THREE.MeshStandardMaterial({ color: 0xfff1d0, emissive: 0xffd9a0, emissiveIntensity: 0.5, roughness: 0.4 }), 1);
 const ledGold = reg('led', new THREE.MeshStandardMaterial({ color: 0xe6cf98, emissive: 0xffc768, emissiveIntensity: 0.5, roughness: 0.4, metalness: 0.4 }), 0.8);
 const lampHeadMat = reg('lamp', new THREE.MeshStandardMaterial({ color: 0xfff4e0, emissive: 0xffd8a0, emissiveIntensity: 0.15 }), 1);
@@ -839,20 +841,23 @@ const carHeadMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
 const carTailMat = new THREE.MeshBasicMaterial({ color: 0xff2010 });
 // ---- Hệ vật liệu PBR của 2 tòa Hero (theo phối cảnh Masterise Homes)
 const HERO = {
-  lotus: std(0x2E5228, 0.62, 0.08, { side: THREE.DoubleSide }),                 // xanh lá sen đậm: mặt dưới cánh mái & trục đứng
-  champ: std(0xC9AD7F, 0.32, 0.72),                                             // champagne xước: gờ cánh sen, viền sàn
-  louver: std(0xA8844C, 0.28, 0.78),                                            // lam đứng vương miện (đồng vàng đậm)
+  lotus: std(0xE5B652, 0.24, 0.8, { side: THREE.DoubleSide }),                  // cánh sen vương miện: vàng đồng sáng bóng
+  esp: std(0x3E3632, 0.72, 0.12),                                               // nâu espresso / xám than ấm: tường lõi, nền trục sống, mảng đặc
+  champ: std(0xD49B38, 0.26, 0.78),                                             // vàng đồng ánh kim: gờ sống, viền sàn/ban công, khung khối tầng
+  spine: std(0xD9A441, 0.24, 0.8),                                              // cặp gờ sống đứng & đai chuyển tầng
+  fascia: std(0xD98F36, 0.3, 0.75),                                             // diềm mái hiên khối đế
+  louver: std(0x9E773B, 0.3, 0.75),                                             // lam đứng vương miện (đồng đậm)
   logo: reg('led', std(0xE5BE63, 0.2, 0.85, { emissive: 0xFFCA64, emissiveIntensity: 0.1 }), 0.2),   // đêm: 0,9
-  charcoal: new THREE.MeshStandardMaterial({ color: 0xffffff, map: flutedTex(), bumpMap: flutedTex(true), bumpScale: 1.2, roughness: 0.75, metalness: 0.12 }),
+  charcoal: std(0x4C433E, 0.72, 0.12),                                          // trụ trang trí espresso
   mullion: std(0x36373B, 0.45, 0.6),
   soffit: std(0x9E886D, 0.55, 0.35),                                            // mặt dưới ban công tông đồng ấm
-  rail: new THREE.MeshStandardMaterial({ color: 0xB8CDD6, transparent: true, opacity: 0.35, roughness: 0.05, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false }),
+  rail: new THREE.MeshPhysicalMaterial({ color: 0x2A333B, transparent: true, opacity: 0.42, roughness: 0.05, metalness: 0.2, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }),   // lan can kính tối trong
   led: reg('led', std(0xd9c59a, 0.4, 0.3, { emissive: 0xFFE4A8, emissiveIntensity: 0.2 }), 0.4),    // LED linear: đêm 1,8
   f13Glass: reg('warm', new THREE.MeshPhysicalMaterial({ color: 0xe6f0f2, transparent: true, opacity: 0.2, roughness: 0.04, metalness: 0.1, clearcoat: 1, emissive: 0xFFD98E, emissiveIntensity: 0.05, depthWrite: false }), 0.06),
   f13Ceil: reg('warm', std(0xfff0d0, 0.6, 0, { emissive: 0xFFD98E, emissiveIntensity: 0.5 }), 0.75),
   plant: std(0x3f7a3a, 0.9),
 };
-const heroGlass = (fac, base = 1) => reg('glass', reg('win', new THREE.MeshPhysicalMaterial({ map: fac.map, emissiveMap: fac.emi, emissive: 0xffffff, emissiveIntensity: 0, color: 0xffffff, metalness: 0.25, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.06, reflectivity: 0.9, envMapIntensity: 1.0 }), base), 1.0);
+const heroGlass = (fac, base = 1) => reg('glass', reg('win', new THREE.MeshPhysicalMaterial({ map: fac.map, emissiveMap: fac.emi, emissive: 0xffffff, emissiveIntensity: 0, color: 0xffffff, metalness: 0.3, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.05, reflectivity: 0.95, envMapIntensity: 0.95 }), base), 0.95);
 
 /* =====================================================================
    5. HÌNH HỌC CƠ BẢN
@@ -1558,9 +1563,26 @@ function buildTower(key, cfg) {
   wall(S(0.978), fy(43), ROOF, shiftTex(heroGlass(facHeroPH, 1.15)));
 
   // ===== Viền sàn ngang champagne xước #C9AD7F (tầng 13 nhô mạnh hơn để tách lớp) =====
-  const slabG = prismGeom(P, 0, 0.24);
+  // ===== Dải viền sàn/ban công vàng đồng #D49B38 dày đều từng tầng (InstancedMesh) =====
+  const slabG = prismGeom(P, 0, 0.34);
   const levels = []; for (let n = 2; n <= 45; n++) levels.push(n);
-  g.add(instanced(slabG, HERO.champ, levels, (d, n) => { const s = n === 13 || n === 14 ? 1.03 : 1.012; d.scale.set(s, 1, s); d.position.set(0, fy(n) - 0.24, 0); }, { cast: true }));
+  g.add(instanced(slabG, HERO.champ, levels, (d, n) => { const s = n === 13 || n === 14 || n === 27 || n === 28 ? 1.034 : 1.02; d.scale.set(s, 1, s); d.position.set(0, fy(n) - 0.34, 0); }, { cast: true }));
+  // đai ngang vàng đồng chuyển tầng 13 & 27 (nơi cặp gờ sống uốn cong tách nhánh) — chia tháp thành 3 khối 2–12 / 14–26 / 28–45
+  for (const [y0, y1] of [[fy(13) - 0.95, fy(13)], [ft(13), ft(13) + 0.6], [fy(27) - 0.8, fy(27)], [ft(27), ft(27) + 0.5]]) {
+    const belt = new THREE.Mesh(prismGeom(S(1.04), y0, y1), HERO.spine); belt.castShadow = true; g.add(belt);
+  }
+  // diềm mái hiên khối đế tầng 1 — vàng đồng sáng #D98F36
+  { const fas = new THREE.Mesh(prismGeom(S(0.985), LOBBY - 1.1, LOBBY - 0.05), HERO.fascia); fas.castShadow = true; g.add(fas); }
+  // mũi ban công đầu cánh & 2 biên ngoài cùng: sàn vàng đồng đua dày, bo góc + lan can kính tối
+  {
+    const noses = [];
+    for (const A of cfg.arms) for (let n = 2; n <= 45; n++) if (n !== 13) noses.push({ A, n });
+    const D = 1.25, noseG = new THREE.BoxGeometry(1, 0.36, D).translate(0, 0.18, D / 2);
+    const setN = (d, { A, n }, extra = 0) => { const a = A.a * DEG, L = A.L * wallScaleFor(n); d.position.set(Math.cos(a) * L, fy(n) - 0.34 + extra, Math.sin(a) * L); d.rotation.set(0, Math.PI / 2 - a, 0); d.scale.set(A.W * wallScaleFor(n) + 0.9, 1, 1); };
+    g.add(instanced(noseG, HERO.champ, noses, (d, o) => setN(d, o), { cast: true }));
+    const railG = new THREE.PlaneGeometry(1, 1.0).translate(0, 0.5 + 0.02, D - 0.06);
+    g.add(instanced(railG, HERO.rail, noses.filter((o) => o.n < 45), (d, o) => { setN(d, o); d.position.y += 0.36; d.scale.x -= 1.2; }));
+  }
   const roof = new THREE.Mesh(prismGeom(S(1.012), ROOF - 0.5, ROOF), HERO.champ); roof.castShadow = true; g.add(roof);
 
   // ===== Trụ biên xám than ấm #47464A — ốp gân sọc ngang (fluted), gộp 1 draw call, UV theo mét =====
@@ -1569,7 +1591,7 @@ function buildTower(key, cfg) {
   cfg.pil = samplePerimeter(P, PIL, 1.2).filter((p) => !nearTip(p));
 
   // ===== Đầu cánh chữ Y: trục xanh lá sen, cặp gờ cánh sen + LED, khung gờ bo tròn theo khối tầng =====
-  const BK = { lotus: [], champ: [], led: [], logo: [] };
+  const BK = { lotus: [], champ: [], spine: [], esp: [], led: [], logo: [] };
   const put = (geom, k, m) => { const q = geom.index ? geom.toNonIndexed() : geom; q.applyMatrix4(m); BK[k].push(q); };
   // ma trận đặt hình vẽ trong mặt phẳng đầu cánh: X = ngang (n), Y = đứng, Z = vào trong (−d)
   const tipM = (a, dist, y, lean = 0) => new THREE.Matrix4().makeRotationY(-a * DEG - Math.PI / 2 + lean).setPosition(Math.cos(a * DEG) * dist, y, Math.sin(a * DEG) * dist);
@@ -1579,18 +1601,20 @@ function buildTower(key, cfg) {
   const PHI = 0.36;                           // độ mở của cánh sen
   for (const A of cfg.arms) {
     const h = A.W / 2, fw = h - 2.2 + 0.25;
-    // khung gờ champagne bo tròn cho từng khối tầng (2–12, 14–26, 28–34, 35–42, 43–45)
-    for (const [a, b] of [[2, 12], [14, 26], [28, 34], [35, 42], [43, 45]]) {
+    // khung gờ vàng đồng bo tròn cho 3 khối nhịp (2–12, 14–26, 28–45)
+    for (const [a, b] of [[2, 12], [14, 26], [28, 45]]) {
       const y0 = fy(a) - 0.35, H = ft(b) + 0.35 - y0;
       const sh = rrPath(new THREE.Shape(), -fw, 0, fw, H, 2.6);
       sh.holes.push(rrPath(new THREE.Path(), -fw + 0.55, 0.55, fw - 0.55, H - 0.55, 2.05));
       put(new THREE.ExtrudeGeometry(sh, { depth: 0.45, bevelEnabled: false, curveSegments: 6 }), 'champ', tipM(A.a, A.L + 0.9, y0));
     }
-    // trục đứng xanh lá sen chạy từ tầng 2 lên tới chân cánh mái
+    // trục sống đứng: nền espresso kẹp giữa cặp gờ vàng đồng, chạy từ tầng 2 lên tới chân cánh mái
+    // tầng 13: mảng tường đặc espresso nhấn ở đầu cánh
+    put(new THREE.BoxGeometry(A.W * 0.62, F13H - 0.3, 0.5).translate(0, (F13H - 0.3) / 2, 0.25), 'esp', tipM(A.a, A.L * 0.935 + 0.45, fy(13) + 0.15));
     const sy0 = fy(2), sH = yP + 4.2 - sy0;
-    put(new THREE.BoxGeometry(3.0, sH, 0.8).translate(0, sH / 2, 0.4), 'lotus', tipM(A.a, A.L + 1.3, sy0));
+    put(new THREE.BoxGeometry(3.0, sH, 0.8).translate(0, sH / 2, 0.4), 'esp', tipM(A.a, A.L + 1.3, sy0));
     for (const s of [-1, 1]) {
-      put(new THREE.BoxGeometry(0.45, sH - 4.2, 1.0).translate(s * 1.7, (sH - 4.2) / 2, 0.5), 'champ', tipM(A.a, A.L + 1.5, sy0));
+      put(new THREE.BoxGeometry(0.55, sH - 4.2, 1.05).translate(s * 1.7, (sH - 4.2) / 2, 0.5), 'spine', tipM(A.a, A.L + 1.5, sy0));
       put(new THREE.BoxGeometry(0.14, sH - 4.2, 0.1).translate(s * 1.7, (sH - 4.2) / 2, 0.05), 'led', tipM(A.a, A.L + 1.6, sy0));
       // cánh mái vương miện cong Bezier — tách ra 2 phía như cánh sen nở
       const pe = new THREE.Shape();
@@ -1609,6 +1633,11 @@ function buildTower(key, cfg) {
     if (A.a === cfg.lakeArm || A === tsArm) {
       const mp = [[-2.1, 0], [-1.35, 0], [-1.35, 2.4], [0, 0.9], [1.35, 2.4], [1.35, 0], [2.1, 0], [2.1, 3.8], [1.45, 3.8], [0, 2.0], [-1.45, 3.8], [-2.1, 3.8]];
       put(new THREE.ExtrudeGeometry(new THREE.Shape(mp.map((p) => new THREE.Vector2(p[0], p[1]))), { depth: 0.45, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 1 }), 'logo', tipM(A.a, A.L + 0.5, ROOF + 2.2));
+      // khung vòm vương miện nền tối viền vàng đồng phía sau logo
+      const arch = new THREE.Shape(); arch.moveTo(-3.6, 0); arch.lineTo(3.6, 0); arch.lineTo(3.6, 5.2); arch.absarc(0, 5.2, 3.6, 0, Math.PI, false); arch.lineTo(-3.6, 0);
+      put(new THREE.ExtrudeGeometry(arch, { depth: 0.5, bevelEnabled: false, curveSegments: 20 }), 'esp', tipM(A.a, A.L + 0.05, ROOF + 0.4));
+      const ap = new THREE.CatmullRomCurve3([new THREE.Vector3(-3.6, 0, -0.05), new THREE.Vector3(-3.6, 5.2, -0.05), ...Array.from({ length: 19 }, (_, i) => { const t = Math.PI - ((i + 1) / 20) * Math.PI; return new THREE.Vector3(Math.cos(t) * 3.6, 5.2 + Math.sin(t) * 3.6, -0.05); }), new THREE.Vector3(3.6, 5.2, -0.05), new THREE.Vector3(3.6, 0, -0.05)], false, 'centripetal');
+      put(new THREE.TubeGeometry(ap, 80, 0.22, 6, false), 'spine', tipM(A.a, A.L + 0.05, ROOF + 0.4));
     }
   }
   // LED linear chạy ngang viền tầng 13
@@ -1618,7 +1647,30 @@ function buildTower(key, cfg) {
   const LVH = 9;
   g.add(instanced(new THREE.BoxGeometry(0.16, LVH, 0.7).translate(0, LVH / 2, 0.3), HERO.louver, samplePerimeter(S(0.99), 0.85, 0.2), (d, p) => { d.position.set(p.x, ROOF, p.z); d.rotation.set(0, Math.atan2(p.nx, p.nz), 0); }, { cast: true }));
   put(wallGeom(S(1.004), ROOF + LVH, ROOF + LVH + 0.45), 'champ', new THREE.Matrix4());
-  for (const [k, mat] of [['lotus', HERO.lotus], ['champ', HERO.champ], ['led', HERO.led], ['logo', HERO.logo]]) {
+  // ===== Trục sống lớn ở các hốc lõm chữ Y (mặt tiền rộng): cặp gờ vàng đồng, uốn cong 90° tách sang 2 bên tại tầng 13 & 27 =====
+  {
+    const arms = [...cfg.arms].sort((p, q) => p.a - q.a);
+    for (let i = 0; i < arms.length; i++) {
+      const Ai = arms[i], Aj = arms[(i + 1) % arms.length], I = arm(Ai.a), J = arm(Aj.a), hi = Ai.W / 2, hj = Aj.W / 2;
+      // giao 2 cạnh bên: n_i·h_i + d_i·s  =  −n_j·h_j + d_j·t
+      const rx = -J.n[0] * hj - I.n[0] * hi, rz = -J.n[1] * hj - I.n[1] * hi, det = I.d[0] * -J.d[1] - I.d[1] * -J.d[0];
+      if (Math.abs(det) < 1e-3) continue;
+      const sI = (rx * -J.d[1] - rz * -J.d[0]) / det, cx = I.n[0] * hi + I.d[0] * sI, cz = I.n[1] * hi + I.d[1] * sI;
+      for (const [d, n] of [[I.d, I.n], [J.d, [-J.n[0], -J.n[1]]]]) {
+        const bx = cx + d[0] * 2.6 + n[0] * 0.35, bz = cz + d[1] * 2.6 + n[1] * 0.35, Rr = 2.4;
+        const V = (o, y) => new THREE.Vector3(bx + d[0] * o, y, bz + d[1] * o);
+        for (const [y0, y1, bend] of [[fy(2), fy(13) - 0.5, true], [ft(13) + 0.6, fy(27) - 0.45, true], [ft(27) + 0.5, ROOF + 1.5, false]]) {
+          const cp = new THREE.CurvePath();
+          if (bend) { cp.add(new THREE.LineCurve3(V(0, y0), V(0, y1 - Rr))); cp.add(new THREE.QuadraticBezierCurve3(V(0, y1 - Rr), V(0, y1), V(Rr, y1))); cp.add(new THREE.LineCurve3(V(Rr, y1), V(Rr + 2.5, y1))); }
+          else cp.add(new THREE.LineCurve3(V(0, y0), V(0, y1)));
+          put(new THREE.TubeGeometry(cp, bend ? 60 : 8, 0.26, 6, false), 'spine', new THREE.Matrix4());
+        }
+      }
+    }
+  }
+  // ===== Vườn cây mái lấp ló giữa các cụm vương miện =====
+  g.add(instanced(new THREE.IcosahedronGeometry(0.9, 0), HERO.plant, [...samplePerimeter(S(0.82), 2.4, 0.5), ...samplePerimeter(S(0.6), 3.2, 1)], (d, p) => { d.position.set(p.x, ROOF + 0.6, p.z); d.scale.set(R(0.8, 1.4), R(0.9, 1.8), R(0.8, 1.4)); }, { cast: true }));
+  for (const [k, mat] of [['lotus', HERO.lotus], ['champ', HERO.champ], ['spine', HERO.spine], ['esp', HERO.esp], ['led', HERO.led], ['logo', HERO.logo]]) {
     if (!BK[k].length) continue; const m = new THREE.Mesh(mergeGeometries(BK[k]), mat); m.castShadow = k !== 'led'; m.receiveShadow = k !== 'led'; g.add(m);
   }
 
@@ -2466,6 +2518,7 @@ function presetView(name) {
     case 'park': return at(100, 92, 70, -1, 0, -4);
     case 'f13': { const a = P2.lakeArm, r = 20; return at(a - 20, 62, 10, P2.x + Math.cos(a * DEG) * r, fy(13) + 1.5, P2.z + Math.sin(a * DEG) * r); }
     case 'gg': return at(118, 1050, 560, 60, 60, -110);
+    case 'ts': { const p = toW(10, 92, -335), t = toW(0, 64, 0); return { p, t, fov: 38 }; }   // Góc Phối Cảnh Trường Sa: trên cầu cạn nhìn thẳng 2 tòa
     case 'rail': { const p = toW(-70, 36, -178), t = toW(-5, 34, -8); return { p, t, fov: 68 }; }   // góc chéo thấp từ vỉa hè Trường Sa
     case 'lake': { const t = toW(15, 70, -5), p = toW(395, 52, 585); return { p, t }; }
   }
@@ -2473,6 +2526,7 @@ function presetView(name) {
 function goPreset(name) {
   if (name === 'train') { startFollow(); return; }
   if (name === 'rail') { setRail(true); setTrainRun(true); HSR.trains[0].s = -330; HSR.trains[1].s = 520; }
+  if (name === 'ts') { setCtxMode('hide'); setRail(true); toast('Góc Phối Cảnh Trường Sa — tạm ẩn các tòa lân cận che tầm nhìn (bật lại ở nút Thực tế)'); }
   stopFollow();
   if (name === 'balcony') { if (!sel) selectUnit('P2', 30, 'CH-03', { fly: false }); enterBalcony(); return; }
   if (mode === 'balcony') exitBalcony(false);

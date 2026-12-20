@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>LUMIÈRE Essence Peak — Sa bàn 3D tương tác</title>
-<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js. Người xem xoay quanh mô hình, chọn tòa, tầng và mã căn để xem thông số, đứng ban công nhìn toàn cảnh 160°, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
+<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Người xem xoay quanh mô hình có tuyến metro trên cao, chọn tòa, tầng và mã căn để xem thông số, đứng ban công nhìn toàn cảnh 160°, xem 23 tiện ích ngoại thất, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -208,8 +208,8 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
       <h1>LUMIÈRE <em>Essence Peak</em></h1>
       <div class="loc">Cổ Loa, Đông Anh, Hà Nội · Sa bàn 3D tương tác</div>
       <div class="chips">
-        <span class="chip">15.130 m² (~1,51 ha)</span><span class="chip">Mật độ XD 20%</span><span class="chip">80% cảnh quan</span>
-        <span class="chip">2 tháp chữ Y · 45 tầng</span><span class="chip">3 tầng hầm</span><span class="chip">23 tiện ích ngoài trời</span>
+        <span class="chip">15.130 m²</span><span class="chip">Mật độ XD 20%</span><span class="chip">2 tháp chữ Y · 45 tầng · 3 hầm</span>
+        <span class="chip">23 tiện ích ngoại thất</span><span class="chip">Sở hữu lâu dài</span><span class="chip">Bàn giao dự kiến Q3/2028</span>
       </div>
     </header>
 
@@ -288,10 +288,10 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
     </nav>
 
     <div id="legend" class="panel pe">
-      <div><b>ĐB</b>Đại lộ Trường Sa 68 m · Phân khu Thịnh Vượng</div>
-      <div><b>ĐN</b>Hồ Thiên Nga 32 ha · Wonderland · VEC</div>
+      <div><b>ĐB</b>Đại lộ Trường Sa 72,5 m · Metro trên cao · Thịnh Vượng</div>
+      <div><b>ĐN</b>Hồ Thiên Nga 32 ha · Wonderland 5,6 ha · The Grand Expo</div>
       <div><b>TN</b>Thấp tầng Tinh Hoa · Sông Hồng · Cầu Tứ Liên</div>
-      <div><b>TB</b>Khối TMDV · Trục đường TP5</div>
+      <div><b>TB</b>Công viên · Nhà để xe · TMDV · Đường TP5</div>
       <div class="hint">Kéo để xoay · Cuộn để thu phóng · Chuột phải để dịch · Bấm vào tháp để chọn căn · Phím H / L / F / 1-2-3</div>
     </div>
 
@@ -545,9 +545,9 @@ function makeFacade({ cols = 12, rows = 16, cw = 48, ch = 56, gA = '#7fb4b4', gB
   }
   return { map: canvasTex(c), emi: canvasTex(e) };
 }
-const facP = makeFacade({ seed: 11 });
-const facDuplex = makeFacade({ dbl: true, gA: '#8cc0bd', gB: '#456f78', frame: '#e3cf98', span: '#c9b07a', lit: 0.62, seed: 23 });
-const facPH = makeFacade({ cols: 12, rows: 16, gA: '#cbbd98', gB: '#6f7a72', frame: '#e8cf8e', span: '#d1b57a', lit: 0.7, seed: 31 });
+const facP = makeFacade({ gA: '#5c7a83', gB: '#243a44', frame: '#9c7a52', span: '#b9a07a', seed: 11 });
+const facDuplex = makeFacade({ dbl: true, gA: '#678791', gB: '#2b444e', frame: '#b8945e', span: '#c2a77c', lit: 0.62, seed: 23 });
+const facPH = makeFacade({ cols: 12, rows: 16, gA: '#a99a7c', gB: '#4d5852', frame: '#c9a466', span: '#e4ddcf', lit: 0.7, seed: 31 });
 const facCity = makeFacade({ gA: '#9fb3bf', gB: '#53687a', frame: '#c4cbd0', span: '#a3acb3', lit: 0.45, seed: 5 });
 const facComm = makeFacade({ gA: '#b4c4cc', gB: '#5d7286', frame: '#e8e2d4', span: '#d8d0c0', lit: 0.65, seed: 41 });
 
@@ -606,7 +606,7 @@ const M = {
   marking: layered(std(0xe8e5dc, 0.7), 6),
   yellow: layered(std(0xd9b84a, 0.7), 6),
   stone: std(0xe9e3d6, 0.6),
-  slab: std(0xece5d5, 0.5, 0.15),
+  slab: std(0xe6dccb, 0.5, 0.15),
   gold: std(0xC5A059, 0.3, 0.9),
   champ: std(0xd8c7a3, 0.35, 0.8),
   dark: std(0x262a30, 0.6),
@@ -625,6 +625,9 @@ const M = {
   coping: layered(std(0xf1ece2, 0.6), 4),
   river: layered(std(0x56717a, 0.22, 0.55), 1),
   green: std(0x4f8a46, 0.9),
+  bronze: std(0x8a6a45, 0.38, 0.78),
+  concrete: std(0xc9c6bf, 0.85),
+  water2: layered(std(0x3f6f7e, 0.12, 0.35), 2),
   play: [std(0xe07a5f, 0.6), std(0xf2cc8f, 0.6), std(0x81b29a, 0.6), std(0x3d85c6, 0.6)],
 };
 const glassMat = reg('glass', reg('win', new THREE.MeshStandardMaterial({ map: facP.map, emissiveMap: facP.emi, emissive: 0xffffff, emissiveIntensity: 0, metalness: 0.78, roughness: 0.13, envMapIntensity: 1.25 }), 1), 1.25);
@@ -733,36 +736,50 @@ function samplePerimeter(ptsIn, spacing, offset = 0) {
   }
   return out;
 }
-function rayHit(ptsIn, angDeg) {
-  const pts = ensureCCW(ptsIn), dx = Math.cos(angDeg * DEG), dz = Math.sin(angDeg * DEG);
-  let best = null;
+// Mặt bằng chữ Y tổng quát theo hồ sơ: mỗi cánh {a: góc (độ), L: tâm lõi → mút cánh, W: bề rộng cánh}; đầu cánh bo cong
+function yOutline(armsIn, r = 2.2, seg = 5) {
+  const arms = armsIn.map((A) => ({ ...A, rad: A.a * DEG, h: A.W / 2 })).sort((p, q) => p.rad - q.rad), pts = [];
+  const D = (A) => [Math.cos(A.rad), Math.sin(A.rad)], N = (A) => [-Math.sin(A.rad), Math.cos(A.rad)];
+  const inter = (A1, A2) => {   // góc trong: cạnh +n của cánh A1 giao cạnh −n của cánh A2
+    const d1 = D(A1), n1 = N(A1), n2 = N(A2);
+    const t = (-A2.h - A1.h * (n1[0] * n2[0] + n1[1] * n2[1])) / (d1[0] * n2[0] + d1[1] * n2[1]);
+    return [n1[0] * A1.h + t * d1[0], n1[1] * A1.h + t * d1[1]];
+  };
+  for (let i = 0; i < arms.length; i++) {
+    const A = arms[i], prev = arms[(i + arms.length - 1) % arms.length], d = D(A), n = N(A), h = A.h, L = A.L;
+    pts.push(inter(prev, A));
+    const c1 = [-n[0] * (h - r) + d[0] * (L - r), -n[1] * (h - r) + d[1] * (L - r)];
+    for (let k = 0; k <= seg; k++) { const an = A.rad - Math.PI / 2 + (k / seg) * Math.PI / 2; pts.push([c1[0] + r * Math.cos(an), c1[1] + r * Math.sin(an)]); }
+    const c2 = [n[0] * (h - r) + d[0] * (L - r), n[1] * (h - r) + d[1] * (L - r)];
+    for (let k = 0; k <= seg; k++) { const an = A.rad + (k / seg) * Math.PI / 2; pts.push([c2[0] + r * Math.cos(an), c2[1] + r * Math.sin(an)]); }
+  }
+  return ensureCCW(pts);
+}
+// Điểm gần nhất trên mặt dựng (đa giác) cho một vị trí căn (x,z) + pháp tuyến hướng ra ngoài
+function projectToOutline(ptsIn, x, z) {
+  const pts = ensureCCW(ptsIn); let best = null;
   for (let i = 0; i < pts.length; i++) {
-    const a = pts[i], b = pts[(i + 1) % pts.length], ex = b[0] - a[0], ez = b[1] - a[1];
-    const den = dx * ez - dz * ex; if (Math.abs(den) < 1e-9) continue;
-    const t = (a[0] * ez - a[1] * ex) / den, u = (a[0] * dz - a[1] * dx) / den;
-    if (t > 0 && u >= -1e-6 && u <= 1 + 1e-6 && (!best || t < best.t)) {
-      const l = Math.hypot(ex, ez); best = { t, x: dx * t, z: dz * t, tx: ex / l, tz: ez / l, nx: ez / l, nz: -ex / l };
-    }
+    const a = pts[i], b = pts[(i + 1) % pts.length], ex = b[0] - a[0], ez = b[1] - a[1], l2 = ex * ex + ez * ez;
+    if (l2 < 1e-8) continue;
+    const t = clamp(((x - a[0]) * ex + (z - a[1]) * ez) / l2, 0, 1), px = a[0] + ex * t, pz = a[1] + ez * t, d2 = (px - x) ** 2 + (pz - z) ** 2;
+    if (!best || d2 < best.d2) { const l = Math.sqrt(l2); best = { d2, x: px, z: pz, tx: ex / l, tz: ez / l, nx: ez / l, nz: -ex / l }; }
   }
   return best;
 }
-// Mặt bằng chữ Y: 3 cánh, mỗi đầu cánh bo cong 2 góc (căn góc ban công cong)
-function yOutline(armsDeg, L, W, r, seg = 7) {
-  const h = W / 2, pts = [], arms = armsDeg.map((a) => a * DEG).sort((a, b) => a - b);
-  const inter = (a1, a2) => {
-    const d1 = [Math.cos(a1), Math.sin(a1)], n1 = [-d1[1], d1[0]], d2 = [Math.cos(a2), Math.sin(a2)], n2 = [-d2[1], d2[0]];
-    const bx = -(n2[0] + n1[0]) * h, bz = -(n2[1] + n1[1]) * h, det = d1[0] * -d2[1] + d2[0] * d1[1];
-    const t = (bx * -d2[1] + d2[0] * bz) / det; return [n1[0] * h + t * d1[0], n1[1] * h + t * d1[1]];
-  };
-  for (let i = 0; i < arms.length; i++) {
-    const a = arms[i], prev = arms[(i + arms.length - 1) % arms.length], d = [Math.cos(a), Math.sin(a)], n = [-d[1], d[0]];
-    pts.push(inter(prev, a));
-    const c1 = [-n[0] * (h - r) + d[0] * (L - r), -n[1] * (h - r) + d[1] * (L - r)];
-    for (let k = 0; k <= seg; k++) { const an = a - Math.PI / 2 + (k / seg) * Math.PI / 2; pts.push([c1[0] + r * Math.cos(an), c1[1] + r * Math.sin(an)]); }
-    const c2 = [n[0] * (h - r) + d[0] * (L - r), n[1] * (h - r) + d[1] * (L - r)];
-    for (let k = 0; k <= seg; k++) { const an = a + (k / seg) * Math.PI / 2; pts.push([c2[0] + r * Math.cos(an), c2[1] + r * Math.sin(an)]); }
+function pointInPoly(pts, x, z) {
+  let c = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const a = pts[i], b = pts[j]; if ((a[1] > z) !== (b[1] > z) && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) c = !c; }
+  return c;
+}
+function roundPoly(pts, r, seg = 8) {
+  const out = [], n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const p = pts[i], a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n];
+    const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), rr = Math.min(r, la / 2.01, lb / 2.01);
+    const p1 = [p[0] + (a[0] - p[0]) / la * rr, p[1] + (a[1] - p[1]) / la * rr], p2 = [p[0] + (b[0] - p[0]) / lb * rr, p[1] + (b[1] - p[1]) / lb * rr];
+    for (let k = 0; k <= seg; k++) { const t = k / seg, u = 1 - t; out.push([u * u * p1[0] + 2 * u * t * p[0] + t * t * p2[0], u * u * p1[1] + 2 * u * t * p[1] + t * t * p2[1]]); }
   }
-  return ensureCCW(pts);
+  return out;
 }
 function instanced(geom, mat, list, setter, { cast = false, receive = true, colors = null } = {}) {
   const m = new THREE.InstancedMesh(geom, mat, Math.max(1, list.length));
@@ -774,47 +791,48 @@ function instanced(geom, mat, list, setter, { cast = false, receive = true, colo
 }
 
 /* =====================================================================
-   6. DỮ LIỆU TRỤC CĂN
-   góc ang = hướng mặt căn trong hệ site (0° = Hồ Thiên Nga/ĐN, 90° = Sông Hồng/TN, 180° = TMDV/TB, 270° = Trường Sa/ĐB)
+   6. DỮ LIỆU TRỤC CĂN — vị trí (x,z) tính từ tâm lõi, đo theo mặt bằng hồ sơ
+   (hệ site: +x = Đông Nam/Hồ Thiên Nga, −z = Đông Bắc/Trường Sa)
    ===================================================================== */
-const U = (code, type, area, view, ang) => ({ code, type, area, view, ang, lift: /Lift/i.test(type) });
+const U = (code, type, area, view, x, z) => ({ code, type, area, view, x, z, lift: /Lift/i.test(type), corner: /góc|Lift/i.test(type) });
 const P1_UNITS = [
-  U('CH-01', '1PN', 45.3, 'Sông Hồng & thấp tầng', 70), U('CH-02', '2PN', 64.8, 'Sông Hồng & thấp tầng', 86),
-  U('CH-03', '1PN', 45.1, 'Sông Hồng & thấp tầng', 102), U('CH-05A', '3PN góc', 78.5, 'Sông Hồng & thấp tầng', 118),
-  U('CH-05', '3PN góc', 102.9, 'Đại lộ Trường Sa', 196), U('CH-06', '2PN', 57.7, 'Đại lộ Trường Sa', 209),
-  U('CH-08A', '1PN', 36.3, 'Đại lộ Trường Sa', 222), U('CH-08', 'Studio', 34.4, 'Đại lộ Trường Sa', 234),
-  U('CH-09', 'Studio', 34.4, 'Đại lộ Trường Sa', 246), U('CH-10', '1PN', 36.3, 'Đại lộ Trường Sa', 258),
-  U('CH-11', '2PN', 57.1, 'Đại lộ Trường Sa', 270), U('CH-12', '1PN', 45.3, 'Đại lộ Trường Sa', 283),
-  U('CH-12A', '2PN góc', 58.3, 'Đại lộ Trường Sa', 296), U('CH-15A', '3PN góc', 79.1, 'Nội khu & Sông Hồng', 322),
-  U('CH-15', '2PN', 60.4, 'Nội khu & Sông Hồng', 334), U('CH-16', '1PN', 41.3, 'Nội khu & Sông Hồng', 346),
-  U('CH-18A', '2PN', 65.3, 'Nội khu & Sông Hồng', 358), U('CH-18', '2PN', 61.3, 'Nội khu & Sông Hồng', 10),
-  U('CH-19', '3PN-Lift góc', 92.4, 'Nội khu & Sông Hồng', 22), U('CH-20', '3PN-Lift góc', 92.4, 'Sông Hồng & thấp tầng', 40),
-  U('CH-21', '2PN', 60.9, 'Sông Hồng & thấp tầng', 55)
+  U('CH-01', '1PN', 45.3, 'Sông Hồng & thấp tầng', -8.9, 5.2), U('CH-02', '2PN', 64.8, 'Sông Hồng & thấp tầng', -15, 4),
+  U('CH-03', '1PN', 45.1, 'Sông Hồng & thấp tầng', -21, 2.8), U('CH-05A', '3PN góc', 78.5, 'Sông Hồng & thấp tầng', -26.9, 1.6),
+  U('CH-05', '3PN góc', 102.9, 'Đại lộ Trường Sa', -24, -6.6), U('CH-06', '2PN', 57.7, 'Đại lộ Trường Sa', -13.8, -5.4),
+  U('CH-08A', '1PN', 36.3, 'Đại lộ Trường Sa', -7.9, -3.6), U('CH-08', 'Studio', 34.4, 'Đại lộ Trường Sa', -2.9, -2.8),
+  U('CH-09', 'Studio', 34.4, 'Đại lộ Trường Sa', 1.8, -2.8), U('CH-10', '1PN', 36.3, 'Đại lộ Trường Sa', 6.6, -4.2),
+  U('CH-11', '2PN', 57.1, 'Đại lộ Trường Sa', 12.4, -5.2), U('CH-12', '1PN', 45.3, 'Đại lộ Trường Sa', 18.7, -5.4),
+  U('CH-12A', '2PN góc', 58.3, 'Đại lộ Trường Sa', 24.4, -6.4), U('CH-15A', '3PN góc', 79.1, 'Nội khu & Sông Hồng', 27.7, 0.8),
+  U('CH-15', '2PN', 60.4, 'Nội khu & Sông Hồng', 20.8, 1.8), U('CH-16', '1PN', 41.3, 'Nội khu & Sông Hồng', 15.4, 3.2),
+  U('CH-18A', '2PN', 65.3, 'Nội khu & Sông Hồng', 9.1, 4.6), U('CH-18', '2PN', 61.3, 'Nội khu & Sông Hồng', 3.7, 14.8),
+  U('CH-19', '3PN-Lift góc', 92.4, 'Nội khu & Sông Hồng', 4.8, 23.6), U('CH-20', '3PN-Lift góc', 92.4, 'Sông Hồng & thấp tầng', -5.6, 23.6),
+  U('CH-21', '2PN', 60.9, 'Sông Hồng & thấp tầng', -4.7, 14.8)
 ];
 const P2_LOW = [
-  U('CH-01', '2PN', 92.0, 'Đại lộ Trường Sa', 250), U('CH-02', '1PN', 53.0, 'Đại lộ Trường Sa', 265),
-  U('CH-03', '3PN-Lift', 114.3, 'Trường Sa & Hồ Thiên Nga', 292), U('CH-05A', '2PN-Lift', 111.9, 'Hồ Thiên Nga & Sông Hồng', 28),
-  U('CH-05', '1PN', 68.6, null, 42), U('CH-06', '2PN', 86.1, null, 56), U('CH-08A', '2PN', 78.3, null, 70),
-  U('CH-08', '2PN+', 79.1, null, 84), U('CH-09', '3PN góc', 107.5, 'Sông Hồng', 100), U('CH-10', '2PN+ góc', 87.6, null, 118),
-  U('CH-11', '2PN', 72.9, null, 134), U('CH-12', '1PN+', 50.0, null, 150), U('CH-12A', '1PN+', 49.2, 'Nội khu', 172),
-  U('CH-15A', '2PN góc', 89.0, null, 212), U('CH-15', '2PN', 89.0, 'Trường Sa & Hồ Thiên Nga', 314), U('CH-16', '1PN+', 49.8, 'Hồ Thiên Nga', 350)
+  U('CH-01', '2PN', 92.0, 'Đại lộ Trường Sa', 10.6, -2.3), U('CH-02', '1PN', 53.0, 'Đại lộ Trường Sa', 20.6, -0.9),
+  U('CH-03', '3PN-Lift', 114.3, 'Trường Sa & Hồ Thiên Nga', 28.6, 1.5), U('CH-05A', '2PN-Lift', 111.9, 'Hồ Thiên Nga & Sông Hồng', 22.9, 9.6),
+  U('CH-05', '1PN', 68.6, null, 13.5, 7.7), U('CH-06', '2PN', 86.1, null, 5.0, 5.3), U('CH-08A', '2PN', 78.3, null, -4.6, 5.3),
+  U('CH-08', '2PN+', 79.1, null, -12.8, 6.7), U('CH-09', '3PN góc', 107.5, 'Sông Hồng', -21.5, 9.6), U('CH-10', '2PN+ góc', 87.6, null, -23.9, 0.1),
+  U('CH-11', '2PN', 72.9, null, -15.8, -2.7), U('CH-12', '1PN+', 50.0, null, -9.2, -2.7), U('CH-12A', '1PN+', 49.2, 'Nội khu', -4.3, -11.3),
+  U('CH-15A', '2PN góc', 89.0, null, -4.1, -18.4), U('CH-15', '2PN', 89.0, 'Trường Sa & Hồ Thiên Nga', 4.1, -18.4), U('CH-16', '1PN+', 49.8, 'Hồ Thiên Nga', 4.0, -11.3)
 ];
 const P2_HIGH = [
-  U('CH-01', '3PN', 113.2, 'Đại lộ Trường Sa', 258), U('CH-02', '3PN-Lift', 146.4, 'Trường Sa & Hồ Thiên Nga', 292),
-  U('CH-03', '4PN-Lift', 181.6, 'Trực diện Hồ Thiên Nga & Sông Hồng', 18), U('CH-05A', '2PN', 86.1, null, 48),
-  U('CH-05', '2PN', 78.4, null, 64), U('CH-06', '2PN+', 79.7, null, 80), U('CH-08A', '3PN góc', 107.8, null, 98),
-  U('CH-08', '2PN+ góc', 87.7, null, 116), U('CH-09', '2PN', 73.0, null, 134), U('CH-10', '1PN+', 50.0, null, 152),
-  U('CH-11', '1PN+', 49.5, 'Nội khu', 176), U('CH-12', '2PN góc', 89.0, null, 214),
-  U('CH-12A', '2PN', 89.0, 'Trường Sa & Hồ Thiên Nga', 318), U('CH-15A', '1PN+', 50.0, 'Hồ Thiên Nga', 348)
+  U('CH-01', '3PN', 113.2, 'Đại lộ Trường Sa', 10.6, -2.3), U('CH-02', '3PN-Lift', 146.4, 'Trường Sa & Hồ Thiên Nga', 28.1, 1.5),
+  U('CH-03', '4PN-Lift', 181.6, 'Trực diện Hồ Thiên Nga & Sông Hồng', 27, 10), U('CH-05A', '2PN', 86.1, null, 5.0, 5.3),
+  U('CH-05', '2PN', 78.4, null, -4.6, 5.3), U('CH-06', '2PN+', 79.7, null, -12.8, 6.7), U('CH-08A', '3PN góc', 107.8, null, -21.5, 9.6),
+  U('CH-08', '2PN+ góc', 87.7, null, -23.9, 0.1), U('CH-09', '2PN', 73.0, null, -15.8, -2.7), U('CH-10', '1PN+', 50.0, null, -9.2, -2.7),
+  U('CH-11', '1PN+', 49.5, 'Nội khu', -4.3, -11.3), U('CH-12', '2PN góc', 89.0, null, -4.1, -18.4),
+  U('CH-12A', '2PN', 89.0, 'Trường Sa & Hồ Thiên Nga', 4.1, -18.4), U('CH-15A', '1PN+', 50.0, 'Hồ Thiên Nga', 4.0, -11.3)
 ];
+// Hướng view suy ra từ góc ban công (hệ site: 0° = Hồ Thiên Nga, 90° = Sông Hồng, 180° = Tây Bắc, 270° = Trường Sa)
 function derivedView(tower, a) {
   a = norm360(a);
-  if (tower === 'P1') {
-    if (a < 45) return 'Nội khu & Hồ Thiên Nga'; if (a < 135) return 'Sông Hồng & thấp tầng'; if (a < 190) return 'Khối TMDV & trục TP5';
-    if (a < 305) return 'Đại lộ Trường Sa'; return 'Nội khu & Trường Sa';
-  }
-  if (a >= 345 || a < 30) return 'Hồ Thiên Nga'; if (a < 65) return 'Hồ Thiên Nga & Sông Hồng'; if (a < 140) return 'Sông Hồng & thấp tầng Tinh Hoa';
-  if (a < 200) return 'Nội khu & Peak 1'; if (a < 300) return 'Đại lộ Trường Sa'; return 'Trường Sa & Hồ Thiên Nga';
+  const T = tower === 'P1'
+    ? [[30, 'Nội khu & Peak 2'], [60, 'Nội khu & Sông Hồng'], [120, 'Sông Hồng & thấp tầng Tinh Hoa'], [150, 'Thấp tầng & công viên Tây Bắc'], [210, 'Công viên & khối TMDV'], [240, 'Công viên & Đại lộ Trường Sa'], [300, 'Đại lộ Trường Sa'], [330, 'Trường Sa & Hồ Thiên Nga']]
+    : [[30, 'Trực diện Hồ Thiên Nga'], [60, 'Hồ Thiên Nga & Sông Hồng'], [120, 'Sông Hồng & thấp tầng Tinh Hoa'], [150, 'Nội khu & thấp tầng Tinh Hoa'], [210, 'Nội khu & Peak 1'], [240, 'Nội khu & Trường Sa'], [300, 'Đại lộ Trường Sa'], [330, 'Trường Sa & Hồ Thiên Nga']];
+  if (a >= 330) return T[0][1];
+  for (const [lim, name] of T) if (a < lim) return name;
+  return T[0][1];
 }
 const FLOORS = []; for (let f = 2; f <= 45; f++) FLOORS.push(f);
 function zoneOf(f) {
@@ -823,39 +841,36 @@ function zoneOf(f) {
 }
 function layoutFor(tower, f) {
   let list, cfg, note = '';
-  if (tower === 'P1') { list = P1_UNITS; cfg = '21 trục căn/sàn'; }
+  if (tower === 'P1') { list = P1_UNITS; cfg = '21 căn/sàn'; }
   else if (f <= 12) { list = P2_LOW; cfg = '16 căn/sàn (tầng 3–12)'; }
-  else { list = P2_HIGH; cfg = '14 căn/sàn — gộp trục VIP The Essence Wing'; }
-  if (f === 2) note = 'Tầng 2: hiển thị theo mặt bằng tầng điển hình 3–12 (tham khảo).';
-  else if (tower === 'P1' && f >= 35 && f <= 42) note = 'Phân vùng Duplex Lift: vị trí & hướng theo trục căn điển hình; cấu hình thông tầng chi tiết theo hồ sơ chủ đầu tư.';
-  else if (f >= 43) note = 'Tầng Penthouse dưới "Vương miện ánh sáng": vị trí & hướng theo trục căn điển hình; mặt bằng chi tiết theo hồ sơ chủ đầu tư.';
-  else if (tower === 'P2' && f >= 35 && f <= 42) note = 'Phân vùng Duplex Lift: ô kính thông tầng cao gấp đôi tại các trục góc.';
+  else { list = P2_HIGH; cfg = '14 căn/sàn (từ tầng 14)'; }
+  if (f === 2) note = 'Tầng 2: hiển thị theo mặt bằng tầng điển hình (tham khảo).';
+  else if (f >= 35 && f <= 42) note = 'Phân vùng Duplex Lift: vị trí & hướng theo trục căn điển hình; cấu hình thông tầng chi tiết theo hồ sơ chủ đầu tư.';
+  else if (f >= 43) note = 'Tầng Penthouse dưới vương miện vòm: vị trí & hướng theo trục căn điển hình; mặt bằng chi tiết theo hồ sơ chủ đầu tư.';
   else if (f === 27) note = 'Tầng 27 bố trí gian lánh nạn kỹ thuật theo quy chuẩn PCCC.';
+  else if (tower === 'P2' && f >= 14) note = 'Từ tầng 14, Peak 2 gộp còn 14 căn/sàn: đầu cánh hướng hồ là căn 4PN-Lift 181,6 m² và 3PN-Lift 146,4 m².';
   return { list, cfg, note };
 }
 
 /* =====================================================================
-   7. NỀN & HẠ TẦNG GIAO THÔNG
+   7. NỀN, HỒ THIÊN NGA & HẠ TẦNG GIAO THÔNG
+   Khu đất ≈ 194 × 78 m (x −97…97, z −39…39)
    ===================================================================== */
-// nền đất
 { const g = new THREE.PlaneGeometry(16000, 16000); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, M.ground); m.receiveShadow = true; site.add(m); }
 
-// --- Hồ Thiên Nga (32 ha) — dạng cong mềm
-const LAKE_PTS = [[94, -36], [180, -40], [300, -34], [430, -4], [560, 60], [655, 180], [690, 320], [650, 455], [545, 565], [400, 615], [255, 600], [150, 540], [104, 420], [92, 260], [90, 100]];
-const lakeShape = new THREE.Shape(); lakeShape.moveTo(LAKE_PTS[0][0], -LAKE_PTS[0][1]);
-lakeShape.splineThru([...LAKE_PTS.slice(1), LAKE_PTS[0]].map((p) => new THREE.Vector2(p[0], -p[1])));
-const lakePoly = lakeShape.getSpacedPoints(220).slice(0, -1).map((v) => [v.x, -v.y]);
-const lakeCentroid = lakePoly.reduce((a, p) => [a[0] + p[0] / lakePoly.length, a[1] + p[1] / lakePoly.length], [0, 0]);
+// --- Hồ Thiên Nga 32 ha: dải hồ dài vuông góc Trường Sa, dải công viên Wonderland 5,6 ha ôm bờ Tây Bắc
+const lakePoly = roundPoly([[128, -28], [480, -28], [480, 1010], [128, 1010], [128, 610], [235, 610], [235, 90], [128, 90]], 42, 8);
+const lakeShape = shapeXZ(lakePoly);
 function offsetPoly(poly, d) {
   const P = ensureCCW(poly), n = P.length;
   return P.map((p, i) => {
-    const a = P[(i - 1 + n) % n], b = P[(i + 1) % n], tx = b[0] - a[0], tz = b[1] - a[1], l = Math.hypot(tx, tz);
+    const a = P[(i - 1 + n) % n], b = P[(i + 1) % n], tx = b[0] - a[0], tz = b[1] - a[1], l = Math.hypot(tx, tz) || 1;
     return [p[0] + (tz / l) * d, p[1] + (-tx / l) * d];
   });
 }
-const lakeOuter = offsetPoly(lakePoly, 11);
-flatShape([[65, -58], [760, -58], [760, 640], [65, 640]], Y.grass, M.grass, [lakePoly]);         // thảm cỏ ven hồ (khoét hồ)
-flatShape(lakeOuter, Y.sidewalk, M.sidewalk, [lakePoly]);                                          // đường dạo ven hồ
+const lakeOuter = offsetPoly(lakePoly, 8);
+flatShape([[117, -36], [1150, -36], [1150, 1460], [117, 1460]], Y.grass, M.grass, [lakePoly]);   // thảm cỏ ven hồ
+flatShape(lakeOuter, Y.sidewalk, M.sidewalk, [lakePoly]);                                         // đường dạo ven hồ
 
 const LakeShader = {
   name: 'LakeShader',
@@ -883,51 +898,81 @@ const LakeShader = {
 };
 let lakeMesh = null;
 {
-  const g = new THREE.ShapeGeometry(lakeShape, 160);
+  const g = new THREE.ShapeGeometry(lakeShape, 8);
   lakeMesh = new Reflector(g, { shader: LakeShader, color: 0xdfe9ec, textureWidth: 1024, textureHeight: 1024, clipBias: 0.003, multisample: 0 });
   lakeMesh.rotation.x = -Math.PI / 2; lakeMesh.position.y = Y.water;
   Object.assign(lakeMesh.material, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
   site.add(lakeMesh);
 }
 
-// --- Đại lộ Trường Sa 68 m (z −58 … −126): vỉa hè 6 m ×2, 8 làn xe, dải phân cách giữa, dải cây & làn gom
-const TS = { x0: -2600, x1: 2600 };
-flatRect(TS.x0, -58, TS.x1, -64, Y.sidewalk, M.sidewalk);
-flatRect(TS.x0, -120, TS.x1, -126, Y.sidewalk, M.sidewalk);
-flatRect(TS.x0, -64, TS.x1, -120, Y.road, M.asphalt);
-const TP5X = [-100, -70];       // lòng đường TP5
+// --- Đại lộ Trường Sa 72,5 m (z −39 … −111,5): vỉa hè 6 m · làn gom · dải cây · 4 làn chính mỗi chiều · dải phân cách 9,5 m đỡ tuyến Metro trên cao
+const RX0 = -2600, RX1 = 2600, MZ = -75.25, R60 = [1180, 1240];
+flatRect(RX0, -39, RX1, -45, Y.sidewalk, M.sidewalk);
+flatRect(RX0, -105.5, RX1, -111.5, Y.sidewalk, M.sidewalk);
+flatRect(RX0, -45, RX1, -105.5, Y.road, M.asphalt);
 function stripBox(x0, x1, z0, z1, h = 0.36) {
   const mats = [M.curb, M.curb, M.grass, M.curb, M.curb, M.curb];
   const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, Math.abs(z1 - z0)), mats);
   m.position.set((x0 + x1) / 2, h / 2, (z0 + z1) / 2); m.receiveShadow = true; site.add(m);
 }
-for (const [z0, z1] of [[-89, -95], [-71, -74], [-110, -113]]) { stripBox(TS.x0, TP5X[0] - 6, z0, z1); stripBox(TP5X[1] + 6, TS.x1, z0, z1); }
-// --- Đường TP5 (Tây Bắc), chạy theo trục Đông Bắc – Tây Nam
-flatRect(-105, -58, -100, 1000, Y.sidewalk, M.sidewalk);
-flatRect(-70, -58, -65, 1000, Y.sidewalk, M.sidewalk);
-flatRect(-100, -64, -70, 1000, Y.road, M.asphalt);
-// --- Đường nội bộ phía Tây Nam khu đất
-flatRect(-65, 58, 72, 62, Y.sidewalk, M.sidewalk);
-flatRect(-65, 72, 72, 76, Y.sidewalk, M.sidewalk);
-flatRect(-65, 62, 72, 72, Y.road, M.asphalt);
+for (const [z0, z1] of [[-52.5, -55.5], [-70.5, -80], [-95, -98]]) { stripBox(RX0, R60[0] - 4, z0, z1); stripBox(R60[1] + 4, RX1, z0, z1); }
+// --- Đường hai bên khu đất (Tây Bắc: trục TP5 · Đông Nam: đường ven hồ) & đường nội khu phía Tây Nam
+for (const [x0, x1] of [[-113, -101], [101, 113]]) {
+  flatRect(x0, -45, x1, 1010, Y.road, M.asphalt);
+  flatRect(x0 - 4, -39, x0, 1010, Y.sidewalk, M.sidewalk); flatRect(x1, -39, x1 + 4, 1010, Y.sidewalk, M.sidewalk);
+}
+for (const [x0, x1] of [[-560, -113], [-101, 101]]) flatRect(x0, 43, x1, 55, Y.road, M.asphalt);
+for (const [x0, x1] of [[-560, -117], [-97, 97]]) { flatRect(x0, 39, x1, 43, Y.sidewalk, M.sidewalk); flatRect(x0, 55, x1, 59, Y.sidewalk, M.sidewalk); }
+// --- Đường 60 m hướng Cầu Tứ Liên
+flatRect(R60[0], -45, R60[1], 1470, Y.road, M.asphalt);
+flatRect(R60[0] - 6, -39, R60[0], 1470, Y.sidewalk, M.sidewalk); flatRect(R60[1], -39, R60[1] + 6, 1470, Y.sidewalk, M.sidewalk);
+{ const m = new THREE.Mesh(new THREE.BoxGeometry(5, 0.36, 1500), [M.curb, M.curb, M.grass, M.curb, M.curb, M.curb]); m.position.set(1210, 0.18, 720); site.add(m); }
 
 // Vạch kẻ đường (instanced)
 {
   const marks = [];
-  for (const z of [-77.75, -81.5, -85.25, -98.75, -102.5, -106.25]) for (let x = TS.x0 + 5; x < TS.x1; x += 10) if (x < TP5X[0] - 8 || x > TP5X[1] + 8) marks.push([x, z, 0]);
-  for (const x of [-77.5, -92.5]) for (let z = -54; z < 1000; z += 10) marks.push([x, z, 1]);
-  for (let x = -60; x < 70; x += 10) marks.push([x, 67, 0]);
+  for (const z of [-59.25, -63, -66.75, -83.75, -87.5, -91.25]) for (let x = RX0 + 5; x < RX1; x += 10) if (x < R60[0] - 6 || x > R60[1] + 6) marks.push([x, z, 0]);
+  for (const x of [1186.25, 1192.5, 1198.75, 1221.25, 1227.5, 1233.75]) for (let z = -30; z < 1460; z += 10) marks.push([x, z, 1]);
+  for (let x = -96; x < 98; x += 10) marks.push([x, 49, 0]);
   const g = new THREE.PlaneGeometry(4, 0.16); g.rotateX(-Math.PI / 2);
   site.add(instanced(g, M.marking, marks, (d, m) => { d.position.set(m[0], Y.marking, m[1]); d.rotation.set(0, m[2] ? Math.PI / 2 : 0, 0); }));
-  // vạch dừng / vạch người đi bộ tại nút giao TP5 – Trường Sa
-  const zebra = []; for (let x = -99; x <= -71; x += 1.6) zebra.push(x);
+  const zebra = []; for (const [a, b] of [[-112.5, -101.5], [101.5, 112.5], [R60[0] + 0.5, R60[1] - 0.5]]) for (let x = a; x <= b; x += 1.6) zebra.push(x);
   const gz = new THREE.PlaneGeometry(0.8, 5); gz.rotateX(-Math.PI / 2);
-  site.add(instanced(gz, M.marking, zebra, (d, x) => { d.position.set(x, Y.marking, -55); }));
-  const ctr = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 1054).rotateX(-Math.PI / 2), M.yellow); ctr.position.set(-85, Y.marking, 473); site.add(ctr);
+  site.add(instanced(gz, M.marking, zebra, (d, x) => { d.position.set(x, Y.marking, -42); }));
+  for (const x of [-107, 107]) { const c = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 1050).rotateX(-Math.PI / 2), M.yellow); c.position.set(x, Y.marking, 482); site.add(c); }
+}
+
+// --- Tuyến Metro trên cao dọc dải phân cách Trường Sa
+const METRO_Y = 13.4;
+{
+  const deck = box(RX1 - RX0, 1.7, 9.2, M.concrete, 0, METRO_Y - 1.7, MZ); deck.receiveShadow = true;
+  for (const s of [-1, 1]) box(RX1 - RX0, 1.1, 0.3, M.concrete, 0, METRO_Y, MZ + s * 4.45, 0, site, false);
+  const piers = []; for (let x = RX0 + 20; x < RX1; x += 32) piers.push(x);
+  site.add(instanced(new THREE.BoxGeometry(2.2, 1, 2.8).translate(0, 0.5, 0), M.concrete, piers, (d, x) => { d.position.set(x, 0, MZ); d.scale.set(1, METRO_Y - 3.1, 1); }, { cast: true }));
+  site.add(instanced(new THREE.BoxGeometry(8.6, 1.4, 3.0).translate(0, 0.7, 0), M.concrete, piers, (d, x) => d.position.set(x, METRO_Y - 3.1, MZ), { cast: true }));
+}
+const trains = [];
+for (const [dir, zOff, start] of [[1, 2.15, -900], [-1, -2.15, 700]]) for (let k = 0; k < 4; k++) trains.push({ dir, z: MZ + zOff, k, s: start });
+let trainBody = null, trainWin = null;
+{
+  trainBody = new THREE.InstancedMesh(new THREE.BoxGeometry(19, 3.4, 3.1).translate(0, 1.7, 0), std(0xf3f4f2, 0.35, 0.4), trains.length);
+  const winMat = reg('warm', std(0x1d2c3c, 0.15, 0.6, { emissive: 0xfff1d6, emissiveIntensity: 0.1 }), 0.5);
+  trainWin = new THREE.InstancedMesh(new THREE.BoxGeometry(18.2, 1.0, 3.16).translate(0, 2.15, 0), winMat, trains.length);
+  for (const m of [trainBody, trainWin]) { m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.castShadow = false; site.add(m); }
+}
+const _tr = new THREE.Object3D();
+function updateTrains(dt) {
+  trains.forEach((t, i) => {
+    if (t.k === 0) { t.s += 21 * t.dir * dt; if (t.s > 1900) t.s = -1900; if (t.s < -1900) t.s = 1900; }
+    const head = trains[i - t.k].s, x = head - t.dir * t.k * 19.6;
+    _tr.position.set(x, METRO_Y, t.z); _tr.rotation.set(0, 0, 0); _tr.updateMatrix();
+    trainBody.setMatrixAt(i, _tr.matrix); trainWin.setMatrixAt(i, _tr.matrix);
+  });
+  trainBody.instanceMatrix.needsUpdate = trainWin.instanceMatrix.needsUpdate = true;
 }
 
 /* =====================================================================
-   8. CÂY XANH, ĐÈN ĐƯỜNG (InstancedMesh)
+   8. CÂY XANH, ĐÈN ĐƯỜNG (danh sách cho InstancedMesh)
    ===================================================================== */
 const trees = [];       // {x,z,s,t}
 const addTree = (x, z, s = 1, t = 0) => trees.push({ x, z, s: s * R(0.85, 1.15), t });
@@ -938,7 +983,7 @@ function addLampDouble(x, z, alongX = true, h = 11, arm = 4.8) {
   for (const s of [-1, 1]) {
     const hx = alongX ? x : x + s * arm, hz = alongX ? z + s * arm : z;
     lamps.heads.push({ x: hx, z: hz, y: h - 0.55, rot: alongX ? Math.PI / 2 : 0 });
-    lamps.pools.push({ x: hx, z: hz, r: 7.5 });
+    lamps.pools.push({ x: hx, z: hz, r: 6.2 });
   }
 }
 function addLampSingle(x, z, nx, nz, h = 9, arm = 2.4) {
@@ -949,26 +994,28 @@ function addLampSingle(x, z, nx, nz, h = 9, arm = 2.4) {
   lamps.pools.push({ x: hx, z: hz, r: 7 });
 }
 function addGardenLamp(x, z, h = 3.6) { lamps.poles.push({ x, z, h, r: 0.45 }); lamps.heads.push({ x, z, y: h, rot: 0, small: true }); lamps.pools.push({ x, z, r: 4.5 }); }
+const nearSideRoad = (x, m = 2) => (x > -117 - m && x < -97 + m) || (x > 97 - m && x < 117 + m) || (x > R60[0] - 8 - m && x < R60[1] + 8 + m);
 
-// Trường Sa: đèn 2 nhánh trên dải phân cách + hàng cây
-for (let x = -1500; x <= 1500; x += 32) if (x < TP5X[0] - 12 || x > TP5X[1] + 12) addLampDouble(x, -92, true);
+// Trường Sa: đèn cao áp 2 nhánh trên dải cây giữa làn gom & làn chính, hàng cây vỉa hè
+for (let x = -1500; x <= 1500; x += 36) if (x < R60[0] - 12 || x > R60[1] + 12) { addLampDouble(x, -54, true); addLampDouble(x + 18, -96.5, true); }
 for (let x = -1300; x <= 1300; x += 12) {
-  if (x > TP5X[0] - 10 && x < TP5X[1] + 10) continue;
-  addTree(x + 6, -92, 0.9, 1); addTree(x, -72.5, 1.0); addTree(x + 4, -111.5, 1.0);
-  if (Math.abs(x) < 900) { addTree(x + 2, -61, 0.95); addTree(x + 8, -123, 0.95); }
+  if (nearSideRoad(x, 4)) continue;
+  addTree(x + 6, -54, 0.85, 1); addTree(x, -96.5, 0.85, 1);
+  if (Math.abs(x) < 900) { addTree(x + 2, -42.5, 0.95); addTree(x + 8, -108.5, 0.95); }
 }
-// TP5
-for (let z = -40; z <= 990; z += 30) { addLampSingle(-67.5, z, -1, 0); addLampSingle(-102.5, z + 15, 1, 0); }
-for (let z = -40; z <= 990; z += 11) { addTree(-67.5, z + 5, 0.9); addTree(-102.5, z, 0.9); }
-// đường nội bộ Tây Nam
-for (let x = -58; x <= 66; x += 26) addLampSingle(x, 60, 0, 1, 8);
-for (let x = -60; x <= 70; x += 10) { addTree(x, 59.8, 0.8); addTree(x + 5, 74.2, 0.8); }
-// đường dạo ven hồ
-{ const samp = samplePerimeter(offsetPoly(lakePoly, 5.5), 24); samp.forEach((p, i) => { addGardenLamp(p.x, p.z, 4.2); }); }
-{ const samp = samplePerimeter(offsetPoly(lakePoly, 16), 13); samp.forEach((p) => { if (p.z > -50) addTree(p.x, p.z, 1.15, rand() < 0.2 ? 1 : 0); }); }
+// Đường hai bên & đường nội khu
+for (let z = -28; z <= 990; z += 30) { addLampSingle(-114.8, z, 1, 0); addLampSingle(-99.2, z + 15, -1, 0); addLampSingle(99.2, z, 1, 0); addLampSingle(114.8, z + 15, -1, 0); }
+for (let z = -30; z <= 990; z += 11) { addTree(-115, z + 5, 0.85); addTree(-99, z, 0.85); addTree(99, z + 5, 0.85); if (z > 60) addTree(115, z, 0.85); }
+for (let x = -90; x <= 90; x += 26) { addLampSingle(x, 41.2, 0, 1, 8); addLampSingle(x + 13, 56.8, 0, -1, 8); }
+for (let x = -92; x <= 92; x += 10) addTree(x + 5, 57, 0.8);
+for (let x = -555; x <= -125; x += 10) { addTree(x, 41, 0.8); addTree(x + 5, 57, 0.8); }
+for (let z = -20; z <= 1450; z += 12) { addTree(R60[0] - 3, z, 0.9); addTree(R60[1] + 3, z + 6, 0.9); }
+// Đường dạo ven hồ
+{ const samp = samplePerimeter(offsetPoly(lakePoly, 4.5), 26); samp.forEach((p) => { if (p.x > 119) addGardenLamp(p.x, p.z, 4.2); }); }
+{ const samp = samplePerimeter(offsetPoly(lakePoly, 13), 13); samp.forEach((p) => { if (p.x > 120 && p.z > -33) addTree(p.x, p.z, 1.15, rand() < 0.2 ? 1 : 0); }); }
 
 /* =====================================================================
-   9. HAI TÒA THÁP LUMIÈRE ESSENCE PEAK (chữ Y, 45 tầng)
+   9. HAI TÒA THÁP LUMIÈRE ESSENCE PEAK (chữ Y, 45 tầng, trụ đồng & vương miện vòm)
    ===================================================================== */
 const TOWERS = {};
 const pickables = [];
@@ -978,119 +1025,119 @@ function addLabel(html, cls, parent, x, y, z, cat = 'land', center = null) {
   const o = new CSS2DObject(el); o.position.set(x, y, z); if (center) o.center.set(center[0], center[1]);
   parent.add(o); labelObjs.push({ obj: o, cat }); return o;
 }
-const ARM_L = 25, ARM_W = 15, ARM_R = 5.5;
-const wallScaleFor = (f) => (f >= 43 ? 0.975 : f === 27 ? 0.95 : f === 13 ? 0.92 : 1);
+const wallScaleFor = (f) => (f >= 43 ? 0.978 : f === 27 ? 0.955 : f === 13 ? 0.935 : 1);
+const PIL = 7.2;   // bước trụ đồng mặt dựng
+// Mái sảnh đón (canopy) — dựng trong hệ site; face = góc hướng ra ngoài (độ)
+function canopy(x, z, face, deep = 8, len = 15, parent = site) {
+  const cg = new THREE.Group(); cg.position.set(x, 0, z); cg.rotation.y = -face * DEG; parent.add(cg);
+  box(deep, 0.55, len, M.white, 0, 5.0, 0, 0, cg);
+  box(deep + 0.3, 0.22, len + 0.3, M.bronze, 0, 5.55, 0, 0, cg);
+  const under = new THREE.Mesh(new THREE.PlaneGeometry(deep - 0.6, len - 0.6).rotateX(Math.PI / 2), ceilingWarm); under.position.y = 4.98; cg.add(under);
+  for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 5, 12), M.gold); c.position.set(deep / 2 - 0.6, 2.5, s * (len / 2 - 1)); c.castShadow = true; cg.add(c); }
+  return cg;
+}
 
 function buildTower(key, cfg) {
   const g = new THREE.Group(); g.position.set(cfg.x, 0, cfg.z); site.add(g);
-  const P = yOutline(cfg.arms, ARM_L, ARM_W, ARM_R, 7);
+  const P = yOutline(cfg.arms, 2.2, 5);
   const S = (s) => scalePts(P, s);
+  const armOf = (a) => cfg.arms.find((A) => A.a === a);
+  const arm = (a) => ({ d: [Math.cos(a * DEG), Math.sin(a * DEG)], n: [-Math.sin(a * DEG), Math.cos(a * DEG)] });
   const T = { key, cfg, group: g, P };
   const wall = (pts, y0, y1, mat, pick = true, uL = 19.2, vL = 52.8) => {
     const m = new THREE.Mesh(wallGeom(pts, y0, y1, uL, vL), mat); m.castShadow = true; m.receiveShadow = true; g.add(m);
     if (pick) { m.userData.tower = key; pickables.push(m); } return m;
   };
-  const arm = (a) => ({ d: [Math.cos(a * DEG), Math.sin(a * DEG)], n: [-Math.sin(a * DEG), Math.cos(a * DEG)] });
 
   // Lõi thang
-  const core = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 6.5, ROOF + 3, 6), M.core); core.position.y = (ROOF + 3) / 2; core.castShadow = true; g.add(core);
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, ROOF + 3, 6), M.core); core.position.y = (ROOF + 3) / 2; core.castShadow = true; g.add(core);
 
-  // Tầng 1 — sảnh đón 5 sao thông tầng (6 m), kính trong + ánh sáng vàng ấm
-  wall(S(0.9), 0, LOBBY, warmGlass);
-  g.add(new THREE.Mesh(capGeom(S(0.9), 0.2), M.stone));
-  g.add(new THREE.Mesh(capGeom(S(0.9), LOBBY - 0.25, true), ceilingWarm));
-  // cột sảnh vàng
-  samplePerimeter(S(0.9), 7.5).forEach((p) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, LOBBY, 8), M.gold); c.position.set(p.x, LOBBY / 2, p.z); g.add(c); });
+  // Tầng 1 — sảnh đón tiếp, phòng thư tín, sảnh thang máy (thông tầng 6 m)
+  wall(S(0.92), 0, LOBBY, warmGlass);
+  g.add(new THREE.Mesh(capGeom(S(0.92), 0.2), M.stone));
+  g.add(new THREE.Mesh(capGeom(S(0.92), LOBBY - 0.25, true), ceilingWarm));
+  samplePerimeter(S(0.92), PIL, 1.2).forEach((p) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, LOBBY, 8), M.bronze); c.position.set(p.x, LOBBY / 2, p.z); g.add(c); });
 
-  // Thân tháp kính Low-E (tầng 2–12, 14–26, 28–34)
+  // Thân tháp kính (tầng 2–12, 14–26, 28–34)
   const myGlass = glassMat.clone(); myGlass.map = facP.map.clone(); myGlass.emissiveMap = facP.emi.clone();
   myGlass.map.offset.x = myGlass.emissiveMap.offset.x = cfg.uOff; myGlass.map.needsUpdate = myGlass.emissiveMap.needsUpdate = true;
   reg('win', myGlass, 1); reg('glass', myGlass, 1.25);
   for (const [a, b] of [[2, 12], [14, 26], [28, 34]]) wall(P, fy(a), ft(b), myGlass);
 
-  // Tầng 13 — tầng tiện ích: kính tràn giật lùi, sky garden, bể bơi bốn mùa, gym, lounge
-  wall(S(0.92), fy(13), ft(13), warmGlass);
-  g.add(new THREE.Mesh(capGeom(S(0.92), fy(13) + 0.05), M.wood));
-  g.add(new THREE.Mesh(capGeom(S(0.92), ft(13) - 0.12, true), ceilingWarm));
+  // Tầng 13 — tầng tiện ích trong nhà: bể bơi bốn mùa, bể trẻ em, GYM, yoga, thư viện, phòng họp, xông hơi…
+  wall(S(0.935), fy(13), ft(13), warmGlass);
+  g.add(new THREE.Mesh(capGeom(S(0.935), fy(13) + 0.05), M.wood));
+  g.add(new THREE.Mesh(capGeom(S(0.935), ft(13) - 0.12, true), ceilingWarm));
   {
-    const A = arm(cfg.lakeArm), pool = new THREE.Mesh(new THREE.BoxGeometry(13, 0.25, 4.6), M.poolWater);
-    pool.position.set(A.d[0] * 15, fy(13) + 0.2, A.d[1] * 15); pool.rotation.y = -cfg.lakeArm * DEG; g.add(pool);
-    const B = arm(cfg.arms.find((x) => x !== cfg.lakeArm));
-    for (let i = 0; i < 6; i++) { const eq = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.1, 0.8), M.dark); eq.position.set(B.d[0] * (10 + i * 2.2) + B.n[0] * 2, fy(13) + 0.6, B.d[1] * (10 + i * 2.2) + B.n[1] * 2); eq.rotation.y = -cfg.arms[1] * DEG; g.add(eq); }
-    const C = arm(cfg.arms.filter((x) => x !== cfg.lakeArm)[1]);
-    for (let i = 0; i < 4; i++) { const so = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.7, 1.0), M.gold); so.position.set(C.d[0] * (11 + i * 3) - C.n[0] * 2.5, fy(13) + 0.4, C.d[1] * (11 + i * 3) - C.n[1] * 2.5); g.add(so); }
-    // sky garden: cây bụi trên mép sàn giật lùi
-    const shr = samplePerimeter(S(0.985), 1.5);
-    g.add(instanced(new THREE.IcosahedronGeometry(0.75, 0), M.green, shr, (d, p) => { d.position.set(p.x, fy(13) + 0.6, p.z); d.scale.setScalar(R(0.7, 1.15)); }, { cast: false }));
-    const vines = samplePerimeter(S(1.0), 1.4);
-    g.add(instanced(new THREE.BoxGeometry(0.7, 0.8, 0.22), M.hedge, vines, (d, p) => { d.position.set(p.x + p.nx * 0.9, fy(13) - 0.4, p.z + p.nz * 0.9); d.rotation.y = Math.atan2(p.nx, p.nz); }, { cast: false }));
+    const LA = armOf(cfg.lakeArm), A = arm(cfg.lakeArm);
+    const pool = new THREE.Mesh(new THREE.BoxGeometry(LA.L * 0.42, 0.25, 5), M.poolWater);
+    pool.position.set(A.d[0] * LA.L * 0.6, fy(13) + 0.2, A.d[1] * LA.L * 0.6); pool.rotation.y = -cfg.lakeArm * DEG; g.add(pool);
+    const kid = new THREE.Mesh(new THREE.BoxGeometry(4, 0.25, 3), M.poolWater); kid.position.set(A.d[0] * LA.L * 0.86 + A.n[0] * 2.5, fy(13) + 0.2, A.d[1] * LA.L * 0.86 + A.n[1] * 2.5); kid.rotation.y = pool.rotation.y; g.add(kid);
+    const others = cfg.arms.map((x) => x.a).filter((x) => x !== cfg.lakeArm), B = arm(others[0]), C = arm(others[1]);
+    for (let i = 0; i < 6; i++) { const eq = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.1, 0.8), M.dark); eq.position.set(B.d[0] * (10 + i * 2.2) + B.n[0] * 2, fy(13) + 0.6, B.d[1] * (10 + i * 2.2) + B.n[1] * 2); eq.rotation.y = -others[0] * DEG; g.add(eq); }
+    for (let i = 0; i < 4; i++) { const so = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.7, 1.0), M.gold); so.position.set(C.d[0] * (11 + i * 3) - C.n[0] * 2.5, fy(13) + 0.4, C.d[1] * (11 + i * 3) - C.n[1] * 2.5); so.rotation.y = -others[1] * DEG; g.add(so); }
+    const shr = samplePerimeter(S(0.985), 1.6);
+    g.add(instanced(new THREE.IcosahedronGeometry(0.7, 0), M.green, shr, (d, p) => { d.position.set(p.x, fy(13) + 0.6, p.z); d.scale.setScalar(R(0.7, 1.1)); }, { cast: false }));
   }
 
-  // Tầng 27 — gian lánh nạn kỹ thuật (giật lùi, lam ngang tối màu)
-  wall(S(0.95), fy(27), ft(27), refugeMat, true, 4, 4);
-
-  // Tầng 35–42 — Duplex Lift: ô kính thông tầng cao gấp đôi
+  // Tầng 27 — gian lánh nạn (giật lùi, lam ngang)
+  wall(S(0.955), fy(27), ft(27), refugeMat, true, 4, 4);
+  // Tầng 35–42 — Duplex Lift: ô kính thông tầng
   const dMat = duplexMat.clone(); dMat.map = facDuplex.map.clone(); dMat.emissiveMap = facDuplex.emi.clone();
   dMat.map.offset.x = dMat.emissiveMap.offset.x = cfg.uOff; dMat.map.needsUpdate = dMat.emissiveMap.needsUpdate = true;
   reg('win', dMat, 1.05); reg('glass', dMat, 1.3);
   wall(P, fy(35), ft(42), dMat);
-
   // Tầng 43–45 — Penthouse
-  wall(S(0.975), fy(43), ROOF, phMat);
+  wall(S(0.978), fy(43), ROOF, phMat);
 
-  // Gờ sàn ngang xếp lớp “cánh sen” — nở dần lên đỉnh
-  const slabG = prismGeom(P, 0, 0.42);
+  // Gờ sàn trắng xếp lớp "cánh sen" — nở nhẹ dần lên đỉnh (1,015 → 1,04)
+  const slabG = prismGeom(P, 0, 0.26);
   const levels = []; for (let n = 2; n <= 45; n++) levels.push(n);
   g.add(instanced(slabG, M.slab, levels, (d, n) => {
-    const k = Math.pow((n - 2) / 43, 1.3), petal = n % 4 === 0 ? 0.014 : 0;
-    const s = 1.02 + 0.045 * k + petal; d.scale.set(s, n % 4 === 0 ? 1.5 : 1, s); d.position.set(0, fy(n) - 0.42 * (n % 4 === 0 ? 1.5 : 1), 0);
+    const k = Math.pow((n - 2) / 43, 1.2), s = 1.015 + 0.025 * k + (n % 4 === 0 ? 0.006 : 0);
+    d.scale.set(s, n % 4 === 0 ? 1.5 : 1, s); d.position.set(0, fy(n) - 0.26 * (n % 4 === 0 ? 1.5 : 1), 0);
   }, { cast: true }));
-  const roof = new THREE.Mesh(prismGeom(S(1.07), ROOF - 1.6, ROOF), M.slab); roof.castShadow = true; g.add(roof);
+  const roof = new THREE.Mesh(prismGeom(S(1.045), ROOF - 1.6, ROOF), M.slab); roof.castShadow = true; g.add(roof);
 
-  // Lam đứng champagne
-  const fins = []; const fp = samplePerimeter(P, 3.2, 1.0);
-  for (const p of fp) for (const [y0, y1] of [[fy(2), fy(13)], [ft(13), fy(27)], [ft(27), fy(35)]]) fins.push({ p, y0, y1 });
-  const finG = new THREE.BoxGeometry(0.22, 1, 0.8).translate(0, 0.5, 0.4);
-  g.add(instanced(finG, M.champ, fins, (d, f) => { d.position.set(f.p.x, f.y0, f.p.z); d.rotation.set(0, Math.atan2(f.p.nx, f.p.nz), 0); d.scale.set(1, f.y1 - f.y0, 1); }, { cast: true }));
-  // lam vàng dày tại trục góc vùng Duplex
-  const gfins = samplePerimeter(P, 1.6).filter((p) => Math.hypot(p.x, p.z) > 20.5);
-  g.add(instanced(new THREE.BoxGeometry(0.3, 1, 1.1).translate(0, 0.5, 0.55), M.gold, gfins, (d, p) => { d.position.set(p.x, fy(35), p.z); d.rotation.set(0, Math.atan2(p.nx, p.nz), 0); d.scale.set(1, ft(42) - fy(35), 1); }, { cast: true }));
+  // Trụ đồng đứng (bronze pilaster) bước 7,2 m — chạy suốt thân tháp lên tới chân vòm vương miện
+  const pil = samplePerimeter(P, PIL, 1.2);
+  const pilList = [];
+  for (const p of pil) for (const [y0, y1] of [[fy(2), fy(13)], [ft(13), ROOF + 4.2]]) pilList.push({ p, y0, y1 });
+  const mul = []; for (const p of samplePerimeter(P, PIL, 1.2 + PIL / 2)) for (const [y0, y1] of [[fy(2), fy(13)], [ft(13), ROOF]]) mul.push({ p, y0, y1 });
+  g.add(instanced(new THREE.BoxGeometry(0.26, 1, 0.55).translate(0, 0.5, 0.26), M.bronze, mul, (d, f) => { d.position.set(f.p.x, f.y0, f.p.z); d.rotation.set(0, Math.atan2(f.p.nx, f.p.nz), 0); d.scale.set(1, f.y1 - f.y0, 1); }, { cast: true }));
+  g.add(instanced(new THREE.BoxGeometry(0.5, 1, 0.95).translate(0, 0.5, 0.42), M.bronze, pilList, (d, f) => { d.position.set(f.p.x, f.y0, f.p.z); d.rotation.set(0, Math.atan2(f.p.nx, f.p.nz), 0); d.scale.set(1, f.y1 - f.y0, 1); }, { cast: true }));
 
-  // Vương miện ánh sáng: cánh sen kim loại + dải LED
-  const blades = samplePerimeter(S(1.03), 2.0, 0.5).map((p) => ({ ...p, h: 4.6 + 3.8 * smooth(15, 26, Math.hypot(p.x, p.z)) }));
-  const bladeG = new THREE.BoxGeometry(0.32, 1, 1.25).translate(0, 0.5, 0.15);
-  const ledG = new THREE.BoxGeometry(0.12, 1, 0.12).translate(0, 0.5, 0.84);
-  const setB = (d, p) => { d.position.set(p.x, ROOF, p.z); d.rotation.set(8 * DEG, Math.atan2(p.nx, p.nz), 0, 'YXZ'); d.scale.set(1, p.h, 1); };
-  g.add(instanced(bladeG, M.champ, blades, setB, { cast: true }));
-  g.add(instanced(ledG, ledMat, blades, setB));
+  // Vương miện ánh sáng: vòm cong vàng giữa các trụ + vòm lớn ở 3 đầu cánh, viền LED
+  const arches = [];
+  for (let i = 0; i < pil.length; i++) {
+    const a = pil[i], b = pil[(i + 1) % pil.length], dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz);
+    if (l < 3.5 || l > 8.5) continue;
+    let nx = a.nx + b.nx, nz = a.nz + b.nz; const nl = Math.hypot(nx, nz) || 1; nx /= nl; nz /= nl;
+    arches.push({ x: (a.x + b.x) / 2 + nx * 0.42, z: (a.z + b.z) / 2 + nz * 0.42, y: ROOF + 4.2, r: l / 2, rot: Math.atan2(-dz / l, dx / l), nx, nz });
+  }
+  for (const A of cfg.arms) { const { d, n } = arm(A.a); arches.push({ x: d[0] * (A.L + 0.5), z: d[1] * (A.L + 0.5), y: ROOF + 2.4, r: A.W / 2 - 1.3, rot: Math.atan2(-n[1], n[0]), nx: d[0], nz: d[1] }); }
+  const archSet = (off) => (d, a) => { d.position.set(a.x + a.nx * off, a.y, a.z + a.nz * off); d.rotation.set(0, a.rot, 0); d.scale.setScalar(a.r); };
+  g.add(instanced(new THREE.TorusGeometry(1, 0.075, 6, 20, Math.PI), M.gold, arches, archSet(0), { cast: true }));
+  g.add(instanced(new THREE.TorusGeometry(1, 0.03, 4, 20, Math.PI), ledMat, arches, archSet(0.32)));
   const parapet = new THREE.Mesh(wallGeom(S(1.0), ROOF, ROOF + 1.3), new THREE.MeshStandardMaterial({ color: 0xbfd8d8, transparent: true, opacity: 0.35, metalness: 0.4, roughness: 0.1, side: THREE.DoubleSide })); g.add(parapet);
-  for (const [s, y0, y1] of [[1.074, ROOF - 1.0, ROOF - 0.7], [1.008, ROOF + 1.3, ROOF + 1.5], [1.068, fy(43) - 0.3, fy(43) - 0.1], [1.06, fy(35) - 0.3, fy(35) - 0.1]]) {
+  for (const [s, y0, y1] of [[1.05, ROOF - 1.0, ROOF - 0.7], [1.008, ROOF + 1.3, ROOF + 1.5], [1.046, fy(43) - 0.3, fy(43) - 0.1], [1.044, fy(35) - 0.3, fy(35) - 0.1]]) {
     g.add(new THREE.Mesh(wallGeom(S(s), y0, y1), ledGold));
   }
-  // dải LED dọc 3 đầu cánh từ tầng 35 tới đỉnh
-  for (const a of cfg.arms) { const A = arm(a), r = ARM_L * 1.072 + 0.08; const l = new THREE.Mesh(new THREE.BoxGeometry(0.16, ROOF - fy(35), 0.16), ledMat); l.position.set(A.d[0] * r, (ROOF + fy(35)) / 2, A.d[1] * r); g.add(l); }
-  // trục kỹ thuật & đèn đỉnh
+  // dải LED dọc 3 đầu cánh (vùng Duplex → đỉnh)
+  for (const A of cfg.arms) { const { d } = arm(A.a), r = A.L * 1.045 + 0.15; const l = new THREE.Mesh(new THREE.BoxGeometry(0.16, ROOF - fy(35), 0.16), ledMat); l.position.set(d[0] * r, (ROOF + fy(35)) / 2, d[1] * r); g.add(l); }
   const mast = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 4.5, 5.5, 6), M.champ); mast.position.y = ROOF + 2.75; g.add(mast);
 
-  // Mái sảnh đón xe (drop-off)
-  {
-    const a = cfg.dropArm, A = arm(a), cx = A.d[0] * (ARM_L + 5.2), cz = A.d[1] * (ARM_L + 5.2);
-    const cg = new THREE.Group(); cg.position.set(cx, 0, cz); cg.rotation.y = -a * DEG; g.add(cg);
-    box(11, 0.55, 15, M.white, 0, 5.0, 0, 0, cg);
-    box(11.3, 0.22, 15.3, M.gold, 0, 5.55, 0, 0, cg);
-    const under = new THREE.Mesh(new THREE.PlaneGeometry(10.4, 14.4).rotateX(Math.PI / 2), ceilingWarm); under.position.y = 4.98; cg.add(under);
-    for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 5, 12), M.gold); c.position.set(4.6, 2.5, s * 6.3); c.castShadow = true; cg.add(c); }
-    flatShape(roundRectPts(0, 0, 18, 22, 6).map((p) => { const ca = Math.cos(-a * DEG), sa = Math.sin(-a * DEG); return [cx + cfg.x + p[0] * ca + p[1] * sa, cz + cfg.z - p[0] * sa + p[1] * ca]; }), Y.sidewalk, M.plaza);
-    T.dropPos = [cfg.x + A.d[0] * (ARM_L + 8), cfg.z + A.d[1] * (ARM_L + 8)];
-  }
+  // Sảnh cư dân (mái đón xe) & sảnh Private
+  canopy(cfg.lobby.x, cfg.lobby.z, cfg.lobby.face, 8, 15);
+  canopy(cfg.priv.x, cfg.priv.z, cfg.priv.face, 5, 9);
   // sân lát quanh chân tháp
-  flatShape(S(1.28), Y.paving, M.paving);
+  flatShape(S(1.16), Y.paving, M.paving, [], g);
 
   // Đối tượng highlight tầng & căn
   const bandMat = new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
   const band = new THREE.Group();
-  band.add(new THREE.Mesh(wallGeom(S(1.095), 0, 1), bandMat));
-  const loopPts = S(1.1).map((p) => new THREE.Vector3(p[0], 0, p[1])); loopPts.push(loopPts[0].clone());
+  band.add(new THREE.Mesh(wallGeom(S(1.065), 0, 1), bandMat));
+  const loopPts = S(1.07).map((p) => new THREE.Vector3(p[0], 0, p[1])); loopPts.push(loopPts[0].clone());
   const lg = new THREE.BufferGeometry().setFromPoints(loopPts), lmat = new THREE.LineBasicMaterial({ color: 0xffe2a0 });
   const l0 = new THREE.Line(lg, lmat), l1 = new THREE.Line(lg, lmat); l1.position.y = 1; band.add(l0, l1);
   band.visible = false; g.add(band);
@@ -1101,282 +1148,354 @@ function buildTower(key, cfg) {
 
   // Nhãn tòa & phân tầng
   addLabel(`${cfg.name} · ${cfg.code}`, 'lbl tower', g, 0, CROWN_TOP + 12, 0, 'land');
-  const tip = arm(cfg.labelArm).d, tr = ARM_L + 9;
-  [[`Tầng 43–45 · Penthouse & Vương miện ánh sáng`, (fy(43) + ROOF) / 2], [`Tầng 35–42 · Duplex Lift`, (fy(35) + ft(42)) / 2], [`Tầng 27 · Gian lánh nạn`, fy(27) + 1.6], [`Tầng 13 · Tiện ích trong nhà`, fy(13) + 1.6], [`Tầng 1 · Sảnh 5 sao`, 3]].forEach(([t, y]) =>
+  const LA = armOf(cfg.labelArm), tip = arm(cfg.labelArm).d, tr = LA.L + 9;
+  [[`Tầng 43–45 · Penthouse & vương miện vòm`, (fy(43) + ROOF) / 2], [`Tầng 35–42 · Duplex Lift`, (fy(35) + ft(42)) / 2], [`Tầng 27 · Gian lánh nạn`, fy(27) + 1.6], [`Tầng 13 · Tiện ích trong nhà`, fy(13) + 1.6], [`Tầng 1 · Sảnh đón tiếp`, 3]].forEach(([t, y]) =>
     addLabel(t, 'lbl tier', g, tip[0] * tr, y, tip[1] * tr, 'tier-' + key, [0, 0.5]));
 
   Object.assign(T, { band, unitBox, pin, pinEl });
   TOWERS[key] = T;
   return T;
 }
-buildTower('P1', { name: 'Peak 1', code: 'Y2', x: -38, z: -14, arms: [90, 210, 330], dropArm: 330, lakeArm: 330, labelArm: 210, uOff: 0.37 });
-buildTower('P2', { name: 'Peak 2', code: 'Y3', x: 32, z: 6, arms: [30, 150, 270], dropArm: 270, lakeArm: 30, labelArm: 30, uOff: 0.0 });
+buildTower('P1', { name: 'Peak 1', code: 'Y2', x: -45.4, z: -5.4, arms: [{ a: 90, L: 28, W: 17 }, { a: 185.7, L: 32.2, W: 16 }, { a: 354, L: 33.4, W: 16 }], lakeArm: 354, labelArm: 185.7, uOff: 0.37, lobby: { x: -45.4, z: -17.6, face: 270 }, priv: { x: -56.4, z: 11, face: 180 } });
+buildTower('P2', { name: 'Peak 2', code: 'Y3', x: 41.8, z: 0.1, arms: [{ a: 270, L: 23.4, W: 17 }, { a: 166.5, L: 29.2, W: 16 }, { a: 14.8, L: 34, W: 16 }], lakeArm: 14.8, labelArm: 14.8, uOff: 0.0, lobby: { x: 29.3, z: -15.2, face: 180 }, priv: { x: 60, z: 16, face: 104.8 } });
+const inTower = (x, z, s = 1.25) => ['P1', 'P2'].some((k) => { const T = TOWERS[k]; return pointInPoly(scalePts(T.P, s), x - T.cfg.x, z - T.cfg.z); });
 
 /* =====================================================================
-   10. CẢNH QUAN & 23 TIỆN ÍCH NỘI KHU
+   10. CẢNH QUAN & 23 TIỆN ÍCH NGOẠI THẤT (theo mặt bằng tổng thể)
    ===================================================================== */
-const LOT = { x0: -65, x1: 65, z0: -58, z1: 58 };
+const LOT = { x0: -97, x1: 97, z0: -39, z1: 39 };
 flatRect(LOT.x0, LOT.z0, LOT.x1, LOT.z1, Y.grass, M.grass);
-// Đường dạo bộ – jogging bao quanh
-flatShape(roundRectPts(0, 0, 124, 110, 10), Y.paving, M.paving, [roundRectPts(0, 0, 118, 104, 7)]);
-// Đường xe nội bộ: cổng → 2 sảnh drop-off
-function pathStrip(a, b, w, y = Y.paving, mat = M.plaza) {
+// Đường dạo bộ bao quanh
+flatShape(roundRectPts(0, 0, 189, 73, 8), Y.paving, M.paving, [roundRectPts(0, 0, 186, 70, 6.5)]);
+function pathStrip(a, b, w, y = Y.paving, mat = M.paving) {
   const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), nx = -dz / l * w / 2, nz = dx / l * w / 2;
   flatShape([[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz]], y, mat);
 }
-pathStrip([0, -58], [0, -36], 7);
-pathStrip([0, -36], TOWERS.P1.dropPos, 6.5);
-pathStrip([0, -36], TOWERS.P2.dropPos, 6.5);
-pathStrip([-2, 0], [2, 30], 4, Y.paving, M.paving);
-pathStrip([-48, 30], [-20, 30], 3, Y.paving, M.paving);
-pathStrip([26, 30], [56, 18], 3, Y.paving, M.paving);
-// Hàng rào cây xanh viền khu đất (chừa cổng & lối hầm)
+// Sân đón trước sảnh cư dân (vòng xe quanh tiểu cảnh) — mặt tiền Trường Sa
+flatRect(-60, -39, -30, -13.5, Y.paving + 0.002, M.plaza);
+flatRect(13, -39, 37, -6, Y.paving + 0.002, M.plaza);
+// Lõi tiện ích trung tâm giữa 2 tháp
+flatRect(-15, -22, 12, 23, Y.paving + 0.003, M.deck);
+pathStrip([-1, -39], [-1, -22], 4, Y.paving + 0.003, M.paving);
+pathStrip([48, 38.6], [57, 19], 3, Y.paving + 0.003, M.paving);
+pathStrip([-28, 20], [-15, 14], 2.5, Y.paving + 0.003, M.paving);
+pathStrip([12, 14], [30, 26], 2.5, Y.paving + 0.003, M.paving);
+// Hàng rào cây viền khu đất (chừa cổng, sân đón & lối hầm)
 {
-  const segs = [];
-  for (let x = LOT.x0; x < LOT.x1; x += 2.5) { if (Math.abs(x) > 10) segs.push([x + 1.25, LOT.z0 + 0.6, 0]); segs.push([x + 1.25, LOT.z1 - 0.6, 0]); }
-  for (let z = LOT.z0; z < LOT.z1; z += 2.5) { if (z < -54 || z > -44) segs.push([LOT.x0 + 0.6, z + 1.25, 1]); segs.push([LOT.x1 - 0.6, z + 1.25, 1]); }
+  const segs = [], gapTop = [[-61, -29], [-4, 2], [12, 38]], gapBot = [[42, 54]];
+  const inGap = (x, gaps) => gaps.some(([a, b]) => x > a && x < b);
+  for (let x = LOT.x0; x < LOT.x1; x += 2.5) { const cx = x + 1.25; if (!inGap(cx, gapTop)) segs.push([cx, LOT.z0 + 0.6, 0]); if (!inGap(cx, gapBot)) segs.push([cx, LOT.z1 - 0.6, 0]); }
+  for (let z = LOT.z0; z < LOT.z1; z += 2.5) { segs.push([LOT.x0 + 0.6, z + 1.25, 1]); segs.push([LOT.x1 - 0.6, z + 1.25, 1]); }
   site.add(instanced(new THREE.BoxGeometry(2.5, 1.1, 1.0), M.hedge, segs, (d, s) => { d.position.set(s[0], 0.55, s[1]); d.rotation.set(0, s[2] ? Math.PI / 2 : 0, 0); }, { cast: true }));
 }
-// 1–5. Cụm hồ bơi resort
-flatShape(roundRectPts(0, 40, 50, 24, 8), Y.paving + 0.005, M.deck);
-flatShape(roundRectPts(2, 39, 33.2, 12.2, 5.6), Y.poolCoping, M.coping);
-flatShape(roundRectPts(2, 39, 32, 11, 5), Y.poolWater, M.poolWater);
-flatShape(circlePts(21, 48, 4.3), Y.poolCoping, M.coping); flatShape(circlePts(21, 48, 3.6), Y.poolWater, M.poolWater);
-flatShape(circlePts(-19, 36, 3.2), Y.poolCoping, M.coping); flatShape(circlePts(-19, 36, 2.6), Y.poolWater, M.poolWater);
-{ // bọt bể sục
-  const b = []; for (let i = 0; i < 26; i++) { const a = R(0, 6.28), r = R(0, 2.2); b.push([-19 + Math.cos(a) * r, 36 + Math.sin(a) * r]); }
-  site.add(instanced(new THREE.SphereGeometry(0.12, 6, 4), M.white, b, (d, p) => d.position.set(p[0], Y.poolWater + 0.05, p[1])));
+// 15. Hồ bơi (làn bơi + hồ chính) · 16. Hồ ngâm chân · 19. Hồ Jacuzzi
+flatRect(1.4, -20.6, 6.2, -11.5, Y.poolCoping, M.coping); flatRect(-1.6, -11.5, 6.2, 1.6, Y.poolCoping, M.coping);
+flatRect(2, -20, 5.6, -11.5, Y.poolWater, M.poolWater); flatRect(-1, -11.5, 5.6, 1, Y.poolWater, M.poolWater);
+flatRect(-5, -9.5, -1.5, -1.5, Y.poolCoping, M.coping); flatRect(-4.5, -9, -2, -2, Y.poolWater, M.poolWater);
+flatRect(-3, 2.4, 5, 12.6, Y.poolCoping, M.coping); flatRect(-2.4, 3, 4.4, 12, Y.poolWater, M.poolWater);
+{
+  const jac = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 0.6, 32), M.coping); jac.position.set(1, 0.3, 7.5); jac.castShadow = true; site.add(jac);
+  const jw = new THREE.Mesh(new THREE.CircleGeometry(2.05, 32).rotateX(-Math.PI / 2), M.poolWater); jw.position.set(1, 0.61, 7.5); site.add(jw);
+  const b = []; for (let i = 0; i < 22; i++) { const a = R(0, 6.28), r = R(0, 1.8); b.push([1 + Math.cos(a) * r, 7.5 + Math.sin(a) * r]); }
+  site.add(instanced(new THREE.SphereGeometry(0.1, 6, 4), M.white, b, (d, p) => d.position.set(p[0], 0.64, p[1])));
 }
-{ // ghế tắm nắng + dù
-  const L = []; for (let x = -12; x <= 12; x += 3.2) L.push(x);
-  site.add(instanced(new THREE.BoxGeometry(0.75, 0.35, 2).translate(0, 0.18, 0), M.white, L, (d, x) => d.position.set(x, Y.paving, 48.7), { cast: true }));
+// 18. Ghế tắm nắng
+{
+  const L = []; for (let z = -18; z <= -6; z += 2.4) L.push([8.5, z, Math.PI]); for (let z = 4; z <= 11; z += 2.4) L.push([-6, z, 0]);
+  site.add(instanced(new THREE.BoxGeometry(2, 0.35, 0.75).translate(0.2, 0.18, 0), M.white, L, (d, p) => { d.position.set(p[0], Y.paving, p[1]); d.rotation.set(0, p[2], 0); }, { cast: true }));
   const U2 = L.filter((_, i) => i % 2 === 0);
-  site.add(instanced(new THREE.ConeGeometry(1.6, 0.6, 12).translate(0, 2.4, 0), M.stone, U2, (d, x) => d.position.set(x + 1.6, Y.paving, 50.6), { cast: true }));
-  site.add(instanced(new THREE.CylinderGeometry(0.04, 0.04, 2.4, 6).translate(0, 1.2, 0), M.gold, U2, (d, x) => d.position.set(x + 1.6, Y.paving, 50.6)));
-  // cabana riêng tư
-  for (const x of [-12, 0, 12]) {
-    const cg = new THREE.Group(); cg.position.set(x, 0, 55); site.add(cg);
-    for (const [px, pz] of [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]]) box(0.14, 2.6, 0.14, M.gold, px, 0, pz, 0, cg);
-    box(3.8, 0.25, 3.8, M.white, 0, 2.6, 0, 0, cg);
-    box(3, 0.4, 2.2, M.stone, 0, 0, 0, 0, cg);
-    const curtain = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.4), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: THREE.DoubleSide })); curtain.position.set(0, 1.3, 1.62); cg.add(curtain);
-  }
+  site.add(instanced(new THREE.ConeGeometry(1.4, 0.55, 12).translate(0, 2.4, 0), M.stone, U2, (d, p) => d.position.set(p[0] + (p[2] ? 1.6 : -1.6), Y.paving, p[1] + 1.2), { cast: true }));
+  site.add(instanced(new THREE.CylinderGeometry(0.04, 0.04, 2.4, 6).translate(0, 1.2, 0), M.gold, U2, (d, p) => d.position.set(p[0] + (p[2] ? 1.6 : -1.6), Y.paving, p[1] + 1.2)));
 }
-// 6. Tiểu cảnh thác tràn nghệ thuật
-{
-  const cg = new THREE.Group(); cg.position.set(2, 0, 30.6); site.add(cg);
-  for (let i = 0; i < 3; i++) box(16 - i * 3, 0.9 + i * 0.9, 1.6, M.stone, 0, 0, -i * 0.5, 0, cg);
-  const sheet = reg('pool', new THREE.MeshStandardMaterial({ color: 0x9fe3ef, transparent: true, opacity: 0.65, roughness: 0.05, emissive: 0x3fb0c8, emissiveIntensity: 0.2 }), 1);
-  for (let i = 0; i < 3; i++) { const s = new THREE.Mesh(new THREE.PlaneGeometry(15.4 - i * 3, 0.9 + i * 0.9), sheet); s.position.set(0, (0.9 + i * 0.9) / 2, 0.82 - i * 0.5); cg.add(s); }
+// 17. Chòi nghỉ riêng tư (cabana)
+for (const [x, z] of [[-9, -8], [-9, -3]]) {
+  const cg = new THREE.Group(); cg.position.set(x, 0, z); site.add(cg);
+  for (const [px, pz] of [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]]) box(0.14, 2.6, 0.14, M.bronze, px, 0, pz, 0, cg);
+  box(3.6, 0.25, 3.6, M.white, 0, 2.6, 0, 0, cg); box(2.8, 0.4, 2.0, M.stone, 0, 0, 0, 0, cg);
+  const curtain = new THREE.Mesh(new THREE.PlaneGeometry(3, 2.4), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: THREE.DoubleSide })); curtain.position.set(-1.52, 1.3, 0); curtain.rotation.y = Math.PI / 2; cg.add(curtain);
 }
-// 7–8. Pickleball & bóng bàn
-flatRect(-50, 35, -30, 45, Y.court, M.courtSur);
-flatRect(-46.7, 36.95, -33.3, 43.05, Y.court + 0.005, M.court);
+// 20. Khu tắm tráng · 21. Phòng thay đồ · 22. Chòi nghỉ gia đình
+for (let i = 0; i < 3; i++) { box(0.12, 2.4, 0.12, M.gold, 8.5, 0, -4.2 + i * 1.2); box(0.5, 0.08, 0.2, M.gold, 8.3, 2.4, -4.2 + i * 1.2); }
+flatRect(7, -5, 10, -1, Y.paving + 0.006, M.stone);
+box(7, 3.6, 5, M.white, 8.2, 0, 13.5); box(7.4, 0.3, 5.4, M.bronze, 8.2, 3.6, 13.5);
+{ const wb = new THREE.Mesh(new THREE.BoxGeometry(6.2, 1.2, 0.1), ceilingWarm); wb.position.set(8.2, 2.2, 10.98); site.add(wb); }
 {
-  const lines = [[-40, 40, 13.4, 0.06], [-40, 36.98, 13.4, 0.06], [-40, 43.02, 13.4, 0.06], [-46.68, 40, 0.06, 6.1], [-33.32, 40, 0.06, 6.1], [-42.13, 40, 0.06, 6.1], [-37.87, 40, 0.06, 6.1]];
-  lines.forEach(([x, z, w, d]) => flatRect(x - w / 2, z - d / 2, x + w / 2, z + d / 2, Y.courtLine, M.courtLine));
-  box(0.06, 0.9, 6.4, M.white, -40, 0, 40);
-  for (const x of [-44, -36]) { box(2.74, 0.06, 1.525, M.court, x, 0.7, 52); box(0.05, 0.16, 1.6, M.white, x, 0.76, 52); box(1.8, 0.7, 0.9, M.dark, x, 0, 52, 0, site, false); }
-  flatRect(-49, 48.5, -31, 55.5, Y.paving + 0.004, M.plaza);
+  const cg = new THREE.Group(); cg.position.set(-4.2, 0, 19.5); site.add(cg);
+  for (const [px, pz] of [[-3, -2], [3, -2], [-3, 2], [3, 2]]) box(0.18, 2.8, 0.18, M.bronze, px, 0, pz, 0, cg);
+  for (let i = -3; i <= 3; i += 0.75) box(0.12, 0.18, 4.4, M.wood, i, 2.8, 0, 0, cg);
+  box(2.4, 0.75, 1.2, M.wood, 0, 0, 0, 0, cg);
+}
+// 14. Sân Pickleball (13,4 × 6,1 m) · 13. Bóng bàn
+flatRect(-14.5, -22.6, 2.1, -13.3, Y.court, M.courtSur);
+flatRect(-12.9, -21, 0.5, -14.9, Y.court + 0.005, M.court);
+{
+  const cx = -6.2, cz = -17.95;
+  [[cx, cz, 13.4, 0.06], [cx, -20.98, 13.4, 0.06], [cx, -14.92, 13.4, 0.06], [-12.88, cz, 0.06, 6.1], [0.48, cz, 0.06, 6.1], [cx - 2.13, cz, 0.06, 6.1], [cx + 2.13, cz, 0.06, 6.1]]
+    .forEach(([x, z, w, d]) => flatRect(x - w / 2, z - d / 2, x + w / 2, z + d / 2, Y.courtLine, M.courtLine));
+  box(0.06, 0.9, 6.4, M.white, cx, 0, cz);
+  for (const x of [-10, -5]) { box(2.74, 0.06, 1.525, M.court, x, 0.7, -27); box(0.05, 0.16, 1.6, M.white, x, 0.76, -27); box(1.8, 0.7, 0.9, M.dark, x, 0, -27, 0, site, false); }
+  flatRect(-13, -29.5, -2, -24.5, Y.paving + 0.004, M.plaza);
+}
+// 12. Khu vui chơi trẻ em
+{
+  flatRect(5, -33, 16, -23, Y.court, layered(std(0xd98a5f, 0.9), 3));
+  box(2.4, 2.6, 2.4, M.play[3], 8, 0, -30); const slide = box(1.1, 0.2, 4.4, M.play[1], 8, 1.2, -26.6); slide.rotation.x = 0.45;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(2.0, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.play[2]); dome.position.set(13, 0, -27); dome.castShadow = true; site.add(dome);
+  for (const x of [12, 13.5]) box(0.1, 2.2, 0.1, M.gold, x, 0, -31.5); box(2, 0.1, 0.1, M.gold, 12.75, 2.2, -31.5);
 }
 // 9. Công viên thú cưng
 {
-  flatRect(-62, 20, -48, 32, Y.court, layered(std(0x7a9a4f, 0.95), 3));
-  const fence = []; for (let x = -62; x <= -48; x += 1) { fence.push([x, 20]); fence.push([x, 32]); } for (let z = 20; z <= 32; z += 1) { fence.push([-62, z]); fence.push([-48, z]); }
+  flatRect(-31.8, -31.4, -19.8, -23.4, Y.court, layered(std(0x7a9a4f, 0.95), 3));
+  const fence = []; for (let x = -31.8; x <= -19.8; x += 1) { fence.push([x, -31.4]); fence.push([x, -23.4]); } for (let z = -31.4; z <= -23.4; z += 1) { fence.push([-31.8, z]); fence.push([-19.8, z]); }
   site.add(instanced(new THREE.BoxGeometry(0.08, 1.1, 0.08).translate(0, 0.55, 0), M.wood, fence, (d, p) => d.position.set(p[0], 0, p[1])));
-  for (const [x, z] of [[-58, 24], [-53, 28], [-55, 23]]) { box(1.6, 0.5, 0.4, M.play[0], x, 0, z); }
-  const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.08, 8, 20), M.play[1]); hoop.position.set(-51, 1, 23); site.add(hoop);
+  for (const [x, z] of [[-29, -29], [-25, -26], [-22, -29]]) box(1.6, 0.5, 0.4, M.play[0], x, 0, z);
+  const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.08, 8, 20), M.play[1]); hoop.position.set(-24, 0.9, -30); site.add(hoop);
 }
-// 10. Khu vui chơi trẻ em
+// 10. Chòi ngắm cảnh · 11. Vườn thư giãn
 {
-  flatRect(32, 40, 48, 52, Y.court, layered(std(0xd98a5f, 0.9), 3));
-  box(2.5, 2.6, 2.5, M.play[3], 36, 0, 44); const slide = box(1.2, 0.2, 5, M.play[1], 36, 1.2, 47.5); slide.rotation.x = 0.45;
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(2.2, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.play[2]); dome.position.set(44, 0, 46); dome.castShadow = true; site.add(dome);
-  for (const x of [40, 41.5]) box(0.1, 2.2, 0.1, M.gold, x, 0, 50); box(2, 0.1, 0.1, M.gold, 40.75, 2.2, 50);
+  const pg = new THREE.Group(); pg.position.set(-29, 0, 16); site.add(pg);
+  flatShape(circlePts(-29, 16, 4.6, 8), Y.paving + 0.004, M.deck);
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; box(0.16, 3, 0.16, M.bronze, Math.cos(a) * 3.7, 0, Math.sin(a) * 3.7, 0, pg); }
+  const rf = new THREE.Mesh(new THREE.ConeGeometry(5, 1.6, 8), M.champ); rf.position.y = 3.8; rf.castShadow = true; pg.add(rf);
+  flatShape(circlePts(-21, 12, 4.2, 24), Y.paving + 0.004, M.deck);
+  for (const a of [0.4, 2.5, 4.6]) box(2.2, 0.45, 0.6, M.wood, -21 + Math.cos(a) * 3.2, 0, 12 + Math.sin(a) * 3.2, -a + Math.PI / 2);
 }
-// 11. Vườn thư giãn · 12. Chòi ngắm cảnh view hồ
-flatShape(circlePts(57, 44, 5, 24), Y.paving, M.deck);
-{
-  const pg = new THREE.Group(); pg.position.set(57, 0, -12); site.add(pg);
-  flatShape(circlePts(57, -12, 5.2, 8), Y.paving + 0.004, M.deck);
-  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; box(0.16, 3, 0.16, M.gold, Math.cos(a) * 4.2, 0, Math.sin(a) * 4.2, 0, pg); }
-  const rf = new THREE.Mesh(new THREE.ConeGeometry(5.6, 1.8, 8), M.champ); rf.position.y = 3.9; rf.castShadow = true; pg.add(rf);
-}
-// 13. Café & ăn uống ngoài trời
-{
-  flatRect(6, -53, 24, -39, Y.paving + 0.004, M.deck);
-  const cafe = box(10, 3.6, 5, new THREE.MeshStandardMaterial({ color: 0xe9dcc0, transparent: true, opacity: 0.55, metalness: 0.2, roughness: 0.1 }), 15, 0, -50); cafe.castShadow = false;
-  box(10.6, 0.3, 5.6, M.white, 15, 3.6, -50);
-  const warmBox = new THREE.Mesh(new THREE.BoxGeometry(9.6, 3.2, 4.6), ceilingWarm); warmBox.position.set(15, 1.7, -50); warmBox.scale.set(1, 0.06, 1); warmBox.position.y = 3.5; site.add(warmBox);
-  const tb = []; for (let x = 8; x <= 22; x += 3.5) for (const z of [-44.5, -41]) tb.push([x, z]);
+// 6. Café & ăn uống ngoài trời (3 cụm)
+const CAFES = [[-29, -17.8], [30, 19], [-72, 8]];
+for (const [cx, cz] of CAFES) {
+  flatShape(circlePts(cx, cz, 5.5, 24), Y.paving + 0.004, M.deck);
+  const tb = []; for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; tb.push([cx + Math.cos(a) * 3.4, cz + Math.sin(a) * 3.4]); }
   site.add(instanced(new THREE.CylinderGeometry(0.5, 0.5, 0.75, 12).translate(0, 0.375, 0), M.white, tb, (d, p) => d.position.set(p[0], Y.paving, p[1])));
-  site.add(instanced(new THREE.ConeGeometry(1.4, 0.45, 10).translate(0, 2.4, 0), M.stone, tb, (d, p) => d.position.set(p[0], Y.paving, p[1]), { cast: true }));
+  site.add(instanced(new THREE.ConeGeometry(1.3, 0.45, 10).translate(0, 2.4, 0), M.stone, tb, (d, p) => d.position.set(p[0], Y.paving, p[1]), { cast: true }));
+  site.add(instanced(new THREE.CylinderGeometry(0.04, 0.04, 2.4, 6).translate(0, 1.2, 0), M.gold, tb, (d, p) => d.position.set(p[0], Y.paving, p[1])));
 }
-// 14. Vườn thiên nhiên — rừng cây nhỏ & suối
-flatShape(roundRectPts(-36, -47, 22, 14, 6), Y.court, layered(std(0x3c6534, 0.95), 3));
-// 15. Cổng chào biểu tượng
+// 7. Khu làm việc ngoài trời (pergola)
 {
-  const cg = new THREE.Group(); cg.position.set(0, 0, -57.4); site.add(cg);
-  for (const s of [-1, 1]) { box(1.6, 9, 1.6, M.stone, s * 7, 0, 0, 0, cg); box(0.25, 8.2, 1.7, M.gold, s * 7 - s * 0.9, 0.4, 0, 0, cg); }
-  box(16, 1.4, 1.3, M.stone, 0, 8.2, 0, 0, cg);
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(10, 2.5), new THREE.MeshStandardMaterial({ map: textTex('LUMIÈRE Essence Peak', 'MASTERISE HOMES'), emissive: 0xffffff, emissiveMap: textTex('LUMIÈRE Essence Peak', 'MASTERISE HOMES'), emissiveIntensity: 0.15, roughness: 0.4 }));
-  reg('warm', sign.material, 0.35); sign.position.set(0, 5.6, -0.86); sign.rotation.y = Math.PI; cg.add(sign);
-  box(10.4, 2.9, 0.3, M.gold, 0, 4.15, 0, 0, cg);
+  const cg = new THREE.Group(); cg.position.set(67.6, 0, -8.6); site.add(cg);
+  flatRect(63, -11.6, 72.2, -5.6, Y.paving + 0.004, M.deck);
+  for (const [px, pz] of [[-4, -2.6], [4, -2.6], [-4, 2.6], [4, 2.6]]) box(0.2, 3, 0.2, M.bronze, px, 0, pz, 0, cg);
+  for (let i = -4; i <= 4; i += 0.8) box(0.12, 0.2, 5.6, M.wood, i, 3, 0, 0, cg);
+  for (const z of [-1.2, 1.2]) box(6, 0.75, 1, M.wood, 0, 0, z, 0, cg);
 }
-// 16. Lối xuống hầm mái che xanh
-{
-  const rg = new THREE.Group(); rg.position.set(-56, 0, -50); site.add(rg);
-  flatRect(-63, -53.2, -50, -46.8, Y.road, M.asphalt);
-  const hole = new THREE.Mesh(new THREE.PlaneGeometry(7, 5.6), M.dark); hole.position.set(5.2, 1.6, 0); hole.rotation.y = Math.PI / 2; rg.add(hole);
-  for (const s of [-1, 1]) box(13, 1.0, 0.35, M.stone, 0, 0, s * 3.3, 0, rg);
-  const can = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.8, 12.5, 20, 1, true, 0, Math.PI), std(0x4e8a45, 0.9, 0, { side: THREE.DoubleSide }));
-  can.rotation.z = Math.PI / 2; can.position.set(0, 0.9, 0); can.castShadow = true; rg.add(can);
-}
-// 20–23. Yoga · BBQ · Gym ngoài trời · Quảng trường ánh sáng "Lotus"
-flatShape(circlePts(30, -44, 6, 32), Y.paving + 0.004, M.wood);
-flatRect(-21, -51, -11, -41, Y.paving + 0.004, M.deck);
-for (const x of [-19, -15]) box(1.4, 0.9, 0.8, M.dark, x, 0, -48);
-flatRect(45, -48, 55, -40, Y.court, layered(std(0x6f6a63, 0.9), 3));
-for (const [x, z] of [[47, -46], [50, -45], [53, -46], [48, -42], [52, -42]]) { box(0.12, 2.2, 0.12, M.gold, x, Y.court, z); box(1.2, 0.1, 0.1, M.gold, x + 0.6, 2.2, z); }
-flatShape(circlePts(-2, 8, 8, 40), Y.paving + 0.004, M.stone);
-{
-  const lotus = new THREE.Group(); lotus.position.set(-2, 0.3, 8); site.add(lotus);
-  const petalMat = reg('led', std(0xd7b470, 0.3, 0.9, { emissive: 0xffc768, emissiveIntensity: 0.3 }), 0.4);
-  for (let ring = 0; ring < 2; ring++) for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2 + ring * 0.39, p = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), petalMat);
-    p.scale.set(0.45, 2.3 - ring * 0.5, 1.0); p.position.set(Math.cos(a) * (1.4 - ring * 0.5), 2.0, Math.sin(a) * (1.4 - ring * 0.5));
+// 8. Điểm kiểm soát an ninh
+for (const [x, z] of [[-10, 4], [10.5, -4]]) { box(2.4, 2.8, 2.4, M.white, x, 0, z); const gb = new THREE.Mesh(new THREE.BoxGeometry(2.46, 0.9, 2.46), warmGlass); gb.position.set(x, 1.7, z); site.add(gb); box(2.8, 0.2, 2.8, M.bronze, x, 2.8, z); }
+// 5. Tiểu cảnh nghệ thuật (giữa vòng xe trước sảnh)
+const SCULPT = [[-45, -28], [21, -25]];
+const petalMat = reg('led', std(0xd7b470, 0.3, 0.9, { emissive: 0xffc768, emissiveIntensity: 0.3 }), 0.4);
+for (const [sx, sz] of SCULPT) {
+  flatShape(circlePts(sx, sz, 4.6, 32), Y.court, M.grass2);
+  flatShape(circlePts(sx, sz, 3.0, 32), Y.poolWater, M.poolWater);
+  const lotus = new THREE.Group(); lotus.position.set(sx, 0.3, sz); site.add(lotus);
+  for (let ring = 0; ring < 2; ring++) for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * Math.PI * 2 + ring * 0.45, p = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 8), petalMat);
+    p.scale.set(0.35, 1.8 - ring * 0.4, 0.8); p.position.set(Math.cos(a) * (1.0 - ring * 0.4), 1.6, Math.sin(a) * (1.0 - ring * 0.4));
     p.rotation.set(0, -a, 0); p.rotateZ(0.45 - ring * 0.2); p.castShadow = true; lotus.add(p);
   }
-  flatShape(circlePts(-2, 8, 3.6, 32), Y.poolWater, M.poolWater);
+}
+// 4. Cổng chào (mặt Trường Sa & mặt đường nội khu Tây Nam)
+const gateTex = textTex('LUMIÈRE Essence Peak', 'MASTERISE HOMES');
+function gate(x, z, rotY, wide = 14) {
+  const cg = new THREE.Group(); cg.position.set(x, 0, z); cg.rotation.y = rotY; site.add(cg);
+  for (const s of [-1, 1]) { box(1.5, 8, 1.5, M.stone, s * wide / 2, 0, 0, 0, cg); box(0.25, 7.2, 1.6, M.bronze, s * wide / 2 - s * 0.85, 0.4, 0, 0, cg); }
+  box(wide + 2, 1.2, 1.2, M.stone, 0, 7.4, 0, 0, cg);
+  const arch = new THREE.Mesh(new THREE.TorusGeometry(wide / 2 - 0.8, 0.14, 6, 24, Math.PI), M.gold); arch.position.set(0, 4.2, 0); cg.add(arch);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(9, 2.25), new THREE.MeshStandardMaterial({ map: gateTex, emissive: 0xffffff, emissiveMap: gateTex, emissiveIntensity: 0.15, roughness: 0.4 }));
+  reg('warm', sign.material, 0.35); sign.position.set(0, 8.0, -0.62); sign.rotation.y = Math.PI; cg.add(sign);
+}
+gate(-1, -38.6, 0, 10); gate(48, 38.4, Math.PI, 10);
+// 3. Lối xuống hầm có mái che
+function ramp(x, z, rotY) {
+  const rg = new THREE.Group(); rg.position.set(x, 0, z); rg.rotation.y = rotY; site.add(rg);
+  flatRect(-7.5, -3.2, 7.5, 3.2, Y.road, M.asphalt, rg);
+  const hole = new THREE.Mesh(new THREE.PlaneGeometry(6, 5.4), M.dark); hole.position.set(6.4, 1.6, 0); hole.rotation.y = -Math.PI / 2; rg.add(hole);
+  for (const s of [-1, 1]) box(14, 1.0, 0.35, M.stone, 0, 0, s * 3.3, 0, rg);
+  const can = new THREE.Mesh(new THREE.CylinderGeometry(3.7, 3.7, 12, 20, 1, true, 0, Math.PI), std(0x4e8a45, 0.9, 0, { side: THREE.DoubleSide }));
+  can.rotation.z = Math.PI / 2; can.position.set(0.8, 0.9, 0); can.castShadow = true; rg.add(can);
+}
+ramp(-67, -30, Math.PI); ramp(45, -31, 0);
+pathStrip([-60, -30], [-59, -30], 6.4, Y.road, M.asphalt); pathStrip([37, -31], [37.6, -31], 6.4, Y.road, M.asphalt);
+// 23. Vườn thiên nhiên — rừng cây nhiều tầng tán & suối nhỏ
+flatRect(52, -37, 90, -16, Y.court, layered(std(0x3c6534, 0.95), 3));
+{
+  const brook = []; for (let i = 0; i <= 12; i++) { const t = i / 12; brook.push([54 + t * 34, -26.5 + Math.sin(t * 7) * 3.5]); }
+  for (let i = 0; i < brook.length - 1; i++) pathStrip(brook[i], brook[i + 1], 1.8, Y.poolWater - 0.02, M.poolWater);
+  for (let i = 0; i < 46; i++) { const x = R(53, 89), z = R(-36, -17); if (Math.abs(z - (-26.5 + Math.sin(((x - 54) / 34) * 7) * 3.5)) > 1.8) addTree(x, z, R(0.55, 0.95), rand() < 0.35 ? 1 : 0); }
 }
 // Đèn sân vườn nội khu
-for (const p of samplePerimeter(roundRectPts(0, 0, 121, 107, 8), 14)) addGardenLamp(p.x, p.z, 3.4);
+for (const p of samplePerimeter(roundRectPts(0, 0, 187.5, 71.5, 7.2), 14)) addGardenLamp(p.x, p.z, 3.4);
 // Cây xanh nội khu (lấy mẫu loại trừ tháp & tiện ích)
 {
-  const avoidRect = [[-26, 27, 26, 58], [-51, 34, -29, 56], [-63, 19, -47, 33], [31, 39, 49, 53], [5, -54, 25, -38], [-22, -52, -10, -40], [44, -49, 56, -39], [-4, -58, 4, -34], [-63, -54, -49, -45], [23, -51, 37, -37]];
-  const avoidCirc = [[-2, 8, 10], [57, -12, 6], [57, 44, 6]];
+  const avoidRect = [[-61, -39, -29, -12], [12, -39, 38, -5], [-76, -34, -56, -26], [36, -35, 54, -27], [-4, -39, 2, -21], [-16, -23, 13, 24], [4, -34, 17, -22], [-33, -32, -18, -22], [-15, -30, -1, -13], [51, -38, 91, -15], [62, -12, 74, -4], [42, 28, 56, 39]];
+  const avoidCirc = [...CAFES.map(([x, z]) => [x, z, 6.5]), [-29, 16, 5.5], [-21, 12, 5], [TOWERS.P1.cfg.priv.x, TOWERS.P1.cfg.priv.z, 6], [TOWERS.P2.cfg.priv.x, TOWERS.P2.cfg.priv.z, 6]];
   const ok = (x, z) => {
-    for (const k of ['P1', 'P2']) { const T = TOWERS[k]; if (Math.hypot(x - T.cfg.x, z - T.cfg.z) < 30) return false; }
+    if (inTower(x, z, 1.28)) return false;
     for (const r of avoidRect) if (x > r[0] && x < r[2] && z > r[1] && z < r[3]) return false;
     for (const c of avoidCirc) if (Math.hypot(x - c[0], z - c[1]) < c[2]) return false;
     return true;
   };
   let n = 0, guard = 0;
-  while (n < 150 && guard++ < 5000) { const x = R(-60, 60), z = R(-53, 53); if (ok(x, z)) { addTree(x, z, R(0.7, 1.05), rand() < 0.3 ? 1 : 0); n++; } }
-  for (let i = 0; i < 18; i++) addTree(R(-46, -26), R(-53, -41), R(0.6, 0.9), 0);           // vườn thiên nhiên
-  for (let i = 0; i < 10; i++) { const a = R(0, 6.28), r = R(6, 8); addTree(57 + Math.cos(a) * r, 44 + Math.sin(a) * r, 0.75, 1); }
-  for (const x of [-22, -16, 18, 24]) addTree(x, 31, 0.85, 1);
+  while (n < 150 && guard++ < 6000) { const x = R(-93, 93), z = R(-35, 35); if (ok(x, z)) { addTree(x, z, R(0.7, 1.05), rand() < 0.3 ? 1 : 0); n++; } }
 }
 
 /* =====================================================================
-   11. BỐI CẢNH 4 HƯỚNG
+   11. BỐI CẢNH THEO BẢN ĐỒ TIỆN ÍCH NGOẠI KHU
    ===================================================================== */
-// --- ĐB: Phân khu Thịnh Vượng (bên kia Trường Sa)
+const houseList = [];
+function houseRow(xa, xb, rowZ, rot) {
+  let x = xa + 3;
+  while (x < xb - 6) {
+    const villa = rand() < 0.2, w = villa ? 11 : 6.2, d = villa ? 12 : 14, h = villa ? 9.5 : 13 + rand() * 2.5;
+    if (x + w > xb - 2) break;
+    houseList.push({ x: x + w / 2, z: rowZ, w, d, h, rot, villa });
+    x += w + (villa ? 5 : 0.25);
+  }
+}
+function lowRiseBlock(xa, xb, zs, street = true) {
+  if (street) {
+    flatRect(xa, zs, xb, zs + 12, Y.sidewalk, M.sidewalk); flatRect(xa, zs + 2, xb, zs + 10, Y.road, M.asphalt);
+    for (let x = xa + 6; x < xb; x += 15) { addTree(x, zs + 1, 0.7); addTree(x + 7, zs + 11, 0.7); }
+  }
+  houseRow(xa, xb, zs + 20.5, 0); houseRow(xa, xb, zs + 37.5, Math.PI);
+}
+// --- ĐB: Phân khu Thịnh Vượng bên kia Trường Sa — công viên đối diện dự án, hồ cảnh quan riêng, tháp cao tầng & thấp tầng
 {
-  flatRect(-900, -127, 1100, -800, Y.grass, M.grass);
-  const geoms = [], r2 = mulberry32(77);
-  for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) {
-    const cx = -700 + i * 190 + (r2() - 0.5) * 30, cz = -265 - j * 150;
-    flatRect(cx - 62, cz - 40, cx + 62, cz + 40, Y.paving, M.plaza);
-    geoms.push(boxUV(72, 10, 40, cx, cz));
-    for (let k = 0; k < 2; k++) { const h = 48 + r2() * 62; geoms.push(boxUV(22, h, 22, cx - 20 + k * 40, cz + (k ? 5 : -5), r2() * 0.4, 10)); }
-    for (let t = 0; t < 7; t++) { addTree(cx - 54 + t * 18, cz + 50, 1); addTree(cx - 54 + t * 18, cz - 50, 1); }
+  flatRect(-1500, -111.5, 1500, -900, Y.grass, M.grass);
+  // công viên đối diện (như phối cảnh chủ đầu tư)
+  for (const [r0, r1] of [[34, 38], [62, 66], [92, 95]]) flatShape(circlePts(-20, -215, r1, 48), Y.paving, M.paving, [circlePts(-20, -215, r0, 48)]);
+  pathStrip([-160, -150], [120, -280], 4); pathStrip([-160, -280], [120, -150], 4);
+  for (let i = 0; i < 140; i++) { const a = R(0, 6.28), r = R(12, 125); addTree(-20 + Math.cos(a) * r, clamp(-215 + Math.sin(a) * r * 0.85, -335, -120), R(0.9, 1.3), rand() < 0.2 ? 1 : 0); }
+  // hồ cảnh quan Thịnh Vượng
+  const tvLake = roundRectPts(278, -230, 300, 196, 46, 8);
+  flatShape(offsetPoly(tvLake, 7), Y.sidewalk, M.sidewalk, [tvLake]);
+  flatShape(tvLake, Y.water, M.water2);
+  { const samp = samplePerimeter(offsetPoly(tvLake, 12), 14); samp.forEach((p) => addTree(p.x, p.z, 1.1)); }
+  // tháp cao tầng ven trục
+  const geoms = [];
+  for (const [x, z, h] of [[-470, -170, 118], [-395, -215, 96], [-320, -170, 124], [-245, -215, 88], [520, -175, 104], [600, -230, 92], [470, -300, 80]]) {
+    flatRect(x - 34, z - 30, x + 34, z + 30, Y.paving, M.plaza);
+    geoms.push(boxUV(52, 10, 40, x, z), boxUV(24, h, 24, x, z, 0.2, 10));
   }
   const m = new THREE.Mesh(mergeGeometries(geoms), cityMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
+  for (let k = 0; k < 8; k++) lowRiseBlock(-700, 650, -400 - 46 * k, k > 0);
+  flatRect(-700, -400, 650, -388, Y.sidewalk, M.sidewalk); flatRect(-700, -398, 650, -390, Y.road, M.asphalt);
 }
-// --- TB: Khối thương mại dịch vụ (TMDV) cạnh TP5
+// --- ĐN: Cát Tường & Vincom Mega Mall (bên kia Trường Sa, cuối hồ)
 {
-  flatRect(-560, -58, -105, 70, Y.paving, M.plaza);
-  const geoms = [boxUV(62, 22, 44, -150, -20), boxUV(40, 64, 32, -150, -10, 0, 22), boxUV(70, 18, 50, -240, 10), boxUV(36, 92, 36, -240, 0, 0.1, 18), boxUV(52, 30, 40, -330, -18), boxUV(48, 46, 36, -420, 20), boxUV(30, 110, 30, -500, -10)];
+  flatRect(700, -125, 1150, -520, Y.paving, M.plaza);
+  const geoms = [boxUV(250, 26, 140, 930, -330)];
+  for (const [x, z, h] of [[760, -170, 92], [830, -170, 78], [1080, -170, 96], [1100, -460, 70], [760, -470, 84]]) geoms.push(boxUV(26, h, 26, x, z, 0.1));
   const m = new THREE.Mesh(mergeGeometries(geoms), commMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
-  const signMat = reg('led', new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe2a8, emissiveIntensity: 0.5 }), 0.7);
-  for (const [x, z, w] of [[-150, -42.2, 50], [-240, -15.2, 58], [-330, -38.2, 40]]) box(w, 1.2, 0.3, signMat, x, 16, z, 0, site, false);
-  for (let i = 0; i < 26; i++) addTree(-120 - i * 16, 58, 1);
+  const signMat = reg('led', new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffd2a0, emissiveIntensity: 0.5 }), 0.8);
+  box(120, 3, 0.4, signMat, 930, 19, -259.6, 0, site, false);
 }
-// --- TN: Phân khu thấp tầng Tinh Hoa (InstancedMesh, mái ngói trung tính)
-const houseList = [];
+// --- ĐN: Tổ hợp Khách sạn quốc tế 5* & Văn phòng cao cấp (góc hồ giáp Trường Sa)
 {
-  for (let k = 0; k < 17; k++) {
-    const zs = 80 + k * 46;
-    for (const [xa, xb] of [[-430, -105], [-65, 56]]) {
-      flatRect(xa, zs, xb, zs + 12, Y.sidewalk, M.sidewalk);
-      flatRect(xa, zs + 2, xb, zs + 10, Y.road, M.asphalt);
-      for (let x = xa + 6; x < xb; x += 15) { addTree(x, zs + 1, 0.7); addTree(x + 7, zs + 11, 0.7); }
-      for (const [rowZ, rot] of [[zs + 20.5, 0], [zs + 37.5, Math.PI]]) {
-        let x = xa + 3;
-        while (x < xb - 6) {
-          const villa = rand() < 0.2, w = villa ? 11 : 6.2, d = villa ? 12 : 14, h = villa ? 9.5 : 13 + rand() * 2.5;
-          if (x + w > xb - 2) break;
-          houseList.push({ x: x + w / 2, z: rowZ, w, d, h, rot, villa });
-          x += w + (villa ? 5 : 0.25);
-        }
-      }
-    }
+  flatRect(505, -34, 650, 75, Y.paving, M.plaza);
+  const geoms = [boxUV(120, 16, 84, 575, 18), boxUV(34, 168, 28, 548, -2, 0, 16), boxUV(32, 146, 28, 604, 40, 0, 16), boxUV(30, 8, 8, 576, 19, -0.95, 116)];
+  const m = new THREE.Mesh(mergeGeometries(geoms), commMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
+  for (const [x, z, h] of [[548, -2, 184], [604, 40, 162]]) { const c = new THREE.Mesh(new THREE.BoxGeometry(35, 0.8, 29), ledGold); c.position.set(x, h - 0.4, z); site.add(c); }
+}
+// --- ĐN: Công viên chủ đề trẻ em Wonderland 5,6 ha (dải bờ hồ phía Tây Bắc)
+{
+  for (let i = 0; i < 150; i++) addTree(R(135, 228), R(95, 605), R(0.8, 1.2), rand() < 0.25 ? 1 : 0);
+  pathStrip([181, 100], [181, 600], 5);
+  for (const [x, z, r, c] of [[160, 180, 9, 0], [205, 250, 7, 1], [158, 470, 8, 3], [208, 540, 10, 2]]) {
+    flatShape(circlePts(x, z, r + 4, 24), Y.paving, M.deck);
+    const d = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), M.play[c]); d.position.set(x, 0, z); d.scale.y = 0.6; d.castShadow = true; site.add(d);
   }
-  const body = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
-  site.add(instanced(body, houseMat, houseList, (d, h) => { d.position.set(h.x, 0, h.z); d.rotation.set(0, h.rot, 0); d.scale.set(h.w, h.h, h.d); }, { cast: true, colors: () => new THREE.Color().setHSL(0.09, 0.12, R(0.82, 0.95)) }));
-  const roofG = new THREE.ConeGeometry(0.75, 1, 4).rotateY(Math.PI / 4).translate(0, 0.5, 0);
-  const roofCols = [0x8c8178, 0x8a7a6c, 0x7d7a76, 0x958677, 0x857c73];
-  site.add(instanced(roofG, M.roofTile, houseList, (d, h) => { d.position.set(h.x, h.h, h.z); d.rotation.set(0, h.rot, 0); d.scale.set(h.w, h.villa ? 3.6 : 3, h.d); }, { cast: true, colors: () => new THREE.Color(roofCols[(rand() * roofCols.length) | 0]) }));
-  addLabel('<b>TÂY NAM</b><span>Thấp tầng phân khu Tinh Hoa</span>', 'lbl dir', site, -120, 40, 260, 'land');
-}
-// --- Ven sông Hồng, cầu Tứ Liên, bờ Hồ Tây
-flatRect(-5200, 890, 5200, 1050, Y.grass, M.grass);
-flatRect(-5200, 905, 5200, 917, Y.road, M.asphalt);
-flatRect(-5200, 1050, 5200, 1460, Y.water, M.river);
-flatRect(-5200, 1460, 5200, 3200, Y.grass, M.grass);
-for (let x = -1500; x <= 1500; x += 22) { addTree(x, 925 + R(0, 90), 1.1); addTree(x + 11, 1475 + R(0, 60), 1.1); }
-{
-  const bg = new THREE.Group(); bg.position.set(-260, 0, 0); site.add(bg);
-  const deckM = std(0xd8d4cc, 0.6, 0.2);
-  box(30, 1.8, 640, deckM, 0, 13, 1255, 0, bg);
-  for (const [z0, z1] of [[900, 940], [1570, 1610]]) { const r = box(30, 1.2, 82, deckM, 0, 6.6, (z0 + z1) / 2, 0, bg); r.rotation.x = (z0 < 1000 ? -1 : 1) * Math.atan2(13, 82); }
-  for (let z = 990; z <= 1520; z += 60) box(4, 13, 6, deckM, 0, 0, z, 0, bg);
-  const pylon = std(0xf4f1ea, 0.5, 0.1);
-  const cables = [];
-  for (const zc of [1170, 1340]) {
-    for (const s of [-1, 1]) { const leg = box(2.6, 92, 3, pylon, s * 9, 0, zc, 0, bg); leg.rotation.z = s * 0.1; leg.position.x = s * 13.5; }
-    box(8, 18, 3, pylon, 0, 86, zc, 0, bg);
-    const lightTop = new THREE.Mesh(new THREE.BoxGeometry(8.4, 1, 3.4), ledMat); lightTop.position.set(0, 104.5, zc); bg.add(lightTop);
-    for (let i = 1; i <= 10; i++) for (const sd of [-1, 1]) for (const sx of [-13, 13]) cables.push(new THREE.Vector3(0, 100, zc), new THREE.Vector3(sx, 15, zc + sd * i * 12));
-  }
-  const cg = new THREE.BufferGeometry().setFromPoints(cables);
-  bg.add(new THREE.LineSegments(cg, new THREE.LineBasicMaterial({ color: 0xf2efe8, transparent: true, opacity: 0.8 })));
-  addLabel('<b>TÂY NAM · SÔNG HỒNG</b><span>Cầu Tứ Liên → Hồ Tây</span>', 'lbl dir', bg, 0, 120, 1255, 'land');
-  // xa: đường chân trời Tây Hồ / nội đô
-  const geoms = [], r3 = mulberry32(9);
-  for (let i = 0; i < 90; i++) { const x = -2200 + r3() * 3800, z = 1700 + r3() * 1200; geoms.push(boxUV(30 + r3() * 40, 30 + r3() * 110 * (1 - (z - 1700) / 1800), 30 + r3() * 30, x, z)); }
-  site.add(new THREE.Mesh(mergeGeometries(geoms), cityMat));
-}
-// --- ĐN: Công viên Wonderland 5,6 ha & Trung tâm Triển lãm Quốc gia VEC
-{
-  flatRect(140, 645, 440, 830, Y.grass, M.grass);
-  for (let i = 0; i < 160; i++) addTree(R(150, 430), R(655, 820), R(0.8, 1.2), rand() < 0.25 ? 1 : 0);
-  // vòng quay
-  const wg = new THREE.Group(); wg.position.set(380, 34, 700); wg.rotation.y = -0.4; site.add(wg);
+  const wg = new THREE.Group(); wg.position.set(190, 34, 370); wg.rotation.y = Math.PI / 2; site.add(wg);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(28, 0.6, 8, 64), reg('led', std(0xffffff, 0.4, 0.5, { emissive: 0xff9ad5, emissiveIntensity: 0.3 }), 0.55)); wg.add(rim);
   const spokes = []; for (let i = 0; i < 24; i++) spokes.push(i);
   wg.add(instanced(new THREE.BoxGeometry(0.3, 28, 0.3).translate(0, 14, 0), M.white, spokes, (d, i) => d.rotation.set(0, 0, (i / 24) * Math.PI * 2)));
   wg.add(instanced(new THREE.BoxGeometry(2.2, 2.6, 2.2), std(0xc5a059, 0.4, 0.6), spokes, (d, i) => { const a = (i / 24) * Math.PI * 2; d.position.set(Math.cos(a) * 28, Math.sin(a) * 28 - 1.4, 0); }));
   for (const s of [-1, 1]) { const leg = box(1.2, 38, 1.2, M.white, s * 9, -34, 0, 0, wg); leg.rotation.z = s * 0.25; }
   window.__wheel = wg;
-  addLabel('<b>ĐÔNG NAM</b><span>Công viên Wonderland 5,6 ha</span>', 'lbl dir', site, 290, 40, 740, 'land');
-  // VEC
-  const vg = new THREE.Group(); vg.position.set(1000, 0, 330); vg.rotation.y = 0.35; site.add(vg);
-  flatRect(-200, -150, 200, 150, Y.paving, M.plaza, vg);
-  const base = new THREE.Mesh(boxUV(320, 16, 200, 0, 0), commMat); base.castShadow = true; vg.add(base);
-  const rg = new THREE.PlaneGeometry(350, 230, 48, 32); rg.rotateX(-Math.PI / 2);
-  const pa = rg.attributes.position;
-  for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i), e = Math.min(1, (175 - Math.abs(x)) / 25) * Math.min(1, (115 - Math.abs(z)) / 25); pa.setY(i, 16 + Math.max(0, e) * (10 + 7 * Math.sin(x * 0.025) * Math.cos(z * 0.02))); }
-  rg.computeVertexNormals();
-  const roofV = new THREE.Mesh(rg, std(0xf5f3ee, 0.45, 0.35, { side: THREE.DoubleSide })); roofV.castShadow = true; vg.add(roofV);
-  addLabel('<b>ĐÔNG NAM</b><span>Trung tâm Triển lãm Quốc gia VEC</span>', 'lbl dir', vg, 0, 60, 0, 'land');
+  addLabel('<b>ĐÔNG NAM</b><span>Công viên chủ đề trẻ em Wonderland 5,6 ha</span>', 'lbl dir', site, 182, 78, 470, 'land');
+}
+// --- ĐN: Trung tâm Hội chợ Triển lãm Quốc gia — The Grand Expo (bên kia hồ)
+{
+  const vg = new THREE.Group(); vg.position.set(830, 0, 430); site.add(vg);
+  flatShape(circlePts(0, 0, 215, 64), Y.paving, M.plaza, [], vg);
+  flatShape(circlePts(0, 0, 150, 64), Y.paving + 0.004, M.stone, [], vg);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(130, 56, 18, 0, Math.PI * 2, 0, Math.PI / 2), std(0xf4f3ef, 0.38, 0.25)); dome.scale.y = 0.32; dome.position.y = 4; dome.castShadow = true; dome.receiveShadow = true; vg.add(dome);
+  const ribs = []; for (let i = 0; i < 36; i++) ribs.push(i);
+  vg.add(instanced(new THREE.TorusGeometry(130.4, 0.45, 4, 40, Math.PI / 2), std(0xd8dde2, 0.4, 0.5), ribs, (d, i) => { d.position.set(0, 4, 0); d.rotation.set(0, (i / 36) * Math.PI * 2, 0); d.scale.set(1, 0.32, 1); }));
+  const cup = new THREE.Mesh(new THREE.SphereGeometry(20, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2), reg('warm', new THREE.MeshStandardMaterial({ color: 0xcfe0e6, metalness: 0.6, roughness: 0.08, emissive: 0xffe1b0, emissiveIntensity: 0.1 }), 0.5)); cup.scale.y = 0.55; cup.position.y = 45; vg.add(cup);
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(132, 132, 4, 64, 1, true), commMat); ring.position.y = 2; vg.add(ring);
+  // các nhà triển lãm mái truyền thống
+  const hallRoof = std(0x5a5f66, 0.6, 0.3), hallRoofG = new THREE.ConeGeometry(0.75, 1, 4).rotateY(Math.PI / 4).translate(0, 0.5, 0);
+  for (const [x, z, rot] of [[-230, -260, 0], [230, -260, 0], [-230, 280, 0], [230, 280, 0], [-300, 0, Math.PI / 2]]) {
+    const hg = new THREE.Group(); hg.position.set(x, 0, z); hg.rotation.y = rot; vg.add(hg);
+    box(170, 14, 64, M.white, 0, 0, 0, 0, hg);
+    for (let t = 0; t < 2; t++) { const rf = new THREE.Mesh(hallRoofG, hallRoof); rf.scale.set(186 - t * 34, 10 - t * 3, 72 - t * 26); rf.position.y = 14 + t * 6.5; rf.castShadow = true; hg.add(rf); }
+  }
+  for (let i = 0; i < 160; i++) { const a = R(0, 6.28), r = R(158, 210); addTree(830 + Math.cos(a) * r, 430 + Math.sin(a) * r, R(0.9, 1.2)); }
+  addLabel('<b>ĐÔNG NAM</b><span>Trung tâm Hội chợ Triển lãm Quốc gia · The Grand Expo</span>', 'lbl dir', vg, 0, 80, 0, 'land');
+}
+// --- TB: Công viên · Nhà để xe · Thương mại dịch vụ
+{
+  flatRect(-560, -39, -117, 39, Y.grass, M.grass2);
+  flatShape(roundRectPts(-188, 0, 130, 64, 20), Y.paving, M.paving, [roundRectPts(-188, 0, 124, 58, 17)]);
+  pathStrip([-253, 0], [-123, 0], 3);
+  for (let i = 0; i < 90; i++) addTree(R(-255, -122), R(-34, 34), R(0.9, 1.3), rand() < 0.3 ? 1 : 0);
+  // nhà để xe nhiều tầng
+  const pk = [];
+  for (let lv = 0; lv < 6; lv++) pk.push(new THREE.BoxGeometry(118, 0.6, 58).translate(-360, lv * 3.3 + 0.3, 0));
+  for (let x = -416; x <= -304; x += 8) for (const z of [-28, 28]) pk.push(new THREE.BoxGeometry(0.6, 16.5, 0.6).translate(x, 8.25, z));
+  for (let lv = 1; lv < 6; lv++) for (const z of [-28.8, 28.8]) pk.push(new THREE.BoxGeometry(118, 1.0, 0.3).translate(-360, lv * 3.3 + 1.1, z));
+  const pm = new THREE.Mesh(mergeGeometries(pk), M.concrete); pm.castShadow = true; pm.receiveShadow = true; site.add(pm);
+  flatRect(-418, -28, -302, 28, 17.2, M.grass);
+  // khối thương mại dịch vụ
+  const geoms = [boxUV(90, 22, 60, -500, 0), boxUV(36, 64, 30, -510, -5, 0, 22)];
+  const m = new THREE.Mesh(mergeGeometries(geoms), commMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
+  const signMat = reg('led', new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe2a8, emissiveIntensity: 0.5 }), 0.7);
+  box(70, 1.2, 0.3, signMat, -500, 16, -30.2, 0, site, false);
+}
+// --- TN: Phân khu thấp tầng Tinh Hoa (InstancedMesh, mái trung tính)
+for (let k = 0; k < 18; k++) { const zs = 47 + 46 * k; lowRiseBlock(-560, -119, zs, k > 0); lowRiseBlock(-95, 95, zs, k > 0); }
+{
+  // dải đô thị trung bình giữa Tinh Hoa và sông Hồng
+  const geoms = [], r3 = mulberry32(19);
+  for (let i = 0; i < 70; i++) { const x = -620 + r3() * 1700, z = 900 + r3() * 520; if (x > 100 && x < 1150 && z < 1020) continue; if (x > R60[0] - 20 && x < R60[1] + 20) continue; geoms.push(boxUV(30 + r3() * 30, 12 + r3() * 26, 24 + r3() * 26, x, z, r3() * 0.3)); }
+  const m = new THREE.Mesh(mergeGeometries(geoms), cityMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
+}
+{
+  const body = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
+  site.add(instanced(body, houseMat, houseList, (d, h) => { d.position.set(h.x, 0, h.z); d.rotation.set(0, h.rot, 0); d.scale.set(h.w, h.h, h.d); }, { cast: true, colors: () => new THREE.Color().setHSL(0.09, 0.12, R(0.82, 0.95)) }));
+  const roofG = new THREE.ConeGeometry(0.75, 1, 4).rotateY(Math.PI / 4).translate(0, 0.5, 0);
+  const roofCols = [0x8c8178, 0x8a7a6c, 0x7d7a76, 0x958677, 0x857c73];
+  site.add(instanced(roofG, M.roofTile, houseList, (d, h) => { d.position.set(h.x, h.h, h.z); d.rotation.set(0, h.rot, 0); d.scale.set(h.w, h.villa ? 3.6 : 3, h.d); }, { cast: true, colors: () => new THREE.Color(roofCols[(rand() * roofCols.length) | 0]) }));
+  addLabel('<b>TÂY NAM</b><span>Thấp tầng phân khu Tinh Hoa</span>', 'lbl dir', site, -150, 40, 240, 'land');
+}
+// --- TN: Sông Hồng & Cầu Tứ Liên (nối đường 60 m sang Hồ Tây)
+flatRect(-5200, 1460, 5200, 1540, Y.grass, M.grass);
+flatRect(-5200, 1470, 5200, 1482, Y.road, M.asphalt);
+flatRect(-5200, 1540, 5200, 1880, Y.water, M.river);
+flatRect(-5200, 1880, 5200, 3600, Y.grass, M.grass);
+for (let x = -1500; x <= 2600; x += 22) { if (Math.abs(x - 1210) < 30) continue; addTree(x, 1495 + R(0, 40), 1.1); addTree(x + 11, 1895 + R(0, 50), 1.1); }
+{
+  const bg = new THREE.Group(); bg.position.set(1210, 0, 0); site.add(bg);
+  const deckM = std(0xd8d4cc, 0.6, 0.2);
+  box(30, 1.8, 420, deckM, 0, 13, 1710, 0, bg);
+  for (const [z0, z1] of [[1418, 1500], [1920, 2002]]) { const r = box(30, 1.2, 82, deckM, 0, 6.6, (z0 + z1) / 2, 0, bg); r.rotation.x = (z0 < 1700 ? -1 : 1) * Math.atan2(13, 82); }
+  for (let z = 1540; z <= 1880; z += 60) box(4, 13, 6, deckM, 0, 0, z, 0, bg);
+  const pylon = std(0xf4f1ea, 0.5, 0.1), cables = [];
+  for (const zc of [1640, 1780]) {
+    for (const s of [-1, 1]) { const leg = box(2.6, 92, 3, pylon, s * 9, 0, zc, 0, bg); leg.rotation.z = s * 0.1; leg.position.x = s * 13.5; }
+    box(8, 18, 3, pylon, 0, 86, zc, 0, bg);
+    const lightTop = new THREE.Mesh(new THREE.BoxGeometry(8.4, 1, 3.4), ledMat); lightTop.position.set(0, 104.5, zc); bg.add(lightTop);
+    for (let i = 1; i <= 10; i++) for (const sd of [-1, 1]) for (const sx of [-13, 13]) cables.push(new THREE.Vector3(0, 100, zc), new THREE.Vector3(sx, 15, zc + sd * i * 12));
+  }
+  bg.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cables), new THREE.LineBasicMaterial({ color: 0xf2efe8, transparent: true, opacity: 0.8 })));
+  addLabel('<b>TÂY NAM · SÔNG HỒNG</b><span>Cầu Tứ Liên → Hồ Tây, trung tâm TP</span>', 'lbl dir', bg, 0, 120, 1710, 'land');
+  const geoms = [], r3 = mulberry32(9);
+  for (let i = 0; i < 110; i++) { const x = -1400 + r3() * 4200, z = 2050 + r3() * 1300; geoms.push(boxUV(30 + r3() * 40, 30 + r3() * 110 * (1 - (z - 2050) / 1900), 30 + r3() * 30, x, z)); }
+  site.add(new THREE.Mesh(mergeGeometries(geoms), cityMat));
 }
 
 /* =====================================================================
    12. INSTANCED: CÂY, ĐÈN ĐƯỜNG, XE CỘ
    ===================================================================== */
-// Cây (2 loài: tán tròn & dáng trụ)
 {
   const trunkG = new THREE.CylinderGeometry(0.16, 0.26, 1, 6).translate(0, 0.5, 0);
   const crownA = new THREE.IcosahedronGeometry(1, 1), crownB = new THREE.ConeGeometry(1, 1, 7).translate(0, 0.5, 0);
@@ -1391,17 +1510,17 @@ let lampPoolMesh = null;
   site.add(instanced(new THREE.CylinderGeometry(0.09, 0.14, 1, 6).translate(0, 0.5, 0), M.dark, lamps.poles, (d, p) => { d.position.set(p.x, 0, p.z); d.scale.set(p.r, p.h, p.r); }));
   site.add(instanced(new THREE.BoxGeometry(1, 0.12, 0.12), M.dark, lamps.arms, (d, a) => { d.position.set(a.x, a.y, a.z); d.rotation.set(0, a.rot, 0); d.scale.set(a.len, 1, 1); }));
   site.add(instanced(new THREE.BoxGeometry(1.0, 0.22, 0.45), lampHeadMat, lamps.heads, (d, h) => { d.position.set(h.x, h.y, h.z); d.rotation.set(0, h.rot, 0); d.scale.setScalar(h.small ? 0.5 : 1); }));
-  const poolMat = reg('lamp', layered(new THREE.MeshBasicMaterial({ map: radialTex(), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffd9a0 }), 9), 0.3);
+  const poolMat = reg('lamp', layered(new THREE.MeshBasicMaterial({ map: radialTex(), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffd9a0 }), 9), 0.22);
   lampPoolMesh = instanced(new THREE.CircleGeometry(1, 20).rotateX(-Math.PI / 2), poolMat, lamps.pools, (d, p) => { d.position.set(p.x, Y.glow, p.z); d.scale.setScalar(p.r); });
   site.add(lampPoolMesh);
 }
-// Xe cộ chuyển động (luồng đèn ban đêm)
+// Xe cộ chuyển động (Việt Nam đi bên phải)
 const lanes = [];
-[-76, -79.75, -83.5, -87.25].forEach((c) => lanes.push({ axis: 'x', c, dir: 1, min: -1500, max: 1500, n: 22, v: [12, 18] }));
-[-96.75, -100.5, -104.25, -108].forEach((c) => lanes.push({ axis: 'x', c, dir: -1, min: -1500, max: 1500, n: 22, v: [12, 18] }));
-lanes.push({ axis: 'x', c: -67.5, dir: 1, min: -1500, max: 1500, n: 8, v: [7, 10] }, { axis: 'x', c: -116.5, dir: -1, min: -1500, max: 1500, n: 8, v: [7, 10] });
-[-74, -81].forEach((c) => lanes.push({ axis: 'z', c, dir: 1, min: -60, max: 1000, n: 12, v: [9, 13] }));
-[-89, -96].forEach((c) => lanes.push({ axis: 'z', c, dir: -1, min: -60, max: 1000, n: 12, v: [9, 13] }));
+[-57.4, -61.1, -64.9, -68.6].forEach((c) => lanes.push({ axis: 'x', c, dir: 1, min: -1500, max: 1500, n: 22, v: [12, 18] }));
+[-81.9, -85.6, -89.4, -93.1].forEach((c) => lanes.push({ axis: 'x', c, dir: -1, min: -1500, max: 1500, n: 22, v: [12, 18] }));
+lanes.push({ axis: 'x', c: -48.75, dir: 1, min: -1500, max: 1500, n: 8, v: [7, 10] }, { axis: 'x', c: -101.75, dir: -1, min: -1500, max: 1500, n: 8, v: [7, 10] });
+for (const [c, dir] of [[-110, 1], [-104, -1], [104, 1], [110, -1], [1190, 1], [1196.5, 1], [1223.5, -1], [1230, -1]]) lanes.push({ axis: 'z', c, dir, min: -45, max: c > 1000 ? 1460 : 1000, n: c > 1000 ? 12 : 9, v: [9, 13] });
+lanes.push({ axis: 'x', c: 52, dir: 1, min: -560, max: 101, n: 4, v: [6, 8] }, { axis: 'x', c: 46, dir: -1, min: -560, max: 101, n: 4, v: [6, 8] });
 const cars = [];
 lanes.forEach((L) => { for (let i = 0; i < L.n; i++) cars.push({ L, s: L.min + (i + rand() * 0.6) * (L.max - L.min) / L.n, v: R(L.v[0], L.v[1]) }); });
 let carBeamMesh = null;
@@ -1414,7 +1533,7 @@ const carMeshes = [];
   const head = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.2, 1.5).translate(2.22, 0.8, 0), carHeadMat, cars.length);
   const tail = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.2, 1.5).translate(-2.22, 0.85, 0), carTailMat, cars.length);
   const beamMat = reg('lamp', layered(new THREE.MeshBasicMaterial({ map: beamTex(), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff0cc }), 9), 0.5);
-  carBeamMesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(16, 3.4).rotateX(-Math.PI / 2).translate(10.2, Y.glow + 0.02 - 0.0, 0), beamMat, cars.length);
+  carBeamMesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(16, 3.4).rotateX(-Math.PI / 2).translate(10.2, Y.glow + 0.02, 0), beamMat, cars.length);
   for (const m of [body, head, tail, carBeamMesh]) { m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); site.add(m); carMeshes.push(m); }
   body.castShadow = false; body.receiveShadow = true;
 }
@@ -1435,53 +1554,61 @@ function updateCars(dt) {
 /* =====================================================================
    13. NHÃN ĐỊA DANH & ĐIỂM GHIM TIỆN ÍCH
    ===================================================================== */
-addLabel('<b>ĐÔNG BẮC</b><span>Đại lộ Trường Sa · 68 m · 8 làn xe</span>', 'lbl dir', site, 40, 22, -92, 'land');
-addLabel('<b>ĐÔNG BẮC</b><span>Phân khu Thịnh Vượng</span>', 'lbl dir', site, 120, 130, -420, 'land');
-addLabel('<b>ĐÔNG NAM</b><span>Hồ Thiên Nga 32 ha</span>', 'lbl dir', site, 360, 30, 260, 'land');
-addLabel('<b>TÂY BẮC</b><span>Khối TMDV & trục đường TP5</span>', 'lbl dir', site, -230, 110, 0, 'land');
-addLabel('Đường TP5', 'lbl', site, -85, 8, 180, 'land');
-addLabel('Đường dạo ven hồ', 'lbl', site, 100, 6, 160, 'land');
+addLabel('<b>ĐÔNG BẮC</b><span>Đại lộ Trường Sa · 72,5 m · Metro trên cao</span>', 'lbl dir', site, 20, 28, MZ, 'land');
+addLabel('<b>ĐÔNG BẮC</b><span>Phân khu Thịnh Vượng</span>', 'lbl dir', site, -20, 60, -330, 'land');
+addLabel('<b>ĐÔNG NAM</b><span>Hồ Thiên Nga 32 ha</span>', 'lbl dir', site, 360, 30, 300, 'land');
+addLabel('<b>ĐÔNG NAM</b><span>Khách sạn quốc tế 5* & Văn phòng</span>', 'lbl dir', site, 575, 200, 18, 'land');
+addLabel('<b>ĐÔNG NAM</b><span>Cát Tường · Vincom Mega Mall</span>', 'lbl dir', site, 930, 60, -330, 'land');
+addLabel('<b>TÂY BẮC</b><span>Công viên · Nhà để xe · TMDV</span>', 'lbl dir', site, -330, 50, 0, 'land');
+addLabel('Đường TP5', 'lbl', site, -107, 8, 160, 'land');
+addLabel('Đường dạo ven hồ', 'lbl', site, 122, 6, 300, 'land');
+addLabel('Đường 60 m → Cầu Tứ Liên', 'lbl', site, 1210, 10, 760, 'land');
 
+// 23 tiện ích ngoại thất theo mặt bằng tổng thể (số thứ tự & vị trí theo hồ sơ)
+const P1c = TOWERS.P1.cfg, P2c = TOWERS.P2.cfg;
 const POIS = [
-  [1, 'Hồ bơi ngoài trời phong cách Resort', [2, 39], 'Hồ bơi dáng bo cong dài ~32 m, viền đá travertine và sàn gỗ, hướng thẳng ra Hồ Thiên Nga — tâm điểm của lõi công viên giữa Peak 1 và Peak 2.'],
-  [2, 'Bể bơi trẻ em', [21, 48], 'Bể nông an toàn cho bé, đặt cạnh hồ bơi chính và khu vui chơi trẻ em để phụ huynh tiện quan sát.'],
-  [3, 'Bể sục Jacuzzi', [-19, 36], 'Bể sục thư giãn ngay cạnh hồ bơi resort, tầm nhìn ra vườn và tháp Peak 1.'],
-  [4, 'Ghế tắm nắng (Sundeck)', [0, 48.7], 'Hàng ghế tắm nắng & dù che dọc mép hồ bơi, đón nắng chiều hướng Tây Nam.'],
-  [5, 'Chòi nghỉ riêng tư (Cabana)', [0, 55], 'Ba chòi cabana rèm voan khung vàng champagne — không gian riêng cho gia đình hoặc tiếp khách.'],
-  [6, 'Tiểu cảnh thác tràn nghệ thuật', [2, 30.6], 'Thác tràn đá 3 cấp làm phông nền cho hồ bơi, phát sáng nhẹ về đêm.'],
-  [7, 'Sân Pickleball', [-40, 40], 'Sân pickleball tiêu chuẩn 13,4 × 6,1 m với khoảng an toàn xung quanh.'],
-  [8, 'Bóng bàn ngoài trời', [-40, 52], 'Hai bàn bóng bàn ngoài trời bố trí cạnh sân pickleball, tạo cụm thể thao năng động.'],
-  [9, 'Công viên thú cưng', [-55, 26], 'Khu vườn có rào dành cho thú cưng vận động, có chướng ngại vật huấn luyện.'],
-  [10, 'Khu vui chơi trẻ em', [40, 46], 'Sân chơi nhiều màu với cầu trượt, nhà vòm và xích đu trên nền cao su an toàn.'],
-  [11, 'Vườn thư giãn', [57, 44], 'Vườn cây xanh yên tĩnh với sàn gỗ tròn, phù hợp đọc sách, thư giãn cuối ngày.'],
-  [12, 'Chòi ngắm cảnh view hồ', [57, -12], 'Chòi bát giác mái champagne hướng thẳng ra Hồ Thiên Nga 32 ha.'],
-  [13, 'Café & ăn uống ngoài trời', [15, -46], 'Pavilion café kính cùng bàn ngoài trời dưới dù — điểm hẹn của cư dân.'],
-  [14, 'Vườn thiên nhiên', [-36, -47], 'Rừng cây nhỏ nhiều tầng tán, lối dạo bộ mềm và tiểu cảnh tự nhiên.'],
-  [15, 'Cổng chào biểu tượng', [0, -57.4], 'Cổng chào đá và vàng champagne hướng ra Đại lộ Trường Sa, nhận diện LUMIÈRE Essence Peak.'],
-  [16, 'Lối xuống hầm mái che xanh', [-56, -50], 'Ram dốc xuống 3 tầng hầm có mái vòm phủ xanh, kết nối trục đường TP5.'],
-  [17, 'Sảnh đón 5 sao Peak 1 (Drop-off)', TOWERS.P1.dropPos, 'Mái sảnh đón xe cong mềm, trần phát sáng vàng ấm dẫn vào sảnh thông tầng 6 m của Peak 1 (Y2).'],
-  [18, 'Sảnh đón 5 sao Peak 2 (Drop-off)', TOWERS.P2.dropPos, 'Mái sảnh đón xe hướng Đại lộ Trường Sa, dẫn vào sảnh thông tầng 6 m của Peak 2 (Y3).'],
-  [19, 'Đường dạo bộ & Jogging nội khu', [-60.5, 5], 'Vòng chạy bộ bao quanh toàn bộ khu đất, kết nối mọi cụm tiện ích và đường dạo ven hồ.'],
-  [20, 'Sân Yoga & Thiền', [30, -44], 'Sàn gỗ tròn ngoài trời dành cho yoga, thiền buổi sáng.'],
-  [21, 'Vườn BBQ', [-16, -46], 'Khu nướng BBQ ngoài trời cho tiệc gia đình và cộng đồng cư dân.'],
-  [22, 'Gym ngoài trời', [50, -44], 'Cụm thiết bị tập luyện ngoài trời cạnh lối dạo bộ.'],
-  [23, 'Quảng trường ánh sáng "Lotus"', [-2, 8], 'Quảng trường trung tâm với điêu khắc đóa sen vàng phát sáng — biểu tượng "Đóa sen bên hồ".']
+  [1, 'Sảnh cư dân', [[P1c.lobby.x, P1c.lobby.z], [P2c.lobby.x, P2c.lobby.z]], 'Sảnh chính của Peak 1 và Peak 2, có mái đón xe. Tầng 1 gồm sảnh đón tiếp, phòng thư tín và sảnh thang máy.'],
+  [2, 'Sảnh Private', [[P1c.priv.x, P1c.priv.z], [P2c.priv.x, P2c.priv.z]], 'Sảnh riêng tách khỏi luồng sảnh chính: Peak 1 ở chân cánh phía Tây Nam, Peak 2 ở cánh hướng Hồ Thiên Nga.'],
+  [3, 'Lối xuống hầm có mái che', [[-67, -30], [45, -31]], 'Hai lối dốc xuống 3 tầng hầm, có mái che phủ xanh, đặt sát mặt tiền Đại lộ Trường Sa.'],
+  [4, 'Cổng chào', [[-1, -38.6], [48, 38.4]], 'Cổng chính hướng Đại lộ Trường Sa và cổng phụ hướng đường nội khu phía Tây Nam.'],
+  [5, 'Tiểu cảnh nghệ thuật', SCULPT, 'Tiểu cảnh điêu khắc và mặt nước giữa vòng xe đón trước sảnh mỗi tòa.'],
+  [6, 'Café / ăn uống ngoài trời', CAFES, 'Ba cụm bàn café ngoài trời: trước sảnh Peak 1, cạnh Peak 2 và bên hông Peak 1.'],
+  [7, 'Khu làm việc ngoài trời', [[67.6, -8.6]], 'Bàn làm việc dưới giàn pergola, giữa Peak 2 và vườn thiên nhiên.'],
+  [8, 'Điểm kiểm soát an ninh', [[-10, 4], [10.5, -4]], 'Hai chốt kiểm soát an ninh tại lối vào cụm tiện ích trung tâm.'],
+  [9, 'Công viên thú cưng', [[-25.8, -27.4]], 'Khu vườn có rào cho thú cưng vận động, cạnh sảnh Peak 1.'],
+  [10, 'Chòi ngắm cảnh', [[-29, 16]], 'Chòi bát giác giữa vườn, phía Đông Nam chân Peak 1.'],
+  [11, 'Vườn thư giãn', [[-21, 12]], 'Sàn gỗ tròn với ghế ngồi giữa cây xanh, yên tĩnh để đọc sách, thư giãn.'],
+  [12, 'Khu vui chơi trẻ em', [[10.5, -28]], 'Sân chơi trên nền cao su an toàn với cầu trượt, nhà vòm, xích đu.'],
+  [13, 'Bóng bàn', [[-10, -27], [-5, -27]], 'Hai bàn bóng bàn ngoài trời cạnh sân pickleball.'],
+  [14, 'Sân Pickleball', [[-6.2, -18]], 'Sân pickleball tiêu chuẩn 13,4 × 6,1 m cạnh hồ bơi.'],
+  [15, 'Hồ bơi', [[3.5, -8]], 'Hồ bơi ngoài trời gồm làn bơi dài và hồ chính, nằm giữa hai tòa tháp.'],
+  [16, 'Hồ ngâm chân', [[-3.2, -5.5]], 'Hồ ngâm chân nông chạy song song hồ bơi chính.'],
+  [17, 'Chòi nghỉ riêng tư', [[-9, -8], [-9, -3]], 'Hai chòi cabana rèm voan bên hồ bơi.'],
+  [18, 'Ghế tắm nắng', [[8.5, -12], [-6, 7.5]], 'Hàng ghế tắm nắng và dù che dọc mép hồ bơi và hồ Jacuzzi.'],
+  [19, 'Hồ Jacuzzi', [[1, 7.5]], 'Bể sục Jacuzzi nổi giữa hồ bơi thứ hai phía Tây Nam.'],
+  [20, 'Khu tắm tráng', [[8.5, -3]], 'Vòi tắm tráng ngoài trời cạnh hồ bơi.'],
+  [21, 'Phòng thay đồ', [[8.2, 13.5]], 'Khối phòng thay đồ phục vụ cụm hồ bơi.'],
+  [22, 'Chòi nghỉ gia đình', [[-4.2, 19.5]], 'Giàn pergola gỗ cho gia đình nghỉ chân, cuối trục cụm hồ bơi.'],
+  [23, 'Vườn thiên nhiên', [[71, -26.5]], 'Vườn cây nhiều tầng tán với suối nhỏ ở góc phía Đông khu đất, giáp Trường Sa và hướng Hồ Thiên Nga.']
 ];
-const poiObjs = [];
-POIS.forEach(([id, name, p, desc]) => {
-  const el = document.createElement('div'); el.className = 'poi'; el.innerHTML = `${id}<span class="tip">${name}</span>`;
-  el.addEventListener('click', (e) => { e.stopPropagation(); showPoi(id); });
-  const o = new CSS2DObject(el); o.position.set(p[0], 7, p[1]); site.add(o); labelObjs.push({ obj: o, cat: 'poi' }); poiObjs.push(o);
+POIS.forEach(([id, name, list, desc]) => {
+  list.forEach((p, k) => {
+    const el = document.createElement('div'); el.className = 'poi'; el.innerHTML = `${id}<span class="tip">${name}</span>`;
+    el.addEventListener('click', (e) => { e.stopPropagation(); showPoi(id, k); });
+    const o = new CSS2DObject(el); o.position.set(p[0], 7, p[1]); site.add(o); labelObjs.push({ obj: o, cat: 'poi' });
+  });
 });
-// Tầng 13 tiện ích trong nhà (chỉ hiện ở preset Tầng 13)
-const F13 = [['Bể bơi bốn mùa view hồ', 'lakeArm', 15, 0], ['Phòng Gym', 'gym', 15, 2], ['Lounge cư dân', 'lounge', 15, -2.5]];
+// Tầng 13 — tiện ích trong nhà (theo mặt bằng tầng 13 của hồ sơ)
+const F13_COMMON = 'Yoga · Khu vui chơi trẻ em · GYM · Sảnh tiếp khách · Phòng họp · Thư viện · Bể bơi bốn mùa · Bể bơi trẻ em · Xông hơi nữ · Xông hơi nam';
+const F13_EXTRA = { P1: 'Phòng giải trí · Phòng họp · Phòng trưng bày nghệ thuật', P2: 'Phòng thưởng trà' };
+const F13_PINS = [['Bể bơi bốn mùa & bể bơi trẻ em', 'lake', 0.62], ['GYM · Yoga', 'a', 0.55], ['Thư viện · Sảnh tiếp khách · Phòng họp', 'b', 0.55]];
 ['P1', 'P2'].forEach((k) => {
-  const T = TOWERS[k], cfg = T.cfg, others = cfg.arms.filter((x) => x !== cfg.lakeArm);
-  F13.forEach(([name, kind, r]) => {
-    const a = kind === 'lakeArm' ? cfg.lakeArm : kind === 'gym' ? others[0] : others[1];
+  const T = TOWERS[k], cfg = T.cfg, others = cfg.arms.filter((x) => x.a !== cfg.lakeArm);
+  F13_PINS.forEach(([name, kind, f]) => {
+    const A = kind === 'lake' ? cfg.arms.find((x) => x.a === cfg.lakeArm) : kind === 'a' ? others[0] : others[1];
     const el = document.createElement('div'); el.className = 'poi f13'; el.innerHTML = `★<span class="tip">${name} · ${cfg.name}</span>`;
-    el.title = name;
-    const o = new CSS2DObject(el); o.position.set(Math.cos(a * DEG) * (r + 12), fy(13) + 1.8, Math.sin(a * DEG) * (r + 12)); T.group.add(o); labelObjs.push({ obj: o, cat: 'f13' });
+    el.addEventListener('click', (e) => { e.stopPropagation(); showF13(k); });
+    const o = new CSS2DObject(el); o.position.set(Math.cos(A.a * DEG) * (A.L * f + 4), fy(13) + 1.8, Math.sin(A.a * DEG) * (A.L * f + 4)); T.group.add(o); labelObjs.push({ obj: o, cat: 'f13' });
   });
 });
 
@@ -1519,7 +1646,7 @@ function fwSpawn(x, y, z, vx, vy, vz, c, life, size, drag, grav, kind = 0) {
   return i;
 }
 function launchRocket() {
-  const lx = R(170, 430), lz = R(60, 330), p = toW(lx, 0.5, lz);
+  const lx = R(270, 450), lz = R(120, 520), p = toW(lx, 0.5, lz);
   fw.rockets.push({ x: p.x, y: 1, z: p.z, vx: R(-3, 3), vy: R(52, 66), vz: R(-3, 3), c: FW_PAL[(rand() * FW_PAL.length) | 0], c2: FW_PAL[(rand() * FW_PAL.length) | 0], type: (rand() * 4) | 0, t: 0 });
 }
 function explode(r) {
@@ -1613,12 +1740,12 @@ function presetView(name) {
   const at = (ang, dist, h, tx, ty, tz) => { const t = toW(tx, ty, tz); const p = toW(tx + Math.cos(ang * DEG) * dist, ty + h, tz + Math.sin(ang * DEG) * dist); return { p, t }; };
   const P1 = TOWERS.P1.cfg, P2 = TOWERS.P2.cfg;
   switch (name) {
-    case 'overview': return at(52, 300, 255, 4, 50, 0);
-    case 'p1': return at(38, 210, 120, P1.x, 85, P1.z);
-    case 'p2': return at(8, 215, 110, P2.x, 85, P2.z);
-    case 'park': return at(55, 92, 78, 0, 0, 28);
-    case 'f13': { const a = P2.lakeArm; return at(a - 18, 62, 10, P2.x + Math.cos(a * DEG) * 18, fy(13) + 1.5, P2.z + Math.sin(a * DEG) * 18); }
-    case 'lake': { const t = toW(10, 70, 0), p = toW(470, 46, 360); return { p, t }; }
+    case 'overview': return at(256, 345, 190, 5, 55, 0);          // góc nhìn như phối cảnh chủ đầu tư: từ Trường Sa nhìn về hồ
+    case 'p1': return at(236, 250, 110, P1.x, 85, P1.z);
+    case 'p2': return at(24, 265, 115, P2.x, 85, P2.z);
+    case 'park': return at(100, 92, 70, -1, 0, -4);
+    case 'f13': { const a = P2.lakeArm, r = 20; return at(a - 20, 62, 10, P2.x + Math.cos(a * DEG) * r, fy(13) + 1.5, P2.z + Math.sin(a * DEG) * r); }
+    case 'lake': { const t = toW(15, 70, -5), p = toW(395, 52, 585); return { p, t }; }
   }
 }
 function goPreset(name) {
@@ -1637,17 +1764,19 @@ const railing = new THREE.Group(); railing.visible = false; scene.add(railing);
   const gl = new THREE.Mesh(new THREE.CylinderGeometry(2.95, 2.95, 0.92, 48, 1, true, -Math.PI / 2, Math.PI), new THREE.MeshStandardMaterial({ color: 0xcfe6e6, transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0.3, side: THREE.DoubleSide, depthWrite: false })); gl.position.y = 0.5; railing.add(gl);
   const hr = new THREE.Mesh(new THREE.TorusGeometry(2.95, 0.04, 8, 64, Math.PI).rotateX(Math.PI / 2), M.gold); hr.position.y = 0.98; railing.add(hr);
 }
+// Vị trí căn trên mặt dựng (chiếu từ mặt bằng) & hướng ban công (pháp tuyến mặt dựng + lệch về đầu cánh với căn góc)
 function unitGeom(key, f, u) {
-  const T = TOWERS[key], s = wallScaleFor(f), hit = rayHit(scalePts(T.P, s), u.ang);
-  return { T, hit, s };
+  const T = TOWERS[key], s = wallScaleFor(f), hit = projectToOutline(scalePts(T.P, s), u.x * s, u.z * s);
+  const rl = Math.hypot(u.x, u.z) || 1, w = u.corner ? 0.5 : 0.2;
+  let vx = hit.nx + (u.x / rl) * w, vz = hit.nz + (u.z / rl) * w; const vl = Math.hypot(vx, vz); vx /= vl; vz /= vl;
+  return { T, hit, s, vx, vz, ang: norm360(Math.atan2(vz, vx) / DEG) };
 }
+const viewOf = (key, f, u) => u.view || derivedView(key, unitGeom(key, f, u).ang);
 let balc = null;
 function enterBalcony() {
   if (!sel) return;
   const u = currentUnit(); if (!u) return;
-  const { T, hit } = unitGeom(sel.tower, sel.floor, u);
-  const ax = Math.cos(u.ang * DEG), az = Math.sin(u.ang * DEG);
-  let vx = hit.nx * 0.55 + ax * 0.45, vz = hit.nz * 0.55 + az * 0.45; const vl = Math.hypot(vx, vz); vx /= vl; vz /= vl;
+  const { T, hit, vx, vz } = unitGeom(sel.tower, sel.floor, u);
   const floorY = fy(sel.floor);
   const B = T.group.localToWorld(new THREE.Vector3(hit.x + hit.nx * 1.75, floorY + 0.02, hit.z + hit.nz * 1.75));
   const C = T.group.localToWorld(new THREE.Vector3(hit.x + hit.nx * 2.35 + vx * 0.2, floorY + 1.68, hit.z + hit.nz * 2.35 + vz * 0.2));
@@ -1669,7 +1798,7 @@ function enterBalcony() {
   });
   const unitTxt = `${TOWERS[sel.tower].cfg.name} (${TOWERS[sel.tower].cfg.code}) · Tầng ${sel.floor} · ${u.code}`;
   $('#balcU').textContent = unitTxt;
-  $('#balcD').textContent = `${u.type} · ${u.area.toFixed(1)} m² · View ${u.view || derivedView(sel.tower, u.ang)} · Cao độ ≈ ${(floorY + 1.6).toFixed(0)} m`;
+  $('#balcD').textContent = `${u.type} · ${u.area.toFixed(1)} m² · View ${viewOf(sel.tower, sel.floor, u)} · Cao độ ≈ ${(floorY + 1.6).toFixed(0)} m`;
   $('#balcony').classList.add('show');
   drawBalcGauge();
 }
@@ -1745,9 +1874,9 @@ function selectUnit(tower, floor, code, { fly = true } = {}) {
   const lay = layoutFor(tower, floor);
   if (!lay.list.find((u) => u.code === code)) {
     // giữ hướng gần nhất khi đổi cấu hình tầng
-    const prev = sel && layoutFor(sel.tower, sel.floor).list.find((u) => u.code === sel.code);
-    const ang = prev ? prev.ang : lay.list[0].ang;
-    code = lay.list.reduce((b, u) => (Math.abs(angDiff(u.ang, ang)) < Math.abs(angDiff(b.ang, ang)) ? u : b), lay.list[0]).code;
+    const prev = sel && sel.tower === tower && layoutFor(sel.tower, sel.floor).list.find((u) => u.code === sel.code);
+    const px = prev ? prev.x : lay.list[0].x, pz = prev ? prev.z : lay.list[0].z;
+    code = lay.list.reduce((b, u) => (Math.hypot(u.x - px, u.z - pz) < Math.hypot(b.x - px, b.z - pz) ? u : b), lay.list[0]).code;
   }
   sel = { tower, floor, code };
   renderPanel(); highlight();
@@ -1772,13 +1901,13 @@ function renderPanel() {
     box.appendChild(b);
   });
   const u = currentUnit(); if (!u) return;
-  const bearing = bearingOfLocalAngle(u.ang);
+  const ug = unitGeom(sel.tower, sel.floor, u), bearing = bearingOfLocalAngle(ug.ang);
   $('#spec').innerHTML = `
     <div class="code">${u.code}<span>${TOWERS[sel.tower].cfg.name.toUpperCase()} · ${TOWERS[sel.tower].cfg.code} · TẦNG ${sel.floor}</span></div>
     <dl>
       <dt>Loại căn</dt><dd>${u.type}</dd>
       <dt>DT thông thủy</dt><dd>${u.area.toFixed(1).replace('.', ',')} m²</dd>
-      <dt>Hướng view</dt><dd>${u.view || derivedView(sel.tower, u.ang)}</dd>
+      <dt>Hướng view</dt><dd>${u.view || derivedView(sel.tower, ug.ang)}</dd>
       <dt>Hướng ban công</dt><dd>${windName(bearing)} (${bearing.toFixed(0)}°)</dd>
       <dt>Private Lift</dt><dd class="${u.lift ? 'yes' : ''}">${u.lift ? 'Có — thang máy riêng' : 'Không'}</dd>
       <dt>Phân vùng</dt><dd>${zoneOf(sel.floor)}</dd>
@@ -1786,21 +1915,30 @@ function renderPanel() {
     </dl>${lay.note ? `<div class="note">${lay.note}</div>` : ''}`;
   drawPlan(lay.list, u);
 }
+const TYPE_COL = (t) => (/Studio/.test(t) ? '#cfc8bb' : /^1PN/.test(t) ? '#b08a70' : /^2PN/.test(t) ? '#a9c8b4' : '#4f7a62');
+// Mặt bằng mini — cùng hướng với mặt bằng hồ sơ: Đại lộ Trường Sa (Đông Bắc) phía trên, Hồ Thiên Nga bên phải
 function drawPlan(list, cur) {
-  const T = TOWERS[sel.tower], svg = $('#plan'), c = Math.cos(45 * DEG), s = Math.sin(45 * DEG);
-  const tr = (x, z) => [120 + (x * c - z * s) * 3.05, 112 + (x * s + z * c) * 3.05];   // xoay để hướng Bắc lên trên
+  const T = TOWERS[sel.tower], svg = $('#plan');
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+  T.P.forEach(([x, z]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); });
+  const k = Math.min(196 / (x1 - x0), 146 / (z1 - z0)), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  const tr = (x, z) => [120 + (x - cx) * k, 110 + (z - cz) * k];
   const pts = T.P.map((p) => tr(p[0], p[1]).map((v) => v.toFixed(1)).join(',')).join(' ');
+  const txt = (x, y, t, rot = 0) => `<text transform="translate(${x},${y}) rotate(${rot})" fill="#6f87a0" font-size="7" letter-spacing="1.2" text-anchor="middle" font-family="Be Vietnam Pro">${t}</text>`;
   let h = `<defs><radialGradient id="pg"><stop offset="0" stop-color="#1c4166"/><stop offset="1" stop-color="#0b2742"/></radialGradient></defs>`;
-  const ctx = [[0, 'HỒ THIÊN NGA'], [90, 'SÔNG HỒNG'], [180, 'TMDV · TP5'], [270, 'TRƯỜNG SA']];
-  ctx.forEach(([a, t]) => { const [x, y] = tr(Math.cos(a * DEG) * 33, Math.sin(a * DEG) * 33); h += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="#6f87a0" font-size="7.5" letter-spacing="1" text-anchor="middle" font-family="Be Vietnam Pro">${t}</text>`; });
+  h += txt(120, 13, 'ĐẠI LỘ TRƯỜNG SA · METRO') + txt(233, 110, 'HỒ THIÊN NGA', 90) + txt(7, 110, 'TÂY BẮC · TP5', -90) + txt(120, 205, 'TINH HOA · SÔNG HỒNG');
   h += `<polygon points="${pts}" fill="url(#pg)" stroke="#C5A059" stroke-width="1.2"/>`;
   list.forEach((u) => {
-    const hit = rayHit(T.P, u.ang); const [x, y] = tr(hit.x * 0.86, hit.z * 0.86), [lx, ly] = tr(hit.x + hit.nx * 4.6, hit.z + hit.nz * 4.6), on = u === cur;
-    h += `<g class="u" data-code="${u.code}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on ? 5.5 : 3.6}" fill="${on ? '#f0d495' : u.lift ? '#C5A059' : '#7fa3c2'}" stroke="${on ? '#fff' : 'none'}" stroke-width="1.2"/>`;
-    h += `<text x="${lx.toFixed(1)}" y="${(ly + 2.5).toFixed(1)}" fill="${on ? '#fff' : '#a9bacb'}" font-size="${on ? 8.5 : 6.8}" font-weight="${on ? 700 : 400}" text-anchor="middle" font-family="Be Vietnam Pro">${u.code.replace('CH-', '')}</text></g>`;
+    const hit = projectToOutline(T.P, u.x, u.z), on = u === cur;
+    const [x, y] = tr(u.x, u.z), [lx, ly] = tr(hit.x + hit.nx * 4.2, hit.z + hit.nz * 4.2);
+    const r = clamp(Math.sqrt(u.area) * 0.5, 3, 6.6) + (on ? 1.2 : 0);
+    h += `<g class="u" data-code="${u.code}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${on ? '#f0d495' : TYPE_COL(u.type)}" stroke="${on ? '#fff' : u.lift ? '#e6cf98' : 'rgba(4,22,41,.6)'}" stroke-width="${on || u.lift ? 1.4 : 0.6}"/>`;
+    h += `<text x="${lx.toFixed(1)}" y="${(ly + 2.4).toFixed(1)}" fill="${on ? '#fff' : '#a9bacb'}" font-size="${on ? 8.5 : 6.6}" font-weight="${on ? 700 : 400}" text-anchor="middle" font-family="Be Vietnam Pro">${u.code.replace('CH-', '')}</text></g>`;
   });
-  h += `<g transform="translate(222,22)"><path d="M0-12 5 4 0 1-5 4z" fill="#C5A059"/><text y="14" fill="#fff" font-size="8" text-anchor="middle" font-family="Be Vietnam Pro">B</text></g>`;
-  h += `<text x="10" y="222" fill="#8ea3b8" font-size="7.5" font-family="Be Vietnam Pro">Mặt bằng ${T.cfg.name} (${T.cfg.code}) · Tầng ${sel.floor} · ● có Private Lift</text>`;
+  h += `<g transform="translate(222,26) rotate(-45)"><path d="M0-11 4.5 4 0 1-4.5 4z" fill="#C5A059"/><text y="13" fill="#fff" font-size="7.5" text-anchor="middle" font-family="Be Vietnam Pro">B</text></g>`;
+  const leg = [['Studio', '#cfc8bb'], ['1PN', '#b08a70'], ['2PN', '#a9c8b4'], ['3–4PN', '#4f7a62']];
+  leg.forEach(([t, c], i) => { h += `<circle cx="${12 + i * 40}" cy="216" r="3" fill="${c}"/><text x="${18 + i * 40}" y="218.5" fill="#8ea3b8" font-size="7" font-family="Be Vietnam Pro">${t}</text>`; });
+  h += `<text x="228" y="218.5" fill="#e6cf98" font-size="7" text-anchor="end" font-family="Be Vietnam Pro">◯ Lift</text>`;
   svg.innerHTML = h;
   svg.querySelectorAll('.u').forEach((g) => g.addEventListener('click', () => selectUnit(sel.tower, sel.floor, g.dataset.code)));
 }
@@ -1836,15 +1974,24 @@ $('#btnLocate').addEventListener('click', () => { if (mode === 'balcony') exitBa
 $('#balcExit').addEventListener('click', () => exitBalcony(true));
 $('#balcSweep').addEventListener('click', startSweep);
 let poiCur = null;
-function showPoi(id) {
-  const p = POIS.find((x) => x[0] === id); poiCur = p;
-  $('#poiNum').textContent = id; $('#poiName').textContent = p[1]; $('#poiDesc').textContent = p[3];
+function showPoi(id, k = 0) {
+  const p = POIS.find((x) => x[0] === id);
+  poiCur = { pos: p[2][k], y: 1 };
+  $('#poiNum').textContent = id; $('#poiName').textContent = p[1];
+  $('#poiDesc').textContent = p[3] + (p[2].length > 1 ? ` (${p[2].length} vị trí trên mặt bằng)` : '');
+  $('#poiCard').classList.add('show');
+}
+function showF13(key) {
+  const T = TOWERS[key], A = T.cfg.arms.find((x) => x.a === T.cfg.lakeArm);
+  poiCur = { pos: [T.cfg.x + Math.cos(A.a * DEG) * A.L * 0.6, T.cfg.z + Math.sin(A.a * DEG) * A.L * 0.6], y: fy(13) + 1.5 };
+  $('#poiNum').textContent = '13'; $('#poiName').textContent = `Tầng 13 tiện ích · ${T.cfg.name}`;
+  $('#poiDesc').textContent = `${F13_COMMON} · ${F13_EXTRA[key]}. (Theo mặt bằng tầng 13 trong hồ sơ; vị trí từng phòng trên mô hình mang tính minh họa.)`;
   $('#poiCard').classList.add('show');
 }
 $('#poiClose').addEventListener('click', () => $('#poiCard').classList.remove('show'));
 $('#poiFly').addEventListener('click', () => {
   if (!poiCur) return; if (mode === 'balcony') exitBalcony(false);
-  const [x, z] = poiCur[2], t = toW(x, 1, z), p = toW(x + 26, 30, z + 34);
+  const [x, z] = poiCur.pos, t = toW(x, poiCur.y, z), p = toW(x + 26, poiCur.y + 30, z + 34);
   activePreset = ''; setPresetUI(''); flyTo(p, t, 2.0, { fov: 42 });
 });
 addEventListener('keydown', (e) => {
@@ -1865,8 +2012,8 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   const hit = ray.intersectObjects(pickables, false)[0]; if (!hit) return;
   const key = hit.object.userData.tower, T = TOWERS[key], lp = T.group.worldToLocal(hit.point.clone());
   let f = lp.y < LOBBY ? 2 : clamp(Math.floor((lp.y - LOBBY) / FH) + 2, 2, 45); if (f === 13) f = 14;
-  const a = Math.atan2(lp.z, lp.x) / DEG, lay = layoutFor(key, f);
-  const u = lay.list.reduce((b, x) => (Math.abs(angDiff(x.ang, a)) < Math.abs(angDiff(b.ang, a)) ? x : b), lay.list[0]);
+  const lay = layoutFor(key, f), dist = (x) => { const h = unitGeom(key, f, x).hit; return Math.hypot(h.x - lp.x, h.z - lp.z); };
+  const u = lay.list.reduce((b, x) => (dist(x) < dist(b) ? x : b), lay.list[0]);
   if ($('#panel').classList.contains('collapsed')) { $('#panel').classList.remove('collapsed'); $('#panelToggle').textContent = '–'; }
   selectUnit(key, f, u.code, { fly: false });
   toast(`Đã chọn ${T.cfg.name} · Tầng ${f} · ${u.code}`);
@@ -1896,7 +2043,7 @@ function loop() {
   if (todCur !== todApplied) { applyTOD(todCur); todApplied = todCur; shadowDirty = 2; }
   updateTween(dt); updateSweep(dt);
   if (!tween) controls.update();
-  updateCars(dt); updateFireworks(dt);
+  updateCars(dt); updateTrains(dt); updateFireworks(dt);
   lakeMesh.material.uniforms.time.value = time;
   if (window.__wheel) window.__wheel.rotation.z = time * 0.05;
   const T = TOWERS[sel?.tower]; if (T && T.unitBox.visible) T.unitBox.material.opacity = 0.55 + 0.3 * Math.sin(time * 4);

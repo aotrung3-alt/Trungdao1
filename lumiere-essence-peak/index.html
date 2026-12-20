@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>LUMIÈRE Essence Peak — Sa bàn 3D tương tác</title>
-<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Mặt ngoài vàng đồng và nâu espresso với dải sàn ban công vàng mỗi tầng, cặp gờ sống uốn cong tách nhánh ở tầng 13 và 27, vương miện cánh sen có logo. Người xem xoay quanh mô hình có cầu cạn đường sắt tốc độ cao trên dải phân cách đại lộ với hai đoàn tàu 6 toa chạy ngược chiều có thể dừng hoặc ẩn, chọn tòa, tầng và mã căn để xem thông số, đứng trong lô gia của từng căn ở góc nhìn thứ nhất có khung lan can tiền cảnh, chuyển tầng trực tiếp, thanh trượt giờ nắng 06:00–18:30, la bàn ngang có mốc địa danh, radar phễu tầm nhìn, nhãn khoảng cách AR và thẻ tư vấn nhanh, (lô gia lõm theo mặt bằng tầng với lan can kính song inox và cửa kính lùa bên trong) nhìn toàn cảnh 160°, soi cận cảnh vương miện cánh sen xanh lá sen với lam đồng và LED kiến trúc, xem 23 tiện ích ngoại thất, theo tàu cao tốc hoặc xem góc thấp trục đại lộ khi tàu lướt qua trước hai tháp, xem các cụm tòa cao tầng lân cận trong đại đô thị ở chế độ kính thật, khối trắng mờ hoặc ẩn kèm thẻ so sánh, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
+<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Mặt ngoài vàng đồng và nâu espresso với dải sàn ban công vàng mỗi tầng, cặp gờ sống uốn cong tách nhánh ở tầng 13 và 27, vương miện cánh sen có logo. Người xem xoay quanh mô hình có cầu cạn đường sắt tốc độ cao trên dải phân cách đại lộ với hai đoàn tàu 6 toa chạy ngược chiều có thể dừng hoặc ẩn, chọn tòa, tầng và mã căn để xem thông số, đứng trong lô gia của từng căn ở góc nhìn thứ nhất có khung lan can tiền cảnh, chuyển tầng trực tiếp, thanh trượt giờ nắng 06:00–18:30, la bàn ngang có mốc địa danh, radar phễu tầm nhìn, nhãn khoảng cách AR và thẻ tư vấn nhanh, (lô gia lõm theo mặt bằng tầng với lan can kính song inox và cửa kính lùa bên trong) nhìn ra ngoài trong góc khóa 110° không quay vào trong nhà, mở bảng quỹ căn còn hàng với giá niêm yết, giá thanh toán sớm và đơn giá, lọc theo tòa và loại căn, sắp xếp theo giá rồi đánh dấu màu các căn còn hàng ngay trên mặt tháp,, soi cận cảnh vương miện cánh sen vàng đồng với lam đồng và LED kiến trúc, xem 23 tiện ích ngoại thất, theo tàu cao tốc hoặc xem góc thấp trục đại lộ khi tàu lướt qua trước hai tháp, xem các cụm tòa cao tầng lân cận trong đại đô thị ở chế độ kính thật, khối trắng mờ hoặc ẩn kèm thẻ so sánh, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -76,6 +76,49 @@ body.hud-off #hud{display:none}
 #units button.on{background:linear-gradient(135deg,#d7b470,#a9843f);color:#06182c;border-color:transparent}
 #units button.on small{color:#2a2414}
 #units button.lift{box-shadow:inset 0 0 0 1px rgba(230,207,152,.55)}
+#units button{position:relative}
+#units button.nq{opacity:.42}
+#units button.qc::after{content:'';position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#7fe0a4;box-shadow:0 0 6px #7fe0a4}
+#units button .pr{display:block;font-size:9px;color:#ffd98e;font-weight:600}
+#units button.on .pr{color:#3a2c0c}
+#spec .price{margin-top:8px;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,rgba(215,180,112,.16),rgba(169,132,63,.08));border:1px solid rgba(215,180,112,.35)}
+#spec .price .big{font-family:var(--serif);font-size:20px;color:#ffd98e;font-weight:700}
+#spec .price .big small{font-family:var(--sans);font-size:10.5px;color:var(--muted);font-weight:400;margin-left:4px}
+#spec .price .row{display:flex;justify-content:space-between;font-size:11.5px;margin-top:3px;color:var(--ink)}
+#spec .price .row span:first-child{color:var(--muted)}
+#spec .st{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;letter-spacing:.04em}
+#spec .st.ok{background:rgba(127,224,164,.16);color:#8fe8b0;border:1px solid rgba(127,224,164,.4)}
+#spec .st.no{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid rgba(255,255,255,.14)}
+#qcBox{position:absolute;left:18px;top:118px;width:360px;max-height:calc(100% - 190px);display:none;flex-direction:column;padding:12px 14px;z-index:6}
+#qcBox.show{display:flex;animation:pop .25s ease}
+#qcBox .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#qcBox .hd small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+#qcBox .hd h3{font-family:var(--serif);font-size:19px;margin:2px 0 0;color:#fff}
+#qcBox .src{font-size:10px;color:var(--muted);margin-top:2px}
+#qcBox .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+#qcBox .stats div{border:1px solid rgba(197,160,89,.22);border-radius:9px;padding:5px 7px;font-size:10px;color:var(--muted)}
+#qcBox .stats b{display:block;font-size:13px;color:#ffd98e}
+#qcBox .chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+#qcBox .chips button{font-size:10.5px;padding:4px 8px;border-radius:20px;border:1px solid rgba(197,160,89,.28);background:rgba(10,36,64,.55)}
+#qcBox .chips button.on{background:linear-gradient(135deg,#d7b470,#a9843f);color:#06182c;border-color:transparent;font-weight:600}
+#qcBox .tools{display:flex;gap:6px;align-items:center;margin-bottom:6px;font-size:11px;color:var(--muted)}
+#qcBox .tools select{flex:1;min-width:0}
+#qcList{overflow-y:auto;flex:1;min-height:80px;margin:0 -4px;padding:0 4px;scrollbar-width:thin}
+#qcList .it{display:grid;grid-template-columns:1fr auto;gap:1px 8px;padding:6px 8px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+#qcList .it:hover{background:rgba(197,160,89,.1)}
+#qcList .it.on{border-color:rgba(215,180,112,.6);background:rgba(197,160,89,.14)}
+#qcList .it b{font-size:12.5px;color:#fff}
+#qcList .it .p{font-size:12.5px;color:#ffd98e;font-weight:700;text-align:right}
+#qcList .it .m{font-size:10.5px;color:var(--muted)}
+#qcList .it .t{font-size:10.5px;color:var(--muted);text-align:right}
+#qcList .empty{font-size:12px;color:var(--muted);padding:12px;text-align:center}
+#presets button.qcb{color:#8fe8b0}
+#presets button.qcb.on{background:linear-gradient(135deg,#7fe0a4,#3f9e68);color:#06182c}
+body.balc-on #qcBox{display:none}
+body.qc-on #legend,body.qc-on #poiCard,body.qc-on #ctxCard{display:none}
+@media (max-width:760px){
+  #qcBox{left:8px;right:8px;width:auto;top:auto;bottom:calc(62px + env(safe-area-inset-bottom));max-height:62vh}
+}
 #plan{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 50%,rgba(14,48,80,.75),rgba(4,22,41,.2));border-radius:12px;border:1px solid rgba(197,160,89,.18);margin-bottom:12px}
 #plan .u{cursor:pointer}
 #spec{border:1px solid rgba(197,160,89,.25);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:rgba(6,30,54,.55)}
@@ -490,8 +533,18 @@ body.portrait.balc-on #tape{height:44px}
       </div>
     </aside>
 
+    <section id="qcBox" class="panel pe">
+      <div class="hd"><div><small>Quỹ căn · Còn hàng</small><h3 id="qcTitle">Quỹ căn</h3><div class="src" id="qcSrc"></div></div><button class="iconbtn" id="qcClose" title="Đóng">×</button></div>
+      <div class="stats" id="qcStats"></div>
+      <div class="chips" id="qcTower"><button data-t="" class="on">Cả 2 tòa</button><button data-t="P1">Peak 1</button><button data-t="P2">Peak 2</button></div>
+      <div class="chips" id="qcType"></div>
+      <div class="tools"><select id="qcSort"><option value="p+">Giá TTS thấp → cao</option><option value="p-">Giá TTS cao → thấp</option><option value="f-">Tầng cao → thấp</option><option value="a-">Diện tích lớn → nhỏ</option><option value="d+">Đơn giá thấp → cao</option></select><button class="btn-line on" id="qc3d" title="Đánh dấu các căn còn hàng (theo bộ lọc) trên mặt tháp">Hiện trên tháp</button></div>
+      <div id="qcList"></div>
+    </section>
+
     <nav id="presets" class="panel pe">
       <button data-preset="overview" class="on">Toàn khu</button>
+      <button class="qcb" id="btnQC">Quỹ căn</button>
       <button data-preset="gg">Toàn cảnh 13 tòa Global Gate</button>
       <button data-preset="p1">Peak 1 (Y2)</button>
       <button data-preset="p2">Peak 2 (Y3)</button>
@@ -529,13 +582,13 @@ body.portrait.balc-on #tape{height:44px}
     </div>
 
     <div id="balcony" class="panel pe">
-      <div class="t">Đứng tại ban công · góc nhìn 160°</div>
+      <div class="t">Đứng tại ban công · nhìn ra ngoài 110°</div>
       <div class="u" id="balcU"></div>
       <canvas id="tape" width="560" height="62"></canvas>
       <div class="d" id="balcD"></div>
       <div class="acts">
         <button class="btn-line" id="balcCenter" title="Trả góc nhìn về chính diện ban công">◎ Tâm view</button>
-        <button class="btn-line" id="balcSweep">Quét 160°</button>
+        <button class="btn-line" id="balcSweep">Quét toàn cảnh</button>
         <button class="btn-line on" id="balcRig" title="Hiện/Ẩn khung lan can, sàn & trần ban công ở tiền cảnh">Khung lan can</button>
         <button class="btn-line" id="balcAR" title="Nhãn khoảng cách AR tới các mốc lớn">Nhãn khoảng cách AR</button>
         <button class="btn-gold" id="balcExit" title="Thoát ban công (Esc)">Thoát ban công</button>
@@ -2678,7 +2731,7 @@ function updateFollow(dt) {
   const b = bearingOfLocalAngle(follow.tr.dir > 0 ? 0 : 180);
   $('#trainDir').textContent = `Hướng ${windName(b)} · ${follow.tr.s > -100 && follow.tr.s < 100 ? 'đang qua LUMIÈRE Essence Peak' : follow.tr.s < 0 ? 'sắp tới LUMIÈRE Essence Peak' : 'về phía Hồ Thiên Nga · The Grand Expo'}`;
 }
-function setPresetUI(name) { document.querySelectorAll('#presets button').forEach((b) => b.classList.toggle('on', b.dataset.preset === name)); }
+function setPresetUI(name) { document.querySelectorAll('#presets button[data-preset]').forEach((b) => b.classList.toggle('on', b.dataset.preset === name)); }
 
 // Lan can ban công tạm (tăng cảm giác “đứng thật”)
 const railing = new THREE.Group(); railing.visible = false; scene.add(railing);
@@ -2695,6 +2748,268 @@ function unitGeom(key, f, u) {
   return { T, hit, s, vx, vz, ang: norm360(Math.atan2(vz, vx) / DEG) };
 }
 const viewOf = (key, f, u) => u.view || derivedView(key, unitGeom(key, f, u).ang);
+/* ---- QUỸ CĂN (bảng hàng còn hàng, nhập từ Google Sheet ngày 20/12/2026 — 247/247 căn, tất cả “Còn hàng”)
+   Mỗi dòng: Mã căn · Giá niêm yết (tỷ) · Giá TTS (tỷ) · Đơn giá (triệu/m²) · Loại · Hướng · Diện tích (m²) */
+const QC_DATE = '20/12/2026';
+const QC_RAW = `Y2-06-08 5.24 4.33 125.99 S ĐB 34.4
+Y2-02-15A 6.25 5.17 125.23 1 TN 41.3
+Y2-05-12 6.86 5.68 125.34 1 ĐB 45.3
+Y2-14-03 7.44 6.16 136.84 1 TN 45.0
+Y2-20-01 7.87 6.51 143.73 1 TN 45.3
+Y2-37-12A 9.71 8.03 136.83 2 ĐB-ĐN 58.7
+Y2-08-18A 10.43 8.63 132.11 2 TN 65.3
+Y2-37-05A 13.93 11.52 145.14 3 TB-TN 79.4
+Y3-19-12 14.97 12.38 139.13 2 TB-ĐB 89.0
+Y3-10-15 15.27 12.63 141.92 2 ĐB-ĐN 89.0
+Y3-15-05A 15.55 12.86 149.41 2 TN 86.1
+Y3-16-02 30.22 25.00 170.77 3L ĐB-ĐN 146.4
+Y3-27-02 31.55 26.10 176.95 3L ĐB-ĐN 147.5
+Y2-42-08 5.38 4.45 127.91 S ĐB 34.8
+Y2-03-08A 5.45 4.51 124.20 1 ĐB 36.3
+Y2-39-08 5.49 4.54 130.59 S ĐB 34.8
+Y2-37-09 5.53 4.57 131.35 S ĐB 34.8
+Y2-34-09 5.61 4.64 133.27 S ĐB 34.8
+Y2-33-08 5.67 4.69 134.80 S ĐB 34.8
+Y2-08-08A 5.69 4.70 129.57 1 ĐB 36.3
+Y2-31-08 5.73 4.74 136.34 S ĐB 34.8
+Y2-30-09 5.75 4.76 136.72 S ĐB 34.8
+Y2-02-01 6.84 5.66 124.84 1 TN 45.3
+Y2-43-01 7.31 6.05 132.38 1 TN 45.7
+Y2-41-01 7.41 6.13 134.16 1 TN 45.7
+Y2-36-01 7.64 6.32 138.25 1 TN 45.7
+Y3-42-08 7.80 6.45 128.98 1+ TB-ĐB 50.0
+Y3-39-10 7.96 6.58 131.63 1+ ĐB 50.0
+Y3-38-08 8.00 6.62 132.39 1+ TB-ĐB 50.0
+Y3-35-11 8.03 6.64 133.66 1+ TB 49.7
+Y2-24-01 8.06 6.67 147.19 1 TN 45.3
+Y3-19-10 8.32 6.88 137.70 1+ ĐB 50.0
+Y3-29-11 8.33 6.89 138.58 1+ TB 49.7
+Y3-23-10 8.50 7.03 140.60 1+ ĐB 50.0
+Y2-30-06 9.60 7.94 136.46 2 ĐB 58.2
+Y2-02-02 9.76 8.07 124.59 2 TN 64.8
+Y2-12-21 9.95 8.23 135.19 2 TB 60.9
+Y2-41-21 10.16 8.41 132.38 2 TB 63.5
+Y2-12-02 10.71 8.86 136.72 2 TN 64.8
+Y3-36-08A 11.71 9.69 131.44 2 TN-TB 73.7
+Y3-19-09 12.05 9.97 136.51 2 ĐB 73.0
+Y3-06-05 12.08 9.99 145.68 1 TN 68.6
+Y3-30-09 12.19 10.09 136.87 2 ĐB 73.7
+Y3-24-09 12.32 10.20 139.67 2 ĐB 73.0
+Y3-41-05 13.44 11.12 141.45 2 TN 78.6
+Y3-11-08A 13.64 11.28 144.11 2 TN 78.3
+Y3-19-05 14.27 11.80 150.55 2 TN 78.4
+Y3-11-06 15.44 12.78 148.40 2 TN 86.1
+Y3-29-05A 16.24 13.44 155.73 2 TN 86.3
+Y2-06-09 5.22 4.33 125.96 S ĐB 34.4
+Y2-08-09 5.32 4.40 127.88 S ĐB 34.4
+Y2-14-09 5.40 4.48 129.19 S ĐB 34.7
+Y2-12-08 5.45 4.52 131.37 S ĐB 34.4
+Y2-36-09 5.57 4.63 132.90 S ĐB 34.8
+Y2-02-08A 5.66 4.64 121.44 1 ĐB 38.2
+Y2-10-10 5.79 4.80 132.37 1 ĐB 36.3
+Y2-41-10 5.86 4.86 131.73 1 ĐB 36.9
+Y2-19-08A 6.10 5.07 138.42 1 ĐB 36.6
+Y2-30-08A 6.17 5.11 138.37 1 ĐB 36.9
+Y2-23-08A 6.23 5.16 140.93 1 ĐB 36.6
+Y2-24-08A 6.25 5.17 141.19 1 ĐB 36.6
+Y2-10-16 6.83 5.65 136.83 1 TN 41.3
+Y2-09-12 7.11 5.90 130.21 1 ĐB 45.3
+Y2-37-12 7.33 6.08 132.78 1 ĐB 45.8
+Y2-41-03 7.35 6.08 135.18 1 TN 45.0
+Y2-09-03 7.39 6.11 135.57 1 TN 45.1
+Y3-06-12A 7.42 6.16 125.18 1+ TB 49.2
+Y2-11-03 7.49 6.21 137.65 1 TN 45.1
+Y2-31-12 7.58 6.27 136.97 1 ĐB 45.8
+Y3-08-12A 7.59 6.23 126.71 1+ TB 49.2
+Y2-15-03 7.59 6.30 139.93 1 TN 45.0
+Y2-35-03 7.63 6.33 140.72 1 TN 45.0
+Y2-21-12 7.64 6.32 138.62 1 ĐB 45.6
+Y2-22-12 7.70 6.30 138.26 1 ĐB 45.6
+Y2-32-03 7.76 6.44 143.02 1 TN 45.0
+Y3-08-12 7.79 6.46 129.24 1+ ĐB 50.0
+Y2-19-03 7.85 6.52 144.82 1 TN 45.0
+Y3-03-16 7.87 6.51 130.74 1+ ĐN 49.8
+Y2-30-03 7.87 6.53 145.20 1 TN 45.0
+Y3-12-12 7.98 6.62 132.40 1+ ĐB 50.0
+Y3-34-11 8.05 6.68 134.44 1+ TB 49.7
+Y2-28-01 8.06 6.69 146.35 1 TN 45.7
+Y3-17-11 8.07 6.67 134.79 1+ TB 49.5
+Y2-26-01 8.07 6.67 147.31 1 TN 45.3
+Y3-16-10 8.12 6.74 134.80 1+ ĐB 50.0
+Y3-34-10 8.14 6.75 135.07 1+ ĐB 50.0
+Y3-21-11 8.28 6.87 138.75 1+ TB 49.5
+Y2-02-09 8.33 6.83 119.55 2 ĐB 57.1
+Y3-26-11 8.41 6.96 140.63 1+ TB 49.5
+Y3-10-16 8.43 6.97 139.97 1+ ĐN 49.8
+Y3-37-15A 8.59 7.10 141.23 1+ ĐN 50.3
+Y2-07-11 8.64 7.17 125.59 2 ĐB 57.1
+Y3-34-15A 8.74 7.18 142.74 1+ ĐN 50.3
+Y2-40-11 8.93 7.41 128.80 2 ĐB 57.5
+Y2-02-11 8.96 7.43 127.53 2 ĐB-ĐN 58.3
+Y2-10-06 8.99 7.43 128.79 2 ĐB 57.7
+Y2-41-06 9.02 7.48 128.55 2 ĐB 58.2
+Y2-40-06 9.08 7.53 129.44 2 ĐB 58.2
+Y2-02-12A 9.10 7.45 123.34 2 TN 60.4
+Y2-39-06 9.14 7.58 130.33 2 ĐB 58.2
+Y2-36-11 9.15 7.57 131.60 2 ĐB 57.5
+Y2-35-11 9.17 7.59 131.98 2 ĐB 57.5
+Y3-10-02 9.21 7.62 143.72 1 ĐB 53.0
+Y3-11-02 9.26 7.66 144.45 1 ĐB 53.0
+Y2-35-06 9.33 7.74 133.03 2 ĐB 58.2
+Y2-32-11 9.33 7.72 134.30 2 ĐB 57.5
+Y2-30-11 9.44 7.81 135.82 2 ĐB 57.5
+Y2-21-11 9.47 7.83 136.70 2 ĐB 57.3
+Y2-19-06 9.49 7.85 136.07 2 ĐB 57.7
+Y2-28-11 9.59 7.93 137.98 2 ĐB 57.5
+Y2-23-11 9.60 7.93 138.38 2 ĐB 57.3
+Y2-27-06 9.66 7.99 139.01 2 ĐB 57.5
+Y2-24-06 9.71 8.04 139.27 2 ĐB 57.7
+Y2-26-06 9.77 8.96 155.25 2 ĐB 57.7
+Y2-10-21 9.79 8.13 133.42 2 TB 60.9
+Y2-34-12A 9.85 8.17 139.17 2 ĐB-ĐN 58.7
+Y2-14-21 9.88 8.20 134.44 2 TB 61.0
+Y2-05-18A 10.00 8.27 126.62 2 TN 65.3
+Y2-40-15 10.00 8.30 135.84 2 TN 61.1
+Y2-12-15 10.03 8.32 137.76 2 TN 60.4
+Y2-31-12A 10.04 8.30 141.43 2 ĐB-ĐN 58.7
+Y2-29-12A 10.18 8.41 143.36 2 ĐB-ĐN 58.7
+Y2-06-18A 10.25 8.50 130.21 2 TN 65.3
+Y2-41-18 10.37 8.61 134.69 2 ĐN 63.9
+Y2-18-21 10.38 8.62 141.23 2 TB 61.0
+Y2-43-18A 10.42 8.65 131.24 2 TN 65.9
+Y2-09-02 10.52 8.73 134.69 2 TN 64.8
+Y2-10-02 10.54 8.63 133.20 2 TN 64.8
+Y2-22-21 10.65 8.81 144.51 2 TB 61.0
+Y2-27-16 10.72 8.89 145.33 2 TB 61.2
+Y2-34-02 11.02 9.14 139.82 2 TN 65.4
+Y2-19-02 11.23 9.29 143.10 2 TN 64.9
+Y2-31-02 11.23 9.32 142.51 2 TN 65.4
+Y3-10-11 11.34 9.38 128.68 2 ĐB 72.9
+Y3-40-08A 11.41 9.43 127.90 2 TN-TB 73.7
+Y2-29-02 11.43 9.49 145.08 2 TN 65.4
+Y2-24-02 11.53 9.54 146.93 2 TN 64.9
+Y3-16-09 11.76 9.72 133.22 2 ĐB 73.0
+Y3-34-09 11.89 9.84 133.45 2 ĐB 73.7
+Y3-05-05 11.90 9.85 143.54 1 TN 68.6
+Y3-31-09 12.13 10.03 136.11 2 ĐB 73.7
+Y3-22-09 12.25 10.16 139.20 2 ĐB 73.0
+Y3-23-09 12.32 10.18 139.41 2 ĐB 73.0
+Y3-26-09 12.39 10.25 140.41 2 ĐB 73.0
+Y3-25-09 12.41 10.27 140.67 2 ĐB 73.0
+Y3-10-05 12.45 10.33 150.56 1 TN 68.6
+Y2-04-15A 12.51 10.38 130.90 3 ĐN-TN 79.3
+Y3-12-05 12.62 10.44 152.24 1 TN 68.6
+Y3-06-08 13.40 11.09 140.18 2+ TN 79.1
+Y3-40-03 13.52 11.19 142.33 2 TN 78.6
+Y3-39-05 13.61 11.26 143.22 2 TN 78.6
+Y3-10-08 13.84 11.44 144.60 2+ TN 79.1
+Y3-42-05A 13.84 11.45 142.43 2+ TN 80.4
+Y3-41-06 13.93 11.44 142.31 2+ TN 80.4
+Y3-16-05 13.95 11.54 147.26 2 TN 78.4
+Y3-11-08 13.96 11.58 146.42 2+ TN 79.1
+Y3-14-06 13.98 11.55 144.97 2+ TN 79.7
+Y3-40-05A 14.01 11.63 144.63 2+ TN 80.4
+Y3-42-06 14.02 11.58 131.32 2+ TN 88.2
+Y2-36-05A 14.04 11.65 146.73 3 TB-TN 79.4
+Y2-16-05A 14.12 11.72 148.53 3 TB-TN 78.9
+Y3-32-05 14.13 11.61 147.73 2 TN 78.6
+Y2-35-05A 14.15 11.70 147.32 3 TB-TN 79.4
+Y3-10-15A 14.17 11.71 131.55 2 TB-ĐB 89.0
+Y3-40-06 14.19 11.77 133.49 2+ TN 88.2
+Y3-37-06 14.21 11.76 146.22 2+ TN 80.4
+Y3-20-05 14.30 11.83 150.92 2 TN 78.4
+Y3-16-06 14.37 11.89 149.13 2+ TN 79.7
+Y3-15-08 14.40 11.95 136.28 2+ TB-ĐB 87.7
+Y3-36-03 14.43 11.47 145.93 2 TN 78.6
+Y3-29-05 14.45 11.87 150.99 2 TN 78.6
+Y3-36-06 14.50 12.03 136.40 2+ TN 88.2
+Y3-24-05 14.63 12.10 154.34 2 TN 78.4
+Y3-19-06 14.68 12.18 152.87 2+ TN 79.7
+Y3-31-06 14.71 12.17 151.39 2+ TN 80.4
+Y2-22-05A 14.72 12.21 154.81 3 TB-TN 78.9
+Y2-28-05A 14.78 12.26 154.42 3 TB-TN 79.4
+Y3-07-15 14.89 12.30 138.26 2 ĐB-ĐN 89.0
+Y3-23-06 15.02 12.43 155.96 2+ TN 79.7
+Y3-27-06 15.09 12.52 155.77 2+ TN 80.4
+Y3-08-06 15.13 12.52 145.37 2 TN 86.1
+Y3-42-11 15.15 12.57 140.31 2 ĐB-ĐN 89.6
+Y3-22-12 15.21 12.59 141.40 2 TB-ĐB 89.0
+Y3-40-02 15.23 12.64 146.44 2 TN 86.3
+Y3-25-08 15.29 12.65 144.21 2+ TB-ĐB 87.7
+Y3-10-06 15.30 12.70 147.46 2 TN 86.1
+Y2-03-05 15.40 12.74 123.82 3 TB-ĐB 102.9
+Y3-25-12 15.42 12.75 143.30 2 TB-ĐB 89.0
+Y3-35-12A 15.78 13.05 145.69 2 ĐB-ĐN 89.6
+Y3-17-12A 15.86 13.13 147.48 2 ĐB-ĐN 89.0
+Y3-32-12A 16.03 13.30 148.42 2 ĐB-ĐN 89.6
+Y2-08-05 16.07 13.33 129.57 3 TB-ĐB 102.9
+Y2-09-05 16.18 13.38 130.07 3 TB-ĐB 102.9
+Y2-11-05 16.31 13.53 131.49 3 TB-ĐB 102.9
+Y3-21-12A 16.31 13.50 151.65 2 ĐB-ĐN 89.0
+Y3-23-12A 16.51 13.64 153.28 2 ĐB-ĐN 89.0
+Y3-24-12A 16.52 13.71 154.00 2 ĐB-ĐN 89.0
+Y2-36-05 16.77 13.87 133.78 3 TB-ĐB 103.7
+Y2-35-05 16.82 13.95 134.57 3 TB-ĐB 103.7
+Y2-32-05 17.11 14.15 136.46 3 TB-ĐB 103.7
+Y2-07-20 17.27 14.33 155.06 3L TB-TN 92.4
+Y2-06-19 17.49 14.47 156.63 3L ĐN-TN 92.4
+Y2-24-05 17.55 14.52 140.81 3 TB-ĐB 103.1
+Y2-07-19 17.55 14.56 157.62 3L ĐN-TN 92.4
+Y2-10-20 17.59 14.56 157.53 3L TB-TN 92.4
+Y2-25-05 17.67 14.62 141.83 3 TB-ĐB 103.1
+Y2-14-20 17.71 14.69 159.03 3L TB-TN 92.4
+Y2-11-20 17.75 14.73 159.42 3L TB-TN 92.4
+Y3-33-08A 18.03 16.26 149.73 3 TN-TB 108.6
+Y2-16-20 18.18 15.09 163.26 3L TB-TN 92.4
+Y3-06-09 18.19 15.10 140.45 3 TN-TB 107.5
+Y2-34-20 18.27 15.16 162.87 3L TB-TN 93.1
+Y2-32-20 18.49 15.34 164.80 3L TB-TN 93.1
+Y2-19-20 18.55 15.39 166.59 3L TB-TN 92.4
+Y3-08-09 18.56 15.40 143.23 3 TN-TB 107.5
+Y3-43-05 18.56 15.36 141.40 3 TB-ĐB 108.6
+Y2-31-20 18.58 15.41 165.56 3L TB-TN 93.1
+Y2-20-19 18.88 15.67 169.54 3L ĐN-TN 92.4
+Y3-11-09 18.95 15.68 145.83 3 TN-TB 107.5
+Y3-17-08A 19.57 16.17 150.00 3 TN-TB 107.8
+Y3-33-01 19.81 16.39 143.23 3 ĐB 114.4
+Y3-30-08A 20.04 16.46 151.57 3 TN-TB 108.6
+Y3-29-08A 20.19 16.75 154.24 3 TN-TB 108.6
+Y3-22-08A 20.22 16.73 155.18 3 TN-TB 107.8
+Y3-24-01 20.45 16.92 149.43 3 ĐB 113.2
+Y3-25-08A 20.47 16.98 157.55 3 TN-TB 107.8
+Y3-11-05A 21.26 19.68 175.89 2L ĐN-TN 111.9
+Y3-05-05A 22.71 18.85 168.44 2L ĐN-TN 111.9
+Y3-08-03 22.77 18.90 165.33 3L ĐB-ĐN 114.3
+Y3-09-03 22.93 19.03 166.47 3L ĐB-ĐN 114.3
+Y3-08-05A 23.38 19.40 173.38 2L ĐN-TN 111.9
+Y3-10-05A 23.60 19.59 175.02 2L ĐN-TN 111.9
+Y3-14-02 29.48 24.46 167.10 3L ĐB-ĐN 146.4
+Y3-17-02 30.40 25.22 172.29 3L ĐB-ĐN 146.4
+Y3-31-02 30.85 25.52 173.03 3L ĐB-ĐN 147.5
+Y3-30-02 31.10 25.73 174.42 3L ĐB-ĐN 147.5
+Y3-23-02 31.42 26.08 178.12 3L ĐB-ĐN 146.4
+Y3-34-03 39.43 32.62 178.54 4L ĐN-TN 182.7
+Y3-17-03 39.50 32.78 180.48 4L ĐN-TN 181.6
+Y3-31-03 40.01 33.20 181.74 4L ĐN-TN 182.7
+Y3-30-03 40.32 33.46 183.14 4L ĐN-TN 182.7
+Y3-21-03 40.41 33.53 184.66 4L ĐN-TN 181.6
+Y3-22-03 40.63 33.62 185.12 4L ĐN-TN 181.6
+Y3-23-03 40.77 33.83 186.31 4L ĐN-TN 181.6
+Y3-24-03 40.83 33.88 186.56 4L ĐN-TN 181.6
+Y3-27-03 40.91 33.82 185.11 4L ĐN-TN 182.7
+Y3-25-03 41.05 33.72 185.70 4L ĐN-TN 181.6`;
+const QC_TYPE = { S: 'Studio', 1: '1PN', '1+': '1PN+', 2: '2PN', '2+': '2PN+', 3: '3PN', '2L': '2PN-Lift', '3L': '3PN-Lift', '4L': '4PN-Lift' };
+const QC_DIR = { ĐB: 'Đông Bắc', ĐN: 'Đông Nam', TN: 'Tây Nam', TB: 'Tây Bắc' };
+const QC = new Map(), QC_LIST = [];
+for (const line of QC_RAW.trim().split('\n')) {
+  const [ma, list, tts, dg, t, h, area] = line.trim().split(' '), [tw, ff, tt] = ma.split('-');
+  const o = { ma, tower: tw === 'Y2' ? 'P1' : 'P2', f: +ff, code: 'CH-' + tt, list: +list, tts: +tts, dg: +dg, t, type: QC_TYPE[t], dir: h.split('-').map((x) => QC_DIR[x]).join(' – '), area: +area };
+  QC.set(`${o.tower}-${o.f}-${o.code}`, o); QC_LIST.push(o);
+}
+const qcOf = (tower, f, code) => QC.get(`${tower}-${f}-${code}`);
+const qcCount = (tower, f) => QC_LIST.reduce((n, o) => n + (o.tower === tower && o.f === f), 0);
+const fmtTy = (v) => v.toFixed(2).replace('.', ',');
+const fmtTy1 = (v) => (v >= 10 ? v.toFixed(1) : v.toFixed(2)).replace('.', ',');
 let balc = null, balcRigOn = true, arOn = false;
 // ---- Khung ban công 3D ở tiền cảnh (sàn gỗ ấm, lan can kính, tay vịn champagne, vách 2 bên, trần ban công tầng trên)
 const RIG = {
@@ -2750,6 +3065,24 @@ function updateLandmarks() {
   });
 }
 // ---- Đứng ban công: căn hộ (lô gia theo mặt bằng) hoặc ban công kính tràn tầng 13
+const BV = { YAW: 55, UP: 22, DOWN: 28, R: 0.05 };   // góc xoay tối đa: ngang ±55° (110°), lên 22°, xuống 28°; bán kính quay 5 cm = xoay đầu tại chỗ
+// chốt an toàn mỗi khung hình: hướng nhìn luôn nằm trong vùng cho phép, camera đứng yên tại điểm đứng
+function balcClamp() {
+  if (mode !== 'balcony' || !balc || tween) return;
+  const d = new THREE.Vector3().subVectors(controls.target, camera.position); if (d.lengthSq() < 1e-10) d.copy(balc.vW);
+  d.normalize();
+  const n = balc.vW, yawN = Math.atan2(n.x, n.z), yaw = Math.atan2(d.x, d.z);
+  let rel = Math.atan2(Math.sin(yaw - yawN), Math.cos(yaw - yawN));
+  let pit = Math.asin(clamp(d.y, -1, 1));
+  const R0 = rel, P0 = pit;
+  rel = clamp(rel, -BV.YAW * DEG, BV.YAW * DEG); pit = clamp(pit, -BV.DOWN * DEG, BV.UP * DEG);
+  const moved = camera.position.distanceToSquared(balc.C) > 1e-6;
+  if (rel === R0 && pit === P0 && !moved) return;
+  const y = yawN + rel, c = Math.cos(pit);
+  camera.position.copy(balc.C);
+  controls.target.set(balc.C.x + Math.sin(y) * c * BV.R, balc.C.y + Math.sin(pit) * BV.R, balc.C.z + Math.cos(y) * c * BV.R);
+  camera.lookAt(controls.target);
+}
 function standAt(o) {
   const already = mode === 'balcony' && balc;
   const back = -1.05;
@@ -2758,20 +3091,20 @@ function standAt(o) {
   buildRig({ w: o.w, H: o.H, rail: o.rail, full: o.full });
   balcRig.position.copy(o.T.group.localToWorld(new THREE.Vector3(o.cx, o.floorY, o.cz)));
   balcRig.rotation.set(0, Math.atan2(nW.x, nW.z), 0); balcRig.visible = balcRigOn;
-  balc = { C, vW, theta0: Math.atan2(-vW.x, -vW.z), u: o.u, f: o.f, tower: o.T.key, bearing: norm360(Math.atan2(vW.x, -vW.z) / DEG), siteC: site.worldToLocal(C.clone()) };
+  balc = { C, vW: nW, theta0: Math.atan2(-nW.x, -nW.z), u: o.u, f: o.f, tower: o.T.key, bearing: norm360(Math.atan2(nW.x, -nW.z) / DEG), siteC: site.worldToLocal(C.clone()) };
   updateLandmarks();
   mode = 'balcony'; sweep = null; activePreset = 'balcony'; setPresetUI('balcony'); setF13(false);
-  document.body.classList.add('balc-on');
+  document.body.classList.add('balc-on'); syncQcMarks();
   controls.autoRotate = false; $('#btnRotate').classList.remove('on');
   for (const k of ['P1', 'P2']) { TOWERS[k].unitBox.visible = false; TOWERS[k].pin.visible = false; TOWERS[k].band.visible = false; }
   railing.visible = false; setPanelOpen(false);
   camera.near = 0.08; camera.updateProjectionMatrix();
   Object.assign(controls, { minDistance: 0.01, maxDistance: 5000, minAzimuthAngle: -Infinity, maxAzimuthAngle: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI });
-  const target = C.clone().addScaledVector(vW, 0.6); target.y -= 0.04;
+  const target = C.clone().addScaledVector(nW, BV.R); target.y -= BV.R * 0.06;
   flyTo(C, target, already ? 1.4 : 2.6, {
     fov: 72, arc: already ? 0 : 30, done: () => {
-      // xoay ngang ±80° (160°), nhìn xuống −35° … lên +25° — không xoay xuyên vào trong căn hộ
-      Object.assign(controls, { enablePan: false, enableZoom: false, rotateSpeed: -0.38, minDistance: 0.6, maxDistance: 0.6, minPolarAngle: 55 * DEG, maxPolarAngle: 115 * DEG, minAzimuthAngle: balc.theta0 - 80 * DEG, maxAzimuthAngle: balc.theta0 + 80 * DEG });
+      // khóa cứng: đầu xoay tại chỗ (camera cố định), chỉ nhìn ra ngoài ±BV.YAW° quanh pháp tuyến lô gia — không quay vào trong nhà
+      Object.assign(controls, { enablePan: false, enableZoom: false, rotateSpeed: -0.3, minDistance: BV.R, maxDistance: BV.R, minPolarAngle: (90 - BV.UP) * DEG, maxPolarAngle: (90 + BV.DOWN) * DEG, minAzimuthAngle: balc.theta0 - BV.YAW * DEG, maxAzimuthAngle: balc.theta0 + BV.YAW * DEG });
       controls.update();
     }
   });
@@ -2806,7 +3139,7 @@ function enterBalcony13(key = sel.tower) {
 function exitBalcony(fly = true) {
   if (mode !== 'balcony') return;
   mode = 'orbit'; sweep = null; railing.visible = false; balc = null; balcRig.visible = false;
-  document.body.classList.remove('balc-on');
+  document.body.classList.remove('balc-on'); syncQcMarks();
   Object.assign(controls, { enablePan: true, enableZoom: true, rotateSpeed: 1, minDistance: 10, maxDistance: 2600, minPolarAngle: 0, maxPolarAngle: 87 * DEG, minAzimuthAngle: -Infinity, maxAzimuthAngle: Infinity });
   camera.near = 1; camera.updateProjectionMatrix();
   $('#balcony').classList.remove('show');
@@ -2820,7 +3153,7 @@ function balcFloor(f) {
 }
 function centerView() {
   if (!balc) return; sweep = null;
-  camera.position.copy(balc.C); controls.target.copy(balc.C).addScaledVector(balc.vW, 0.6); controls.target.y -= 0.04; controls.update();
+  camera.position.copy(balc.C); controls.target.copy(balc.C).addScaledVector(balc.vW, BV.R); controls.target.y -= BV.R * 0.06; controls.update();
 }
 // ---- Thẻ tư vấn nhanh
 function renderBalcCard() {
@@ -2838,7 +3171,8 @@ function renderBalcCard() {
     el.innerHTML = `<div class="h"><div class="ti">${T.cfg.name} • Tầng ${f} • ${u.code}</div>${u.lift ? '<span class="pl">PRIVATE LIFT</span>' : ''}<span class="tg">${el.classList.contains('mini') ? '+' : '–'}</span></div>
       <dl><dt>Loại căn</dt><dd>${u.type}${u.loai ? ' · ' + u.loai : ''}</dd>
       <dt>DT thông thủy${u.tim ? ' / tim tường' : ''}</dt><dd>${u.area.toFixed(1).replace('.', ',')}${u.tim ? ' / ' + u.tim.toFixed(1).replace('.', ',') : ''} m²</dd>
-      <dt>Hướng ban công</dt><dd>${wn} (${b.toFixed(0)}°)</dd><dt>Tầm nhìn chính</dt><dd>${view}</dd></dl>
+      <dt>Hướng ban công</dt><dd>${wn} (${b.toFixed(0)}°)</dd><dt>Tầm nhìn chính</dt><dd>${view}</dd>
+      ${(() => { const q = qcOf(balc.tower, f, u.code); return q ? `<dt>Giá TTS · NY</dt><dd style="color:#ffd98e;font-weight:700">${fmtTy(q.tts)} · ${fmtTy(q.list)} tỷ</dd><dt>Tình trạng</dt><dd style="color:#8fe8b0">Còn hàng · ${q.ma}</dd>` : `<dt>Tình trạng</dt><dd>Không có trong quỹ căn</dd>`; })()}</dl>
       <div class="ev"><b>Đánh giá nhanh</b><ul><li>${v1}${/Hồ/.test(view) ? ' · view hồ' : ''}</li><li>${v2}</li><li>${v3}</li></ul></div>`;
   }
   el.querySelector('.h').onclick = () => { el.classList.toggle('mini'); el.querySelector('.tg').textContent = el.classList.contains('mini') ? '+' : '–'; };
@@ -2881,9 +3215,9 @@ const DIR8 = ['B', 'ĐB', 'Đ', 'ĐN', 'N', 'TN', 'T', 'TB'];
 function drawTape(brg) {
   const k = fitCanvas(tapeEl), x = tapeEl.getContext('2d'), W = tapeEl.width, H = tapeEl.height, span = 90, ppd = W / (span * 2), cx = W / 2;
   x.clearRect(0, 0, W, H); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  // vùng ngoài 160°
+  // vùng ngoài góc cho phép
   const lim = (a) => cx + angDiff(norm360(balc.bearing + a), brg) * ppd;
-  x.fillStyle = 'rgba(0,0,0,.35)'; const l0 = lim(-80), l1 = lim(80); x.fillRect(0, 0, Math.max(0, l0), H); x.fillRect(Math.min(W, l1), 0, W, H);
+  x.fillStyle = 'rgba(0,0,0,.35)'; const l0 = lim(-BV.YAW), l1 = lim(BV.YAW); x.fillRect(0, 0, Math.max(0, l0), H); x.fillRect(Math.min(W, l1), 0, W, H);
   for (let d = Math.ceil(brg - span); d <= brg + span; d++) {
     const dd = norm360(d), px = cx + (d - brg) * ppd;
     if (dd % 45 === 0) { x.fillStyle = '#C5A059'; x.font = `700 ${13 * k}px Be Vietnam Pro, sans-serif`; x.fillText(DIR8[dd / 45], px, H - 8 * k); x.fillRect(px - 0.75 * k, H - 30 * k, 1.5 * k, 8 * k); }
@@ -2964,10 +3298,10 @@ function startSweep() {
 function updateSweep(dt) {
   if (!sweep || !balc) return;
   sweep.t += dt; const k = sweep.t / sweep.dur;
-  // 0 → −80° → +80° → 0
-  const phi = (k < 0.25 ? -80 * ease(k / 0.25) : k < 0.75 ? -80 + 160 * ease((k - 0.25) / 0.5) : 80 * (1 - ease((k - 0.75) / 0.25))) * DEG;
+  // 0 → −YAW → +YAW → 0
+  const A = BV.YAW, phi = (k < 0.25 ? -A * ease(k / 0.25) : k < 0.75 ? -A + 2 * A * ease((k - 0.25) / 0.5) : A * (1 - ease((k - 0.75) / 0.25))) * DEG;
   const v = balc.vW, dx = v.x * Math.cos(phi) + v.z * Math.sin(phi), dz = -v.x * Math.sin(phi) + v.z * Math.cos(phi);
-  camera.position.copy(balc.C); controls.target.set(balc.C.x + dx * 0.6, balc.C.y - 0.04, balc.C.z + dz * 0.6);
+  camera.position.copy(balc.C); controls.target.set(balc.C.x + dx * BV.R, balc.C.y - BV.R * 0.06, balc.C.z + dz * BV.R);
   if (k >= 1) sweep = null;
 }
 controls.addEventListener('start', () => { sweep = null; });
@@ -3016,23 +3350,38 @@ function selectUnit(tower, floor, code, { fly = true } = {}) {
   }
   sel = { tower, floor, code };
   renderPanel(); highlight();
+  if ($('#qcBox').classList.contains('show')) $('#qcList').querySelectorAll('.it').forEach((el) => el.classList.toggle('on', el.dataset.k === `${tower}-${floor}-${code}`));
   if (mode === 'balcony') enterBalcony();
   else if (fly) locateUnit();
+}
+function qcBlock(q, u) {
+  if (!q) return `<div class="price"><span class="st no">Không có trong quỹ căn ${QC_DATE}</span></div>`;
+  const diff = u && Math.abs(q.area - u.area) > 1 && !(u.tim && Math.abs(q.area - u.tim) <= 1) ? `<div class="row"><span>Lưu ý</span><span>Bảng hàng: ${q.type} ${q.area.toFixed(1).replace('.', ',')} m² — khác mặt bằng tạm</span></div>` : '';
+  return `<div class="price"><div style="display:flex;justify-content:space-between;align-items:center"><span class="st ok">● Còn hàng · ${q.ma}</span></div>
+    <div class="big">${fmtTy(q.tts)} tỷ<small>giá TTS</small></div>
+    <div class="row"><span>Giá niêm yết</span><span>${fmtTy(q.list)} tỷ</span></div>
+    <div class="row"><span>Đơn giá</span><span>${q.dg.toFixed(1).replace('.', ',')} triệu/m²</span></div>
+    <div class="row"><span>Loại · DT bảng hàng</span><span>${q.type} · ${q.area.toFixed(1).replace('.', ',')} m²</span></div>
+    <div class="row"><span>Hướng (bảng hàng)</span><span>${q.dir}</span></div>${diff}</div>`;
 }
 function renderPanel() {
   document.querySelectorAll('.towerbtns button').forEach((b) => b.classList.toggle('on', b.dataset.tower === sel.tower));
   const fs = $('#floorSel');
   if (!fs.options.length) {
-    for (let f = 45; f >= 2; f--) { const o = document.createElement('option'); o.value = f; o.textContent = f === 13 ? 'Tầng 13 · Bể bơi bốn mùa (view ban công)' : `Tầng ${f} · ${zoneOf(f)}`; fs.appendChild(o); }
+    for (let f = 45; f >= 2; f--) { const o = document.createElement('option'); o.value = f; fs.appendChild(o); }
   }
+  for (const o of fs.options) { const f = +o.value, n = qcCount(sel.tower, f); o.textContent = f === 13 ? 'Tầng 13 · Bể bơi bốn mùa (view ban công)' : `Tầng ${f} · ${zoneOf(f)}${n ? ` · ● ${n} căn` : ''}`; }
   fs.value = sel.floor;
   const lay = layoutFor(sel.tower, sel.floor);
-  $('#unitsLab').textContent = `Mã căn · ${lay.cfg}`;
+  const nq = qcCount(sel.tower, sel.floor);
+  $('#unitsLab').textContent = `Mã căn · ${lay.cfg}` + (sel.floor === 13 ? '' : ` · ${nq ? nq + ' căn còn hàng' : 'hết hàng trong quỹ'}`);
   const box = $('#units'); box.innerHTML = '';
   lay.list.forEach((u) => {
-    const b = document.createElement('button'); b.className = (u.code === sel.code ? 'on ' : '') + (u.lift ? 'lift' : '');
-    b.innerHTML = `${u.code.replace('CH-', '')}<small>${/Penthouse/.test(u.type) ? 'PH-DL' : /tầng trên/.test(u.type) ? 'DL↑' : /Duplex/.test(u.type) ? 'DL-L' : u.type.replace(' góc', '').replace('-Lift', '·L')}</small>`;
-    b.title = `${u.code} · ${u.type} · ${u.area} m²`;
+    const b = document.createElement('button');
+    const q = qcOf(sel.tower, sel.floor, u.code);
+    b.className = (u.code === sel.code ? 'on ' : '') + (u.lift ? 'lift ' : '') + (q ? 'qc' : 'nq');
+    b.innerHTML = `${u.code.replace('CH-', '')}<small>${/Penthouse/.test(u.type) ? 'PH-DL' : /tầng trên/.test(u.type) ? 'DL↑' : /Duplex/.test(u.type) ? 'DL-L' : u.type.replace(' góc', '').replace('-Lift', '·L')}</small>${q ? `<span class="pr">${fmtTy1(q.tts)} tỷ</span>` : ''}`;
+    b.title = `${u.code} · ${u.type} · ${u.area} m²` + (q ? ` · Còn hàng · TTS ${fmtTy(q.tts)} tỷ` : ' · Không có trong quỹ căn');
     b.onclick = () => selectUnit(sel.tower, sel.floor, u.code);
     box.appendChild(b);
   });
@@ -3049,7 +3398,7 @@ function renderPanel() {
       <dt>Private Lift</dt><dd class="${u.lift ? 'yes' : ''}">${u.lift ? 'Có — thang máy riêng' : 'Không'}</dd>
       <dt>Phân vùng</dt><dd>${zoneOf(sel.floor)}</dd>
       <dt>Cao độ sàn</dt><dd>≈ ${fy(sel.floor).toFixed(1)} m</dd>
-    </dl>${lay.note ? `<div class="note">${lay.note}</div>` : ''}`;
+    </dl>${qcBlock(qcOf(sel.tower, sel.floor, u.code), u)}${lay.note ? `<div class="note">${lay.note}</div>` : ''}`;
   drawPlan(lay.list, u);
 }
 const TYPE_COL = (t) => (/Penthouse/.test(t) ? '#806a55' : /Duplex/.test(t) ? '#d6ab72' : /Studio/.test(t) ? '#cfc8bb' : /^1PN/.test(t) ? '#b08a70' : /^2PN/.test(t) ? '#a9c8b4' : '#4f7a62');
@@ -3108,7 +3457,7 @@ const isNarrow = () => matchMedia('(max-width:760px), (max-height:500px)').match
 const setPanelOpen = (open) => { $('#panel').classList.toggle('collapsed', !open); $('#panelToggle').textContent = open ? '–' : '+'; };
 if (isNarrow()) setPanelOpen(false);   // điện thoại: bảng hàng thu gọn mặc định để thấy sa bàn
 $('#panelToggle').addEventListener('click', () => { const c = $('#panel').classList.toggle('collapsed'); $('#panelToggle').textContent = c ? '+' : '–'; });
-document.querySelectorAll('#presets button').forEach((b) => b.addEventListener('click', () => { if (isNarrow()) setPanelOpen(false); goPreset(b.dataset.preset); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }));
+document.querySelectorAll('#presets button[data-preset]').forEach((b) => b.addEventListener('click', () => { if (isNarrow()) setPanelOpen(false); goPreset(b.dataset.preset); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }));
 document.querySelectorAll('.towerbtns button').forEach((b) => b.addEventListener('click', () => selectUnit(b.dataset.tower, sel.floor, sel.code)));
 $('#floorSel').addEventListener('change', (e) => selectUnit(sel.tower, +e.target.value, sel.code));
 const stepFloor = (d) => { let f = sel.floor + d; if (f === 13) f += d; f = clamp(f, 2, 45); selectUnit(sel.tower, f, sel.code); };
@@ -3176,6 +3525,64 @@ addEventListener('keydown', (e) => {
   if (k === 'h') hudToggle(); else if (k === 'l') $('#btnLabels').click(); else if (k === 'f') fireworksShow();
   else if (k === '1' || k === '2' || k === '3') setTOD(+k - 1); else if (k === 'c') goPreset('crown'); else if (k === 't') goPreset(mode === 'train' ? 'overview' : 'train'); else if (k === 'escape') { stopFollow(); if (mode === 'balcony') goPreset('overview'); $('#poiCard').classList.remove('show'); }
 });
+// ---- Bảng quỹ căn: lọc · sắp xếp · đánh dấu căn còn hàng trên mặt tháp
+const QC_CHIPS = [['', 'Tất cả'], ['S', 'Studio'], ['1', '1PN'], ['1+', '1PN+'], ['2', '2PN'], ['2+', '2PN+'], ['3', '3PN'], ['L', 'Lift']];
+const qcF = { t: '', type: '', sort: 'p+', on3d: true };
+$('#qcType').innerHTML = QC_CHIPS.map(([k, n]) => `<button data-k="${k}" class="${k === '' ? 'on' : ''}">${n}</button>`).join('');
+const qcMatch = (o) => (!qcF.t || o.tower === qcF.t) && (!qcF.type || (qcF.type === 'L' ? /L$/.test(o.t) : o.t === qcF.type));
+const QC_COL = { S: 0xcfc8bb, 1: 0xd9a77f, '1+': 0xe8b98a, 2: 0x8fe8b0, '2+': 0x6fd6c0, 3: 0x7fb8ff, '2L': 0xffd36a, '3L': 0xffd36a, '4L': 0xffd36a };
+const qcMarkMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92, depthWrite: false, toneMapped: false });
+const qcMarkGeo = new THREE.PlaneGeometry(1, 1);
+const qcMarks = {};
+function buildQcMarks() {
+  for (const key of ['P1', 'P2']) {
+    const T = TOWERS[key];
+    if (qcMarks[key]) { T.group.remove(qcMarks[key]); qcMarks[key].dispose(); }
+    const list = QC_LIST.filter((o) => o.tower === key && qcMatch(o));
+    const m = new THREE.InstancedMesh(qcMarkGeo, qcMarkMat, Math.max(1, list.length)); m.count = list.length; m.renderOrder = 5;
+    const d = new THREE.Object3D(), c = new THREE.Color();
+    list.forEach((o, i) => {
+      const u = layoutFor(key, o.f).list.find((x) => x.code === o.code); if (!u) { d.scale.set(0, 0, 0); d.updateMatrix(); m.setMatrixAt(i, d.matrix); return; }
+      const h = unitGeom(key, o.f, u).hit, w = clamp(Math.sqrt(o.area) * 0.42, 2.2, 5.2);
+      d.position.set(h.x + h.nx * 0.55, fy(o.f) + FH * 0.5, h.z + h.nz * 0.55); d.rotation.set(0, Math.atan2(h.nx, h.nz), 0); d.scale.set(w, FH * 0.62, 1); d.updateMatrix();
+      m.setMatrixAt(i, d.matrix); m.setColorAt(i, c.setHex(QC_COL[o.t] || 0xffffff));
+    });
+    m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true;
+    m.visible = qcF.on3d && $('#qcBox').classList.contains('show') && mode !== 'balcony';
+    T.group.add(m); qcMarks[key] = m;
+  }
+}
+function syncQcMarks() { for (const k in qcMarks) qcMarks[k].visible = qcF.on3d && $('#qcBox').classList.contains('show') && mode !== 'balcony'; }
+function renderQC() {
+  const L = QC_LIST.filter(qcMatch);
+  const so = { 'p+': (a, b) => a.tts - b.tts, 'p-': (a, b) => b.tts - a.tts, 'f-': (a, b) => b.f - a.f || a.tts - b.tts, 'a-': (a, b) => b.area - a.area, 'd+': (a, b) => a.dg - b.dg }[qcF.sort];
+  L.sort(so);
+  $('#qcTitle').textContent = `Quỹ căn · ${L.length}/${QC_LIST.length} căn`;
+  $('#qcSrc').textContent = `Bảng hàng cập nhật ${QC_DATE} · giá đơn vị tỷ đồng`;
+  const mn = L.length ? Math.min(...L.map((o) => o.tts)) : 0, mx = L.length ? Math.max(...L.map((o) => o.tts)) : 0, avg = L.length ? L.reduce((a, o) => a + o.dg, 0) / L.length : 0;
+  $('#qcStats').innerHTML = `<div>TTS thấp nhất<b>${L.length ? fmtTy(mn) + ' tỷ' : '–'}</b></div><div>TTS cao nhất<b>${L.length ? fmtTy(mx) + ' tỷ' : '–'}</b></div><div>Đơn giá TB<b>${L.length ? avg.toFixed(1).replace('.', ',') + ' tr' : '–'}</b></div>`;
+  const cur = sel && qcOf(sel.tower, sel.floor, sel.code);
+  $('#qcList').innerHTML = L.length ? L.map((o) => `<div class="it${cur === o ? ' on' : ''}" data-k="${o.tower}-${o.f}-${o.code}"><b>${o.ma}</b><span class="p">${fmtTy(o.tts)} tỷ</span><span class="m">${o.tower === 'P1' ? 'Peak 1' : 'Peak 2'} · T${o.f} · ${o.type} · ${o.area.toFixed(1).replace('.', ',')} m² · ${o.dir}</span><span class="t">NY ${fmtTy(o.list)}</span></div>`).join('') : '<div class="empty">Không có căn phù hợp bộ lọc</div>';
+  $('#qcList').querySelectorAll('.it').forEach((el) => el.addEventListener('click', () => {
+    const o = QC.get(el.dataset.k); if (isNarrow()) setQcOpen(false);
+    if (mode === 'balcony') exitBalcony(false);
+    selectUnit(o.tower, o.f, o.code);
+  }));
+  buildQcMarks();
+}
+function setQcOpen(v) {
+  $('#qcBox').classList.toggle('show', v); document.body.classList.toggle('qc-on', v); $('#btnQC').classList.toggle('on', v);
+  if (v) { if (isNarrow()) setPanelOpen(false); else { $('#poiCard').classList.remove('show'); } renderQC(); }
+  syncQcMarks();
+}
+$('#btnQC').textContent = `Quỹ căn (${QC_LIST.length})`;
+$('#btnQC').addEventListener('click', () => setQcOpen(!$('#qcBox').classList.contains('show')));
+$('#qcClose').addEventListener('click', () => setQcOpen(false));
+$('#qcTower').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { qcF.t = b.dataset.t; $('#qcTower').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); renderQC(); }));
+$('#qcType').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { qcF.type = b.dataset.k; $('#qcType').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); renderQC(); }));
+$('#qcSort').addEventListener('change', (e) => { qcF.sort = e.target.value; renderQC(); });
+$('#qc3d').addEventListener('click', () => { qcF.on3d = !qcF.on3d; $('#qc3d').classList.toggle('on', qcF.on3d); syncQcMarks(); });
+
 // Bấm vào tháp để chọn căn
 const ray = new THREE.Raycaster(); let downAt = null;
 renderer.domElement.addEventListener('pointerdown', (e) => {
@@ -3220,7 +3627,7 @@ function loop() {
   if (Math.abs(todCur - todTarget) > 1e-4) { const d = todTarget - todCur; todCur += Math.sign(d) * Math.min(Math.abs(d), dt * 0.55); }
   if (todCur !== todApplied) { applyTOD(todCur); todApplied = todCur; shadowDirty = 2; }
   updateTween(dt); updateSweep(dt);
-  if (!tween && mode !== 'train') controls.update();
+  if (!tween && mode !== 'train') { controls.update(); balcClamp(); }
   updateCars(dt); updateTrains(dt); updateFollow(dt); updateFireworks(dt);
   lakeMesh.material.uniforms.time.value = time;
   if (window.__wheel) window.__wheel.rotation.z = time * 0.05;

@@ -124,6 +124,23 @@ body.hud-off #hud{display:none}
 #balcony .acts{display:flex;gap:6px;justify-content:center;margin-top:4px}
 #balcony .acts button{font-size:12px;padding:8px 12px}
 
+/* Tàu cao tốc */
+#trainHud{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:10px 18px 11px;display:none;text-align:center;min-width:300px}
+#trainHud.show{display:block;animation:pop .3s ease}
+#trainHud .t{font-size:10px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+#trainHud .v{font-family:var(--serif);font-size:34px;font-weight:700;color:#fff;line-height:1.1}
+#trainHud .v small{font-family:var(--sans);font-size:12px;color:var(--gold2);font-weight:500;letter-spacing:.1em}
+#trainHud .d{font-size:12px;color:#cfd8e2}
+#trainHud .h{font-size:10px;color:#7f93a8;margin-top:4px}
+body.portrait #trainHud{top:150px;min-width:0;width:calc(100% - 20px)}
+#frame::after{content:"";position:absolute;inset:-6%;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s;
+  background:repeating-conic-gradient(from 0deg at 50% 52%,rgba(255,255,255,0) 0deg 3.1deg,rgba(255,246,225,.16) 3.25deg 3.45deg,rgba(255,255,255,0) 3.6deg 7deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 52%,transparent 34%,#000 78%);mask-image:radial-gradient(circle at 50% 52%,transparent 34%,#000 78%)}
+body.speed #frame::after{opacity:1;animation:spd .18s linear infinite}
+body.speed.hud-off #frame::after{opacity:.7}
+body.speed #panel,body.speed #legend,body.speed #poiCard,body.speed .poi{display:none}
+@keyframes spd{0%{transform:rotate(0) scale(1)}50%{transform:rotate(1.7deg) scale(1.03)}100%{transform:rotate(3.5deg) scale(1)}}
+
 /* Toast / loader / restore */
 #toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);padding:10px 16px;font-size:12.5px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 #toast.show{opacity:1}
@@ -284,6 +301,7 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
       <button data-preset="park">Nội khu &amp; Hồ bơi</button>
       <button data-preset="f13">Tầng 13 Tiện ích</button>
       <button data-preset="lake">Hồ Thiên Nga</button>
+      <button data-preset="train">Tàu cao tốc</button>
       <button data-preset="balcony" class="balc">Đứng Ban Công</button>
     </nav>
 
@@ -292,7 +310,7 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
       <div><b>ĐN</b>Hồ Thiên Nga 32 ha · Wonderland 5,6 ha · The Grand Expo</div>
       <div><b>TN</b>Thấp tầng Tinh Hoa · Sông Hồng · Cầu Tứ Liên</div>
       <div><b>TB</b>Công viên · Nhà để xe · TMDV · Đường TP5</div>
-      <div class="hint">Kéo để xoay · Cuộn để thu phóng · Chuột phải để dịch · Bấm vào tháp để chọn căn · Phím H / L / F / 1-2-3</div>
+      <div class="hint">Kéo để xoay · Cuộn để thu phóng · Chuột phải để dịch · Bấm vào tháp để chọn căn · Phím H / L / F / T / 1-2-3</div>
     </div>
 
     <div id="poiCard" class="panel pe">
@@ -320,6 +338,7 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
       </div>
     </div>
 
+    <div id="trainHud" class="panel"><div class="t">Đang bám theo tàu cao tốc</div><div class="v">288 <small>km/h</small></div><div class="d" id="trainDir"></div><div class="h">Bấm vào cảnh, phím Esc hoặc chọn góc khác để thoát</div></div>
     <div id="toast" class="panel"></div>
   </div>
   <button id="restore" class="panel">Hiện HUD (H)</button>
@@ -951,24 +970,68 @@ const METRO_Y = 13.4;
   site.add(instanced(new THREE.BoxGeometry(2.2, 1, 2.8).translate(0, 0.5, 0), M.concrete, piers, (d, x) => { d.position.set(x, 0, MZ); d.scale.set(1, METRO_Y - 3.1, 1); }, { cast: true }));
   site.add(instanced(new THREE.BoxGeometry(8.6, 1.4, 3.0).translate(0, 0.7, 0), M.concrete, piers, (d, x) => d.position.set(x, METRO_Y - 3.1, MZ), { cast: true }));
 }
-const trains = [];
-for (const [dir, zOff, start] of [[1, 2.15, -900], [-1, -2.15, 700]]) for (let k = 0; k < 4; k++) trains.push({ dir, z: MZ + zOff, k, s: start });
-let trainBody = null, trainWin = null;
+// --- Tàu cao tốc chạy trên cầu cạn: 2 đoàn × 8 toa, đầu khí động học, ~288 km/h, vệt sáng vàng & đèn pha
+const HSR = { speed: 80, cars: 8, carL: 24, gap: 0.8, range: 2400, trains: [] };
+HSR.P = HSR.carL + HSR.gap;
 {
-  trainBody = new THREE.InstancedMesh(new THREE.BoxGeometry(19, 3.4, 3.1).translate(0, 1.7, 0), std(0xf3f4f2, 0.35, 0.4), trains.length);
-  const winMat = reg('warm', std(0x1d2c3c, 0.15, 0.6, { emissive: 0xfff1d6, emissiveIntensity: 0.1 }), 0.5);
-  trainWin = new THREE.InstancedMesh(new THREE.BoxGeometry(18.2, 1.0, 3.16).translate(0, 2.15, 0), winMat, trains.length);
-  for (const m of [trainBody, trainWin]) { m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.castShadow = false; site.add(m); }
+  // Toa đầu: biên dạng cạnh bên dạng viên đạn, vuốt hẹp phần mũi
+  const sh = new THREE.Shape();
+  sh.moveTo(0, 0.5); sh.lineTo(17.5, 0.5);
+  sh.quadraticCurveTo(23.8, 0.55, 23.9, 1.3);
+  sh.quadraticCurveTo(22.6, 3.0, 13, 3.75);
+  sh.lineTo(0, 3.85); sh.lineTo(0, 0.5);
+  const noseG = new THREE.ExtrudeGeometry(sh, { depth: 2.6, bevelEnabled: true, bevelThickness: 0.28, bevelSize: 0.28, bevelSegments: 3, curveSegments: 16 });
+  noseG.translate(0, 0, -1.3);
+  const pa = noseG.attributes.position;
+  for (let k = 0; k < pa.count; k++) { const x = pa.getX(k); if (x > 14) { const t = (x - 14) / 10; pa.setZ(k, pa.getZ(k) * (1 - 0.42 * t * t)); } }
+  noseG.computeVertexNormals();
+  const midG = new THREE.BoxGeometry(HSR.carL - 0.3, 3.35, 3.16).translate(HSR.carL / 2, 0.5 + 1.675, 0);
+  const bodyMat = std(0xf5f6f4, 0.22, 0.4);
+  const winMat = reg('warm', std(0x16222f, 0.1, 0.7, { emissive: 0xfff1d6, emissiveIntensity: 0.1 }), 0.55);
+  const winMid = new THREE.BoxGeometry(HSR.carL - 1.6, 0.8, 3.22).translate(HSR.carL / 2, 2.6, 0);
+  const winNose = new THREE.BoxGeometry(12.5, 0.8, 3.22).translate(7, 2.6, 0);
+  const stripeMid = new THREE.BoxGeometry(HSR.carL - 0.3, 0.2, 3.24).translate(HSR.carL / 2, 1.55, 0);
+  const stripeNose = new THREE.BoxGeometry(17, 0.2, 3.24).translate(8.5, 1.55, 0);
+  const shield = new THREE.BoxGeometry(3.4, 0.08, 2.3);
+  const bogie = new THREE.BoxGeometry(3.2, 0.55, 2.4);
+  const lampG = new THREE.BoxGeometry(0.5, 0.22, 0.5);
+  const trailTexC = beamTex();
+  const trailMat = new THREE.MeshBasicMaterial({ map: trailTexC, color: 0xffcf7a, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const beamMat = reg('lamp', layered(new THREE.MeshBasicMaterial({ map: trailTexC, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff2d8 }), 9), 0.8);
+  HSR.trailMat = trailMat;
+  for (const [dir, zOff, start] of [[1, 2.15, -700], [-1, -2.15, 900]]) {
+    const g = new THREE.Group(); site.add(g);
+    for (let c = 0; c < HSR.cars; c++) {
+      const x0 = -(c + 1) * HSR.P, end = c === 0 || c === HSR.cars - 1;
+      const cg = new THREE.Group(); g.add(cg);
+      if (c === HSR.cars - 1) { cg.position.x = x0 + HSR.carL; cg.rotation.y = Math.PI; } else cg.position.x = x0;
+      const body = new THREE.Mesh(end ? noseG : midG, bodyMat); body.castShadow = true; cg.add(body);
+      cg.add(new THREE.Mesh(end ? winNose : winMid, winMat), new THREE.Mesh(end ? stripeNose : stripeMid, ledGold));
+      for (const bx of end ? [4, 15] : [3.5, HSR.carL - 3.5]) { const b = new THREE.Mesh(bogie, M.dark); b.position.set(bx, 0.28, 0); cg.add(b); }
+      if (end) {
+        const w = new THREE.Mesh(shield, winMat); w.position.set(18.6, 3.05, 0); w.rotation.z = -0.36; cg.add(w);
+        for (const z of [-0.75, 0.75]) { const l = new THREE.Mesh(lampG, c === 0 ? carHeadMat : carTailMat); l.position.set(22.9, 1.35, z); cg.add(l); }
+      }
+      if (c === 1 || c === HSR.cars - 2) { const pg = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.35, 0.5), M.dark); pg.position.set(HSR.carL / 2, 3.95, 0); cg.add(pg); }
+    }
+    // vệt sáng phía sau đoàn tàu (2 mặt phẳng chéo) & luồng đèn pha trên dầm cầu
+    const tail = -HSR.cars * HSR.P;
+    for (const rx of [0, Math.PI / 2]) {
+      const t = new THREE.Mesh(new THREE.PlaneGeometry(150, 2.6).translate(75, 0, 0), trailMat);
+      t.rotation.set(rx, Math.PI, 0); t.position.set(tail, 2.2, 0); t.renderOrder = 2; g.add(t);
+    }
+    const beam = new THREE.Mesh(new THREE.PlaneGeometry(45, 3.2).rotateX(-Math.PI / 2).translate(22.5, 0.08, 0), beamMat); beam.position.x = -HSR.gap; g.add(beam);
+    g.rotation.y = dir > 0 ? 0 : Math.PI;
+    HSR.trains.push({ g, dir, z: MZ + zOff, s: start, wrapped: false });
+  }
 }
-const _tr = new THREE.Object3D();
 function updateTrains(dt) {
-  trains.forEach((t, i) => {
-    if (t.k === 0) { t.s += 21 * t.dir * dt; if (t.s > 1900) t.s = -1900; if (t.s < -1900) t.s = 1900; }
-    const head = trains[i - t.k].s, x = head - t.dir * t.k * 19.6;
-    _tr.position.set(x, METRO_Y, t.z); _tr.rotation.set(0, 0, 0); _tr.updateMatrix();
-    trainBody.setMatrixAt(i, _tr.matrix); trainWin.setMatrixAt(i, _tr.matrix);
-  });
-  trainBody.instanceMatrix.needsUpdate = trainWin.instanceMatrix.needsUpdate = true;
+  for (const t of HSR.trains) {
+    t.s += HSR.speed * t.dir * dt; t.wrapped = false;
+    if (t.s > HSR.range) { t.s = -HSR.range; t.wrapped = true; } else if (t.s < -HSR.range) { t.s = HSR.range; t.wrapped = true; }
+    t.g.position.set(t.s, METRO_Y, t.z); t.g.updateMatrixWorld(true);
+  }
+  HSR.trailMat.opacity = 0.22 + 0.55 * clamp(TOD.lamp ?? 0, 0, 1.2);
 }
 
 /* =====================================================================
@@ -1560,6 +1623,7 @@ addLabel('<b>ĐÔNG NAM</b><span>Hồ Thiên Nga 32 ha</span>', 'lbl dir', site,
 addLabel('<b>ĐÔNG NAM</b><span>Khách sạn quốc tế 5* & Văn phòng</span>', 'lbl dir', site, 575, 200, 18, 'land');
 addLabel('<b>ĐÔNG NAM</b><span>Cát Tường · Vincom Mega Mall</span>', 'lbl dir', site, 930, 60, -330, 'land');
 addLabel('<b>TÂY BẮC</b><span>Công viên · Nhà để xe · TMDV</span>', 'lbl dir', site, -330, 50, 0, 'land');
+addLabel('Tàu cao tốc · 288 km/h', 'lbl', HSR.trains[0].g, -HSR.P * 4, 9, 0, 'land');
 addLabel('Đường TP5', 'lbl', site, -107, 8, 160, 'land');
 addLabel('Đường dạo ven hồ', 'lbl', site, 122, 6, 300, 'land');
 addLabel('Đường 60 m → Cầu Tứ Liên', 'lbl', site, 1210, 10, 760, 'land');
@@ -1749,11 +1813,45 @@ function presetView(name) {
   }
 }
 function goPreset(name) {
+  if (name === 'train') { startFollow(); return; }
+  stopFollow();
   if (name === 'balcony') { if (!sel) selectUnit('P2', 30, 'CH-03', { fly: false }); enterBalcony(); return; }
   if (mode === 'balcony') exitBalcony(false);
   activePreset = name; setPresetUI(name);
   const v = presetView(name); flyTo(v.p, v.t, 2.4, { fov: 42 });
   setF13(name === 'f13');
+}
+// Chế độ bám theo tàu cao tốc
+let follow = null;
+const _fv1 = new THREE.Vector3(), _fv2 = new THREE.Vector3();
+function startFollow() {
+  if (mode === 'balcony') exitBalcony(false);
+  tween = null; sweep = null; mode = 'train';
+  const tr = HSR.trains[0]; tr.s = -420;            // cho tàu vào đoạn chạy ngang qua dự án
+  follow = { tr, t: 0 };
+  controls.enabled = false; controls.autoRotate = false; $('#btnRotate').classList.remove('on');
+  activePreset = 'train'; setPresetUI('train'); setF13(false);
+  $('#trainHud').classList.add('show'); document.body.classList.add('speed');
+}
+function stopFollow() {
+  if (mode !== 'train') return;
+  mode = 'orbit'; follow = null; controls.enabled = true;
+  camera.fov = 42; camera.updateProjectionMatrix();
+  $('#trainHud').classList.remove('show'); document.body.classList.remove('speed');
+  if (activePreset === 'train') { activePreset = ''; setPresetUI(''); }
+}
+function updateFollow(dt) {
+  if (mode !== 'train' || !follow) return;
+  const g = follow.tr.g; follow.t += dt;
+  const sway = Math.sin(follow.t * 0.35) * 10;
+  const want = g.localToWorld(_fv1.set(16 + sway, 17 + Math.sin(follow.t * 0.5) * 3, -27 * follow.tr.dir));   // góc 3/4 phía trước đầu tàu
+  const look = g.localToWorld(_fv2.set(-HSR.P * 1.3, 1.5, 0));
+  const k = follow.tr.wrapped ? 1 : 1 - Math.exp(-dt * (follow.t < 2.5 ? 2.2 : 6));
+  camera.position.lerp(want, k); controls.target.lerp(look, k);
+  camera.fov = lerp(camera.fov, 60, 1 - Math.exp(-dt * 2)); camera.updateProjectionMatrix();
+  camera.lookAt(controls.target);
+  const b = bearingOfLocalAngle(follow.tr.dir > 0 ? 0 : 180);
+  $('#trainDir').textContent = `Hướng ${windName(b)} · ${follow.tr.s > -100 && follow.tr.s < 100 ? 'đang qua LUMIÈRE Essence Peak' : follow.tr.s < 0 ? 'sắp tới LUMIÈRE Essence Peak' : 'về phía Hồ Thiên Nga · The Grand Expo'}`;
 }
 function setPresetUI(name) { document.querySelectorAll('#presets button').forEach((b) => b.classList.toggle('on', b.dataset.preset === name)); }
 
@@ -1774,6 +1872,7 @@ function unitGeom(key, f, u) {
 const viewOf = (key, f, u) => u.view || derivedView(key, unitGeom(key, f, u).ang);
 let balc = null;
 function enterBalcony() {
+  stopFollow();
   if (!sel) return;
   const u = currentUnit(); if (!u) return;
   const { T, hit, vx, vz } = unitGeom(sel.tower, sel.floor, u);
@@ -1998,11 +2097,12 @@ addEventListener('keydown', (e) => {
   if (e.target.tagName === 'SELECT') return;
   const k = e.key.toLowerCase();
   if (k === 'h') hudToggle(); else if (k === 'l') $('#btnLabels').click(); else if (k === 'f') fireworksShow();
-  else if (k === '1' || k === '2' || k === '3') setTOD(+k - 1); else if (k === 'escape') { if (mode === 'balcony') exitBalcony(true); $('#poiCard').classList.remove('show'); }
+  else if (k === '1' || k === '2' || k === '3') setTOD(+k - 1); else if (k === 't') goPreset(mode === 'train' ? 'overview' : 'train'); else if (k === 'escape') { stopFollow(); if (mode === 'balcony') exitBalcony(true); $('#poiCard').classList.remove('show'); }
 });
 // Bấm vào tháp để chọn căn
 const ray = new THREE.Raycaster(); let downAt = null;
-renderer.domElement.addEventListener('pointerdown', (e) => { downAt = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  if (mode === 'train') { stopFollow(); downAt = null; return; } downAt = { x: e.clientX, y: e.clientY, t: performance.now() }; });
 renderer.domElement.addEventListener('pointerup', (e) => {
   if (!downAt || mode === 'balcony') return;
   const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y), dt = performance.now() - downAt.t; downAt = null;
@@ -2042,8 +2142,8 @@ function loop() {
   if (Math.abs(todCur - todTarget) > 1e-4) { const d = todTarget - todCur; todCur += Math.sign(d) * Math.min(Math.abs(d), dt * 0.55); }
   if (todCur !== todApplied) { applyTOD(todCur); todApplied = todCur; shadowDirty = 2; }
   updateTween(dt); updateSweep(dt);
-  if (!tween) controls.update();
-  updateCars(dt); updateTrains(dt); updateFireworks(dt);
+  if (!tween && mode !== 'train') controls.update();
+  updateCars(dt); updateTrains(dt); updateFollow(dt); updateFireworks(dt);
   lakeMesh.material.uniforms.time.value = time;
   if (window.__wheel) window.__wheel.rotation.z = time * 0.05;
   const T = TOWERS[sel?.tower]; if (T && T.unitBox.visible) T.unitBox.material.opacity = 0.55 + 0.3 * Math.sin(time * 4);
@@ -2062,7 +2162,7 @@ applyTOD(0); todApplied = 0;
 renderPanel(); highlight(); refreshLabels();
 { const v = presetView('overview'); camera.position.copy(v.p).add(new THREE.Vector3(0, 220, 0)).multiplyScalar(1.25); controls.target.copy(v.t); camera.lookAt(v.t); flyTo(v.p, v.t, 3.2, { arc: 0 }); }
 loop();
-window.__sandtable = { skip: () => { if (tween) { tween.t = tween.dur; updateTween(0); } todCur = todTarget; }, scene, camera, controls, TOWERS, selectUnit, goPreset, setTOD, fireworksShow, enterBalcony, exitBalcony, renderer };
+window.__sandtable = { skip: () => { if (tween) { tween.t = tween.dur; updateTween(0); } todCur = todTarget; }, scene, camera, controls, TOWERS, selectUnit, goPreset, startFollow, stopFollow, HSR, setTOD, fireworksShow, enterBalcony, exitBalcony, renderer };
 </script>
 <script>
   // Thông báo lỗi tải thư viện (ví dụ không có mạng tới CDN)

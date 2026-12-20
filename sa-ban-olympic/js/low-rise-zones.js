@@ -215,11 +215,11 @@ export function createLowRiseZones(options = {}) {
   let cur = null, frame = null;
   const bucket = (type, x, z) => { const k = type + '|' + Math.floor(x / CHUNK) + ',' + Math.floor(z / CHUNK); let b = buckets.get(k); if (!b) buckets.set(k, b = { type, cx: (Math.floor(x / CHUNK) + .5) * CHUNK, cz: (Math.floor(z / CHUNK) + .5) * CHUNK, parts: {} }); return b; };
   // đặt hộp theo khung lô: (u dọc mặt tiền, v vuông góc – hướng ra đường là −v), y đáy, kích thước
-  const put = (part, u, v, y, su, sv, sy, color) => {
+  const put = (part, u, v, y, su, sv, sy, color, rot = 0) => {
     const { ox, oz, ux, uz, vx, vz, ang } = frame;
     V.set(ox + ux * u + vx * v, y + sy / 2, oz + uz * u + vz * v);
     if (part === 'pitched') V.y = y;
-    Q.setFromAxisAngle(Y, ang); Sc.set(su, sy, sv); M.compose(V, Q, Sc);
+    Q.setFromAxisAngle(Y, ang + rot); Sc.set(su, sy, sv); M.compose(V, Q, Sc);
     const p = cur.parts[part] || (cur.parts[part] = { m: [], c: [], hasC: false });
     for (let k = 0; k < 16; k++) p.m.push(M.elements[k]);   // mảng số phẳng – nhẹ hơn nhiều so với clone Matrix4
     if (color) { p.c.push(color.r, color.g, color.b); p.hasC = true; } else p.c.push(1, 1, 1);
@@ -331,32 +331,45 @@ export function createLowRiseZones(options = {}) {
         const v0 = facing < 0 ? v : v + D + g;
         let u = ax.u0 + 2;
         while (u < ax.u1 - 4) {
-          const F = front[0] + R() * (front[1] - front[0]);
+          let F = front[0] + R() * (front[1] - front[0]);
           const k = Math.floor((u + F - gap0) / gapStep), gs = gap0 + k * gapStep;   // khe đường ngang thẳng hàng giữa các dãy
-          if (k >= 0 && u + F > gs && u < gs + streetW) { u = gs + streetW; continue; }
-          const vc = v0 + D / 2;
-          const corners = [[u, v0], [u + F, v0], [u + F, v0 + D], [u, v0 + D]].map(([a, b]) => [a * ux + b * vx, a * uz + b * vz]);
-          tried++;
-          const fu = u + F / 2, fv = facing < 0 ? v0 : v0 + D, ox = facing * vx, oz = facing * vz;   // tâm mép mặt tiền, hướng ra đường
-          const fpx = fu * ux + fv * vx, fpz = fu * uz + fv * vz, faces = [2, 4.5, 7].some(t => allIdx(fpx + ox * t, fpz + oz * t, 0.3));     // mặt tiền phải giáp một tuyến đường
-          const ok = faces && okLot(P, [...corners, [(corners[0][0] + corners[2][0]) / 2, (corners[0][1] + corners[2][1]) / 2]], H) && clearOfRoads(corners);
-          if (ok) { placed += F * D; occupy(corners);
-            const cx = (u + F / 2) * ux + vc * vx, cz = (u + F / 2) * uz + vc * vz;
+          if (k >= 0 && u + F > gs && u < gs + streetW) {
+            const mu = gs + streetW / 2, mv = (facing < 0 ? v0 : v0 + D) - facing * D / 2;   // khe chỉ giữ nếu đường ngang thật sự còn ở đó
+            if (allIdx(mu * ux + mv * vx, mu * uz + mv * vz, 0)) { u = gs + streetW; continue; }
+          }
+          // phần dư cuối dãy (trước khe đường ngang / cuối ô) không đủ 1 lô → nới lô này ra lấp kín, tránh hụt
+          { const end = Math.min(ax.u1 - 2, k + 1 >= 0 && gap0 + (k + 1) * gapStep > u ? gap0 + (k + 1) * gapStep : 1e9), rest = end - u - F;
+            if (rest > 0 && rest < front[0] * 0.8 && (end > ax.u1 - 3 || allIdx((end + streetW / 2) * ux + (v0 + D / 2) * vx, (end + streetW / 2) * uz + (v0 + D / 2) * vz, 0))) F += rest; }
+          const fv = facing < 0 ? v0 : v0 + D;                        // mép mặt tiền (cố định); thử lô nông dần / hẹp dần nếu chạm mép ô
+          let got = null;
+          for (const [fF, fD] of [[F, D], [F, D * 0.82], [front[0] * 0.9, D], [front[0] * 0.9, D * 0.72]]) {
+            const vb = facing < 0 ? fv + fD : fv - fD, va = Math.min(fv, vb), vbb = Math.max(fv, vb);
+            const corners = [[u, va], [u + fF, va], [u + fF, vbb], [u, vbb]].map(([a, b]) => [a * ux + b * vx, a * uz + b * vz]);
+            tried++;
+            const fu = u + fF / 2, ox = facing * vx, oz = facing * vz;   // tâm mép mặt tiền, hướng ra đường
+            const fpx = fu * ux + fv * vx, fpz = fu * uz + fv * vz, faces = [2, 4.5, 7].some(t => allIdx(fpx + ox * t, fpz + oz * t, 0.3));     // mặt tiền phải giáp một tuyến đường
+            if (!faces) break;                                         // mặt tiền không ra đường → thu nhỏ cũng vô ích
+            if (okLot(P, [...corners, [(corners[0][0] + corners[2][0]) / 2, (corners[0][1] + corners[2][1]) / 2]], H) && clearOfRoads(corners)) { got = { F: fF, D: fD, corners }; break; }
+          }
+          if (got) { const { F: gF, D: gD, corners } = got; placed += gF * gD; occupy(corners);
+            const cx = (u + gF / 2) * ux + (fv - facing * gD / 2) * vx, cz = (u + gF / 2) * uz + (fv - facing * gD / 2) * vz;
             cur = bucket(type, cx, cz);
             // khung lô: gốc tại tâm mép mặt tiền, trục v hướng vào trong lô
-            const fx = (u + F / 2) * ux + (facing < 0 ? v0 : v0 + D) * vx, fz = (u + F / 2) * uz + (facing < 0 ? v0 : v0 + D) * vz;
+            const fx = (u + gF / 2) * ux + fv * vx, fz = (u + gF / 2) * uz + fv * vz;
             const ivx = -facing * vx, ivz = -facing * vz;              // hướng từ mặt tiền vào sâu trong lô
             frame = { ox: fx, oz: fz, ux, uz, vx: ivx, vz: ivz, ang: Math.atan2(-uz, ux) };
             FRONT.add(fk(fx, fz));
             if (DBG) DBG.push([type === 'LK' ? 0 : 1, ...corners.flat().map(q => +q.toFixed(1)), +fx.toFixed(1), +fz.toFixed(1), +ivx.toFixed(3), +ivz.toFixed(3), id]);
             let cs = 0;   // lô góc: một cạnh bên giáp đường → vát góc phía đó
-            if (type === 'LK') for (const sd of [1, -1]) { const pu = sd > 0 ? u + F + 1.5 : u - 1.5, pv = fv - facing * 2.5;
-              if ([0, 2.5, 5, 7.5].some(e => { const qu = pu + sd * e; return allIdx(qu * ux + pv * vx, qu * uz + pv * vz, 0.3); })) { cs = sd; break; } }
-            if (cs) stats.corner = (stats.corner || 0) + 1;
-            (type === 'LK' ? buildLK : buildBT)(F, D, cs, facing < 0 ? 1 : -1);
+            const pr = type === 'LK' ? [0, 2.5, 5, 7.5] : [0, 3, 6, 9];
+            for (const sd of [1, -1]) { const pu = sd > 0 ? u + gF + 1.5 : u - 1.5, pv = fv - facing * 2.5;
+              if (pr.some(e => { const qu = pu + sd * e; return allIdx(qu * ux + pv * vx, qu * uz + pv * vz, 0.3); })) { cs = sd; break; } }
+            if (cs) { stats.corner = (stats.corner || 0) + 1; if (DBG) DBG[DBG.length - 1].push(cs); }
+            (type === 'LK' ? buildLK : buildBT)(gF, gD, cs, facing < 0 ? 1 : -1);
             stats[type]++;
-          }
-          u += F;
+            if (gF < F || gD < D) stats.trim = (stats.trim || 0) + 1;
+            u += gF;
+          } else u += 1.5;                                              // trượt từng 1,5 m thay vì bỏ trống cả lô
         }
       }
     }
@@ -439,13 +452,7 @@ export function createLowRiseZones(options = {}) {
     const W = F - 0.04;                                                         // khe 4 cm giữa các căn
     put('yard', 0, D / 2, 0.02, F, D, 0.12, col.set(PAL.yard).offsetHSL(0, 0, (R() - .5) * .03).clone());   // sân trước / sau lát đá
     const c = cs ? Math.min(3.5, W * 0.45, BD * 0.3) : 0;                       // lô góc: vát góc nhà phía giáp đường
-    const box3 = (part, v0, dep, y, h, wd, color) => {   // khối hộp có thể vát 1 góc trước
-      if (!c) { put(part, 0, v0 + dep / 2, y, wd, dep, h, color); return; }
-      const cc = Math.min(c, dep * 0.6);
-      put(part, 0, v0 + cc + (dep - cc) / 2, y, wd, dep - cc, h, color);
-      put(part, -cs * cc / 2, v0 + cc / 2, y, wd - cc, cc, h, color);
-      put(`w_${part}_${cs}_${fz}`, cs * (wd / 2 - cc / 2), v0 + cc / 2, y, cc, cc, h, color);
-    };
+    const box3 = chamfered(c, cs, fz);
     const gW = W - c, gU = -cs * c / 2;                                          // mặt kính / ban công lùi khỏi góc vát
     box3('base', setF + 0.6, BD - 0.6, 0, H1, W, stone);       // khối đế lùi 0.6 m tạo hiên
     put('glassShop', gU, setF + 0.6 - 0.12, 0.25, gW - 0.8, 0.06, H1 - 0.55);       // cửa kính kịch trần (cách mặt đá 9 cm)
@@ -467,27 +474,44 @@ export function createLowRiseZones(options = {}) {
     put('wood', -W * 0.36, setF - 0.1, H1 + 0.3, 0.9, 0.08, H - H1 - 1.2);
   }
 
+  // khối hộp (tâm u0, từ v0 sâu dep) có thể vát góc trước phía cs với cạnh vát c; chỉ dùng cho part có bản w_ (base/body/cap)
+  function chamfered(c, cs, fz) {
+    return (part, v0, dep, y, h, wd, color, u0 = 0) => {
+      if (!c) { put(part, u0, v0 + dep / 2, y, wd, dep, h, color); return; }
+      const cc = Math.min(c, dep * 0.6, wd * 0.6);
+      put(part, u0, v0 + cc + (dep - cc) / 2, y, wd, dep - cc, h, color);
+      put(part, u0 - cs * cc / 2, v0 + cc / 2, y, wd - cc, cc, h, color);
+      put(`w_${part}_${cs}_${fz}`, u0 + cs * (wd / 2 - cc / 2), v0 + cc / 2, y, cc, cc, h, color);
+    };
+  }
+
   // ----- biệt thự 3–3.5 tầng -----
-  function buildBT(F, D) {
+  function buildBT(F, D, cs = 0, fz = 1) {
     const half = R() < 0.4, floors = 3, H = 3.9 * floors + (half ? 1.8 : 0);
     const setF = 4 + R(), setB = 3, side = 1.6, BW = F - 2 * side, BD = D - setF - setB;
     const wall = col.set(PAL.wall[Math.floor(R() * 3)]).clone();
+    const c = cs ? Math.min(4.5, BW * 0.4, BD * 0.3) : 0;                     // lô góc: vát góc nhà phía giáp đường
+    const box3 = chamfered(c, cs, fz), gW = BW - c, gU = -cs * c / 2;
     put('yard', 0, D / 2, 0.02, F, D, 0.1, col.set(PAL.yardBT).clone());
     put('lawn', 0, D / 2, 0.12, F - 0.3, D - 0.3, 0.05);
-    put('base', 0, setF + BD / 2, 0, BW, BD, 3.9, col.set(PAL.stoneWarm).clone());
-    put('body', 0, setF + BD / 2, 3.9, BW, BD, H - 3.9, wall);
-    put('glassShop', -BW * 0.12, setF - 0.12, 0.3, BW * 0.6, 0.06, 3.2);                 // cửa kính khổ lớn mặt trước
-    put('glassUp', 0, setF - 0.12, 4.3, BW * 0.7, 0.06, H - 5.2);
-    put('canopy', BW * 0.3, setF - 1.1, 3.0, BW * 0.32, 2.2, 0.18);                     // mái hiên sảnh
-    put('rail', 0, setF - 1.05, 3.9 + 0.2, BW * 0.7, 0.04, 1.1);
-    put('balcony', 0, setF - 0.55, 3.9 - 0.2, BW * 0.72, 1.0, 0.2);
+    box3('base', setF, BD, 0, 3.9, BW, col.set(PAL.stoneWarm).clone());
+    box3('body', setF, BD, 3.9, H - 3.9, BW, wall);
+    put('glassShop', gU - gW * 0.12, setF - 0.12, 0.3, gW * 0.6, 0.06, 3.2);                 // cửa kính khổ lớn mặt trước
+    put('glassUp', gU, setF - 0.12, 4.3, gW * 0.7, 0.06, H - 5.2);
+    const cu = cs ? -cs * BW * 0.3 : BW * 0.3;                                           // sảnh về phía không vát
+    put('canopy', cu, setF - 1.1, 3.0, BW * 0.32, 2.2, 0.18);                           // mái hiên sảnh
+    put('rail', gU, setF - 1.05, 3.9 + 0.2, gW * 0.7, 0.04, 1.1);
+    put('balcony', gU, setF - 0.55, 3.9 - 0.2, gW * 0.72, 1.0, 0.2);
     const roofC = col.set(PAL.roofBT[R() < 0.6 ? 0 : 1]).clone();                            // ngói xám than / nâu trầm
-    if (R() < 0.5) put('pitched', 0, setF + BD / 2, H, BW + 1.2, BD + 1.2, 2.6, roofC);    // mái dốc nhẹ
-    else put('flatroof', 0, setF + BD / 2, H, BW + 2.4, BD + 2.0, 0.35, roofC);            // mái bằng đua rộng
-    put('louver', BW / 2 - 0.2, setF - 0.3, 3.9, 0.2, 0.5, H - 4.2);
-    // hàng rào thấp bao quanh lô
-    put('fence', 0, 0.1, 0, F - 0.2, 0.15, 1.2); put('fence', 0, D - 0.1, 0, F - 0.2, 0.15, 1.2);
-    put('fence', -F / 2 + 0.1, D / 2, 0, 0.15, D - 0.2, 1.2); put('fence', F / 2 - 0.1, D / 2, 0, 0.15, D - 0.2, 1.2);
+    if (!cs && R() < 0.5) put('pitched', 0, setF + BD / 2, H, BW + 1.2, BD + 1.2, 2.6, roofC);    // mái dốc nhẹ
+    else box3('cap', setF - 1.0, BD + 2.0, H, 0.35, BW + 2.4, roofC);                      // mái bằng đua rộng (lô góc: vát theo thân nhà)
+    put('louver', cs ? -cs * (BW / 2 - 0.2) : BW / 2 - 0.2, setF - 0.3, 3.9, 0.2, 0.5, H - 4.2);
+    // hàng rào thấp bao quanh lô; lô góc: rào cắt vát theo góc đường
+    const fc = cs ? Math.min(5, F * 0.35, D * 0.3) : 0, f0 = cs > 0 ? -F / 2 + 0.1 : -F / 2 + 0.1 + fc, f1 = cs > 0 ? F / 2 - 0.1 - fc : F / 2 - 0.1;
+    put('fence', (f0 + f1) / 2, 0.1, 0, f1 - f0, 0.15, 1.2); put('fence', 0, D - 0.1, 0, F - 0.2, 0.15, 1.2);
+    put('fence', -F / 2 + 0.1, cs < 0 ? (fc + D) / 2 : D / 2, 0, 0.15, cs < 0 ? D - 0.2 - fc : D - 0.2, 1.2);
+    put('fence', F / 2 - 0.1, cs > 0 ? (fc + D) / 2 : D / 2, 0, 0.15, cs > 0 ? D - 0.2 - fc : D - 0.2, 1.2);
+    if (cs) put('fence', cs * (F / 2 - 0.1 - fc / 2), 0.1 + fc / 2, 0, 0.15, fc * Math.SQRT2, 1.2, null, cs * fz * Math.PI / 4);
   }
 
   // ----- tạo InstancedMesh cho từng cụm -----

@@ -80,7 +80,13 @@ export function createInfrastructure(options = {}) {
   let roads = options.roads?.length ? options.roads : defaultRoads();
   const water = options.water || (options.roads ? [] : defaultWater());
   const green = options.green || (options.roads ? [] : defaultGreen());
-  roads = roads.filter(r => r.points?.length >= 2).map(r => ({ ...r, sec: section(r.width, r.hasMedian) }));
+  // làm sạch polyline: bỏ điểm trùng (< 1,5 m) và chỗ gập ngược (> 150° trên đoạn ngắn) – nguyên nhân vỉa hè phình / nhọn tại nút
+  const cleanPts = P => { const q = [P[0]];
+    for (let i = 1; i < P.length; i++) { const l = q[q.length - 1]; if (Math.hypot(P[i][0] - l[0], P[i][1] - l[1]) < 1.5) { if (i === P.length - 1 && q.length > 1) q[q.length - 1] = P[i]; continue; } q.push(P[i]); }
+    for (let i = 1; i < q.length - 1; i++) { const a = q[i - 1], b = q[i], c = q[i + 1], ux = b[0] - a[0], uz = b[1] - a[1], vx = c[0] - b[0], vz = c[1] - b[1], la = Math.hypot(ux, uz), lb = Math.hypot(vx, vz);
+      if ((ux * vx + uz * vz) / (la * lb) < -0.87 && Math.min(la, lb) < 6) { q.splice(i, 1); i = Math.max(0, i - 2); } }
+    return q; };
+  roads = roads.filter(r => r.points?.length >= 2).map(r => ({ ...r, points: cleanPts(r.points) })).filter(r => r.points.length >= 2).map(r => ({ ...r, sec: section(r.width, r.hasMedian) }));
 
   const group = new THREE.Group(); group.name = 'Infrastructure';
   const stats = {};
@@ -179,7 +185,16 @@ export function createInfrastructure(options = {}) {
   const mk = (k, x, z) => k + '|' + Math.floor(x / MCELL) + ',' + Math.floor(z / MCELL);   // vạch kẻ: bộ đệm theo ô 500 m (LOD)
   // nắp nút: đầu mỗi tuyến + giao điểm giữa các tuyến
   const caps = [];
-  roads.forEach(r => { const s = r.sec, rc = s.service || s.carr; for (const p of [r.points[0], r.points[r.points.length - 1]]) caps.push([p[0], p[1], rc, s.walk]); });
+  roads.forEach((r, ri) => { const s = r.sec; for (const p of [r.points[0], r.points[r.points.length - 1]]) {
+    let rc = s.service || s.carr, rw = s.walk;
+    // đầu tuyến cắm vào lòng tuyến khác (ngã ba): nắp tròn không được lòi ra phía bên kia tuyến đó
+    const Lst = grid.get(gk(Math.floor(p[0] / CELL), Math.floor(p[1] / CELL))) || [];
+    for (const [rj, ax, az, bx, bz, hw] of Lst) { if (rj === ri) continue; const dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz || 1; let t = ((p[0] - ax) * dx + (p[1] - az) * dz) / l2; t = Math.max(0, Math.min(1, t));
+      const d = Math.hypot(p[0] - ax - t * dx, p[1] - az - t * dz); if (d >= hw) continue;
+      const q = p === r.points[0] ? r.points[1] : r.points[r.points.length - 2], ex = p[0] - q[0], ez = p[1] - q[1];
+      if (Math.abs(ex * dx + ez * dz) / (Math.hypot(ex, ez) * Math.sqrt(l2) || 1) > 0.8) continue;                     // gần song song: không phải ngã ba
+      rc = Math.min(rc, hw - d); rw = Math.min(rw, roads[rj].sec.walk - d); }
+    caps.push([p[0], p[1], Math.max(0, rc), rw]); } });
   { const SG = new Map(), key = (i, j) => i * 100003 + j, C2 = 200;
     roads.forEach((r, ri) => { for (let k = 0; k < r.points.length - 1; k++) { const [ax, az] = r.points[k], [bx, bz] = r.points[k + 1];
       for (let i = Math.floor(Math.min(ax, bx) / C2); i <= Math.floor(Math.max(ax, bx) / C2); i++) for (let j = Math.floor(Math.min(az, bz) / C2); j <= Math.floor(Math.max(az, bz) / C2); j++) { const kk = key(i, j); if (!SG.has(kk)) SG.set(kk, []); SG.get(kk).push([ri, ax, az, bx, bz]); } } });
@@ -192,12 +207,12 @@ export function createInfrastructure(options = {}) {
       const id = Math.round(x) + ',' + Math.round(z); if (seen.has(id)) continue; seen.add(id);
       const sa = roads[ra].sec, sb = roads[rb].sec; caps.push([x, z, Math.min(sa.service || sa.carr, sb.service || sb.carr), Math.min(sa.walk, sb.walk)]);
     } }
-  for (const [x, z, rc, rw] of caps) { if (inPlaza(x, z, rw)) continue; disc('walk', x, z, rw, Y.walk); disc('asphalt', x, z, rc, Y.asphalt); }
+  for (const [x, z, rc, rw] of caps) { if (rw <= 0.5 || inPlaza(x, z, rw)) continue; disc('walk', x, z, rw, Y.walk); if (rc > 0.5) disc('asphalt', x, z, rc, Y.asphalt); }
   // bo cong góc nút giao: lòng đường (bó vỉa bán kính R) + mép ngoài vỉa hè (đồng tâm)
   const roadLen = roads.map(r => { let L = 0; for (let k = 0; k < r.points.length - 1; k++) L += Math.hypot(r.points[k + 1][0] - r.points[k][0], r.points[k + 1][1] - r.points[k][1]); return L; });
   const fillet = (k, P, da, db, R, y) => {   // vùng giữa 2 mép thẳng gặp nhau tại P và cung tròn tiếp xúc bán kính R
     const cosφ = da[0] * db[0] + da[1] * db[1], φ = Math.acos(Math.max(-1, Math.min(1, cosφ)));
-    if (φ < 0.35 || φ > 2.8 || R <= 0.3) return;
+    if (φ < 0.12 || φ > 2.8 || R <= 0.3) return;
     const td = R / Math.tan(φ / 2), Ta = [P[0] + da[0] * td, P[1] + da[1] * td], Tb = [P[0] + db[0] * td, P[1] + db[1] * td];
     let bx = da[0] + db[0], bz = da[1] + db[1]; const bl = Math.hypot(bx, bz) || 1; bx /= bl; bz /= bl;
     const hc = R / Math.sin(φ / 2), C = [P[0] + bx * hc, P[1] + bz * hc];
@@ -232,13 +247,23 @@ export function createInfrastructure(options = {}) {
         const edge = (o) => { const pa = [A.O[0] + nA[0] * o.a, A.O[1] + nA[1] * o.a], pb = [Bm.O[0] + nB[0] * o.b, Bm.O[1] + nB[1] * o.b];
           const den = A.d[0] * Bm.d[1] - A.d[1] * Bm.d[0]; const t = ((pb[0] - pa[0]) * Bm.d[1] - (pb[1] - pa[1]) * Bm.d[0]) / den; return [pa[0] + A.d[0] * t, pa[1] + A.d[1] * t]; };
         const Pc = edge({ a: A.c, b: Bm.c }), Pw = edge({ a: A.w, b: Bm.w });
-        const φ = Math.acos(Math.max(-1, Math.min(1, dot)));
-        let R = Math.min(A.R0, Bm.R0); const tdMax = Math.min(A.len, Bm.len) * 0.45; R = Math.min(R, tdMax * Math.tan(φ / 2));
+        const φ = Math.acos(Math.max(-1, Math.min(1, dot))), sh = Math.sin(φ / 2), tn = Math.tan(φ / 2);
+        if (φ < 0.12) continue;                                          // 2 tuyến gần như song song chập nhau
         if (inPlaza(Pc[0], Pc[1], 4)) continue;
-        const lim = 1.6 * (Math.max(A.w, Bm.w) + 4); if (Math.hypot(Pw[0] - x, Pw[1] - z) > lim || Math.hypot(Pc[0] - x, Pc[1] - z) > lim) continue;   // góc quá nhọn / tuyến lệch → bỏ
+        // tuyến lệch (đỉnh góc mép đường nằm xa bất thường so với nút) → bỏ; góc nhọn thì đỉnh xa tự nhiên ~ bề rộng / sin(φ/2)
+        const dPc = Math.hypot(Pc[0] - x, Pc[1] - z), dPw = Math.hypot(Pw[0] - x, Pw[1] - z);
+        if (dPc > 1.3 * Math.max(A.c, Bm.c) / sh + 6 || dPw > 1.3 * Math.max(A.w, Bm.w) / sh + 6 || dPw > 160) continue;
+        // chiều dài khả dụng của mỗi nhánh tính từ đỉnh góc (không để cung vượt quá đầu tuyến)
+        const room = P => Math.min(A.len - ((P[0] - A.O[0]) * A.d[0] + (P[1] - A.O[1]) * A.d[1]), Bm.len - ((P[0] - Bm.O[0]) * Bm.d[0] + (P[1] - Bm.O[1]) * Bm.d[1]));
+        const sw = Math.min(A.w - A.c, Bm.w - Bm.c), acute = φ < 1.0;
+        const tdC = Math.min(acute ? 0.85 * room(Pc) : Infinity, Math.min(A.len, Bm.len) * (acute ? 0.85 : 0.45)), tdW = acute ? 0.85 * room(Pw) : tdC;
+        if (tdC <= 0.5 || tdW <= 0.5) continue;
+        let R = Math.min(A.R0, Bm.R0);
+        if (acute) R = Math.max(Math.min(R, 4), sw + 1.2);                  // mũi đảo nhọn: bo tròn mũi vỉa hè (bán kính ≥ ~1,2 m)
+        R = Math.min(R, tdC * tn);
         fillet('asphalt', Pc, A.d, Bm.d, R, Y.asphalt + 0.002);
-        const Rw = Math.max(2.5, R - (Math.min(A.w - A.c, Bm.w - Bm.c)));
-        fillet('walk', Pw, A.d, Bm.d, Math.min(Rw, tdMax * Math.tan(φ / 2)), Y.walk);
+        const Rw = Math.max(acute ? 0.8 : 2.5, R - sw);
+        fillet('walk', Pw, A.d, Bm.d, Math.min(Rw, tdW * tn), Y.walk);
         nF++;
       }
     }

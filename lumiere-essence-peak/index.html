@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>LUMIÈRE Essence Peak — Sa bàn 3D tương tác</title>
-<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Người xem xoay quanh mô hình có cầu cạn đường sắt tốc độ cao trên dải phân cách đại lộ với hai đoàn tàu 6 toa chạy ngược chiều có thể dừng hoặc ẩn, chọn tòa, tầng và mã căn để xem thông số, đứng đúng ban công của từng căn (ban công đặt theo mặt bằng tầng) nhìn toàn cảnh 160°, soi cận cảnh vương miện cánh sen xanh lá sen với lam đồng và LED kiến trúc, xem 23 tiện ích ngoại thất, theo tàu cao tốc hoặc xem góc thấp trục đại lộ khi tàu lướt qua trước hai tháp, xem các cụm tòa cao tầng lân cận trong đại đô thị ở chế độ kính thật, khối trắng mờ hoặc ẩn kèm thẻ so sánh, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
+<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Người xem xoay quanh mô hình có cầu cạn đường sắt tốc độ cao trên dải phân cách đại lộ với hai đoàn tàu 6 toa chạy ngược chiều có thể dừng hoặc ẩn, chọn tòa, tầng và mã căn để xem thông số, đứng trong lô gia của từng căn (lô gia lõm theo mặt bằng tầng, không đua ra ngoài) nhìn toàn cảnh 160°, soi cận cảnh vương miện cánh sen xanh lá sen với lam đồng và LED kiến trúc, xem 23 tiện ích ngoại thất, theo tàu cao tốc hoặc xem góc thấp trục đại lộ khi tàu lướt qua trước hai tháp, xem các cụm tòa cao tầng lân cận trong đại đô thị ở chế độ kính thật, khối trắng mờ hoặc ẩn kèm thẻ so sánh, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -1586,8 +1586,9 @@ function buildTower(key, cfg) {
 }
 buildTower('P1', { name: 'Peak 1', code: 'Y2', x: -45.4, z: -5.4, arms: [{ a: 90, L: 28, W: 17 }, { a: 185.7, L: 32.2, W: 16 }, { a: 354, L: 33.4, W: 16 }], lakeArm: 354, labelArm: 185.7, uOff: 0.37, lobby: { x: -45.4, z: -17.6, face: 270 }, priv: { x: -56.4, z: 11, face: 180 } });
 buildTower('P2', { name: 'Peak 2', code: 'Y3', x: 41.8, z: 0.1, arms: [{ a: 270, L: 23.4, W: 17 }, { a: 166.5, L: 29.2, W: 16 }, { a: 14.8, L: 34, W: 16 }], lakeArm: 14.8, labelArm: 14.8, uOff: 0.0, lobby: { x: 29.3, z: -15.2, face: 180 }, priv: { x: 60, z: 16, face: 104.8 } });
-// ===== Ban công từng căn theo mặt bằng tầng hồ sơ: mỗi căn 1 ban công ở mặt dựng phòng khách (tâm căn chiếu ra mặt ngoài),
-//       sàn bo góc nhô 1,6 m, mặt dưới đồng #9E886D, lan can kính + tay vịn champagne. Tầng trên căn Duplex (↑) là khoảng thông tầng → không có sàn.
+// ===== Lô gia từng căn theo mặt bằng tầng hồ sơ: ban công LÕM vào trong đường bao mặt dựng (đúng thiết kế, không đua ra ngoài).
+//       Mặt ngoài chỉ thể hiện: ô lõm tối (khoảng sâu lô gia), gờ sàn champagne + lan can kính phẳng mặt dựng, 2 vách biên.
+//       Tầng trên căn Duplex (↑) là khoảng thông tầng → không có sàn/lan can.
 function balconyOf(key, f, u) {
   const g = unitGeom(key, f, u), h = g.hit;
   let cx = h.x, cz = h.z, nx = h.nx, nz = h.nz, w = clamp(Math.sqrt(u.area) * 0.52, 3.2, 6.4);
@@ -1607,21 +1608,25 @@ function buildUnitBalconies(key) {
     if (f === 13) continue;
     for (const u of layoutFor(key, f).list) { const b = balconyOf(key, f, u); if (!b.up) items.push({ ...b, f }); }
   }
-  const W0 = 4, D = 1.6, R0 = 0.6;
-  const sh = new THREE.Shape(); sh.moveTo(-2, 0); sh.lineTo(2, 0); sh.lineTo(2, D - R0); sh.quadraticCurveTo(2, D, 2 - R0, D); sh.lineTo(-2 + R0, D); sh.quadraticCurveTo(-2, D, -2, D - R0); sh.lineTo(-2, 0);
-  const slabG = new THREE.ExtrudeGeometry(sh, { depth: 0.22, bevelEnabled: false, curveSegments: 4 }).rotateX(Math.PI / 2);
-  const path = [[-1.94, 0.05], [-1.94, D - R0], [-1.94 + R0 * 0.3, D - 0.18], [-2 + R0, D - 0.06], [2 - R0, D - 0.06], [1.94 - R0 * 0.3, D - 0.18], [1.94, D - R0], [1.94, 0.05]];
-  const pos = [], idx = [];
-  path.forEach(([x, z], i) => { pos.push(x, 0, z, x, 1.05, z); if (i) { const b = (i - 1) * 2; idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); } });
-  const glassG = new THREE.BufferGeometry(); glassG.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); glassG.setIndex(idx); glassG.computeVertexNormals();
-  const railG = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path.map(([x, z]) => new THREE.Vector3(x, 1.08, z))), 32, 0.045, 4, false);
-  const set = (d, b) => { d.position.set(b.cx, fy(b.f), b.cz); d.rotation.set(0, Math.atan2(b.nx, b.nz), 0); d.scale.set(b.w / W0, 1, 1); };
-  T.group.add(instanced(slabG, HERO.soffit, items, set, { cast: true }));
-  T.group.add(instanced(glassG, HERO.rail, items, set));
-  T.group.add(instanced(railG, HERO.champ, items, set));
-  // cây xanh trên ban công căn Duplex Lift
-  const dl = items.filter((b) => b.f >= 35 && b.f <= 42 && b.f % 2 && b.w > 3.5);
-  T.group.add(instanced(new THREE.IcosahedronGeometry(0.5, 0), HERO.plant, dl, (d, b) => { d.position.set(b.cx + b.nx * 1.2, fy(b.f) + 0.45, b.cz + b.nz * 1.2); d.scale.set(1.3, 1.4, 1.3); }, { cast: true }));
+  const W0 = 4;
+  // ô lõm lô gia: kính lùi sâu 1,6 m nằm trong bóng → tông tối; đêm hắt ánh đèn ấm trong nhà
+  const recessG = new THREE.PlaneGeometry(W0, 1).translate(0, 0.5, 0);
+  const lipG = new THREE.BoxGeometry(W0, 0.24, 0.1).translate(0, 0.0, 0.05);           // gờ sàn phẳng mặt dựng
+  const glassG = new THREE.PlaneGeometry(W0, 1.05).translate(0, 0.12 + 0.525, 0.07);    // lan can kính thẳng mặt dựng
+  const handG = new THREE.BoxGeometry(W0, 0.05, 0.06).translate(0, 1.19, 0.07);         // tay vịn
+  const finG = new THREE.BoxGeometry(0.16, 1, 0.12).translate(0, 0.5, 0.06);             // vách biên lô gia
+  const recessMat = reg('win', new THREE.MeshStandardMaterial({ color: 0x1f2a33, roughness: 0.3, metalness: 0.35, emissive: 0xFFD9A0, emissiveIntensity: 0 }), 0.12);
+  const hOf = (f) => ft(f) - fy(f);
+  const base = (d, b) => { d.position.set(b.cx + b.nx * 0.02, fy(b.f), b.cz + b.nz * 0.02); d.rotation.set(0, Math.atan2(b.nx, b.nz), 0); };
+  T.group.add(instanced(recessG, recessMat, items, (d, b) => { base(d, b); d.position.y += 0.12; d.scale.set(b.w / W0, hOf(b.f) - 0.22, 1); }));
+  T.group.add(instanced(lipG, HERO.champ, items, (d, b) => { base(d, b); d.scale.set((b.w + 0.3) / W0, 1, 1); }, { cast: true }));
+  T.group.add(instanced(glassG, HERO.rail, items, (d, b) => { base(d, b); d.scale.set(b.w / W0, 1, 1); }));
+  T.group.add(instanced(handG, HERO.champ, items, (d, b) => { base(d, b); d.scale.set(b.w / W0, 1, 1); }));
+  const fins = []; for (const b of items) for (const sg of [-1, 1]) fins.push({ b, sg });
+  T.group.add(instanced(finG, HERO.champ, fins, (d, { b, sg }) => {
+    base(d, b); const tx = -b.nz, tz = b.nx, o = sg * (b.w / 2 + 0.08);
+    d.position.x += tx * o; d.position.z += tz * o; d.scale.set(1, hOf(b.f), 1);
+  }));
 }
 buildUnitBalconies('P1'); buildUnitBalconies('P2');
 const inTower = (x, z, s = 1.25) => ['P1', 'P2'].some((k) => { const T = TOWERS[k]; return pointInPoly(scalePts(T.P, s), x - T.cfg.x, z - T.cfg.z); });
@@ -2358,9 +2363,9 @@ function enterBalcony() {
   stopFollow();
   if (!sel) return;
   const u = currentUnit(); if (!u) return;
-  // đứng đúng trên sàn ban công của căn (cùng vị trí với ban công dựng ở mặt ngoài); tầng trên Duplex: đứng sau kính thông tầng
+  // đứng trong lô gia của căn (lõm sau mặt dựng, sát lan can kính); tầng trên Duplex: đứng sau kính thông tầng
   const b = balconyOf(sel.tower, sel.floor, u), { T, vx, vz } = b;
-  const floorY = fy(sel.floor), out = b.up ? -0.7 : 0.95;
+  const floorY = fy(sel.floor), out = b.up ? -0.7 : -0.55;   // đứng trong lô gia, sát lan can
   const C = T.group.localToWorld(new THREE.Vector3(b.cx + b.nx * out, floorY + 1.62, b.cz + b.nz * out));
   const vW = dirW(vx, vz);
   const target = C.clone().addScaledVector(vW, 0.6); target.y -= 0.04;

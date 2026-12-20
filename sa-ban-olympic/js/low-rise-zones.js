@@ -218,7 +218,7 @@ export function createLowRiseZones(options = {}) {
   };
 
   const stats = { LK: 0, BT: 0, CV: 0 };
-  const okLot = (P, pts) => pts.every(([x, z]) => pointInPoly(x, z, P) && !avoid(x, z, 1.5) && !excl.some(e => Math.hypot(x - e.center[0], z - e.center[1]) < e.radius));
+  const okLot = (P, pts) => pts.every(([x, z]) => pointInPoly(x, z, P) && !avoid(x, z, 0.2) && !excl.some(e => Math.hypot(x - e.center[0], z - e.center[1]) < e.radius));
 
   // ----- 1) bố cục từng ô đất: các dải lô đôi + đường nội khu chạy dọc cạnh dài, đường ngang theo bước crossEvery -----
   const layouts = [];
@@ -232,15 +232,15 @@ export function createLowRiseZones(options = {}) {
     // ô phố khép kín: các dãy nhà quay mặt ra đường bao, lưng tựa lưng; chỉ mở đường nội bộ khi ô phố quá sâu / quá dài
     const crossEvery = Lu > 300 ? (Lu - 4) / Math.ceil((Lu - 4) / 200) - streetW : 1e9;
     const gap0 = ax.u0 + 2 + crossEvery, gapStep = crossEvery + streetW;
-    const strips = [], Wv = ax.v1 - ax.v0 - 2, Dm = (depthR[0] + depthR[1]) / 2;
+    const strips = [], Wv = ax.v1 - ax.v0 - 0.8, Dm = (depthR[0] + depthR[1]) / 2;
     let n = Math.max(1, Math.round((Wv + streetW) / (2 * Dm + streetW))), D = 0;
     for (let it = 0; it < 6; it++) { D = (Wv - (n - 1) * streetW) / (2 * n); if (D > depthR[1] + 6) n++; else if (D < depthR[0] - 3 && n > 1) n--; else break; }
     D = (Wv - (n - 1) * streetW) / (2 * n);
     if (D < 11) {                                                   // ô phố mỏng: một dãy quay ra cạnh dài
-      if (Wv >= 12) strips.push({ v: ax.v0 + 1, D: Math.min(Wv, depthR[1]), g: 0, single: true });
+      if (Wv >= 12) strips.push({ v: ax.v0 + 0.4, D: Math.min(Wv, depthR[1]), g: 0, single: true });
     } else {
       const Dd = Math.min(D, depthR[1] + 1), g = 2 * (D - Dd);         // phần dư thành vườn sau nhà giữa 2 dãy
-      let v = ax.v0 + 1;
+      let v = ax.v0 + 0.4;
       for (let i = 0; i < n; i++) {
         strips.push({ v, D: Dd, g });
         v += 2 * Dd + g;
@@ -264,8 +264,47 @@ export function createLowRiseZones(options = {}) {
   }
 
   // ----- 2) nối đầu cụt của đường nội khu vào mạng đường chính / đường nội khu lân cận -----
-  const ext = connectStreets(streets, options.avoidRoads || [], excl);
+  // bỏ đường nội bộ trùng / chồng hành lang với đường quy hoạch hoặc với đường nội bộ khác (≥ 40 % chiều dài)
+  const dedupe = () => {
+    const mainIdx = corridorIndex(options.avoidRoads || []), kept = [];
+    for (const st of streets) {
+      const [a, b] = st.points, L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(3, Math.round(L / 8)); let bad = 0;
+      const keptIdx = kept.length ? corridorIndex(kept, 60) : null;
+      for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; if (mainIdx(x, z, st.width / 2 - 2) || (keptIdx && keptIdx(x, z, st.width / 2 - 2))) bad++; }
+      if (bad / n < 0.4) kept.push(st);
+    }
+    streets.length = 0; streets.push(...kept);
+  };
+  dedupe();
+  const ext = connectStreets(streets, options.avoidRoads || [], excl, 130);
+  dedupe();   // sau khi kéo dài có thể chồng lên tuyến khác
+  // đường gom dọc mép ô phố: nối các đầu cụt liền kề (đường nội bộ song song) thành vòng khép kín
+  {
+    const allNow = corridorIndex([...(options.avoidRoads || []), ...streets], 60);
+    const selfIdx = streets.map(st => corridorIndex([st], 60));
+    const dead = [];
+    streets.forEach((st, i) => { for (const e of [0, 1]) { const p = st.points[e], q = st.points[1 - e];
+      // điểm cuối chỉ "nối" nếu cách hành lang tuyến khác ≤ 3 m: kiểm tra 4 điểm quanh đầu mút, loại chính nó
+      const L = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, dx = (p[0] - q[0]) / L, dz = (p[1] - q[1]) / L;
+      const probe = [[p[0] + dx * 3, p[1] + dz * 3], [p[0] - dz * (st.width / 2 + 3), p[1] + dx * (st.width / 2 + 3)], [p[0] + dz * (st.width / 2 + 3), p[1] - dx * (st.width / 2 + 3)]];
+      if (!probe.some(([x, z]) => allNow(x, z, 0) && !selfIdx[i](x, z, 0))) dead.push({ i, e, p, dx, dz, w: st.width }); } });
+    const used = new Set(), add = [];
+    for (const a of dead) { if (used.has(a)) continue; let best = null, bd = 1e9;
+      for (const b of dead) { if (b === a || b.i === a.i || used.has(b)) continue;
+        const dot = a.dx * b.dx + a.dz * b.dz, vx = b.p[0] - a.p[0], vz = b.p[1] - a.p[1];
+        if (dot < -0.95 && Math.abs(vx * a.dz - vz * a.dx) < 4 && vx * a.dx + vz * a.dz > 0 && Math.hypot(vx, vz) < 120) { bd = -1; best = b; break; }   // 2 đoạn thẳng hàng đối đầu → nối thẳng
+        if (dot < 0.95) continue;
+        const d = Math.hypot(b.p[0] - a.p[0], b.p[1] - a.p[1]), along = Math.abs((b.p[0] - a.p[0]) * a.dx + (b.p[1] - a.p[1]) * a.dz);
+        if (d < 80 && along < 0.6 * d && d < bd) { bd = d; best = b; } }
+      if (best) { used.add(a); used.add(best); add.push({ width: Math.min(a.w, best.w), points: [a.p.slice(), best.p.slice()], hasMedian: false, hasCrosswalk: false, kind: 'gom' }); } }
+    streets.push(...add); stats.gom = add.length;
+  }
   avoid = corridorIndex([...(options.avoidRoads || []), ...ext]);   // đoạn nối dài cắt qua ô đất khác → không đặt nhà lên
+  // kiểm tra cuối: lô không được lấn vào bất kỳ mặt đường / vỉa hè nào (kể cả đường nội bộ)
+  const allIdx = corridorIndex([...(options.avoidRoads || []), ...streets], 60);
+  const clearOfRoads = cs => { const [a, b, c, d] = cs; const pts = [a, b, c, d, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2], [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2], [(d[0] + a[0]) / 2, (d[1] + a[1]) / 2], [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2]];
+    return pts.every(([x, z]) => !allIdx(x, z, -0.35)); };
+  const FRONT = new Set(), fk = (x, z) => Math.floor(x / 8) + ',' + Math.floor(z / 8);
 
   // ----- 3) rải lô dọc các dải -----
   const OCC = new Set(), OC = 4, ok4 = (x, z) => Math.floor(x / OC) + ',' + Math.floor(z / OC);
@@ -284,7 +323,9 @@ export function createLowRiseZones(options = {}) {
           const vc = v0 + D / 2;
           const corners = [[u, v0], [u + F, v0], [u + F, v0 + D], [u, v0 + D]].map(([a, b]) => [a * ux + b * vx, a * uz + b * vz]);
           tried++;
-          const ok = okLot(P, corners); if (DBG) DBG.push(ok ? 1 : 0, +corners[0][0].toFixed(0), +corners[0][1].toFixed(0));
+          const fu = u + F / 2, fv = facing < 0 ? v0 : v0 + D, ox = facing * vx, oz = facing * vz;   // tâm mép mặt tiền, hướng ra đường
+          const fpx = fu * ux + fv * vx, fpz = fu * uz + fv * vz, faces = [2, 4.5, 7].some(t => allIdx(fpx + ox * t, fpz + oz * t, 0.3));     // mặt tiền phải giáp một tuyến đường
+          const ok = faces && okLot(P, corners) && clearOfRoads(corners);
           if (ok) { placed += F * D; occupy(corners);
             const cx = (u + F / 2) * ux + vc * vx, cz = (u + F / 2) * uz + vc * vz;
             cur = bucket(type, cx, cz);
@@ -292,6 +333,8 @@ export function createLowRiseZones(options = {}) {
             const fx = (u + F / 2) * ux + (facing < 0 ? v0 : v0 + D) * vx, fz = (u + F / 2) * uz + (facing < 0 ? v0 : v0 + D) * vz;
             const ivx = -facing * vx, ivz = -facing * vz;              // hướng từ mặt tiền vào sâu trong lô
             frame = { ox: fx, oz: fz, ux, uz, vx: ivx, vz: ivz, ang: Math.atan2(-uz, ux) };
+            FRONT.add(fk(fx, fz));
+            if (DBG) DBG.push([type === 'LK' ? 0 : 1, ...corners.flat().map(q => +q.toFixed(1)), +fx.toFixed(1), +fz.toFixed(1), +ivx.toFixed(3), +ivz.toFixed(3), id]);
             (type === 'LK' ? buildLK : buildBT)(F, D);
             stats[type]++;
           }
@@ -301,6 +344,14 @@ export function createLowRiseZones(options = {}) {
     }
     fill.push({ id, type, area: Math.abs(polyArea(P)), placed, tried, c: P[0] });
   }
+  // bỏ đường nội bộ không có nhà nào quay mặt ra (đường thừa giữa bãi cỏ)
+  for (let i = streets.length - 1; i >= 0; i--) {
+    const st = streets[i], [a, b] = st.points, L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.round(L / 10)); let hit = 0;
+    for (let q = 0; q < n; q++) { const t = (q + .5) / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, r = st.width / 2 + 5;
+      let f = false; for (let dx = -r; dx <= r && !f; dx += 4) for (let dz = -r; dz <= r; dz += 4) if (FRONT.has(fk(x + dx, z + dz))) { f = true; break; } if (f) hit++; }
+    if (hit / n < 0.15) streets.splice(i, 1);
+  }
+  FRONT.clear();
   stats.fill = fill; if (DBG) { stats.dbg = DBG; stats.ext = ext; stats.streets = streets; }
 
   // ----- 4) công trình công cộng (trường học / nhà văn hoá) trên các ô đất trống được bao bởi đường -----

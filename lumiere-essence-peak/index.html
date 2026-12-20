@@ -68,7 +68,7 @@ body.hud-off #hud{display:none}
 .towerbtns button b{display:block;font-family:var(--serif);font-size:17px;letter-spacing:.04em}
 .towerbtns button.on{background:linear-gradient(135deg,rgba(215,180,112,.95),rgba(169,132,63,.95));color:#06182c;border-color:transparent}
 .floorsel{display:flex;gap:6px;align-items:center;margin-bottom:10px}
-.floorsel select{flex:1;background:#06203a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.floorsel select{flex:1;min-width:0;background:#06203a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
 .floorsel .iconbtn{width:34px;height:34px;font-size:16px}
 #units{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:12px}
 #units button{padding:6px 2px;border-radius:8px;border:1px solid rgba(197,160,89,.25);font-size:11px;line-height:1.2;background:rgba(10,36,64,.55)}
@@ -212,13 +212,88 @@ body.portrait #presets button{padding:9px 10px;font-size:11.5px}
 body.portrait #poiCard{left:10px;right:10px;width:auto;bottom:auto;top:150px}
 body.portrait #balcony{top:150px;min-width:0;width:calc(100% - 20px)}
 body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(100% - 20px)}
-@media (max-width:900px){
+@media (max-width:900px) and (min-width:761px) and (min-height:501px){
   #toolbar{max-width:calc(100% - 36px);top:auto;bottom:70px;right:12px;left:12px;justify-content:center}
   #toolbar .tbtn span{display:none}
   #brand .chips{display:none}
   #panel{top:auto;bottom:124px;right:12px;left:12px;width:auto;max-height:45%}
   #compass{top:16px}
   #legend{display:none}
+}
+
+/* ===== Điện thoại dọc ===== */
+@media (max-width:760px){
+  #brand{left:8px;top:calc(8px + env(safe-area-inset-top));padding:8px 12px 9px;max-width:calc(100% - 78px)}
+  #brand .eyebrow{font-size:8px;letter-spacing:.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #brand h1{font-size:19px;letter-spacing:.04em;margin-top:2px;white-space:nowrap}
+  #brand .loc,#brand .chips{display:none}
+  #compass{right:8px;top:calc(8px + env(safe-area-inset-top));width:56px;height:56px}
+  #compass svg{width:50px;height:50px}
+  #toolbar{left:0;right:0;top:calc(72px + env(safe-area-inset-top));bottom:auto;max-width:none;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:6px;padding:0 8px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #toolbar::-webkit-scrollbar{display:none}
+  #toolbar>*{flex:none}
+  #toolbar{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:40px}
+  #toolbar .tbtn span{display:none}
+  .seg button{padding:7px 10px;font-size:11.5px}
+  .tbtn{padding:8px 9px}
+  #presets{left:8px;right:8px;transform:none;max-width:none;bottom:calc(8px + env(safe-area-inset-bottom));padding:4px}
+  #presets button{font-size:12px;padding:9px 11px}
+  #presets{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  #panel{left:8px;right:8px;width:auto;top:auto;bottom:calc(62px + env(safe-area-inset-bottom));max-height:min(52%,calc(100% - 200px))}
+  #panel .ph{padding:8px 12px}
+  #panel .ph h3{font-size:16px}
+  #panel .ph small{font-size:9px}
+  #panel .pbody{padding:10px 12px 12px}
+  .towerbtns button{padding:7px 4px;font-size:11.5px}
+  .towerbtns button b{font-size:15px}
+  #units{grid-template-columns:repeat(5,1fr);gap:4px}
+  #units button{padding:7px 1px;font-size:11px}
+  #plan{max-width:230px;margin:0 auto 10px}
+  .cta{position:sticky;bottom:-12px;padding:8px 0 2px;background:linear-gradient(transparent,rgba(4,22,41,.96) 30%)}
+  #legend{display:none}
+  #poiCard,#ctxCard{left:8px;right:8px;width:auto;top:calc(120px + env(safe-area-inset-top));bottom:auto;max-height:calc(100% - 330px);overflow-y:auto}
+  #balcony,#trainHud{left:8px;right:8px;transform:none;min-width:0;width:auto;top:calc(120px + env(safe-area-inset-top));padding:8px 10px 10px}
+  #balcony .t,#trainHud .t{font-size:8.5px;letter-spacing:.2em}
+  #balcony .u{font-size:17px}
+  #balcony .d{font-size:10.5px;line-height:1.4}
+  #balcony svg{width:150px;height:77px;margin:4px auto 2px}
+  #balcony .acts button{font-size:11.5px;padding:8px 10px}
+  #trainHud .v{font-size:26px}
+  #toast{top:calc(120px + env(safe-area-inset-top));white-space:normal;text-align:center;width:calc(100% - 16px);font-size:12px}
+  .lbl{font-size:9.5px;padding:3px 7px;gap:4px}
+  .lbl.dir{padding:4px 8px}
+  .lbl.dir b{font-size:8.5px;letter-spacing:.22em}
+  .lbl.dir span{font-size:10px}
+  .lbl.tower{font-size:14px;padding:4px 10px}
+  .lbl.tier{font-size:8.5px}
+  .unitpin{font-size:11px;padding:4px 8px}
+  #restore{right:8px;bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+/* ===== Điện thoại ngang ===== */
+@media (max-height:500px) and (min-width:761px){
+  #brand{left:8px;top:8px;padding:6px 10px}
+  #brand .eyebrow,#brand .loc,#brand .chips{display:none}
+  #brand h1{font-size:16px;white-space:nowrap}
+  #compass{right:8px;top:8px;width:46px;height:46px}
+  #compass svg{width:42px;height:42px}
+  #toolbar{top:8px;right:62px;left:auto;bottom:auto;max-width:calc(100% - 300px);flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:5px;scrollbar-width:none}
+  #toolbar::-webkit-scrollbar{display:none}
+  #toolbar>*{flex:none}
+  #toolbar .tbtn span{display:none}
+  .seg button{padding:6px 9px;font-size:11px}
+  .tbtn{padding:7px 8px}
+  #panel{top:58px;right:8px;left:auto;width:300px;bottom:auto;max-height:calc(100% - 118px)}
+  #panel .ph{padding:6px 12px}
+  #panel .ph h3{font-size:15px}
+  #presets{bottom:6px;left:8px;right:8px;transform:none;max-width:none}
+  #presets button{padding:7px 10px;font-size:11.5px}
+  #legend{display:none}
+  #balcony,#trainHud{top:52px;left:8px;transform:none;min-width:0;width:320px;padding:6px 10px 8px}
+  #balcony svg{width:130px;height:66px;margin:2px auto}
+  #balcony .u{font-size:16px}
+  #poiCard,#ctxCard{left:8px;top:52px;bottom:auto;max-height:calc(100% - 110px);overflow-y:auto}
+  #toast{top:52px}
+  .lbl{font-size:9.5px;padding:3px 7px}
 }
 </style>
 <script type="importmap">
@@ -2405,6 +2480,7 @@ function enterBalcony() {
   const vW = dirW(vx, vz);
   const target = C.clone().addScaledVector(vW, 0.6); target.y -= 0.04;
   balc = { C, vW, theta0: Math.atan2(-vW.x, -vW.z), u, bearing: norm360(Math.atan2(vW.x, -vW.z) / DEG) };
+  if (isNarrow()) setPanelOpen(false);
   mode = 'balcony'; sweep = null; activePreset = 'balcony'; setPresetUI('balcony'); setF13(false);
   controls.autoRotate = false; $('#btnRotate').classList.remove('on');
   T.unitBox.visible = false; T.pin.visible = false;
@@ -2589,8 +2665,11 @@ $('#btnPortrait').addEventListener('click', () => { const on = document.body.cla
 const hudToggle = () => document.body.classList.toggle('hud-off');
 $('#btnHud').addEventListener('click', hudToggle); $('#restore').addEventListener('click', hudToggle);
 $('#btnFull').addEventListener('click', () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); });
+const isNarrow = () => matchMedia('(max-width:760px), (max-height:500px)').matches;
+const setPanelOpen = (open) => { $('#panel').classList.toggle('collapsed', !open); $('#panelToggle').textContent = open ? '–' : '+'; };
+if (isNarrow()) setPanelOpen(false);   // điện thoại: bảng hàng thu gọn mặc định để thấy sa bàn
 $('#panelToggle').addEventListener('click', () => { const c = $('#panel').classList.toggle('collapsed'); $('#panelToggle').textContent = c ? '+' : '–'; });
-document.querySelectorAll('#presets button').forEach((b) => b.addEventListener('click', () => goPreset(b.dataset.preset)));
+document.querySelectorAll('#presets button').forEach((b) => b.addEventListener('click', () => { if (isNarrow()) setPanelOpen(false); goPreset(b.dataset.preset); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }));
 document.querySelectorAll('.towerbtns button').forEach((b) => b.addEventListener('click', () => selectUnit(b.dataset.tower, sel.floor, sel.code)));
 $('#floorSel').addEventListener('change', (e) => selectUnit(sel.tower, +e.target.value, sel.code));
 const stepFloor = (d) => { let f = sel.floor + d; if (f === 13) f += d; f = clamp(f, 2, 45); selectUnit(sel.tower, f, sel.code); };

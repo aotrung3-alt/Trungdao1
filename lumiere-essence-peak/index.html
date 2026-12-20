@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>LUMIÈRE Essence Peak — Sa bàn 3D tương tác</title>
-<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Người xem xoay quanh mô hình có tuyến metro trên cao, chọn tòa, tầng và mã căn để xem thông số, đứng ban công nhìn toàn cảnh 160°, xem 23 tiện ích ngoại thất, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
+<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Người xem xoay quanh mô hình có tuyến metro trên cao, chọn tòa, tầng và mã căn để xem thông số, đứng ban công nhìn toàn cảnh 160°, xem 23 tiện ích ngoại thất, theo tàu cao tốc chạy trên tuyến trên cao, xem các cụm tòa cao tầng lân cận trong đại đô thị ở chế độ kính thật, khối trắng mờ hoặc ẩn kèm thẻ so sánh, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -113,6 +113,21 @@ body.hud-off #hud{display:none}
 #poiCard p{font-size:12.5px;color:#cfd8e2;margin:8px 0 12px;line-height:1.55}
 #poiCard .x{position:absolute;right:10px;top:10px}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Thẻ so sánh cụm cao tầng xung quanh */
+#ctxCard{position:absolute;left:18px;bottom:170px;width:340px;padding:14px 16px;display:none}
+#ctxCard.show{display:block;animation:pop .25s ease}
+#ctxCard .x{position:absolute;right:10px;top:10px}
+#ctxCard .k{font-size:10px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;padding-right:34px}
+#ctxCard h4{font-family:var(--serif);font-size:21px;font-weight:600;color:#fff;line-height:1.15;margin:3px 0 8px;padding-right:20px}
+#ctxCard dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:11.5px}
+#ctxCard dt{color:var(--muted)}
+#ctxCard dd{color:var(--ink);text-align:right}
+#ctxCard .cmp{margin:10px 0;padding:8px 10px;border:1px solid rgba(197,160,89,.35);border-radius:10px;background:rgba(197,160,89,.08);font-size:11.5px;line-height:1.5;color:#e9dfc6}
+#ctxCard .cmp b{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+body.portrait #ctxCard{left:10px;right:10px;width:auto;bottom:auto;top:150px}
+body.speed #ctxCard{display:none}
+.lbl.proj{border-color:rgba(230,207,152,.75)}
 
 /* Balcony */
 #balcony{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:10px 16px 12px;display:none;text-align:center;min-width:330px}
@@ -238,6 +253,13 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
       </div>
       <button class="tbtn panel" id="btnFw" title="Bắn pháo hoa bên Hồ Thiên Nga (F)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M4.9 19.1l3.5-3.5M15.6 8.4l3.5-3.5"/></svg><span>Pháo hoa</span></button>
+      <div class="seg panel" id="ctxSeg" title="Hiển thị các cụm cao tầng xung quanh">
+        <button data-ctx="real" class="on" title="Thực tế — kính kiến trúc dịu mắt">Thực tế</button>
+        <button data-ctx="mass" title="Tôn bật Essence Peak — khối trắng mờ">Khối trắng</button>
+        <button data-ctx="hide" title="Ẩn các tòa xung quanh">Ẩn</button>
+      </div>
+      <button class="tbtn panel on" id="btnProj" title="Bật/tắt nhãn tên dự án, VEC & Hồ Thiên Nga">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9l5-3v15M9 21V4l6 3v14M15 21V11l5 2v8M2 21h20"/></svg><span>Dự án</span></button>
       <button class="tbtn panel on" id="btnLabels" title="Bật/tắt nhãn (L)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h12l4 5-4 5H3z"/></svg><span>Nhãn</span></button>
       <button class="tbtn panel" id="btnRotate" title="Tự xoay camera">
@@ -296,6 +318,7 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
 
     <nav id="presets" class="panel pe">
       <button data-preset="overview" class="on">Toàn khu</button>
+      <button data-preset="gg">Toàn cảnh 13 tòa Global Gate</button>
       <button data-preset="p1">Peak 1 (Y2)</button>
       <button data-preset="p2">Peak 2 (Y3)</button>
       <button data-preset="park">Nội khu &amp; Hồ bơi</button>
@@ -306,13 +329,21 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
     </nav>
 
     <div id="legend" class="panel pe">
-      <div><b>ĐB</b>Đại lộ Trường Sa 72,5 m · Metro trên cao · Thịnh Vượng</div>
-      <div><b>ĐN</b>Hồ Thiên Nga 32 ha · Wonderland 5,6 ha · The Grand Expo</div>
+      <div><b>ĐB</b>Trường Sa 72,5 m · Metro · The Continental · Grand Avenue</div>
+      <div><b>ĐN</b>Hồ Thiên Nga 32 ha · The Grand Expo · The Cosmopolitan</div>
       <div><b>TN</b>Thấp tầng Tinh Hoa · Sông Hồng · Cầu Tứ Liên</div>
-      <div><b>TB</b>Công viên · Nhà để xe · TMDV · Đường TP5</div>
+      <div><b>TB</b>Công viên · LUMIÈRE Prime Hills · Đường TP5</div>
       <div class="hint">Kéo để xoay · Cuộn để thu phóng · Chuột phải để dịch · Bấm vào tháp để chọn căn · Phím H / L / F / T / 1-2-3</div>
     </div>
 
+    <div id="ctxCard" class="panel pe">
+      <button class="iconbtn x" id="ctxClose">×</button>
+      <div class="k" id="ctxDir"></div>
+      <h4 id="ctxTitle"></h4>
+      <dl><dt>Chủ đầu tư</dt><dd id="ctxDev"></dd><dt>Số tòa & hình khối</dt><dd id="ctxBlocks"></dd><dt>Quy mô</dt><dd id="ctxScale"></dd><dt>Tiến độ bàn giao</dt><dd>Theo công bố của chủ đầu tư</dd><dt>Tương quan</dt><dd id="ctxRel"></dd></dl>
+      <div class="cmp"><b>So với Essence Peak</b><span id="ctxCmp"></span></div>
+      <button class="btn-line" id="ctxFly">Bay tới cụm tòa ›</button>
+    </div>
     <div id="poiCard" class="panel pe">
       <button class="iconbtn x" id="poiClose">×</button>
       <h4><span class="num" id="poiNum">1</span><span id="poiName"></span></h4>
@@ -1420,43 +1451,28 @@ function lowRiseBlock(xa, xb, zs, street = true) {
   }
   houseRow(xa, xb, zs + 20.5, 0); houseRow(xa, xb, zs + 37.5, Math.PI);
 }
-// --- ĐB: Phân khu Thịnh Vượng bên kia Trường Sa — công viên đối diện dự án, hồ cảnh quan riêng, tháp cao tầng & thấp tầng
+// --- ĐB: Phân khu Thịnh Vượng bên kia Trường Sa — công viên, hồ cảnh quan riêng & thấp tầng (cao tầng: xem mục 11b)
 {
   flatRect(-1500, -111.5, 1500, -900, Y.grass, M.grass);
-  // công viên đối diện (như phối cảnh chủ đầu tư)
-  for (const [r0, r1] of [[34, 38], [62, 66], [92, 95]]) flatShape(circlePts(-20, -215, r1, 48), Y.paving, M.paving, [circlePts(-20, -215, r0, 48)]);
-  pathStrip([-160, -150], [120, -280], 4); pathStrip([-160, -280], [120, -150], 4);
-  for (let i = 0; i < 140; i++) { const a = R(0, 6.28), r = R(12, 125); addTree(-20 + Math.cos(a) * r, clamp(-215 + Math.sin(a) * r * 0.85, -335, -120), R(0.9, 1.3), rand() < 0.2 ? 1 : 0); }
+  // công viên giữa Grand Avenue và The Continental
+  for (const [r0, r1] of [[30, 34], [58, 62]]) flatShape(circlePts(-165, -225, r1, 48), Y.paving, M.paving, [circlePts(-165, -225, r0, 48)]);
+  pathStrip([-232, -160], [-98, -290], 4); pathStrip([-232, -290], [-98, -160], 4);
+  for (let i = 0; i < 80; i++) { const a = R(0, 6.28), r = R(10, 70); addTree(-165 + Math.cos(a) * r, clamp(-225 + Math.sin(a) * r * 0.9, -300, -150), R(0.9, 1.3), rand() < 0.2 ? 1 : 0); }
   // hồ cảnh quan Thịnh Vượng
   const tvLake = roundRectPts(278, -230, 300, 196, 46, 8);
   flatShape(offsetPoly(tvLake, 7), Y.sidewalk, M.sidewalk, [tvLake]);
   flatShape(tvLake, Y.water, M.water2);
   { const samp = samplePerimeter(offsetPoly(tvLake, 12), 14); samp.forEach((p) => addTree(p.x, p.z, 1.1)); }
-  // tháp cao tầng ven trục
-  const geoms = [];
-  for (const [x, z, h] of [[-470, -170, 118], [-395, -215, 96], [-320, -170, 124], [-245, -215, 88], [520, -175, 104], [600, -230, 92], [470, -300, 80]]) {
-    flatRect(x - 34, z - 30, x + 34, z + 30, Y.paving, M.plaza);
-    geoms.push(boxUV(52, 10, 40, x, z), boxUV(24, h, 24, x, z, 0.2, 10));
-  }
-  const m = new THREE.Mesh(mergeGeometries(geoms), cityMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
   for (let k = 0; k < 8; k++) lowRiseBlock(-700, 650, -400 - 46 * k, k > 0);
   flatRect(-700, -400, 650, -388, Y.sidewalk, M.sidewalk); flatRect(-700, -398, 650, -390, Y.road, M.asphalt);
 }
-// --- ĐN: Cát Tường & Vincom Mega Mall (bên kia Trường Sa, cuối hồ)
+// --- ĐN: Phân khu Cát Tường & Vincom Mega Mall (bên kia Trường Sa, cuối hồ)
 {
-  flatRect(700, -125, 1150, -520, Y.paving, M.plaza);
-  const geoms = [boxUV(250, 26, 140, 930, -330)];
-  for (const [x, z, h] of [[760, -170, 92], [830, -170, 78], [1080, -170, 96], [1100, -460, 70], [760, -470, 84]]) geoms.push(boxUV(26, h, 26, x, z, 0.1));
-  const m = new THREE.Mesh(mergeGeometries(geoms), commMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
+  flatRect(590, -125, 1150, -520, Y.paving, M.plaza);
+  const m = new THREE.Mesh(boxUV(250, 26, 140, 930, -330), commMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
   const signMat = reg('led', new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffd2a0, emissiveIntensity: 0.5 }), 0.8);
   box(120, 3, 0.4, signMat, 930, 19, -259.6, 0, site, false);
-}
-// --- ĐN: Tổ hợp Khách sạn quốc tế 5* & Văn phòng cao cấp (góc hồ giáp Trường Sa)
-{
-  flatRect(505, -34, 650, 75, Y.paving, M.plaza);
-  const geoms = [boxUV(120, 16, 84, 575, 18), boxUV(34, 168, 28, 548, -2, 0, 16), boxUV(32, 146, 28, 604, 40, 0, 16), boxUV(30, 8, 8, 576, 19, -0.95, 116)];
-  const m = new THREE.Mesh(mergeGeometries(geoms), commMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
-  for (const [x, z, h] of [[548, -2, 184], [604, 40, 162]]) { const c = new THREE.Mesh(new THREE.BoxGeometry(35, 0.8, 29), ledGold); c.position.set(x, h - 0.4, z); site.add(c); }
+  for (let x = 840; x < 1140; x += 30) for (let z = -430; z > -515; z -= 40) houseList.push({ x, z, w: 11, d: 12, h: 9.5, rot: 0, villa: true });
 }
 // --- ĐN: Công viên chủ đề trẻ em Wonderland 5,6 ha (dải bờ hồ phía Tây Bắc)
 {
@@ -1493,26 +1509,115 @@ function lowRiseBlock(xa, xb, zs, street = true) {
     for (let t = 0; t < 2; t++) { const rf = new THREE.Mesh(hallRoofG, hallRoof); rf.scale.set(186 - t * 34, 10 - t * 3, 72 - t * 26); rf.position.y = 14 + t * 6.5; rf.castShadow = true; hg.add(rf); }
   }
   for (let i = 0; i < 160; i++) { const a = R(0, 6.28), r = R(158, 210); addTree(830 + Math.cos(a) * r, 430 + Math.sin(a) * r, R(0.9, 1.2)); }
-  addLabel('<b>ĐÔNG NAM</b><span>Trung tâm Hội chợ Triển lãm Quốc gia · The Grand Expo</span>', 'lbl dir', vg, 0, 80, 0, 'land');
+  addLabel('<b>ĐÔNG NAM</b><span>Trung tâm Hội chợ Triển lãm Quốc gia · The Grand Expo</span>', 'lbl dir proj', vg, 0, 80, 0, 'proj');
 }
-// --- TB: Công viên · Nhà để xe · Thương mại dịch vụ
+// --- TB: Công viên cây xanh (cụm LUMIÈRE Prime Hills: xem mục 11b)
 {
   flatRect(-560, -39, -117, 39, Y.grass, M.grass2);
-  flatShape(roundRectPts(-188, 0, 130, 64, 20), Y.paving, M.paving, [roundRectPts(-188, 0, 124, 58, 17)]);
-  pathStrip([-253, 0], [-123, 0], 3);
-  for (let i = 0; i < 90; i++) addTree(R(-255, -122), R(-34, 34), R(0.9, 1.3), rand() < 0.3 ? 1 : 0);
-  // nhà để xe nhiều tầng
-  const pk = [];
-  for (let lv = 0; lv < 6; lv++) pk.push(new THREE.BoxGeometry(118, 0.6, 58).translate(-360, lv * 3.3 + 0.3, 0));
-  for (let x = -416; x <= -304; x += 8) for (const z of [-28, 28]) pk.push(new THREE.BoxGeometry(0.6, 16.5, 0.6).translate(x, 8.25, z));
-  for (let lv = 1; lv < 6; lv++) for (const z of [-28.8, 28.8]) pk.push(new THREE.BoxGeometry(118, 1.0, 0.3).translate(-360, lv * 3.3 + 1.1, z));
-  const pm = new THREE.Mesh(mergeGeometries(pk), M.concrete); pm.castShadow = true; pm.receiveShadow = true; site.add(pm);
-  flatRect(-418, -28, -302, 28, 17.2, M.grass);
-  // khối thương mại dịch vụ
-  const geoms = [boxUV(90, 22, 60, -500, 0), boxUV(36, 64, 30, -510, -5, 0, 22)];
-  const m = new THREE.Mesh(mergeGeometries(geoms), commMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
-  const signMat = reg('led', new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe2a8, emissiveIntensity: 0.5 }), 0.7);
-  box(70, 1.2, 0.3, signMat, -500, 16, -30.2, 0, site, false);
+  flatShape(roundRectPts(-181, 0, 116, 64, 20), Y.paving, M.paving, [roundRectPts(-181, 0, 110, 58, 17)]);
+  pathStrip([-240, 0], [-122, 0], 3);
+  for (let i = 0; i < 80; i++) addTree(R(-242, -122), R(-34, 34), R(0.9, 1.3), rand() < 0.3 ? 1 : 0);
+  flatRect(-560, -36, -250, 36, Y.paving, M.plaza);
+}
+
+/* =====================================================================
+   11b. SKYLINE GLOBAL GATE — 5 CỤM CAO TẦNG XUNG QUANH (bối cảnh tiết chế)
+   Kính xám xanh / champagne nhạt, lưới cửa sổ procedural, không viền đen.
+   3 chế độ: Thực tế · Khối trắng mờ · Ẩn
+   ===================================================================== */
+const CTX_H = 155;                                   // 45 tầng ≈ 155 m
+const facCtx = makeFacade({ gA: '#9fb0b6', gB: '#6b7d86', frame: '#cfc8b8', span: '#d8d2c6', lit: 0.2, seed: 61 });
+const facCtx2 = makeFacade({ gA: '#93aebf', gB: '#5a7286', frame: '#c4ccd2', span: '#b9c2c8', lit: 0.28, seed: 67 });
+const ctxGlass = reg('glass', reg('win', new THREE.MeshStandardMaterial({ map: facCtx.map, emissiveMap: facCtx.emi, emissive: 0xffffff, emissiveIntensity: 0, metalness: 0.45, roughness: 0.32, envMapIntensity: 0.7 }), 0.42), 0.7);
+const ctxGlass2 = reg('glass', reg('win', new THREE.MeshStandardMaterial({ map: facCtx2.map, emissiveMap: facCtx2.emi, emissive: 0xffffff, emissiveIntensity: 0, metalness: 0.6, roughness: 0.2, envMapIntensity: 0.9 }), 0.5), 0.9);
+const ctxSolid = std(0xd9d4ca, 0.8, 0.05);
+const ctxWarm = reg('warm', new THREE.MeshStandardMaterial({ color: 0xe9dcc4, emissive: 0xffc98a, emissiveIntensity: 0.1, roughness: 0.6 }), 0.35);
+const ctxMass = new THREE.MeshStandardMaterial({ color: 0xf4f2ed, roughness: 0.92, transparent: true, opacity: 0.5 });
+const ctxPick = [], CTX = [];
+const rotPts = (pts, cx, cz, rot) => { const c = Math.cos(rot), s = Math.sin(rot); return pts.map(([x, z]) => [cx + x * c - z * s, cz + x * s + z * c]); };
+const lOutline = (a, b, w) => [[0, 0], [a, 0], [a, w], [w, w], [w, b], [0, b]].map(([x, z]) => [x - a / 2, z - b / 2]);
+const yCtx = (L = 22, W = 14) => yOutline([{ a: 90, L, W }, { a: 210, L, W }, { a: 330, L, W }], 2, 4);
+// thân tháp: tường kính (UV theo mét) + mái + gờ mái + dải sảnh sáng ấm
+function ctxTower(G, ptsIn, y0 = 0, h = CTX_H, glass = 'glass') {
+  const pts = ensureCCW(ptsIn);
+  G[glass].push(wallGeom(pts, y0 + 6, h, 19.2, 52.8));
+  G.warm.push(wallGeom(pts, y0, y0 + 6, 4, 4));
+  G.solid.push(capGeom(pts, h + 0.02), prismGeom(scalePtsAbout(pts, 1.02), h, h + 2.4), prismGeom(scalePtsAbout(pts, 1.03), y0 + 6, y0 + 6.5));
+}
+function scalePtsAbout(pts, s) { const c = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]); return pts.map(([x, z]) => [c[0] + (x - c[0]) * s, c[1] + (z - c[1]) * s]); }
+function ctxCluster(info, build) {
+  const g = new THREE.Group(); site.add(g);
+  const G = { glass: [], glass2: [], solid: [], warm: [] };
+  build(G);
+  const meshes = [];
+  for (const [k, mat] of [['glass', ctxGlass], ['glass2', ctxGlass2], ['solid', ctxSolid], ['warm', ctxWarm]]) {
+    if (!G[k].length) continue;
+    const m = new THREE.Mesh(mergeGeometries(G[k]), mat); m.castShadow = true; m.receiveShadow = true;
+    m.userData.real = mat; m.userData.ctx = info.id; g.add(m); meshes.push(m); ctxPick.push(m);
+  }
+  const lbl = addLabel(`<b>${info.short}</b><span>${info.name}</span>`, 'lbl dir proj', g, info.lx, CTX_H + 26, info.lz, 'projc');
+  lbl.element.style.pointerEvents = 'auto'; lbl.element.style.cursor = 'pointer';
+  lbl.element.addEventListener('click', (e) => { e.stopPropagation(); showCtx(info.id); });
+  CTX.push({ ...info, g, meshes });
+}
+// 1) Imperia Signature – The Continental (MIK): 2 tháp chữ Y — Đông Bắc, bên kia Trường Sa
+ctxCluster({ id: 'cont', short: 'ĐÔNG BẮC · BÊN KIA TRƯỜNG SA', name: 'Imperia Signature – The Continental', lx: 25, lz: -205,
+  title: 'Imperia Signature – The Continental', dev: 'MIK Group', blocks: '2 tòa 45 tầng chữ Y: Atlantic (Y4) & Pacific (Y5)', scale: '~1.706 căn · Lô A5, phân khu Thịnh Vượng',
+  rel: 'Đối diện LUMIÈRE Essence Peak qua đại lộ Trường Sa (8 làn chính + Metro trên cao).' }, (G) => {
+  flatRect(-60, -150, 110, -262, Y.paving, M.plaza);
+  ctxTower(G, rotPts(yCtx(23, 15), -20, -190, 0.12)); ctxTower(G, rotPts(yCtx(23, 15), 72, -218, -0.2));
+  G.solid.push(boxUV(150, 5, 92, 25, -206));
+});
+// 2) LUMIÈRE Prime Hills (Masterise): Skyline B1 – Văn phòng – Cityline A1 (chữ L) + nhà xe nổi 5 tầng — Tây Bắc, cùng bên Trường Sa
+ctxCluster({ id: 'prime', short: 'TÂY BẮC · CÙNG BÊN TRƯỜNG SA', name: 'LUMIÈRE Prime Hills', lx: -430, lz: 0,
+  title: 'LUMIÈRE Prime Hills', dev: 'Masterise Homes', blocks: '2 tòa căn hộ 45 tầng chữ L: Skyline (B1), Cityline (A1) · 1 tháp văn phòng 45 tầng · nhà xe nổi 5 tầng', scale: 'Cửa ngõ phân khu Tinh Hoa, dọc trục Trường Sa',
+  rel: 'Cùng chủ đầu tư Masterise Homes, nằm phía Tây Bắc dọc trục Trường Sa.' }, (G) => {
+  ctxTower(G, rotPts(lOutline(46, 44, 17), -510, 0, Math.PI / 2));            // Skyline B1
+  ctxTower(G, roundRectPts(-430, 0, 38, 38, 5, 3), 0, CTX_H, 'glass2'); // Văn phòng
+  ctxTower(G, rotPts(lOutline(46, 44, 17), -350, 0, Math.PI));               // Cityline A1
+  for (let lv = 0; lv <= 5; lv++) G.solid.push(new THREE.BoxGeometry(54, 0.6, 60).translate(-277, lv * 3.3 + 0.3, 0));
+  for (let x = -302; x <= -252; x += 8.3) for (const z of [-29, 29]) G.solid.push(new THREE.BoxGeometry(0.6, 16.5, 0.6).translate(x, 8.25, z));
+  for (let lv = 1; lv <= 5; lv++) for (const z of [-29.8, 29.8]) G.solid.push(new THREE.BoxGeometry(54, 1.0, 0.3).translate(-277, lv * 3.3 + 1.1, z));
+});
+// 3) Masteri Grand Avenue (Masterise): The Sunrise S1 & The Sunset S2 (chữ L) + công viên đệm ~1 ha — Tây Bắc, bên kia Trường Sa
+ctxCluster({ id: 'grand', short: 'TÂY BẮC · BÊN KIA TRƯỜNG SA', name: 'Masteri Grand Avenue', lx: -400, lz: -205,
+  title: 'Masteri Grand Avenue', dev: 'Masterise Homes', blocks: '2 tòa 45 tầng chữ L: The Sunrise (S1) & The Sunset (S2)', scale: '~1.640 căn · công viên đệm ~1 ha mặt Trường Sa',
+  rel: 'Đối diện LUMIÈRE Prime Hills qua đại lộ Trường Sa, phân khu Thịnh Vượng.' }, (G) => {
+  flatRect(-545, -116, -255, -152, Y.grass, M.grass2);
+  for (let i = 0; i < 70; i++) addTree(R(-540, -260), R(-149, -119), R(0.9, 1.25), rand() < 0.3 ? 1 : 0);
+  flatRect(-545, -156, -255, -262, Y.paving, M.plaza);
+  ctxTower(G, rotPts(lOutline(48, 44, 17), -335, -205, -Math.PI / 2));       // The Sunrise S1
+  ctxTower(G, rotPts(lOutline(48, 44, 17), -470, -205, 0));                  // The Sunset S2
+});
+// 4) Imperia Signature – The Cosmopolitan (MIK): M1 Mayfair (L) · M2 Monaco (Y) · M3 Madison (L) trên khối đế 8 tầng — Đông Nam, phân khu Cát Tường
+ctxCluster({ id: 'cosmo', short: 'ĐÔNG NAM · CÁT TƯỜNG', name: 'Imperia Signature – The Cosmopolitan', lx: 700, lz: -195,
+  title: 'Imperia Signature – The Cosmopolitan', dev: 'MIK Group', blocks: '3 tòa 45 tầng: M1 Mayfair (chữ L), M2 Monaco (chữ Y), M3 Madison (chữ L) trên khối đế 4 tầng TM + 4 tầng tiện ích', scale: 'Lô HH3, phân khu Cát Tường · công viên 1,5 ha',
+  rel: 'Bên kia Hồ Thiên Nga và Trường Sa, gần Vincom Mega Mall.' }, (G) => {
+  const PH = 30;
+  G.warm.push(boxUV(200, 6, 84, 690, -185));
+  G.solid.push(boxUV(200, PH - 6, 84, 690, -185, 0, 6));
+  for (let i = 0; i < 26; i++) addTree(R(600, 790), R(-138, -128), 1);
+  ctxTower(G, rotPts(lOutline(40, 38, 16), 625, -170, Math.PI / 2), PH);     // M1 Mayfair — sát Trường Sa
+  ctxTower(G, rotPts(yCtx(21, 15), 690, -192, 0.3), PH);                    // M2 Monaco
+  ctxTower(G, rotPts(lOutline(40, 38, 16), 757, -205, Math.PI), PH);        // M3 Madison — lùi vào trong
+});
+// 5) Tổ hợp khách sạn 5* & tháp văn phòng hạng A (góc hồ giáp Trường Sa)
+ctxCluster({ id: 'hotel', short: 'ĐÔNG NAM · BỜ HỒ THIÊN NGA', name: 'Khách sạn 5* & Văn phòng hạng A', lx: 576, lz: 18,
+  title: 'Tổ hợp Khách sạn 5* & Văn phòng hạng A', dev: 'Theo quy hoạch Vinhomes Global Gate', blocks: 'Tháp khách sạn & tháp văn phòng 45 tầng trên khối đế, cầu nối trên cao', scale: 'Góc Hồ Thiên Nga giáp đại lộ Trường Sa',
+  rel: 'Điểm nhấn cao tầng bên kia hồ khi nhìn từ các căn hướng hồ của Peak 2.' }, (G) => {
+  flatRect(505, -34, 650, 75, Y.paving, M.plaza);
+  G.warm.push(boxUV(120, 6, 84, 575, 18)); G.solid.push(boxUV(120, 10, 84, 575, 18, 0, 6));
+  ctxTower(G, roundRectPts(548, -2, 34, 28, 4, 3), 16, CTX_H, 'glass2');
+  ctxTower(G, roundRectPts(604, 40, 32, 28, 4, 3), 16, CTX_H - 10, 'glass');
+  G.solid.push(boxUV(30, 8, 8, 576, 19, -0.95, 112));
+});
+const CTX_EP = 'Essence Peak: 2 tháp chữ Y trên 15.130 m², 14–21 căn/sàn, nhiều căn góc 3PN/4PN có Private Lift, tầng 13 tiện ích trong nhà.';
+let ctxMode = 'real';
+function setCtxMode(m) {
+  ctxMode = m;
+  for (const c of CTX) for (const mesh of c.meshes) { mesh.visible = m !== 'hide'; mesh.material = m === 'mass' ? ctxMass : mesh.userData.real; mesh.castShadow = m === 'real'; }
+  document.querySelectorAll('#ctxSeg button').forEach((b) => b.classList.toggle('on', b.dataset.ctx === m));
+  shadowDirty = 2; if (typeof refreshLabels === 'function') refreshLabels();
 }
 // --- TN: Phân khu thấp tầng Tinh Hoa (InstancedMesh, mái trung tính)
 for (let k = 0; k < 18; k++) { const zs = 47 + 46 * k; lowRiseBlock(-560, -119, zs, k > 0); lowRiseBlock(-95, 95, zs, k > 0); }
@@ -1619,10 +1724,9 @@ function updateCars(dt) {
    ===================================================================== */
 addLabel('<b>ĐÔNG BẮC</b><span>Đại lộ Trường Sa · 72,5 m · Metro trên cao</span>', 'lbl dir', site, 20, 28, MZ, 'land');
 addLabel('<b>ĐÔNG BẮC</b><span>Phân khu Thịnh Vượng</span>', 'lbl dir', site, -20, 60, -330, 'land');
-addLabel('<b>ĐÔNG NAM</b><span>Hồ Thiên Nga 32 ha</span>', 'lbl dir', site, 360, 30, 300, 'land');
-addLabel('<b>ĐÔNG NAM</b><span>Khách sạn quốc tế 5* & Văn phòng</span>', 'lbl dir', site, 575, 200, 18, 'land');
-addLabel('<b>ĐÔNG NAM</b><span>Cát Tường · Vincom Mega Mall</span>', 'lbl dir', site, 930, 60, -330, 'land');
-addLabel('<b>TÂY BẮC</b><span>Công viên · Nhà để xe · TMDV</span>', 'lbl dir', site, -330, 50, 0, 'land');
+addLabel('<b>ĐÔNG NAM</b><span>Hồ Thiên Nga 32 ha</span>', 'lbl dir proj', site, 360, 30, 300, 'proj');
+addLabel('<b>ĐÔNG NAM</b><span>Vincom Mega Mall · thấp tầng Cát Tường</span>', 'lbl dir', site, 930, 60, -330, 'land');
+addLabel('<b>TÂY BẮC</b><span>Công viên cây xanh</span>', 'lbl dir', site, -181, 30, 0, 'land');
 addLabel('Tàu cao tốc · 288 km/h', 'lbl', HSR.trains[0].g, -HSR.P * 4, 9, 0, 'land');
 addLabel('Đường TP5', 'lbl', site, -107, 8, 160, 'land');
 addLabel('Đường dạo ven hồ', 'lbl', site, 122, 6, 300, 'land');
@@ -1809,6 +1913,7 @@ function presetView(name) {
     case 'p2': return at(24, 265, 115, P2.x, 85, P2.z);
     case 'park': return at(100, 92, 70, -1, 0, -4);
     case 'f13': { const a = P2.lakeArm, r = 20; return at(a - 20, 62, 10, P2.x + Math.cos(a * DEG) * r, fy(13) + 1.5, P2.z + Math.sin(a * DEG) * r); }
+    case 'gg': return at(118, 1050, 560, 60, 60, -110);
     case 'lake': { const t = toW(15, 70, -5), p = toW(395, 52, 585); return { p, t }; }
   }
 }
@@ -2051,9 +2156,13 @@ function setTOD(i) { todTarget = i; document.querySelectorAll('#todSeg button').
 document.querySelectorAll('#todSeg button').forEach((b) => b.addEventListener('click', () => setTOD(+b.dataset.tod)));
 $('#btnFw').addEventListener('click', fireworksShow);
 let labelsOn = true, f13On = false;
+let projLabelsOn = true;
 function refreshLabels() {
   const tierT = activePreset === 'p1' ? 'P1' : activePreset === 'p2' ? 'P2' : activePreset === '' ? sel.tower : null;
-  labelObjs.forEach(({ obj, cat }) => { obj.visible = labelsOn && (cat === 'f13' ? f13On : cat === 'poi' ? !f13On : cat.startsWith('tier') ? cat === 'tier-' + tierT : true); });
+  labelObjs.forEach(({ obj, cat }) => {
+    obj.visible = labelsOn && (cat === 'f13' ? f13On : cat === 'poi' ? !f13On : cat.startsWith('tier') ? cat === 'tier-' + tierT
+      : cat === 'proj' ? projLabelsOn : cat === 'projc' ? projLabelsOn && ctxMode !== 'hide' : true);
+  });
 }
 function setF13(v) { f13On = v; refreshLabels(); }
 $('#btnLabels').addEventListener('click', () => { labelsOn = !labelsOn; $('#btnLabels').classList.toggle('on', labelsOn); refreshLabels(); });
@@ -2072,13 +2181,29 @@ $('#btnBalcony').addEventListener('click', enterBalcony);
 $('#btnLocate').addEventListener('click', () => { if (mode === 'balcony') exitBalcony(true); else locateUnit(); });
 $('#balcExit').addEventListener('click', () => exitBalcony(true));
 $('#balcSweep').addEventListener('click', startSweep);
+document.querySelectorAll('#ctxSeg button').forEach((b) => b.addEventListener('click', () => setCtxMode(b.dataset.ctx)));
+$('#btnProj').addEventListener('click', () => { projLabelsOn = !projLabelsOn; $('#btnProj').classList.toggle('on', projLabelsOn); refreshLabels(); });
+let ctxCur = null;
+function showCtx(id) {
+  const c = CTX.find((x) => x.id === id); if (!c) return; ctxCur = c;
+  $('#ctxDir').textContent = c.short; $('#ctxTitle').textContent = c.title; $('#ctxDev').textContent = c.dev;
+  $('#ctxBlocks').textContent = c.blocks; $('#ctxScale').textContent = c.scale; $('#ctxRel').textContent = c.rel; $('#ctxCmp').textContent = CTX_EP;
+  $('#poiCard').classList.remove('show'); $('#ctxCard').classList.add('show');
+}
+$('#ctxClose').addEventListener('click', () => $('#ctxCard').classList.remove('show'));
+$('#ctxFly').addEventListener('click', () => {
+  if (!ctxCur) return; if (mode === 'balcony') exitBalcony(false); stopFollow();
+  const t = toW(ctxCur.lx, 70, ctxCur.lz), toLot = new THREE.Vector2(-ctxCur.lx, -ctxCur.lz).normalize();
+  const p = toW(ctxCur.lx + toLot.x * 330 + toLot.y * 120, 170, ctxCur.lz + toLot.y * 330 - toLot.x * 120);
+  activePreset = ''; setPresetUI(''); flyTo(p, t, 2.4, { fov: 42 });
+});
 let poiCur = null;
 function showPoi(id, k = 0) {
   const p = POIS.find((x) => x[0] === id);
   poiCur = { pos: p[2][k], y: 1 };
   $('#poiNum').textContent = id; $('#poiName').textContent = p[1];
   $('#poiDesc').textContent = p[3] + (p[2].length > 1 ? ` (${p[2].length} vị trí trên mặt bằng)` : '');
-  $('#poiCard').classList.add('show');
+  $('#ctxCard').classList.remove('show'); $('#poiCard').classList.add('show');
 }
 function showF13(key) {
   const T = TOWERS[key], A = T.cfg.arms.find((x) => x.a === T.cfg.lakeArm);
@@ -2109,7 +2234,8 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   if (moved > 5 || dt > 450) return;
   const r = renderer.domElement.getBoundingClientRect();
   ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
-  const hit = ray.intersectObjects(pickables, false)[0]; if (!hit) return;
+  const hit = ray.intersectObjects([...pickables, ...ctxPick.filter((m) => m.visible)], false)[0]; if (!hit) return;
+  if (hit.object.userData.ctx) { showCtx(hit.object.userData.ctx); return; }
   const key = hit.object.userData.tower, T = TOWERS[key], lp = T.group.worldToLocal(hit.point.clone());
   let f = lp.y < LOBBY ? 2 : clamp(Math.floor((lp.y - LOBBY) / FH) + 2, 2, 45); if (f === 13) f = 14;
   const lay = layoutFor(key, f), dist = (x) => { const h = unitGeom(key, f, x).hit; return Math.hypot(h.x - lp.x, h.z - lp.z); };
@@ -2162,7 +2288,7 @@ applyTOD(0); todApplied = 0;
 renderPanel(); highlight(); refreshLabels();
 { const v = presetView('overview'); camera.position.copy(v.p).add(new THREE.Vector3(0, 220, 0)).multiplyScalar(1.25); controls.target.copy(v.t); camera.lookAt(v.t); flyTo(v.p, v.t, 3.2, { arc: 0 }); }
 loop();
-window.__sandtable = { skip: () => { if (tween) { tween.t = tween.dur; updateTween(0); } todCur = todTarget; }, scene, camera, controls, TOWERS, selectUnit, goPreset, startFollow, stopFollow, HSR, setTOD, fireworksShow, enterBalcony, exitBalcony, renderer };
+window.__sandtable = { skip: () => { if (tween) { tween.t = tween.dur; updateTween(0); } todCur = todTarget; }, scene, camera, controls, TOWERS, selectUnit, goPreset, setCtxMode, startFollow, stopFollow, HSR, setTOD, fireworksShow, enterBalcony, exitBalcony, renderer };
 </script>
 <script>
   // Thông báo lỗi tải thư viện (ví dụ không có mạng tới CDN)

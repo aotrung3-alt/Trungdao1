@@ -60,6 +60,11 @@ function lawnTex() {
 
 // ---------- hình học ----------
 function polyArea(P) { let a = 0; for (let i = 0, j = P.length - 1; i < P.length; j = i++) a += (P[j][0] + P[i][0]) * (P[j][1] - P[i][1]); return a / 2; }
+function wedgeGeo(sx, sz) {   // lăng trụ tam giác (góc vát lô góc), đáy trong ô [-.5,.5]², cao [-.5,.5]
+  const P = [[-.5, -.5], [-.5, .5], [.5, .5]].map(([U, V]) => [sx * U, sz * V]);
+  const sh = new THREE.Shape(P.map(([x, z]) => new THREE.Vector2(x, -z)));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, -0.5, 0); return g;
+}
 function prismGeo() { // mái dốc 2 mái, đáy [-.5,.5]², đỉnh y=1 dọc trục x
   const p = [-.5, 0, -.5, .5, 0, -.5, .5, 1, 0, -.5, 1, 0, -.5, 0, .5, .5, 0, .5];
   const idx = [0, 3, 1, 1, 3, 2, 4, 5, 3, 5, 2, 3, 0, 4, 3, 1, 2, 5];
@@ -201,6 +206,9 @@ export function createLowRiseZones(options = {}) {
     yard: { geo: box, mat: 'yard', shadow: false, lod: 0 }, field: { geo: box, mat: 'field', shadow: false, lod: 0 },
   };
 
+  for (const sx of [1, -1]) for (const sz of [1, -1]) { const g = wedgeGeo(sx, sz);
+    PARTS[`w_base_${sx}_${sz}`] = { geo: g, mat: 'stone', shadow: true, lod: 0 }; PARTS[`w_body_${sx}_${sz}`] = { geo: g, mat: 'wall', shadow: true, lod: 0 }; PARTS[`w_cap_${sx}_${sz}`] = { geo: g, mat: 'roof', shadow: true, lod: 0 }; }
+
   // ----- thu thập instance theo (loại, cụm, cấu kiện) -----
   const buckets = new Map(); // key type|chunk → { cx, cz, parts: { name: { m: [], c: [] } } }
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
@@ -341,7 +349,11 @@ export function createLowRiseZones(options = {}) {
             frame = { ox: fx, oz: fz, ux, uz, vx: ivx, vz: ivz, ang: Math.atan2(-uz, ux) };
             FRONT.add(fk(fx, fz));
             if (DBG) DBG.push([type === 'LK' ? 0 : 1, ...corners.flat().map(q => +q.toFixed(1)), +fx.toFixed(1), +fz.toFixed(1), +ivx.toFixed(3), +ivz.toFixed(3), id]);
-            (type === 'LK' ? buildLK : buildBT)(F, D);
+            let cs = 0;   // lô góc: một cạnh bên giáp đường → vát góc phía đó
+            if (type === 'LK') for (const sd of [1, -1]) { const pu = sd > 0 ? u + F + 1.5 : u - 1.5, pv = fv - facing * 2.5;
+              if ([0, 2.5, 5, 7.5].some(e => { const qu = pu + sd * e; return allIdx(qu * ux + pv * vx, qu * uz + pv * vz, 0.3); })) { cs = sd; break; } }
+            if (cs) stats.corner = (stats.corner || 0) + 1;
+            (type === 'LK' ? buildLK : buildBT)(F, D, cs, facing < 0 ? 1 : -1);
             stats[type]++;
           }
           u += F;
@@ -418,7 +430,7 @@ export function createLowRiseZones(options = {}) {
   }
 
   // ----- nhà liền kề / shophouse 4–5 tầng -----
-  function buildLK(F, D) {
+  function buildLK(F, D, cs = 0, fz = 1) {
     const floors = R() < 0.55 ? 4 : 5, H1 = 4.2, Hu = 3.4 + R() * 0.2, H = H1 + (floors - 1) * Hu;
     const setF = 2.5 + R() * 0.8, setB = 1.2 + R() * 0.6, BD = D - setF - setB;   // mật độ ~75–85 %
     const wall = col.set(PAL.wall[Math.floor(R() * 3)]).clone();
@@ -426,11 +438,20 @@ export function createLowRiseZones(options = {}) {
     const roofC = col.set(PAL.roofLK[Math.floor(R() * 3)]).clone();
     const W = F - 0.04;                                                         // khe 4 cm giữa các căn
     put('yard', 0, D / 2, 0.02, F, D, 0.12, col.set(PAL.yard).offsetHSL(0, 0, (R() - .5) * .03).clone());   // sân trước / sau lát đá
-    put('base', 0, setF + 0.6 + (BD - 0.6) / 2, 0, W, BD - 0.6, H1, stone);       // khối đế lùi 0.6 m tạo hiên
-    put('glassShop', 0, setF + 0.6 - 0.12, 0.25, W - 0.8, 0.06, H1 - 0.55);       // cửa kính kịch trần (cách mặt đá 9 cm)
-    put('body', 0, setF + BD / 2, H1, W, BD, H - H1, wall);
-    put('cap', 0, setF + BD / 2, H, W - 0.3, BD - 0.3, 0.25, roofC);                 // sàn mái tông đá/bê tông ấm
-    put('glassUp', 0, setF - 0.12, H1 + 0.35, W * 0.62, 0.06, H - H1 - 0.9);
+    const c = cs ? Math.min(3.5, W * 0.45, BD * 0.3) : 0;                       // lô góc: vát góc nhà phía giáp đường
+    const box3 = (part, v0, dep, y, h, wd, color) => {   // khối hộp có thể vát 1 góc trước
+      if (!c) { put(part, 0, v0 + dep / 2, y, wd, dep, h, color); return; }
+      const cc = Math.min(c, dep * 0.6);
+      put(part, 0, v0 + cc + (dep - cc) / 2, y, wd, dep - cc, h, color);
+      put(part, -cs * cc / 2, v0 + cc / 2, y, wd - cc, cc, h, color);
+      put(`w_${part}_${cs}_${fz}`, cs * (wd / 2 - cc / 2), v0 + cc / 2, y, cc, cc, h, color);
+    };
+    const gW = W - c, gU = -cs * c / 2;                                          // mặt kính / ban công lùi khỏi góc vát
+    box3('base', setF + 0.6, BD - 0.6, 0, H1, W, stone);       // khối đế lùi 0.6 m tạo hiên
+    put('glassShop', gU, setF + 0.6 - 0.12, 0.25, gW - 0.8, 0.06, H1 - 0.55);       // cửa kính kịch trần (cách mặt đá 9 cm)
+    box3('body', setF, BD, H1, H - H1, W, wall);
+    box3('cap', setF + 0.15, BD - 0.3, H, 0.25, W - 0.3, roofC);                 // sàn mái tông đá/bê tông ấm
+    put('glassUp', gU, setF - 0.12, H1 + 0.35, gW * 0.62, 0.06, H - H1 - 0.9);
     // tum thang nhỏ, lệch về một bên + giếng trời kính → nhịp khối mái
     const tumD = Math.min(5, BD * 0.32), tumW = Math.max(2.4, W * 0.55), tumU = (W - tumW) / 2 * (R() < 0.5 ? 1 : -1) * 0.8;
     put('tum', tumU, setF + BD * 0.42 + tumD / 2, H + 0.25, tumW, tumD, 2.7, wall);
@@ -439,10 +460,10 @@ export function createLowRiseZones(options = {}) {
     // ban công giật cấp + lan can kính
     for (let f = 1; f < floors; f += 2) {
       const y = H1 + (f - 1) * Hu, dep = 1.1 + (f % 4 === 1 ? 0.3 : 0);
-      put('balcony', 0, setF - dep / 2 - 0.1, y - 0.2, W * 0.86, dep, 0.2);
-      put('rail', 0, setF - dep - 0.05, y, W * 0.86, 0.04, 1.1);
+      put('balcony', gU, setF - dep / 2 - 0.1, y - 0.2, gW * 0.86, dep, 0.2);
+      put('rail', gU, setF - dep - 0.05, y, gW * 0.86, 0.04, 1.1);
     }
-    put('louver', (W / 2 - 0.25) * (R() < .5 ? 1 : -1), setF - 0.35, H1, 0.22, 0.6, H - H1 - 0.2);
+    put('louver', cs ? -cs * (W / 2 - 0.25) : (W / 2 - 0.25) * (R() < .5 ? 1 : -1), setF - 0.35, H1, 0.22, 0.6, H - H1 - 0.2);
     put('wood', -W * 0.36, setF - 0.1, H1 + 0.3, 0.9, 0.08, H - H1 - 1.2);
   }
 

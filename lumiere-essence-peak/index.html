@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>LUMIÈRE Essence Peak — Sa bàn 3D tương tác</title>
-<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Người xem xoay quanh mô hình có tuyến metro trên cao, chọn tòa, tầng và mã căn để xem thông số, đứng ban công nhìn toàn cảnh 160°, soi cận cảnh vương miện cánh sen xanh lá sen với lam đồng và LED kiến trúc, xem 23 tiện ích ngoại thất, theo tàu cao tốc chạy trên tuyến trên cao, xem các cụm tòa cao tầng lân cận trong đại đô thị ở chế độ kính thật, khối trắng mờ hoặc ẩn kèm thẻ so sánh, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
+<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Người xem xoay quanh mô hình có cầu cạn đường sắt tốc độ cao trên dải phân cách đại lộ với hai đoàn tàu 6 toa chạy ngược chiều có thể dừng hoặc ẩn, chọn tòa, tầng và mã căn để xem thông số, đứng đúng ban công của từng căn (ban công đặt theo mặt bằng tầng) nhìn toàn cảnh 160°, soi cận cảnh vương miện cánh sen xanh lá sen với lam đồng và LED kiến trúc, xem 23 tiện ích ngoại thất, theo tàu cao tốc hoặc xem góc thấp trục đại lộ khi tàu lướt qua trước hai tháp, xem các cụm tòa cao tầng lân cận trong đại đô thị ở chế độ kính thật, khối trắng mờ hoặc ẩn kèm thẻ so sánh, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -258,6 +258,10 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
         <button data-ctx="mass" title="Tôn bật Essence Peak — khối trắng mờ">Khối trắng</button>
         <button data-ctx="hide" title="Ẩn các tòa xung quanh">Ẩn</button>
       </div>
+      <div class="seg panel" id="railSeg" title="Đường sắt tốc độ cao Hà Nội – Hạ Long">
+        <button id="btnTrainRun" class="on" title="Tàu cao tốc: Chạy / Dừng">Tàu: Chạy</button>
+        <button id="btnRail" class="on" title="Hiện/Ẩn cầu cạn & tàu cao tốc">Cầu cạn &amp; Tàu</button>
+      </div>
       <button class="tbtn panel on" id="btnProj" title="Bật/tắt nhãn tên dự án, VEC & Hồ Thiên Nga">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9l5-3v15M9 21V4l6 3v14M15 21V11l5 2v8M2 21h20"/></svg><span>Dự án</span></button>
       <button class="tbtn panel on" id="btnLabels" title="Bật/tắt nhãn (L)">
@@ -325,6 +329,7 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
       <button data-preset="park">Nội khu &amp; Hồ bơi</button>
       <button data-preset="f13">Tầng 13 Tiện ích</button>
       <button data-preset="lake">Hồ Thiên Nga</button>
+      <button data-preset="rail">Trục Trường Sa &amp; Tàu cao tốc</button>
       <button data-preset="train">Tàu cao tốc</button>
       <button data-preset="balcony" class="balc">Đứng Ban Công</button>
     </nav>
@@ -370,7 +375,7 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
       </div>
     </div>
 
-    <div id="trainHud" class="panel"><div class="t">Đang bám theo tàu cao tốc</div><div class="v">288 <small>km/h</small></div><div class="d" id="trainDir"></div><div class="h">Bấm vào cảnh, phím Esc hoặc chọn góc khác để thoát</div></div>
+    <div id="trainHud" class="panel"><div class="t">Đang bám theo tàu cao tốc</div><div class="v"><span id="trainKmh">120</span> <small>km/h</small></div><div class="d" id="trainDir"></div><div class="h">Bấm vào cảnh, phím Esc hoặc chọn góc khác để thoát</div></div>
     <div id="toast" class="panel"></div>
   </div>
   <button id="restore" class="panel">Hiện HUD (H)</button>
@@ -1230,77 +1235,129 @@ flatRect(R60[0] - 6, -39, R60[0], 1470, Y.sidewalk, M.sidewalk); flatRect(R60[1]
   for (const x of [-107, 107]) { const c = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 1050).rotateX(-Math.PI / 2), M.yellow); c.position.set(x, Y.marking, 482); site.add(c); }
 }
 
-// --- Tuyến Metro trên cao dọc dải phân cách Trường Sa
-const METRO_Y = 13.4;
+// --- Cầu cạn đường sắt tốc độ cao Hà Nội – Hạ Long (hành lang Ga Cổ Loa & Metro số 4) trên dải phân cách giữa Trường Sa
+//     Đáy dầm ~8,5 m · mặt ray ~10 m · mặt cầu 10,5 m cho 2 làn ray ngược chiều
+const METRO_Y = 10.15;                                   // cao độ đỉnh ray
+const railGroup = new THREE.Group(); site.add(railGroup);
+const RAIL = {
+  girder: std(0xDCDAD8, 0.78, 0.05),
+  pier: std(0xC8C7C9, 0.8, 0.05),
+  deck: std(0xE0DEE0, 0.75, 0.04),
+  groove: std(0x8d8c90, 0.85, 0.1),
+  rail: std(0x5A6068, 0.28, 0.85),
+  sleeper: std(0xbdbbbd, 0.85, 0.02),
+  parapet: std(0xCECDD0, 0.78, 0.05),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xC8DCE6, transparent: true, opacity: 0.32, roughness: 0.1, metalness: 0.05, side: THREE.DoubleSide, depthWrite: false }),
+  post: std(0x7C828A, 0.35, 0.75),
+  mast: std(0x8E949B, 0.32, 0.8),
+  wire: std(0x3a3d42, 0.5, 0.6),
+  led: reg('led', std(0xe9e2d2, 0.5, 0.1, { emissive: 0xFFE8BE, emissiveIntensity: 0.12 }), 0.25),
+};
 {
-  const deck = box(RX1 - RX0, 1.7, 9.2, M.concrete, 0, METRO_Y - 1.7, MZ); deck.receiveShadow = true;
-  for (const s of [-1, 1]) box(RX1 - RX0, 1.1, 0.3, M.concrete, 0, METRO_Y, MZ + s * 4.45, 0, site, false);
-  const piers = []; for (let x = RX0 + 20; x < RX1; x += 32) piers.push(x);
-  site.add(instanced(new THREE.BoxGeometry(2.2, 1, 2.8).translate(0, 0.5, 0), M.concrete, piers, (d, x) => { d.position.set(x, 0, MZ); d.scale.set(1, METRO_Y - 3.1, 1); }, { cast: true }));
-  site.add(instanced(new THREE.BoxGeometry(8.6, 1.4, 3.0).translate(0, 0.7, 0), M.concrete, piers, (d, x) => d.position.set(x, METRO_Y - 3.1, MZ), { cast: true }));
+  const L = RX1 - RX0, cx = (RX0 + RX1) / 2, inR60 = (x, m) => x > R60[0] - m && x < R60[1] + m;
+  // dầm hộp vát cạnh đáy (hình thang ngược) — đáy 8,5 m, đỉnh dầm 9,7 m
+  const sec = new THREE.Shape(); sec.moveTo(-2.6, 8.5); sec.lineTo(2.6, 8.5); sec.lineTo(4.6, 9.35); sec.lineTo(5.25, 9.45); sec.lineTo(5.25, 9.7); sec.lineTo(-5.25, 9.7); sec.lineTo(-5.25, 9.45); sec.lineTo(-4.6, 9.35); sec.lineTo(-2.6, 8.5);
+  const gG = new THREE.ExtrudeGeometry(sec, { depth: L, bevelEnabled: false }).rotateY(Math.PI / 2).translate(RX0, 0, MZ);
+  const girder = new THREE.Mesh(gG, RAIL.girder); girder.castShadow = true; girder.receiveShadow = true; railGroup.add(girder);
+  // bản mặt cầu + rãnh kỹ thuật tim giữa
+  box(L, 0.3, 10.1, RAIL.deck, cx, 9.7, MZ, 0, railGroup);
+  box(L, 0.02, 0.7, RAIL.groove, cx, 10.0, MZ, 0, railGroup, false);
+  // đường ray đôi không ba-lát: 4 thanh ray + bệ đỡ ray
+  for (const tz of [-2.3, 2.3]) {
+    box(L, 0.12, 2.6, RAIL.deck, cx, 10.0, MZ + tz, 0, railGroup, false);
+    for (const g of [-0.72, 0.72]) box(L, 0.16, 0.09, RAIL.rail, cx, 10.0 + 0.0, MZ + tz + g, 0, railGroup, false);
+  }
+  const sl = []; for (let x = -1700; x <= 1700; x += 0.9) for (const tz of [-2.3, 2.3]) sl.push([x, tz]);
+  railGroup.add(instanced(new THREE.BoxGeometry(0.28, 0.06, 2.3), RAIL.sleeper, sl, (d, p) => d.position.set(p[0], 10.13, MZ + p[1])));
+  // gờ parapet bê tông 0,8 m + vách kính chống ồn kẹp cột thép mạ kẽm
+  for (const s of [-1, 1]) {
+    box(L, 0.8, 0.28, RAIL.parapet, cx, 10.0, MZ + s * 4.95, 0, railGroup);
+    const gl = new THREE.Mesh(new THREE.PlaneGeometry(L, 1.9), RAIL.glass); gl.position.set(cx, 10.8 + 0.95, MZ + s * 4.95); gl.renderOrder = 3; railGroup.add(gl);
+    // LED hắt viền mép cầu (Hoàng hôn & Đêm)
+    box(L, 0.1, 0.08, RAIL.led, cx, 9.5, MZ + s * 5.3, 0, railGroup, false);
+  }
+  const posts = []; for (let x = RX0 + 1; x < RX1; x += 2.5) for (const s of [-1, 1]) posts.push([x, s]);
+  railGroup.add(instanced(new THREE.BoxGeometry(0.12, 2.0, 0.16).translate(0, 1.0, 0), RAIL.post, posts, (d, p) => d.position.set(p[0], 10.75, MZ + p[1] * 4.95), { cast: false }));
+  // trụ chữ T bo tròn mỗi ~30 m trên dải phân cách
+  const piers = []; for (let x = RX0 + 15; x < RX1; x += 30) if (!inR60(x, 4)) piers.push(x);
+  const colSh = new THREE.Shape(); { const w = 1.2, d = 1.6, r = 0.9; colSh.moveTo(-w + r, -d); colSh.lineTo(w - r, -d); colSh.quadraticCurveTo(w, -d, w, -d + r); colSh.lineTo(w, d - r); colSh.quadraticCurveTo(w, d, w - r, d); colSh.lineTo(-w + r, d); colSh.quadraticCurveTo(-w, d, -w, d - r); colSh.lineTo(-w, -d + r); colSh.quadraticCurveTo(-w, -d, -w + r, -d); }
+  const colG = new THREE.ExtrudeGeometry(colSh, { depth: 7.0, bevelEnabled: false, curveSegments: 6 }).rotateX(-Math.PI / 2);
+  railGroup.add(instanced(colG, RAIL.pier, piers, (d, x) => d.position.set(x, 0.3, MZ), { cast: true }));
+  const capSh = new THREE.Shape(); capSh.moveTo(-1.8, 7.0); capSh.lineTo(1.8, 7.0); capSh.quadraticCurveTo(3.6, 7.2, 4.0, 8.5); capSh.lineTo(-4.0, 8.5); capSh.quadraticCurveTo(-3.6, 7.2, -1.8, 7.0);
+  const capG = new THREE.ExtrudeGeometry(capSh, { depth: 2.4, bevelEnabled: false, curveSegments: 8 }).translate(0, 0, -1.2).rotateY(Math.PI / 2);
+  railGroup.add(instanced(capG, RAIL.pier, piers, (d, x) => d.position.set(x, 0.3, MZ), { cast: true }));
+  // cột thép chữ H đỡ dây tiếp xúc (catenary) + dây treo
+  const masts = []; for (let x = RX0 + 25; x < RX1; x += 50) masts.push(x);
+  const mG = mergeGeometries([new THREE.BoxGeometry(0.3, 7.2, 0.3).translate(0, 3.6, -4.55), new THREE.BoxGeometry(0.3, 7.2, 0.3).translate(0, 3.6, 4.55), new THREE.BoxGeometry(0.22, 0.32, 9.4).translate(0, 6.9, 0), new THREE.BoxGeometry(0.22, 0.22, 9.2).translate(0, 6.2, 0)]);
+  railGroup.add(instanced(mG, RAIL.mast, masts, (d, x) => d.position.set(x, 10.0, MZ), { cast: true }));
+  for (const tz of [-2.3, 2.3]) for (const y of [16.2, 15.6]) box(L, 0.04, 0.04, RAIL.wire, cx, y, MZ + tz, 0, railGroup, false);
 }
-// --- Tàu cao tốc chạy trên cầu cạn: 2 đoàn × 8 toa, đầu khí động học, ~288 km/h, vệt sáng vàng & đèn pha
-const HSR = { speed: 80, cars: 8, carL: 24, gap: 0.8, range: 2400, trains: [] };
+// --- 2 đoàn tàu cao tốc ngược chiều × 6 toa (2 đầu mũi khí động học + 4 toa khách) ≈ 120 m, ~120 km/h
+const HSR = { speed: 33.3, kmh: 120, cars: 6, carL: 19.5, gap: 0.6, range: 1600, trains: [], running: true };
 HSR.P = HSR.carL + HSR.gap;
 {
-  // Toa đầu: biên dạng cạnh bên dạng viên đạn, vuốt hẹp phần mũi
+  const k = HSR.carL / 24;      // biên dạng mũi vẽ theo toa 24 m → co về chiều dài toa
   const sh = new THREE.Shape();
   sh.moveTo(0, 0.5); sh.lineTo(17.5, 0.5);
   sh.quadraticCurveTo(23.8, 0.55, 23.9, 1.3);
   sh.quadraticCurveTo(22.6, 3.0, 13, 3.75);
   sh.lineTo(0, 3.85); sh.lineTo(0, 0.5);
-  const noseG = new THREE.ExtrudeGeometry(sh, { depth: 2.6, bevelEnabled: true, bevelThickness: 0.28, bevelSize: 0.28, bevelSegments: 3, curveSegments: 16 });
+  const noseG = new THREE.ExtrudeGeometry(sh, { depth: 2.6, bevelEnabled: true, bevelThickness: 0.28, bevelSize: 0.28, bevelSegments: 3, curveSegments: 18 });
   noseG.translate(0, 0, -1.3);
   const pa = noseG.attributes.position;
-  for (let k = 0; k < pa.count; k++) { const x = pa.getX(k); if (x > 14) { const t = (x - 14) / 10; pa.setZ(k, pa.getZ(k) * (1 - 0.42 * t * t)); } }
-  noseG.computeVertexNormals();
-  const midG = new THREE.BoxGeometry(HSR.carL - 0.3, 3.35, 3.16).translate(HSR.carL / 2, 0.5 + 1.675, 0);
-  const bodyMat = std(0xf5f6f4, 0.22, 0.4);
-  const winMat = reg('warm', std(0x16222f, 0.1, 0.7, { emissive: 0xfff1d6, emissiveIntensity: 0.1 }), 0.55);
-  const winMid = new THREE.BoxGeometry(HSR.carL - 1.6, 0.8, 3.22).translate(HSR.carL / 2, 2.6, 0);
-  const winNose = new THREE.BoxGeometry(12.5, 0.8, 3.22).translate(7, 2.6, 0);
-  const stripeMid = new THREE.BoxGeometry(HSR.carL - 0.3, 0.2, 3.24).translate(HSR.carL / 2, 1.55, 0);
-  const stripeNose = new THREE.BoxGeometry(17, 0.2, 3.24).translate(8.5, 1.55, 0);
-  const shield = new THREE.BoxGeometry(3.4, 0.08, 2.3);
-  const bogie = new THREE.BoxGeometry(3.2, 0.55, 2.4);
-  const lampG = new THREE.BoxGeometry(0.5, 0.22, 0.5);
-  const trailTexC = beamTex();
-  const trailMat = new THREE.MeshBasicMaterial({ map: trailTexC, color: 0xffcf7a, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-  const beamMat = reg('lamp', layered(new THREE.MeshBasicMaterial({ map: trailTexC, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff2d8 }), 9), 0.8);
-  HSR.trailMat = trailMat;
-  for (const [dir, zOff, start] of [[1, 2.15, -700], [-1, -2.15, 900]]) {
-    const g = new THREE.Group(); site.add(g);
+  for (let i = 0; i < pa.count; i++) { const x = pa.getX(i); if (x > 14) { const t = (x - 14) / 10; pa.setZ(i, pa.getZ(i) * (1 - 0.42 * t * t)); } }
+  noseG.scale(k, 1, 1); noseG.computeVertexNormals();
+  const midG = new THREE.BoxGeometry(HSR.carL - 0.2, 3.35, 3.16).translate(HSR.carL / 2, 0.5 + 1.675, 0);
+  const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xDFE3E8, metalness: 0.62, roughness: 0.2, clearcoat: 0.9, clearcoatRoughness: 0.12 });
+  const roofMat = std(0xB8BDC4, 0.3, 0.6);
+  const cabMat = new THREE.MeshPhysicalMaterial({ color: 0x11151C, roughness: 0.05, metalness: 0.4, clearcoat: 1.0 });
+  const redMat = std(0xC8232C, 0.25, 0.35);
+  const gangMat = std(0x22252A, 0.9, 0.05);
+  const winMat = reg('warm', new THREE.MeshPhysicalMaterial({ color: 0x11151C, roughness: 0.06, metalness: 0.5, clearcoat: 1, emissive: 0xFFF0CC, emissiveIntensity: 0.1 }), 0.5);   // đêm ≈ 1,1
+  const winMid = new THREE.BoxGeometry(HSR.carL - 1.4, 0.78, 3.22).translate(HSR.carL / 2, 2.6, 0);
+  const winNose = new THREE.BoxGeometry(12.5 * k, 0.78, 3.22).translate(7 * k, 2.6, 0);
+  const stripeMid = new THREE.BoxGeometry(HSR.carL - 0.2, 0.12, 3.24).translate(HSR.carL / 2, 1.75, 0);
+  const stripeNose = new THREE.BoxGeometry(17 * k, 0.12, 3.24).translate(8.5 * k, 1.75, 0);
+  const roofMid = new THREE.BoxGeometry(HSR.carL - 0.4, 0.12, 2.3).translate(HSR.carL / 2, 3.88, 0);
+  const roofNose = new THREE.BoxGeometry(12 * k, 0.12, 2.2).translate(6 * k, 3.83, 0);
+  const shield = new THREE.BoxGeometry(3.4 * k, 0.08, 2.3);
+  const vBar = new THREE.BoxGeometry(3.2 * k, 0.14, 0.12);
+  const bogie = new THREE.BoxGeometry(3.0, 0.55, 2.4);
+  const lampG = new THREE.BoxGeometry(0.45, 0.2, 0.45);
+  const gangG = new THREE.BoxGeometry(HSR.gap + 0.3, 3.0, 2.9);
+  const panto = mergeGeometries([new THREE.BoxGeometry(2.4, 0.18, 0.5).translate(0, 0.09, 0), new THREE.BoxGeometry(1.9, 0.06, 0.06).rotateZ(0.55).translate(-0.2, 0.6, 0), new THREE.BoxGeometry(1.9, 0.06, 0.06).rotateZ(-0.55).translate(0.4, 1.3, 0), new THREE.BoxGeometry(0.08, 0.06, 1.8).translate(0.1, 1.85, 0)]);
+  const beamMat = reg('lamp', layered(new THREE.MeshBasicMaterial({ map: beamTex(), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff2d8 }), 9), 0.8);
+  carTailMat.color.set(0xFF2B2B);
+  for (const [dir, zOff, start] of [[1, 2.3, -900], [-1, -2.3, 700]]) {
+    const g = new THREE.Group(); railGroup.add(g);
     for (let c = 0; c < HSR.cars; c++) {
       const x0 = -(c + 1) * HSR.P, end = c === 0 || c === HSR.cars - 1;
       const cg = new THREE.Group(); g.add(cg);
       if (c === HSR.cars - 1) { cg.position.x = x0 + HSR.carL; cg.rotation.y = Math.PI; } else cg.position.x = x0;
       const body = new THREE.Mesh(end ? noseG : midG, bodyMat); body.castShadow = true; cg.add(body);
-      cg.add(new THREE.Mesh(end ? winNose : winMid, winMat), new THREE.Mesh(end ? stripeNose : stripeMid, ledGold));
-      for (const bx of end ? [4, 15] : [3.5, HSR.carL - 3.5]) { const b = new THREE.Mesh(bogie, M.dark); b.position.set(bx, 0.28, 0); cg.add(b); }
+      cg.add(new THREE.Mesh(end ? winNose : winMid, winMat), new THREE.Mesh(end ? stripeNose : stripeMid, redMat), new THREE.Mesh(end ? roofNose : roofMid, roofMat));
+      for (const bx of end ? [4 * k, 15 * k] : [3.3, HSR.carL - 3.3]) { const b = new THREE.Mesh(bogie, gangMat); b.position.set(bx, 0.28, 0); cg.add(b); }
       if (end) {
-        const w = new THREE.Mesh(shield, winMat); w.position.set(18.6, 3.05, 0); w.rotation.z = -0.36; cg.add(w);
-        for (const z of [-0.75, 0.75]) { const l = new THREE.Mesh(lampG, c === 0 ? carHeadMat : carTailMat); l.position.set(22.9, 1.35, z); cg.add(l); }
-      }
-      if (c === 1 || c === HSR.cars - 2) { const pg = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.35, 0.5), M.dark); pg.position.set(HSR.carL / 2, 3.95, 0); cg.add(pg); }
+        const w = new THREE.Mesh(shield, cabMat); w.position.set(18.6 * k, 3.05, 0); w.rotation.z = -0.36; cg.add(w);
+        // viền chữ V đỏ ôm quanh kính buồng lái
+        for (const s of [-1, 1]) { const v = new THREE.Mesh(vBar, redMat); v.position.set(18.9 * k, 2.72, s * 1.3); v.rotation.set(0, s * 0.42, -0.34); cg.add(v); }
+        for (const z of [-0.75, 0.75]) { const l = new THREE.Mesh(lampG, c === 0 ? carHeadMat : carTailMat); l.position.set(22.9 * k, 1.35, z); cg.add(l); }
+      } else { const gw = new THREE.Mesh(gangG, gangMat); gw.position.set(HSR.carL + HSR.gap / 2, 2.1, 0); cg.add(gw); }
+      if (c === 0) { const gw = new THREE.Mesh(gangG, gangMat); gw.position.set(-HSR.gap / 2, 2.1, 0); cg.add(gw); }
+      if (c === 1 || c === 4) { const p = new THREE.Mesh(panto, M.dark); p.position.set(HSR.carL / 2, 3.94, 0); cg.add(p); }
     }
-    // vệt sáng phía sau đoàn tàu (2 mặt phẳng chéo) & luồng đèn pha trên dầm cầu
-    const tail = -HSR.cars * HSR.P;
-    for (const rx of [0, Math.PI / 2]) {
-      const t = new THREE.Mesh(new THREE.PlaneGeometry(150, 2.6).translate(75, 0, 0), trailMat);
-      t.rotation.set(rx, Math.PI, 0); t.position.set(tail, 2.2, 0); t.renderOrder = 2; g.add(t);
-    }
-    const beam = new THREE.Mesh(new THREE.PlaneGeometry(45, 3.2).rotateX(-Math.PI / 2).translate(22.5, 0.08, 0), beamMat); beam.position.x = -HSR.gap; g.add(beam);
+    const beam = new THREE.Mesh(new THREE.PlaneGeometry(40, 3.0).rotateX(-Math.PI / 2).translate(20, 0.06, 0), beamMat); beam.position.x = -HSR.gap; g.add(beam);
     g.rotation.y = dir > 0 ? 0 : Math.PI;
     HSR.trains.push({ g, dir, z: MZ + zOff, s: start, wrapped: false });
   }
 }
 function updateTrains(dt) {
   for (const t of HSR.trains) {
-    t.s += HSR.speed * t.dir * dt; t.wrapped = false;
+    t.wrapped = false;
+    if (HSR.running) t.s += HSR.speed * t.dir * dt;
     if (t.s > HSR.range) { t.s = -HSR.range; t.wrapped = true; } else if (t.s < -HSR.range) { t.s = HSR.range; t.wrapped = true; }
     t.g.position.set(t.s, METRO_Y, t.z); t.g.updateMatrixWorld(true);
   }
-  HSR.trailMat.opacity = 0.22 + 0.55 * clamp(TOD.lamp ?? 0, 0, 1.2);
 }
 
 /* =====================================================================
@@ -2037,12 +2094,13 @@ function updateCars(dt) {
 /* =====================================================================
    13. NHÃN ĐỊA DANH & ĐIỂM GHIM TIỆN ÍCH
    ===================================================================== */
-addLabel('<b>ĐÔNG BẮC</b><span>Đại lộ Trường Sa · 72,5 m · Metro trên cao</span>', 'lbl dir', site, 20, 28, MZ, 'land');
+addLabel('<b>ĐÔNG BẮC</b><span>Đại lộ Trường Sa · 72,5 m · Đường sắt cao tốc trên cao</span>', 'lbl dir', site, 20, 28, MZ, 'land');
 addLabel('<b>ĐÔNG BẮC</b><span>Phân khu Thịnh Vượng</span>', 'lbl dir', site, -20, 60, -330, 'land');
 addLabel('<b>ĐÔNG NAM</b><span>Hồ Thiên Nga 32 ha</span>', 'lbl dir proj', site, 360, 30, 300, 'proj');
 addLabel('<b>ĐÔNG NAM</b><span>Vincom Mega Mall · thấp tầng Cát Tường</span>', 'lbl dir', site, 930, 60, -330, 'land');
 addLabel('<b>TÂY BẮC</b><span>Công viên cây xanh</span>', 'lbl dir', site, -181, 30, 0, 'land');
-addLabel('Tàu cao tốc · 288 km/h', 'lbl', HSR.trains[0].g, -HSR.P * 4, 9, 0, 'land');
+addLabel(`Tàu cao tốc · ${HSR.kmh} km/h`, 'lbl', HSR.trains[0].g, -HSR.P * 3, 8, 0, 'rail');
+addLabel('<b>ĐƯỜNG SẮT TỐC ĐỘ CAO</b><span>Hà Nội – Hạ Long (23 phút)</span>', 'lbl dir', site, -175, 24, MZ, 'rail');
 addLabel('Đường TP5', 'lbl', site, -107, 8, 160, 'land');
 addLabel('Đường dạo ven hồ', 'lbl', site, 122, 6, 300, 'land');
 addLabel('Đường 60 m → Cầu Tứ Liên', 'lbl', site, 1210, 10, 760, 'land');
@@ -2231,16 +2289,18 @@ function presetView(name) {
     case 'park': return at(100, 92, 70, -1, 0, -4);
     case 'f13': { const a = P2.lakeArm, r = 20; return at(a - 20, 62, 10, P2.x + Math.cos(a * DEG) * r, fy(13) + 1.5, P2.z + Math.sin(a * DEG) * r); }
     case 'gg': return at(118, 1050, 560, 60, 60, -110);
+    case 'rail': { const p = toW(-70, 36, -178), t = toW(-5, 34, -8); return { p, t, fov: 68 }; }   // góc chéo thấp từ vỉa hè Trường Sa
     case 'lake': { const t = toW(15, 70, -5), p = toW(395, 52, 585); return { p, t }; }
   }
 }
 function goPreset(name) {
   if (name === 'train') { startFollow(); return; }
+  if (name === 'rail') { setRail(true); setTrainRun(true); HSR.trains[0].s = -330; HSR.trains[1].s = 520; }
   stopFollow();
   if (name === 'balcony') { if (!sel) selectUnit('P2', 30, 'CH-03', { fly: false }); enterBalcony(); return; }
   if (mode === 'balcony') exitBalcony(false);
   activePreset = name; setPresetUI(name);
-  const v = presetView(name); flyTo(v.p, v.t, 2.4, { fov: 42 });
+  const v = presetView(name); flyTo(v.p, v.t, 2.4, { fov: v.fov ?? 42 });
   setF13(name === 'f13');
 }
 // Chế độ bám theo tàu cao tốc
@@ -2249,6 +2309,7 @@ const _fv1 = new THREE.Vector3(), _fv2 = new THREE.Vector3();
 function startFollow() {
   if (mode === 'balcony') exitBalcony(false);
   tween = null; sweep = null; mode = 'train';
+  if (!railOn) setRail(true); setTrainRun(true);
   const tr = HSR.trains[0]; tr.s = -420;            // cho tàu vào đoạn chạy ngang qua dự án
   follow = { tr, t: 0 };
   controls.enabled = false; controls.autoRotate = false; $('#btnRotate').classList.remove('on');
@@ -2473,12 +2534,12 @@ function setTOD(i) { todTarget = i; document.querySelectorAll('#todSeg button').
 document.querySelectorAll('#todSeg button').forEach((b) => b.addEventListener('click', () => setTOD(+b.dataset.tod)));
 $('#btnFw').addEventListener('click', fireworksShow);
 let labelsOn = true, f13On = false;
-let projLabelsOn = true;
+let projLabelsOn = true, railOn = true;
 function refreshLabels() {
   const tierT = activePreset === 'p1' ? 'P1' : activePreset === 'p2' ? 'P2' : activePreset === '' ? sel.tower : null;
   labelObjs.forEach(({ obj, cat }) => {
     obj.visible = labelsOn && (cat === 'f13' ? f13On : cat === 'poi' ? !f13On : cat.startsWith('tier') ? cat === 'tier-' + tierT
-      : cat === 'proj' ? projLabelsOn : cat === 'projc' ? projLabelsOn && ctxMode !== 'hide' : true);
+      : cat === 'rail' ? railOn : cat === 'proj' ? projLabelsOn : cat === 'projc' ? projLabelsOn && ctxMode !== 'hide' : true);
   });
 }
 function setF13(v) { f13On = v; refreshLabels(); }
@@ -2499,6 +2560,14 @@ $('#btnLocate').addEventListener('click', () => { if (mode === 'balcony') exitBa
 $('#balcExit').addEventListener('click', () => exitBalcony(true));
 $('#balcSweep').addEventListener('click', startSweep);
 document.querySelectorAll('#ctxSeg button').forEach((b) => b.addEventListener('click', () => setCtxMode(b.dataset.ctx)));
+function setRail(on) {
+  railOn = on; railGroup.visible = on; $('#btnRail').classList.toggle('on', on);
+  if (!on && mode === 'train') { stopFollow(); goPreset('overview'); }
+  shadowDirty = 2; refreshLabels();
+}
+function setTrainRun(on) { HSR.running = on; const b = $('#btnTrainRun'); b.classList.toggle('on', on); b.textContent = on ? 'Tàu: Chạy' : 'Tàu: Dừng'; }
+$('#btnRail').addEventListener('click', () => setRail(!railOn));
+$('#btnTrainRun').addEventListener('click', () => setTrainRun(!HSR.running));
 $('#btnProj').addEventListener('click', () => { projLabelsOn = !projLabelsOn; $('#btnProj').classList.toggle('on', projLabelsOn); refreshLabels(); });
 let ctxCur = null;
 function showCtx(id) {
@@ -2605,7 +2674,7 @@ applyTOD(0); todApplied = 0;
 renderPanel(); highlight(); refreshLabels();
 { const v = presetView('overview'); camera.position.copy(v.p).add(new THREE.Vector3(0, 220, 0)).multiplyScalar(1.25); controls.target.copy(v.t); camera.lookAt(v.t); flyTo(v.p, v.t, 3.2, { arc: 0 }); }
 loop();
-window.__sandtable = { skip: () => { if (tween) { tween.t = tween.dur; updateTween(0); } todCur = todTarget; }, scene, camera, controls, TOWERS, selectUnit, goPreset, setCtxMode, startFollow, stopFollow, HSR, setTOD, fireworksShow, enterBalcony, exitBalcony, renderer };
+window.__sandtable = { setRail: (v) => setRail(v), setTrainRun: (v) => setTrainRun(v), skip: () => { if (tween) { tween.t = tween.dur; updateTween(0); } todCur = todTarget; }, scene, camera, controls, TOWERS, selectUnit, goPreset, setCtxMode, startFollow, stopFollow, HSR, setTOD, fireworksShow, enterBalcony, exitBalcony, renderer };
 </script>
 <script>
   // Thông báo lỗi tải thư viện (ví dụ không có mạng tới CDN)

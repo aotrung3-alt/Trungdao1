@@ -952,6 +952,69 @@ const P2_HIGH = [
   U('CH-11', '1PN+', 49.5, 'Nội khu', -4.3, -11.3), U('CH-12', '2PN góc', 89.0, null, -4.1, -18.4),
   U('CH-12A', '2PN', 89.0, 'Trường Sa & Hồ Thiên Nga', 4.1, -18.4), U('CH-15A', '1PN+', 50.0, 'Hồ Thiên Nga', 4.0, -11.3)
 ];
+// ---- Peak 1: mặt bằng từng phân vùng tầng theo hồ sơ Masterise Homes (mã căn · loại · DT tim tường · DT thông thủy)
+// Trục căn vật lý ("slot") đặt tên theo mã căn tầng 3–12; vị trí & hướng view lấy từ P1_UNITS ở trên.
+const P1_SLOT = Object.fromEntries(P1_UNITS.map((u) => [u.code.replace('CH-', ''), u]));
+const P1_TYPE = { S: 'Studio', '1': '1PN', '2': '2PN', '3': '3PN', '3L': '3PN-Lift', DL: 'Duplex Lift', DLT: 'Duplex Lift · tầng trên', PH: 'Penthouse Duplex' };
+const P1_CORNER = new Set(['05', '05A', '12A', '15A', '19', '20']);
+// mỗi dòng: "trục mã loạiPN loại DTtim DTtt"; trục 'PHL'/'PHR' = 2 căn Penthouse gộp cánh Nam
+function p1Layout(rows) {
+  return rows.trim().split(/\s*\n\s*/).map((r) => {
+    const [slot, code, t, loai, tim, tt] = r.split(/\s+/);
+    const base = slot === 'PHL' ? { x: -5.2, z: 19.2, view: 'Sông Hồng & thấp tầng' } : slot === 'PHR' ? { x: 4.3, z: 19.2, view: 'Nội khu & Sông Hồng' } : P1_SLOT[slot];
+    const type = P1_TYPE[t], u = U('CH-' + code, type, +tt, base.view, base.x, base.z);
+    return Object.assign(u, { tim: +tim, loai: 'Loại ' + loai, corner: P1_CORNER.has(slot) || /^PH/.test(slot) || /Lift/.test(type) });
+  });
+}
+const P1_ARMS_STD = (v) => p1Layout(`
+  05 05 3 2 ${v[0]}  06 06 2 2 ${v[1]}  08A 08A 1 3 ${v[2]}  08 08 S 1 ${v[3]}  09 09 S 1M ${v[3]}  10 10 1 3M ${v[4]}  11 11 2 2M ${v[5]}  12 12 1 5 ${v[6]}  12A 12A 2 3 ${v[7]}
+  05A 05A 3 1 ${v[8]}  03 03 1 2 ${v[9]}  02 02 2 1 ${v[10]}  01 01 1 1 ${v[11]}  18A 18A 2 5 ${v[12]}  16 16 1 6 ${v[13]}  15 15 2 4 ${v[14]}  15A 15A 3 3 ${v[15]}`.replace(/  +(?=\d)/g, '\n'));
+const P1_F2 = p1Layout(`
+  05 05 3 2 111.9 102.9
+  06 06 2 2 64.6 57.7
+  08A 08A 1 4 43.4 38.2
+  10 08 1 4M 43.4 38.2
+  11 09 2 2M 64.1 57.1
+  12 10 1 5 50.1 45.3
+  12A 11 2 3 64.0 58.3
+  05A 05A 3 1 85.8 78.5
+  03 03 1 2 49.6 45.1
+  02 02 2 1 71.8 64.8
+  01 01 1 1 50.1 45.3
+  18A 15 2 5 72.3 65.3
+  16 15A 1 6 46.1 41.3
+  15 12A 2 4 66.0 60.4
+  15A 12 3 3 85.8 79.1
+  21 19 2 8 66.3 60.9
+  20 18 3L 1M 100.5 92.4
+  18 16 2 6 66.9 61.3
+  19 18A 3L 1 100.5 92.4`);
+const P1_F3 = [...P1_ARMS_STD(['111.9 102.9', '64.6 57.7', '41.5 36.3', '40.3 34.4', '41.5 36.3', '64.1 57.1', '50.1 45.3', '64.0 58.3', '85.8 78.5', '49.6 45.1', '71.8 64.8', '50.1 45.3', '72.3 65.3', '46.1 41.3', '66.0 60.4', '85.8 79.1']),
+  ...p1Layout('21 21 2 8 66.3 60.9\n20 20 3L 1M 100.5 92.4\n18 18 2 6 66.9 61.3\n19 19 3L 1 100.5 92.4')];
+const P1_F14 = [...P1_ARMS_STD(['112.0 103.1', '64.5 57.7', '41.7 36.6', '40.3 34.7', '41.6 36.6', '64.0 57.3', '50.2 45.6', '63.9 58.3', '86.0 78.9', '49.4 45.0', '71.8 64.9', '50.1 45.3', '72.3 65.5', '46.3 41.7', '66.0 60.7', '85.8 79.1']),
+  ...p1Layout('21 21 2 8 66.3 61.0\n20 20 3L 1M 100.5 92.4\n18 18 2 6 67.0 61.4\n19 19 3L 1 100.5 92.4')];
+const P1_F27 = p1Layout(`
+  06 01 2 2 64.6 58.2
+  08A 02 1 3 41.8 36.9
+  08 03 S 1 40.2 34.8
+  09 05A S 1M 40.2 34.8
+  10 05 1 3M 41.8 36.9
+  11 06 2 2M 64.0 57.5
+  12 08A 1 5 50.4 45.8
+  12A 08 2 3 63.9 58.7
+  18A 12 2 5 72.4 65.9
+  16 11 1 6 46.4 42.1
+  15 10 2 4 66.2 61.1
+  15A 09 3 3 85.9 79.6
+  21 16 2 8 66.4 61.2
+  20 15 3L 1M 100.8 93.1
+  18 12A 2 6 67.0 61.6
+  19 15A 3L 1 100.8 93.1`);
+const P1_ARMS_HI = () => P1_ARMS_STD(['112.1 103.7', '64.6 58.2', '41.8 36.9', '40.2 34.8', '41.8 36.9', '64.0 57.5', '50.4 45.8', '63.9 58.7', '86.1 79.4', '49.3 45.0', '72.0 65.4', '50.2 45.7', '72.4 65.9', '46.4 42.1', '66.2 61.1', '85.9 79.6']);
+const P1_F28 = [...P1_ARMS_HI(), ...p1Layout('21 21 2 8 66.4 61.2\n20 20 3L 1M 100.8 93.1\n18 18 2 6 67.0 61.6\n19 19 3L 1 100.8 93.1')];
+const P1_F35 = [...P1_ARMS_HI(), ...p1Layout('21 21 2 9 68.6 63.5\n20 20 DL 1M 98.6 91.3\n18 18 2 7 69.2 63.9\n19 19 DL 1 98.6 91.3')];
+const P1_F36 = [...P1_ARMS_HI(), ...p1Layout('21 19 2 9 68.6 63.5\n20 20↑ DLT 1M 81.4 74.0\n18 18 2 7 69.2 63.9\n19 19↑ DLT 1 81.4 74.0')];
+const P1_F43 = [...P1_ARMS_HI(), ...p1Layout('PHL 19 PH 2 167.3 157.0\nPHR 18 PH 1 167.9 156.5')];
 // Hướng view suy ra từ góc ban công (hệ site: 0° = Hồ Thiên Nga, 90° = Sông Hồng, 180° = Tây Bắc, 270° = Trường Sa)
 function derivedView(tower, a) {
   a = norm360(a);
@@ -969,7 +1032,18 @@ function zoneOf(f) {
 }
 function layoutFor(tower, f) {
   let list, cfg, note = '';
-  if (tower === 'P1') { list = P1_UNITS; cfg = '21 căn/sàn'; }
+  if (tower === 'P1') {
+    const n = (L, c) => { list = L; cfg = `${L.length} căn/sàn${c ? ' (' + c + ')' : ''}`; };
+    if (f === 2) { n(P1_F2, 'tầng 2'); note = 'Mặt bằng tầng 2 Peak 1: 19 căn — không có 2 căn Studio giữa lõi; đánh số căn khác các tầng điển hình.'; }
+    else if (f <= 12) n(P1_F3, 'tầng 3–12');
+    else if (f <= 26) n(P1_F14, 'tầng 14–26');
+    else if (f === 27) { n(P1_F27, 'tầng 27'); note = 'Tầng 27: cánh Tây Bắc bố trí gian lánh nạn, còn 16 căn/sàn và đánh số lại theo hồ sơ.'; }
+    else if (f <= 34) n(P1_F28, 'tầng 28–34');
+    else if (f <= 42 && f % 2) { n(P1_F35, 'tầng 35–37–39–41'); note = 'CH-20 & CH-19 là căn Duplex Lift (tầng dưới 91,3 m² + tầng trên 74,0 m² thông thủy).'; }
+    else if (f <= 42) { n(P1_F36, 'tầng 36–38–40–42'); note = `20↑ / 19↑ là tầng trên của căn Duplex Lift CH-20 / CH-19 tầng ${f - 1}. Căn 2PN cánh Nam ghi theo hồ sơ là CH-19.`; }
+    else { n(P1_F43, 'tầng 43'); note = f === 43 ? 'Tầng 43: cánh Nam gộp thành 2 căn Penthouse Duplex 157,0 m² & 156,5 m² thông thủy.' : `Tầng ${f}: chưa có mặt bằng chi tiết trong hồ sơ gửi kèm — tạm hiển thị theo mặt bằng tầng 43.`; }
+    return { list, cfg, note };
+  }
   else if (f <= 12) { list = P2_LOW; cfg = '16 căn/sàn (tầng 3–12)'; }
   else { list = P2_HIGH; cfg = '14 căn/sàn (từ tầng 14)'; }
   if (f === 2) note = 'Tầng 2: hiển thị theo mặt bằng tầng điển hình (tham khảo).';
@@ -2248,7 +2322,7 @@ function renderPanel() {
   const box = $('#units'); box.innerHTML = '';
   lay.list.forEach((u) => {
     const b = document.createElement('button'); b.className = (u.code === sel.code ? 'on ' : '') + (u.lift ? 'lift' : '');
-    b.innerHTML = `${u.code.replace('CH-', '')}<small>${u.type.replace(' góc', '').replace('-Lift', '·L')}</small>`;
+    b.innerHTML = `${u.code.replace('CH-', '')}<small>${/Penthouse/.test(u.type) ? 'PH-DL' : /tầng trên/.test(u.type) ? 'DL↑' : /Duplex/.test(u.type) ? 'DL-L' : u.type.replace(' góc', '').replace('-Lift', '·L')}</small>`;
     b.title = `${u.code} · ${u.type} · ${u.area} m²`;
     b.onclick = () => selectUnit(sel.tower, sel.floor, u.code);
     box.appendChild(b);
@@ -2258,7 +2332,8 @@ function renderPanel() {
   $('#spec').innerHTML = `
     <div class="code">${u.code}<span>${TOWERS[sel.tower].cfg.name.toUpperCase()} · ${TOWERS[sel.tower].cfg.code} · TẦNG ${sel.floor}</span></div>
     <dl>
-      <dt>Loại căn</dt><dd>${u.type}</dd>
+      <dt>Loại căn</dt><dd>${u.type}${u.loai ? ' · ' + u.loai : ''}</dd>
+      ${u.tim ? `<dt>DT tim tường</dt><dd>${u.tim.toFixed(1).replace('.', ',')} m²</dd>` : ''}
       <dt>DT thông thủy</dt><dd>${u.area.toFixed(1).replace('.', ',')} m²</dd>
       <dt>Hướng view</dt><dd>${u.view || derivedView(sel.tower, ug.ang)}</dd>
       <dt>Hướng ban công</dt><dd>${windName(bearing)} (${bearing.toFixed(0)}°)</dd>
@@ -2268,7 +2343,7 @@ function renderPanel() {
     </dl>${lay.note ? `<div class="note">${lay.note}</div>` : ''}`;
   drawPlan(lay.list, u);
 }
-const TYPE_COL = (t) => (/Studio/.test(t) ? '#cfc8bb' : /^1PN/.test(t) ? '#b08a70' : /^2PN/.test(t) ? '#a9c8b4' : '#4f7a62');
+const TYPE_COL = (t) => (/Penthouse/.test(t) ? '#806a55' : /Duplex/.test(t) ? '#d6ab72' : /Studio/.test(t) ? '#cfc8bb' : /^1PN/.test(t) ? '#b08a70' : /^2PN/.test(t) ? '#a9c8b4' : '#4f7a62');
 // Mặt bằng mini — cùng hướng với mặt bằng hồ sơ: Đại lộ Trường Sa (Đông Bắc) phía trên, Hồ Thiên Nga bên phải
 function drawPlan(list, cur) {
   const T = TOWERS[sel.tower], svg = $('#plan');

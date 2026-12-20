@@ -1566,8 +1566,10 @@ function buildTower(key, cfg) {
   // ===== Trụ biên xám than ấm #47464A — ốp gân sọc ngang (fluted), gộp 1 draw call, UV theo mét =====
   const nearTip = (p) => cfg.arms.some((A) => { const d = arm(A.a).d; return p.x * d[0] + p.z * d[1] > A.L - 0.6; });
   const pilG = [];
+  cfg.pil = [];
   for (const p of samplePerimeter(P, PIL, 1.2)) {
     if (nearTip(p)) continue;
+    cfg.pil.push(p);
     for (const [y0, y1] of [[fy(2), fy(13)], [ft(13), ROOF]]) {
       const hh = y1 - y0, bg = new THREE.BoxGeometry(0.9, hh, 0.75), uv = bg.attributes.uv;
       for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 0.9, uv.getY(i) * hh / 1.2);
@@ -1666,14 +1668,28 @@ buildTower('P2', { name: 'Peak 2', code: 'Y3', x: 41.8, z: 0.1, arms: [{ a: 270,
 //       Tầng trên căn Duplex (↑) là khoảng thông tầng → không có sàn/lan can.
 function balconyOf(key, f, u) {
   const g = unitGeom(key, f, u), h = g.hit;
-  let cx = h.x, cz = h.z, nx = h.nx, nz = h.nz, w = clamp(Math.sqrt(u.area) * 0.52, 3.2, 6.4);
+  let tip = false, cx = h.x, cz = h.z, nx = h.nx, nz = h.nz, w = clamp(Math.sqrt(u.area) * 0.52, 3.2, 6.4);
   for (const A of g.T.cfg.arms) {
     const d = [Math.cos(A.a * DEG), Math.sin(A.a * DEG)], n = [-d[1], d[0]], along = cx * d[0] + cz * d[1];
-    if (along > A.L * g.s - 1.2) {                       // căn đầu cánh: né trục xanh lá sen ở giữa
+    if (along > A.L * g.s - 1.2) { tip = true;            // căn đầu cánh: né trục xanh lá sen ở giữa
       const hw = A.W / 2 - 2.2 - 0.3, sg = cx * n[0] + cz * n[1] >= 0 ? 1 : -1;
       w = Math.min(w, hw - 2.0); const uu = sg * (2.0 + w / 2), at = A.L * g.s;
       cx = d[0] * at + n[0] * uu; cz = d[1] * at + n[1] * uu; nx = d[0]; nz = d[1];
     }
+  }
+  // lô gia nằm gọn trong khoang giữa 2 trụ biên xám than → không trụ nào cắt qua lan can
+  if (!tip) {
+    const tx = nz, tz = -nx; let lo = -Infinity, hi = Infinity;
+    for (const p of g.T.cfg.pil) {
+      const dx = p.x - cx, dz = p.z - cz;
+      if (Math.abs(dx * nx + dz * nz) > 2.5) continue;   // trụ sát mặt dựng của lô gia (kể cả trụ ở góc gãy)
+      const t = dx * tx + dz * tz;
+      if (t < 0) lo = Math.max(lo, t + 0.45 + 0.35); else hi = Math.min(hi, t - 0.45 - 0.35);
+    }
+    if (hi - lo < 1.6) { const m = (lo + hi) / 2; lo = m - 0.8; hi = m + 0.8; }
+    w = Math.min(w, hi - lo);
+    const sh = clamp(0, lo + w / 2, hi - w / 2);
+    cx += tx * sh; cz += tz * sh;
   }
   return { ...g, cx, cz, nx, nz, w, up: /↑/.test(u.code) };
 }

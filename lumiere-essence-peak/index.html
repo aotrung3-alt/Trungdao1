@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>LUMIÈRE Essence Peak — Sa bàn 3D tương tác</title>
-<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Mặt ngoài vàng đồng và nâu espresso với dải sàn ban công vàng mỗi tầng, cặp gờ sống uốn cong tách nhánh ở tầng 13 và 27, vương miện cánh sen có logo. Người xem xoay quanh mô hình có cầu cạn đường sắt tốc độ cao trên dải phân cách đại lộ với hai đoàn tàu 6 toa chạy ngược chiều có thể dừng hoặc ẩn, chọn tòa, tầng và mã căn để xem thông số, đứng trong lô gia của từng căn (lô gia lõm theo mặt bằng tầng với lan can kính song inox và cửa kính lùa bên trong) nhìn toàn cảnh 160°, soi cận cảnh vương miện cánh sen xanh lá sen với lam đồng và LED kiến trúc, xem 23 tiện ích ngoại thất, theo tàu cao tốc hoặc xem góc thấp trục đại lộ khi tàu lướt qua trước hai tháp, xem các cụm tòa cao tầng lân cận trong đại đô thị ở chế độ kính thật, khối trắng mờ hoặc ẩn kèm thẻ so sánh, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
+<meta name="claude:search" content="Sa bàn 3D tương tác của một dự án căn hộ hai tháp chữ Y 45 tầng bên hồ, dựng bằng Three.js theo mặt bằng tổng thể và mặt bằng tầng. Mặt ngoài vàng đồng và nâu espresso với dải sàn ban công vàng mỗi tầng, cặp gờ sống uốn cong tách nhánh ở tầng 13 và 27, vương miện cánh sen có logo. Người xem xoay quanh mô hình có cầu cạn đường sắt tốc độ cao trên dải phân cách đại lộ với hai đoàn tàu 6 toa chạy ngược chiều có thể dừng hoặc ẩn, chọn tòa, tầng và mã căn để xem thông số, đứng trong lô gia của từng căn ở góc nhìn thứ nhất có khung lan can tiền cảnh, chuyển tầng trực tiếp, thanh trượt giờ nắng 06:00–18:30, la bàn ngang có mốc địa danh, radar phễu tầm nhìn, nhãn khoảng cách AR và thẻ tư vấn nhanh, (lô gia lõm theo mặt bằng tầng với lan can kính song inox và cửa kính lùa bên trong) nhìn toàn cảnh 160°, soi cận cảnh vương miện cánh sen xanh lá sen với lam đồng và LED kiến trúc, xem 23 tiện ích ngoại thất, theo tàu cao tốc hoặc xem góc thấp trục đại lộ khi tàu lướt qua trước hai tháp, xem các cụm tòa cao tầng lân cận trong đại đô thị ở chế độ kính thật, khối trắng mờ hoặc ẩn kèm thẻ so sánh, đổi Ngày/Hoàng hôn/Đêm và bắn pháo hoa. Giao diện xanh navy và vàng gold, có la bàn và khung quay 9:16. Còn gọi là virtual sandtable, mô hình bất động sản 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -295,6 +295,96 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
   #toast{top:52px}
   .lbl{font-size:9.5px;padding:3px 7px}
 }
+
+/* ===== Chế độ đứng ban công chuyên sâu ===== */
+#balcony{left:18px;top:16px;transform:none;width:min(596px,calc(100% - 36px));min-width:0;padding:10px 14px 12px}
+#balcony .u{font-size:20px}
+#balcony .d{font-size:11.5px;margin-top:2px}
+#tape{display:block;width:100%;height:62px;margin:6px 0 2px;border-radius:10px;background:linear-gradient(180deg,rgba(2,12,24,.85),rgba(6,30,54,.6));border:1px solid rgba(197,160,89,.25)}
+#balcony .acts{flex-wrap:wrap}
+#balcony .acts button{font-size:11.5px;padding:7px 10px}
+#balcony .acts .btn-line.on{background:rgba(197,160,89,.22);color:#fff;border-color:var(--gold)}
+body.balc-on #brand,body.balc-on #legend,body.balc-on #poiCard,body.balc-on #ctxCard{display:none}
+body.balc-on #toolbar{max-width:calc(100% - 650px)}
+#bvFloor,#bvSun,#bvMap,#bvCard{display:none}
+body.balc-on #bvFloor,body.balc-on #bvSun,body.balc-on #bvMap,body.balc-on #bvCard{display:block;animation:pop .3s ease}
+#bvFloor{position:absolute;right:18px;top:232px;width:86px;padding:8px 6px;text-align:center}
+#bvFloor .k{font-size:9px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+#bvFloor>button{display:block;width:100%;padding:6px 0;border-radius:9px;border:1px solid var(--line);color:var(--gold2);font-size:15px;line-height:1.1;margin:4px 0}
+#bvFloor>button small{display:block;font-size:9px;color:var(--muted)}
+#bvFloor>button:hover{background:rgba(197,160,89,.15)}
+#bfNow{font-family:var(--serif);font-size:30px;font-weight:700;color:#fff;line-height:1}
+#bvFloor .q{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+#bvFloor .q button{font-size:11px;padding:6px 0;border-radius:8px;background:rgba(10,36,64,.6);border:1px solid rgba(197,160,89,.25)}
+#bvFloor .q button:last-child{grid-column:1/3;color:#ffd38a}
+#bvFloor .q button.on{background:linear-gradient(135deg,#d7b470,#a9843f);color:#06182c;font-weight:600}
+#bvSun{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);width:min(560px,calc(100% - 560px));min-width:340px;padding:9px 14px 10px}
+#sunBadge{font-size:12.5px;color:#fff;text-align:center;font-weight:500;padding:4px 10px;border-radius:20px;background:rgba(197,160,89,.16);border:1px solid rgba(197,160,89,.4);margin:0 auto 6px;width:max-content;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bvSun .sr{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--muted)}
+#sunRange{flex:1;accent-color:#C5A059;height:22px}
+#bvSun .qs{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+#bvSun .qs button{font-size:11px;padding:5px 8px;border-radius:8px;border:1px solid rgba(197,160,89,.25)}
+#bvSun .qs button.on{background:linear-gradient(135deg,#d7b470,#a9843f);color:#06182c;font-weight:600;border-color:transparent}
+#bvMap{position:absolute;right:18px;bottom:78px;padding:8px;text-align:center}
+#radar{display:block;width:160px;height:160px;border-radius:50%}
+#bvMap .k{font-size:9px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-top:4px}
+#bvCard{position:absolute;left:18px;bottom:78px;width:300px;padding:10px 14px 12px}
+#bvCard .h{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+#bvCard .ti{font-family:var(--serif);font-size:17px;font-weight:700;color:#fff;line-height:1.15}
+#bvCard .pl{font-size:9px;letter-spacing:.16em;font-weight:700;color:#06182c;background:linear-gradient(135deg,#f0d495,#c5a059);padding:3px 7px;border-radius:20px;white-space:nowrap}
+#bvCard dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:8px;font-size:11.5px}
+#bvCard dt{color:var(--muted)} #bvCard dd{text-align:right;color:var(--ink)}
+#bvCard .ev{margin-top:8px;padding-top:7px;border-top:1px solid rgba(197,160,89,.22)}
+#bvCard .ev b{display:block;font-size:9.5px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:3px}
+#bvCard .ev li{font-size:11.5px;color:#dfe6ee;line-height:1.45;margin-left:14px}
+#bvCard.mini dl,#bvCard.mini .ev{display:none}
+#bvCard .tg{font-size:14px;color:var(--gold2)}
+.lbl.ar{flex-direction:column;gap:0;padding:4px 9px;border-radius:9px;background:rgba(4,22,41,.86);border-color:var(--gold);position:relative;margin-bottom:46px}
+.lbl.ar::before{display:none}
+.lbl.ar b{font-size:10.5px;color:#fff;font-weight:600}
+.lbl.ar span{font-size:11px;color:var(--gold2);font-weight:600}
+.lbl.ar::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:44px;background:linear-gradient(var(--gold),rgba(197,160,89,0));}
+/* 9:16 + ban công: khung hình sạch, chỉ còn thẻ tên căn nhỏ */
+body.portrait.balc-on #toolbar>*:not(#btnPortrait),body.portrait.balc-on #presets,body.portrait.balc-on #panel,body.portrait.balc-on #bvSun,body.portrait.balc-on #bvMap,body.portrait.balc-on #bvCard,body.portrait.balc-on #bvFloor,body.portrait.balc-on #compass,body.portrait.balc-on #balcony .acts,body.portrait.balc-on #balcony .d,body.portrait.balc-on #balcony .t{display:none}
+body.portrait.balc-on #toolbar{left:auto;right:10px;top:10px}
+body.portrait.balc-on #balcony{left:10px;top:10px;width:auto;right:62px;padding:6px 10px}
+body.portrait.balc-on #balcony .u{font-size:15px}
+body.portrait.balc-on #tape{height:44px}
+@media (max-width:760px){
+  body.balc-on #toolbar{display:none}
+  #balcony{left:8px;right:8px;width:auto;top:calc(8px + env(safe-area-inset-top))}
+  #balcony .u{font-size:16px}
+  #tape{height:50px}
+  #balcony .acts button{font-size:10.5px;padding:6px 7px}
+  #bvFloor{left:auto;right:8px;top:auto;bottom:calc(178px + env(safe-area-inset-bottom));width:62px;padding:6px 4px}
+  #bfNow{font-size:22px}
+  #bvFloor>button{font-size:13px;padding:4px 0}
+  #bvFloor .q{grid-template-columns:1fr}
+  #bvFloor .q button:last-child{grid-column:auto}
+  #bvSun{left:8px;right:8px;transform:none;width:auto;min-width:0;bottom:calc(62px + env(safe-area-inset-bottom));padding:7px 10px}
+  #sunBadge{font-size:11px}
+  #bvSun .qs button{font-size:10px;padding:4px 6px}
+  #bvMap{right:auto;left:8px;bottom:calc(178px + env(safe-area-inset-bottom));padding:5px}
+  #radar{width:110px;height:110px}
+  #bvMap .k{display:none}
+  #bvCard{left:132px;right:78px;bottom:calc(178px + env(safe-area-inset-bottom));width:auto;max-height:46vh;overflow-y:auto;padding:7px 10px}
+  #bvCard dl{grid-template-columns:1fr;gap:0}
+  #bvCard dd{text-align:left;margin-bottom:3px}
+  #bvCard .ti{font-size:13px}
+  body.balc-on #panel{display:none}
+}
+@media (max-height:500px) and (min-width:761px){
+  #balcony{width:430px;padding:6px 10px}
+  #tape{height:40px}
+  #balcony .acts button{font-size:10.5px;padding:5px 7px}
+  #bvFloor{top:auto;bottom:56px;left:8px;width:70px}
+  #bvFloor .q{display:none}
+  #bvSun{bottom:52px;width:auto;left:90px;right:220px;transform:none;min-width:0}
+  #bvMap{bottom:52px;right:8px}
+  #radar{width:110px;height:110px}
+  #bvCard{display:none!important}
+  body.balc-on #panel{display:none}
+}
 </style>
 <script type="importmap">
 {
@@ -434,22 +524,32 @@ body.portrait #toast{top:150px;white-space:normal;text-align:center;width:calc(1
     </div>
 
     <div id="balcony" class="panel pe">
-      <div class="t">Chế độ đứng ban công · góc nhìn 160°</div>
+      <div class="t">Đứng tại ban công · góc nhìn 160°</div>
       <div class="u" id="balcU"></div>
+      <canvas id="tape" width="560" height="62"></canvas>
       <div class="d" id="balcD"></div>
-      <svg viewBox="-80 -64 160 82">
-        <path id="balcBg" d="" fill="none" stroke="rgba(197,160,89,.22)" stroke-width="9"/>
-        <path id="balcArc" d="" fill="none" stroke="#C5A059" stroke-width="2"/>
-        <g id="balcTicks" stroke="rgba(255,255,255,.35)" stroke-width="1"></g>
-        <line id="balcNeedle" x1="0" y1="0" x2="0" y2="-50" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-        <circle r="4" fill="#C5A059"/>
-        <text id="balcBearing" x="0" y="15" text-anchor="middle" fill="#fff" font-size="12" font-family="Be Vietnam Pro, sans-serif"></text>
-      </svg>
       <div class="acts">
-        <button class="btn-line" id="balcSweep">Quét toàn cảnh 160°</button>
-        <button class="btn-gold" id="balcExit">Thoát ban công</button>
+        <button class="btn-line" id="balcCenter" title="Trả góc nhìn về chính diện ban công">◎ Tâm view</button>
+        <button class="btn-line" id="balcSweep">Quét 160°</button>
+        <button class="btn-line on" id="balcRig" title="Hiện/Ẩn khung lan can, sàn & trần ban công ở tiền cảnh">Khung lan can</button>
+        <button class="btn-line" id="balcAR" title="Nhãn khoảng cách AR tới các mốc lớn">Nhãn khoảng cách AR</button>
+        <button class="btn-gold" id="balcExit" title="Thoát ban công (Esc)">Thoát ban công</button>
       </div>
     </div>
+    <div id="bvFloor" class="panel pe">
+      <div class="k">Tầng</div>
+      <button id="bfUp" title="Lên 1 tầng">▲<small>+1 tầng</small></button>
+      <div id="bfNow">30</div>
+      <button id="bfDown" title="Xuống 1 tầng">▼<small>−1 tầng</small></button>
+      <div class="q"><button data-f="5">T5</button><button data-f="15">T15</button><button data-f="25">T25</button><button data-f="38">T38</button><button data-f="13" title="Ban công kính tràn khu Bể bơi bốn mùa / Phòng thưởng trà">T13</button></div>
+    </div>
+    <div id="bvSun" class="panel pe">
+      <div id="sunBadge">09:00 • Nắng sáng dịu • Mát mẻ</div>
+      <div class="sr"><span>06:00</span><input type="range" id="sunRange" min="6" max="18.5" step="0.05" value="9"><span>18:30</span></div>
+      <div class="qs"><button data-h="7.5">07:30 Sáng</button><button data-h="12">12:00 Trưa</button><button data-h="16.5">16:30 Chiều</button><button data-h="18">18:00 Hoàng hôn</button><button data-h="20">20:00 Đêm</button></div>
+    </div>
+    <div id="bvMap" class="panel pe"><canvas id="radar" width="190" height="190"></canvas><div class="k">Radar · phễu tầm nhìn 300 m</div></div>
+    <div id="bvCard" class="panel pe"></div>
 
     <div id="trainHud" class="panel"><div class="t">Đang bám theo tàu cao tốc</div><div class="v"><span id="trainKmh">120</span> <small>km/h</small></div><div class="d" id="trainDir"></div><div class="h">Bấm vào cảnh, phím Esc hoặc chọn góc khác để thoát</div></div>
     <div id="toast" class="panel"></div>
@@ -613,7 +713,9 @@ function computeTOD(t) {
   return o;
 }
 function applyTOD(t) {
-  const o = computeTOD(t); Object.assign(TOD, o);
+  const o = computeTOD(t);
+  if (clockH != null && clockSun && clockSun.el > -1) o.sunDir = sunVector(Math.max(clockSun.el, 1.5), clockSun.az);   // quỹ đạo mặt trời thực theo giờ (Đông → Nam → Tây)
+  Object.assign(TOD, o);
   sun.color.copy(o.sunCol); sun.intensity = o.sunI;
   sun.position.copy(o.sunDir).multiplyScalar(900); sun.target.position.set(0, 0, 0);
   hemi.color.copy(o.hemiS); hemi.groundColor.copy(o.hemiG); hemi.intensity = o.hemiI;
@@ -2584,59 +2686,258 @@ function unitGeom(key, f, u) {
   return { T, hit, s, vx, vz, ang: norm360(Math.atan2(vz, vx) / DEG) };
 }
 const viewOf = (key, f, u) => u.view || derivedView(key, unitGeom(key, f, u).ang);
-let balc = null;
+let balc = null, balcRigOn = true, arOn = false;
+// ---- Khung ban công 3D ở tiền cảnh (sàn gỗ ấm, lan can kính, tay vịn champagne, vách 2 bên, trần ban công tầng trên)
+const RIG = {
+  wood: std(0xA9784C, 0.58, 0.05), plaster: std(0xE7E0D4, 0.85, 0), wallSide: std(0x4C433E, 0.7, 0.12),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xd6eaee, transparent: true, opacity: 0.16, roughness: 0.03, metalness: 0.1, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }),
+  champ: std(0xC9AD7F, 0.28, 0.85),
+  light: std(0xfff3dc, 0.5, 0),
+};
+const balcRig = new THREE.Group(); balcRig.visible = false; scene.add(balcRig);
+function buildRig({ w, H, rail, full, D = 1.6 }) {
+  balcRig.children.slice().forEach((m) => { balcRig.remove(m); m.geometry?.dispose(); });
+  const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.renderOrder = 2; balcRig.add(m); return m; };
+  const L = D + rail, zc = (rail - D) / 2;
+  add(new THREE.BoxGeometry(w, 0.06, L), RIG.wood, 0, -0.03, zc);                                 // sàn gỗ ấm
+  for (let i = 1; i < Math.round(w / 0.18); i++) add(new THREE.BoxGeometry(0.008, 0.002, L), RIG.wallSide, -w / 2 + i * 0.18, 0.001, zc);   // khe ván
+  add(new THREE.PlaneGeometry(w, full ? H - 0.1 : 1.05), RIG.glass, 0, full ? (H - 0.1) / 2 : 0.55, rail);   // lan can / vách kính tràn
+  if (!full) {
+    add(new THREE.CylinderGeometry(0.035, 0.035, w, 12).rotateZ(Math.PI / 2), RIG.champ, 0, 1.1, rail);        // tay vịn champagne
+    add(new THREE.BoxGeometry(w, 0.05, 0.05), RIG.champ, 0, 0.04, rail);
+    for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.05, 1.1, 0.05), RIG.champ, sx * (w / 2 - 0.03), 0.55, rail);
+  }
+  for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.24, H, L + 0.1), full ? RIG.plaster : RIG.wallSide, sx * (w / 2 + 0.12), H / 2, zc);   // vách / cột 2 bên
+  add(new THREE.BoxGeometry(w + 0.48, 0.2, L + 0.1), RIG.plaster, 0, H - 0.1, zc);               // trần ban công tầng trên
+  add(new THREE.CylinderGeometry(0.09, 0.09, 0.02, 16), RIG.light, 0, H - 0.21, zc);              // đèn downlight
+}
+// ---- Mốc địa danh cho la bàn, radar & nhãn AR (tọa độ hệ site)
+const nearestOnPoly = (poly, x, z) => { let best = null; for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], ex = b[0] - a[0], ez = b[1] - a[1], l2 = ex * ex + ez * ez || 1, t = clamp(((x - a[0]) * ex + (z - a[1]) * ez) / l2, 0, 1), px = a[0] + ex * t, pz = a[1] + ez * t, d = (px - x) ** 2 + (pz - z) ** 2; if (!best || d < best.d) best = { d, x: px, z: pz }; } return best; };
+const LANDMARKS = [
+  { name: 'Hồ Thiên Nga 32 ha', short: 'Hồ Thiên Nga', y: 3, at: (c) => { const q = nearestOnPoly(lakePoly, c.x, c.z); return [q.x, q.z]; } },
+  { name: 'Hồ bơi Resort', short: 'Hồ bơi Resort', y: 2, at: () => [2, -4], ar: true, tape: false },
+  { name: 'Đường sắt cao tốc', short: 'Đường sắt cao tốc', y: 11, at: (c) => [clamp(c.x, -2000, 2000), MZ] },
+  { name: 'The Continental', short: 'The Continental', y: 70, at: () => [25, -205] },
+  { name: 'The Cosmopolitan', short: 'The Cosmopolitan', y: 70, at: () => [700, -195] },
+  { name: 'VEC 90 ha', short: 'VEC 90 ha', y: 30, at: () => [830, 430] },
+  { name: 'Cầu Tứ Liên', short: 'Cầu Tứ Liên', y: 22, at: () => [1210, 1710] },
+  { name: 'Sông Hồng', short: 'Sông Hồng', y: 4, at: (c) => [clamp(c.x, -2000, 2600), 1600] },
+];
+const fmtDist = (m) => (m >= 1000 ? `${(m / 1000).toFixed(1).replace('.', ',')} km` : `${Math.round(m / 5) * 5} m`);
+const arLabels = LANDMARKS.map((L) => { const o = addLabel(`<b>${L.short}</b><span>—</span>`, 'lbl ar', site, 0, 0, 0, 'ar', [0.5, 1]); return o; });
+function updateLandmarks() {
+  if (!balc) return;
+  const c = balc.siteC;
+  balc.lms = LANDMARKS.map((L, i) => {
+    const [x, z] = L.at(c), w = toW(x, L.y, z), d = Math.hypot(x - c.x, z - c.z);
+    const brg = norm360(Math.atan2(w.x - balc.C.x, -(w.z - balc.C.z)) / DEG);
+    const o = arLabels[i]; o.position.set(x, Math.max(L.y, 6), z); o.element.querySelector('span').textContent = fmtDist(d);
+    return { ...L, brg, d, w };
+  });
+}
+// ---- Đứng ban công: căn hộ (lô gia theo mặt bằng) hoặc ban công kính tràn tầng 13
+function standAt(o) {
+  const already = mode === 'balcony' && balc;
+  const back = -1.05;
+  const C = o.T.group.localToWorld(new THREE.Vector3(o.cx + o.nx * back, o.floorY + 1.65, o.cz + o.nz * back));
+  const vW = dirW(o.vx, o.vz), nW = dirW(o.nx, o.nz);
+  buildRig({ w: o.w, H: o.H, rail: o.rail, full: o.full });
+  balcRig.position.copy(o.T.group.localToWorld(new THREE.Vector3(o.cx, o.floorY, o.cz)));
+  balcRig.rotation.set(0, Math.atan2(nW.x, nW.z), 0); balcRig.visible = balcRigOn;
+  balc = { C, vW, theta0: Math.atan2(-vW.x, -vW.z), u: o.u, f: o.f, tower: o.T.key, bearing: norm360(Math.atan2(vW.x, -vW.z) / DEG), siteC: site.worldToLocal(C.clone()) };
+  updateLandmarks();
+  mode = 'balcony'; sweep = null; activePreset = 'balcony'; setPresetUI('balcony'); setF13(false);
+  document.body.classList.add('balc-on');
+  controls.autoRotate = false; $('#btnRotate').classList.remove('on');
+  for (const k of ['P1', 'P2']) { TOWERS[k].unitBox.visible = false; TOWERS[k].pin.visible = false; TOWERS[k].band.visible = false; }
+  railing.visible = false; setPanelOpen(false);
+  camera.near = 0.08; camera.updateProjectionMatrix();
+  Object.assign(controls, { minDistance: 0.01, maxDistance: 5000, minAzimuthAngle: -Infinity, maxAzimuthAngle: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI });
+  const target = C.clone().addScaledVector(vW, 0.6); target.y -= 0.04;
+  flyTo(C, target, already ? 1.4 : 2.6, {
+    fov: 72, arc: already ? 0 : 30, done: () => {
+      // xoay ngang ±80° (160°), nhìn xuống −35° … lên +25° — không xoay xuyên vào trong căn hộ
+      Object.assign(controls, { enablePan: false, enableZoom: false, rotateSpeed: -0.38, minDistance: 0.6, maxDistance: 0.6, minPolarAngle: 55 * DEG, maxPolarAngle: 115 * DEG, minAzimuthAngle: balc.theta0 - 80 * DEG, maxAzimuthAngle: balc.theta0 + 80 * DEG });
+      controls.update();
+    }
+  });
+  if (!already && isNarrow()) $('#bvCard').classList.add('mini');
+  if (clockH === null) setClock(todTarget > 1.5 ? 20 : todTarget > 0.5 ? 18 : 9, false);
+  $('#bfNow').textContent = o.f;
+  document.querySelectorAll('#bvFloor .q button').forEach((b) => b.classList.toggle('on', +b.dataset.f === o.f));
+  const TN = `${o.T.cfg.name} (${o.T.cfg.code})`;
+  $('#balcU').textContent = o.u ? `${TN} · Tầng ${o.f} · ${o.u.code}` : `${TN} · Tầng 13 · Bể bơi bốn mùa & Phòng thưởng trà`;
+  $('#balcD').textContent = o.u
+    ? `${o.u.type} · ${o.u.area.toFixed(1).replace('.', ',')} m² · View ${viewOf(sel.tower, o.f, o.u)} · Mắt người ≈ ${(o.floorY + 1.65).toFixed(0)} m`
+    : `Ban công kính tràn khu tiện ích Sky Amenity · Mắt người ≈ ${(o.floorY + 1.65).toFixed(0)} m`;
+  $('#balcony').classList.add('show');
+  renderBalcCard(); refreshLabels(); updateSunBadge();
+}
 function enterBalcony() {
   stopFollow();
   if (!sel) return;
   const u = currentUnit(); if (!u) return;
-  // đứng trong lô gia của căn (lõm sau mặt dựng, sát lan can kính); tầng trên Duplex: đứng sau kính thông tầng
-  const b = balconyOf(sel.tower, sel.floor, u), { T, vx, vz } = b;
-  const floorY = fy(sel.floor), out = b.up ? -0.7 : -0.35;   // đứng trong lô gia, sau lan can kính song inox
-  const C = T.group.localToWorld(new THREE.Vector3(b.cx + b.nx * out, floorY + 1.62, b.cz + b.nz * out));
-  const vW = dirW(vx, vz);
-  const target = C.clone().addScaledVector(vW, 0.6); target.y -= 0.04;
-  balc = { C, vW, theta0: Math.atan2(-vW.x, -vW.z), u, bearing: norm360(Math.atan2(vW.x, -vW.z) / DEG) };
-  if (isNarrow()) setPanelOpen(false);
-  mode = 'balcony'; sweep = null; activePreset = 'balcony'; setPresetUI('balcony'); setF13(false);
-  controls.autoRotate = false; $('#btnRotate').classList.remove('on');
-  T.unitBox.visible = false; T.pin.visible = false;
-  railing.visible = false;   // dùng ban công thật của mặt dựng
-  camera.near = 0.1; camera.updateProjectionMatrix();
-  Object.assign(controls, { minDistance: 0.01, maxDistance: 5000, minAzimuthAngle: -Infinity, maxAzimuthAngle: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI });
-  flyTo(C, target, 2.6, {
-    fov: 72, arc: 30, done: () => {
-      Object.assign(controls, { enablePan: false, enableZoom: false, rotateSpeed: -0.38, minDistance: 0.6, maxDistance: 0.6, minPolarAngle: 62 * DEG, maxPolarAngle: 112 * DEG, minAzimuthAngle: balc.theta0 - 80 * DEG, maxAzimuthAngle: balc.theta0 + 80 * DEG });
-      controls.update();
-    }
-  });
-  const unitTxt = `${TOWERS[sel.tower].cfg.name} (${TOWERS[sel.tower].cfg.code}) · Tầng ${sel.floor} · ${u.code}`;
-  $('#balcU').textContent = unitTxt;
-  $('#balcD').textContent = `${u.type} · ${u.area.toFixed(1)} m² · View ${viewOf(sel.tower, sel.floor, u)} · Cao độ ≈ ${(floorY + 1.6).toFixed(0)} m`;
-  $('#balcony').classList.add('show');
-  drawBalcGauge();
+  const b = balconyOf(sel.tower, sel.floor, u), floorY = fy(sel.floor);
+  // tầng trên Duplex (↑): đứng sau kính thông tầng; căn thường: đứng trong lô gia, lùi 1 m sau lan can kính
+  standAt({ T: b.T, cx: b.cx, cz: b.cz, nx: b.nx, nz: b.nz, vx: b.vx, vz: b.vz, floorY, H: ft(sel.floor) - floorY, w: b.w, rail: b.up ? 0.04 : 0.26, full: b.up, u, f: sel.floor });
+}
+function enterBalcony13(key = sel.tower) {
+  stopFollow();
+  const T = TOWERS[key], A = T.cfg.arms.find((x) => x.a === T.cfg.lakeArm), d = [Math.cos(A.a * DEG), Math.sin(A.a * DEG)], n = [-d[1], d[0]], s = wallScaleFor(13);
+  const sg = n[0] >= 0 ? 1 : -1, along = A.L * 0.6 * s, off = (A.W / 2) * s;            // mặt bên cánh hướng Hồ Thiên Nga, ngang bể bơi bốn mùa
+  const cx = d[0] * along + n[0] * off * sg, cz = d[1] * along + n[1] * off * sg;
+  $('#floorSel').value = 13;
+  standAt({ T, cx, cz, nx: n[0] * sg, nz: n[1] * sg, vx: n[0] * sg, vz: n[1] * sg, floorY: fy(13), H: F13H, w: 7.5, rail: 0.1, full: true, u: null, f: 13 });
 }
 function exitBalcony(fly = true) {
   if (mode !== 'balcony') return;
-  mode = 'orbit'; sweep = null; railing.visible = false; balc = null;
+  mode = 'orbit'; sweep = null; railing.visible = false; balc = null; balcRig.visible = false;
+  document.body.classList.remove('balc-on');
   Object.assign(controls, { enablePan: true, enableZoom: true, rotateSpeed: 1, minDistance: 10, maxDistance: 2600, minPolarAngle: 0, maxPolarAngle: 87 * DEG, minAzimuthAngle: -Infinity, maxAzimuthAngle: Infinity });
   camera.near = 1; camera.updateProjectionMatrix();
   $('#balcony').classList.remove('show');
-  highlight();
+  refreshLabels(); highlight(); renderPanel();
   if (fly) locateUnit();
 }
-function drawBalcGauge() {
-  const arc = (a0, a1, r) => { const p = (a) => [Math.sin(a * DEG) * r, -Math.cos(a * DEG) * r]; const s = p(a0), e = p(a1); return `M${s[0].toFixed(1)} ${s[1].toFixed(1)}A${r} ${r} 0 0 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)}`; };
-  $('#balcArc').setAttribute('d', arc(-80, 80, 54)); $('#balcBg').setAttribute('d', arc(-80, 80, 54));
-  let t = ''; for (let a = -80; a <= 80; a += 20) { const s = Math.sin(a * DEG), c = -Math.cos(a * DEG); t += `<line x1="${(s * 47).toFixed(1)}" y1="${(c * 47).toFixed(1)}" x2="${(s * 60).toFixed(1)}" y2="${(c * 60).toFixed(1)}"/>`; }
-  $('#balcTicks').innerHTML = t;
+function balcFloor(f) {
+  f = clamp(f, 2, 45);
+  if (f === 13) { enterBalcony13(sel.tower); return; }
+  selectUnit(sel.tower, f, sel.code);
 }
+function centerView() {
+  if (!balc) return; sweep = null;
+  camera.position.copy(balc.C); controls.target.copy(balc.C).addScaledVector(balc.vW, 0.6); controls.target.y -= 0.04; controls.update();
+}
+// ---- Thẻ tư vấn nhanh
+function renderBalcCard() {
+  if (!balc) return;
+  const el = $('#bvCard'), u = balc.u, T = TOWERS[balc.tower], b = balc.bearing, wn = windName(b);
+  if (!u) {
+    el.innerHTML = `<div class="h"><div class="ti">${T.cfg.name} • Tầng 13 • Sky Amenity</div><span class="tg">–</span></div>
+      <dl><dt>Khu vực</dt><dd>Bể bơi bốn mùa · Phòng thưởng trà</dd><dt>Hướng nhìn</dt><dd>${wn} (${b.toFixed(0)}°)</dd><dt>Cao độ sàn</dt><dd>≈ ${fy(13).toFixed(1)} m</dd></dl>
+      <div class="ev"><b>Đánh giá nhanh</b><ul><li>Kính tràn kịch trần, tầng cao gấp 1,7 lần tầng căn hộ</li><li>Đón trọn Hồ Thiên Nga & nội khu ở cao độ ~50 m</li><li>Tiện ích dùng chung cho toàn bộ cư dân 2 tòa</li></ul></div>`;
+  } else {
+    const f = balc.f, view = viewOf(balc.tower, f, u);
+    const v1 = f >= 28 ? 'Tầng cao: view thoáng, vượt mái thấp tầng & cây xanh' : f >= 14 ? 'Tầng trung: view mở, cân bằng độ cao & kết nối nội khu' : 'Tầng thấp: gần nội khu, hồ bơi & tàu cao tốc';
+    const v2 = /Đông Nam|Nam/.test(wn) && !/Tây/.test(wn) ? `Hướng ${wn}: mát, đón gió nồm — hướng được ưa chuộng` : /Đông/.test(wn) ? `Hướng ${wn}: nắng sáng dịu, chiều mát` : /Tây/.test(wn) ? `Hướng ${wn}: nắng chiều — nên dùng rèm/kính Low-E` : `Hướng ${wn}: ánh sáng ổn định, ít nắng trực tiếp`;
+    const v3 = u.lift || u.area >= 110 ? 'Phù hợp: tích sản · gia đình đa thế hệ' : u.area < 55 ? 'Phù hợp: đầu tư cho thuê · dòng tiền ổn định' : u.area < 90 ? 'Phù hợp: gia đình trẻ ở thực · đầu tư' : 'Phù hợp: ở thực cho gia đình 3–4 người';
+    el.innerHTML = `<div class="h"><div class="ti">${T.cfg.name} • Tầng ${f} • ${u.code}</div>${u.lift ? '<span class="pl">PRIVATE LIFT</span>' : ''}<span class="tg">${el.classList.contains('mini') ? '+' : '–'}</span></div>
+      <dl><dt>Loại căn</dt><dd>${u.type}${u.loai ? ' · ' + u.loai : ''}</dd>
+      <dt>DT thông thủy${u.tim ? ' / tim tường' : ''}</dt><dd>${u.area.toFixed(1).replace('.', ',')}${u.tim ? ' / ' + u.tim.toFixed(1).replace('.', ',') : ''} m²</dd>
+      <dt>Hướng ban công</dt><dd>${wn} (${b.toFixed(0)}°)</dd><dt>Tầm nhìn chính</dt><dd>${view}</dd></dl>
+      <div class="ev"><b>Đánh giá nhanh</b><ul><li>${v1}${/Hồ/.test(view) ? ' · view hồ' : ''}</li><li>${v2}</li><li>${v3}</li></ul></div>`;
+  }
+  el.querySelector('.h').onclick = () => { el.classList.toggle('mini'); el.querySelector('.tg').textContent = el.classList.contains('mini') ? '+' : '–'; };
+}
+// ---- Thanh trượt giờ nắng (Hà Nội ~21°N, ngày điển hình tháng 4/8 — mặt trời lặn ~18:20)
+var clockH = null, clockSun = null;   // var: applyTOD có thể chạy trước dòng này
+const LAT = 21.03 * DEG, DECL = 12 * DEG;
+function sunAt(h) {
+  const H = (h - 12) * 15 * DEG;
+  const el = Math.asin(Math.sin(LAT) * Math.sin(DECL) + Math.cos(LAT) * Math.cos(DECL) * Math.cos(H));
+  const az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(LAT) - Math.tan(DECL) * Math.cos(LAT)) + Math.PI;   // từ Bắc theo chiều kim đồng hồ: Đông → Nam → Tây
+  return { el: el / DEG, az: norm360(az / DEG) };
+}
+const todFromSun = (el) => (el >= 14 ? 0 : el >= 0 ? (14 - el) / 14 : el >= -8 ? 1 + -el / 8 : 2);
+const fmtH = (h) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60) % 60).padStart(2, '0')}`;
+function setClock(h, fromUser = true) {
+  clockH = h; clockSun = sunAt(h); todTarget = todFromSun(clockSun.el); todApplied = -1;
+  if (fromUser && Math.abs(todCur - todTarget) > 0.6) todCur = todTarget;   // kéo thanh trượt: cập nhật ngay
+  document.querySelectorAll('#todSeg button').forEach((b) => b.classList.toggle('on', Math.abs(+b.dataset.tod - todTarget) < 0.34));
+  $('#sunRange').value = Math.min(h, 18.5);
+  document.querySelectorAll('#bvSun .qs button').forEach((b) => b.classList.toggle('on', Math.abs(+b.dataset.h - h) < 0.05));
+  updateSunBadge();
+}
+function updateSunBadge() {
+  if (clockH === null) return;
+  const s = clockSun, hh = fmtH(clockH);
+  let t;
+  if (s.el <= 0) t = clockH > 12 ? `${hh} • Sau hoàng hôn • Trời mát, đèn thành phố & LED vương miện lên` : `${hh} • Trước bình minh`;
+  else if (balc && Math.abs(angDiff(s.az, balc.bearing)) > 95) t = `${hh} • Ban công trong bóng râm • Ánh sáng tán xạ dịu`;
+  else if (s.el < 10) t = clockH < 12 ? `${hh} • Nắng sớm xiên nhẹ • Mát mẻ` : `${hh} • Hoàng hôn hướng ${windName(s.az)} • Ánh vàng ấm`;
+  else if (clockH < 10) t = `${hh} • Nắng sáng dịu • Mát mẻ`;
+  else if (clockH < 14) t = `${hh} • Nắng trưa ${s.el > 70 ? 'gần đỉnh đầu' : 'gắt'} • Nên che rèm`;
+  else t = `${hh} • Nắng chiều ${windName(s.az)} • Nên kéo rèm Low-E`;
+  $('#sunBadge').textContent = t;
+}
+// ---- La bàn ngang (compass tape) & radar phễu tầm nhìn
+const tapeEl = $('#tape'), radarEl = $('#radar');
+function fitCanvas(c) { const r = c.getBoundingClientRect(), k = Math.min(window.devicePixelRatio || 1, 2); const w = Math.round(r.width * k), h = Math.round(r.height * k); if (w && (c.width !== w || c.height !== h)) { c.width = w; c.height = h; } return k; }
+const DIR8 = ['B', 'ĐB', 'Đ', 'ĐN', 'N', 'TN', 'T', 'TB'];
+function drawTape(brg) {
+  const k = fitCanvas(tapeEl), x = tapeEl.getContext('2d'), W = tapeEl.width, H = tapeEl.height, span = 90, ppd = W / (span * 2), cx = W / 2;
+  x.clearRect(0, 0, W, H); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  // vùng ngoài 160°
+  const lim = (a) => cx + angDiff(norm360(balc.bearing + a), brg) * ppd;
+  x.fillStyle = 'rgba(0,0,0,.35)'; const l0 = lim(-80), l1 = lim(80); x.fillRect(0, 0, Math.max(0, l0), H); x.fillRect(Math.min(W, l1), 0, W, H);
+  for (let d = Math.ceil(brg - span); d <= brg + span; d++) {
+    const dd = norm360(d), px = cx + (d - brg) * ppd;
+    if (dd % 45 === 0) { x.fillStyle = '#C5A059'; x.font = `700 ${13 * k}px Be Vietnam Pro, sans-serif`; x.fillText(DIR8[dd / 45], px, H - 8 * k); x.fillRect(px - 0.75 * k, H - 30 * k, 1.5 * k, 8 * k); }
+    else if (dd % 15 === 0) { x.fillStyle = 'rgba(255,255,255,.75)'; x.font = `${9.5 * k}px Be Vietnam Pro, sans-serif`; x.fillText(`${dd}°`, px, H - 9 * k); x.fillRect(px - 0.5 * k, H - 30 * k, 1 * k, 7 * k); }
+    else if (dd % 5 === 0) { x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(px - 0.5 * k, H - 28 * k, 1 * k, 4 * k); }
+  }
+  // mốc địa danh
+  x.font = `600 ${9.5 * k}px Be Vietnam Pro, sans-serif`;
+  const placed = [], shown = [];
+  for (const L of [...(balc.lms || [])].sort((a, b) => Math.abs(angDiff(a.brg, brg)) < 87 ? -1 : 1)) {
+    if (L.tape === false) continue;
+    const rel = angDiff(L.brg, brg);
+    if (Math.abs(rel) > span - 3) {
+      const side = rel < 0 ? -1 : 1; x.fillStyle = 'rgba(230,207,152,.55)'; x.textAlign = side < 0 ? 'left' : 'right';
+      const yy = placed.filter((p) => p === side).length; placed.push(side);
+      if (yy < 1) { const t = `${side < 0 ? '‹ ' : ''}${L.short}${side > 0 ? ' ›' : ''}`, ex = side < 0 ? 4 * k : W - 4 * k, ww = x.measureText(t).width; shown.push(side < 0 ? [0, ex + ww + 6 * k] : [ex - ww - 6 * k, W]); x.fillText(t, ex, 13 * k); }
+      x.textAlign = 'center'; continue;
+    }
+    const px = cx + rel * ppd, tw = x.measureText(L.short).width / 2 + 4 * k;
+    x.fillStyle = '#ffd98e'; x.beginPath(); x.arc(px, 25 * k, 3 * k, 0, 6.3); x.fill();
+    if (!shown.some(([a, b]) => px + tw > a && px - tw < b)) { shown.push([px - tw, px + tw]); x.fillStyle = '#fff'; x.fillText(L.short, px, 15 * k); }
+  }
+  // kim giữa
+  x.fillStyle = '#C5A059'; x.beginPath(); x.moveTo(cx - 6 * k, 0); x.lineTo(cx + 6 * k, 0); x.lineTo(cx, 8 * k); x.fill();
+  x.fillRect(cx - 0.75 * k, 0, 1.5 * k, H - 30 * k);
+  x.fillStyle = '#fff'; x.font = `700 ${10 * k}px Be Vietnam Pro, sans-serif`; x.fillText(`${brg.toFixed(0)}°`, cx, H - 32 * k + 0 * k);
+}
+let mapGeo = null;
+function radarGeo() {
+  if (mapGeo) return mapGeo;
+  const w2 = (x, z) => { const v = toW(x, 0, z); return [v.x, v.z]; };
+  mapGeo = {
+    lake: lakePoly.map(([x, z]) => w2(x, z)),
+    river: [w2(-3000, 1540), w2(3000, 1540), w2(3000, 1880), w2(-3000, 1880)],
+    road: [w2(-3000, MZ), w2(3000, MZ)],
+    towers: ['P1', 'P2'].map((k) => { const T = TOWERS[k]; return T.P.map(([x, z]) => w2(x + T.cfg.x, z + T.cfg.z)); }),
+    ctx: [[25, -205], [700, -195], [830, 430]].map(([x, z]) => w2(x, z)),
+  };
+  return mapGeo;
+}
+function drawRadar(brg) {
+  const k = fitCanvas(radarEl), x = radarEl.getContext('2d'), W = radarEl.width, c = W / 2, R = 650, s = (W / 2 - 4) / R, G = radarGeo();
+  const P = (p) => [c + (p[0] - balc.C.x) * s, c + (p[1] - balc.C.z) * s];
+  x.clearRect(0, 0, W, W); x.save(); x.beginPath(); x.arc(c, c, c - 1, 0, 6.3); x.clip();
+  x.fillStyle = '#0a2238'; x.fillRect(0, 0, W, W);
+  const poly = (pts, fill, stroke) => { x.beginPath(); pts.forEach((p, i) => { const q = P(p); i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }); x.closePath(); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.strokeStyle = stroke; x.lineWidth = 1.2 * k; x.stroke(); } };
+  poly(G.lake, '#1f5f7a'); poly(G.river, '#1f5470');
+  { const a = P(G.road[0]), b = P(G.road[1]); x.strokeStyle = 'rgba(200,200,210,.45)'; x.lineWidth = 72 * s; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); x.strokeStyle = 'rgba(255,240,200,.8)'; x.lineWidth = 1.2 * k; x.stroke(); }
+  G.ctx.forEach((p) => { const q = P(p); x.fillStyle = 'rgba(180,195,210,.5)'; x.fillRect(q[0] - 4 * k, q[1] - 4 * k, 8 * k, 8 * k); });
+  G.towers.forEach((t, i) => poly(t, ['P1', 'P2'][i] === balc.tower ? '#C5A059' : '#7d6a45', '#e6cf98'));
+  // phễu tầm nhìn: rộng theo FOV ngang, sâu 300 m (mờ dần tới 400 m)
+  const hf = Math.atan(Math.tan((camera.fov * DEG) / 2) * camera.aspect), a = (brg - 90) * DEG;
+  const gr = x.createRadialGradient(c, c, 0, c, c, 400 * s); gr.addColorStop(0, 'rgba(255,217,142,.55)'); gr.addColorStop(0.75, 'rgba(255,217,142,.22)'); gr.addColorStop(1, 'rgba(255,217,142,0)');
+  x.fillStyle = gr; x.beginPath(); x.moveTo(c, c); x.arc(c, c, 400 * s, a - hf, a + hf); x.closePath(); x.fill();
+  x.strokeStyle = 'rgba(255,217,142,.7)'; x.lineWidth = 1 * k; x.beginPath(); x.arc(c, c, 300 * s, a - hf, a + hf); x.stroke();
+  x.restore();
+  x.fillStyle = '#ffd98e'; x.shadowColor = '#ffd98e'; x.shadowBlur = 10 * k; x.beginPath(); x.arc(c, c, 4 * k, 0, 6.3); x.fill(); x.shadowBlur = 0;
+  x.strokeStyle = 'rgba(197,160,89,.7)'; x.lineWidth = 1.5 * k; x.beginPath(); x.arc(c, c, c - 1, 0, 6.3); x.stroke();
+  x.fillStyle = '#C5A059'; x.font = `700 ${10 * k}px Be Vietnam Pro, sans-serif`; x.textAlign = 'center'; x.fillText('B', c, 12 * k);
+}
+function drawBalcGauge() {}
+let _tapeAt = 0;
 function updateBalcGauge() {
   if (mode !== 'balcony' || !balc) return;
   const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
   const b = norm360(Math.atan2(fwd.x, -fwd.z) / DEG);
-  const rel = clamp(angDiff(b, balc.bearing), -80, 80);
-  $('#balcNeedle').setAttribute('transform', `rotate(${rel.toFixed(1)})`);
-  $('#balcBearing').textContent = `Hướng nhìn: ${windName(b)} ${b.toFixed(0)}°`;
+  const now = performance.now(); if (now - _tapeAt < 33) return; _tapeAt = now;   // ~30 lần/giây là đủ mượt cho la bàn & radar
+  drawTape(b); if ($('#bvMap').offsetParent) drawRadar(b);
 }
 function startSweep() {
   if (mode !== 'balcony' || tween) return;
@@ -2662,6 +2963,7 @@ function highlight() {
   for (const k of ['P1', 'P2']) { const T = TOWERS[k]; T.band.visible = T.unitBox.visible = T.pin.visible = false; }
   if (!sel) return;
   const T = TOWERS[sel.tower], u = currentUnit(); if (!u) return;
+  if (mode === 'balcony') return;   // đứng ban công: không phủ dải sáng tầng trước mắt
   const y0 = fy(sel.floor), h = ft(sel.floor) - y0;
   T.band.visible = true; T.band.position.y = y0; T.band.scale.y = h;
   if (mode === 'balcony') return;
@@ -2683,7 +2985,10 @@ function locateUnit() {
   flyTo(pos, P, 2.2, { fov: 42 });
 }
 function selectUnit(tower, floor, code, { fly = true } = {}) {
-  if (floor === 13) floor = 14;
+  if (floor === 13) {   // tầng 13 không bán căn → đưa camera ra ban công kính tràn khu Bể bơi bốn mùa / Phòng thưởng trà
+    if (sel.tower !== tower) { sel = { ...sel, tower }; renderPanel(); }
+    enterBalcony13(tower); return;
+  }
   const lay = layoutFor(tower, floor);
   if (!lay.list.find((u) => u.code === code)) {
     // giữ hướng gần nhất khi đổi cấu hình tầng
@@ -2700,7 +3005,7 @@ function renderPanel() {
   document.querySelectorAll('.towerbtns button').forEach((b) => b.classList.toggle('on', b.dataset.tower === sel.tower));
   const fs = $('#floorSel');
   if (!fs.options.length) {
-    for (let f = 45; f >= 2; f--) { const o = document.createElement('option'); o.value = f; o.textContent = f === 13 ? 'Tầng 13 · Tiện ích (không bán)' : `Tầng ${f} · ${zoneOf(f)}`; if (f === 13) o.disabled = true; fs.appendChild(o); }
+    for (let f = 45; f >= 2; f--) { const o = document.createElement('option'); o.value = f; o.textContent = f === 13 ? 'Tầng 13 · Bể bơi bốn mùa (view ban công)' : `Tầng ${f} · ${zoneOf(f)}`; fs.appendChild(o); }
   }
   fs.value = sel.floor;
   const lay = layoutFor(sel.tower, sel.floor);
@@ -2762,7 +3067,7 @@ function drawPlan(list, cur) {
    ===================================================================== */
 let toastTimer = 0;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
-function setTOD(i) { todTarget = i; document.querySelectorAll('#todSeg button').forEach((b) => b.classList.toggle('on', +b.dataset.tod === i)); }
+function setTOD(i) { clockH = null; todApplied = -1; todTarget = i; document.querySelectorAll('#todSeg button').forEach((b) => b.classList.toggle('on', +b.dataset.tod === i)); }
 document.querySelectorAll('#todSeg button').forEach((b) => b.addEventListener('click', () => setTOD(+b.dataset.tod)));
 $('#btnFw').addEventListener('click', fireworksShow);
 let labelsOn = true, f13On = false;
@@ -2770,7 +3075,7 @@ let projLabelsOn = true, railOn = true;
 function refreshLabels() {
   const tierT = activePreset === 'p1' ? 'P1' : activePreset === 'p2' ? 'P2' : activePreset === '' ? sel.tower : null;
   labelObjs.forEach(({ obj, cat }) => {
-    obj.visible = labelsOn && (cat === 'f13' ? f13On : cat === 'poi' ? !f13On : cat.startsWith('tier') ? cat === 'tier-' + tierT
+    obj.visible = cat === 'ar' ? arOn && mode === 'balcony' && !!balc : labelsOn && (cat === 'f13' ? f13On : cat === 'poi' ? !f13On : cat.startsWith('tier') ? cat === 'tier-' + tierT
       : cat === 'rail' ? railOn : cat === 'proj' ? projLabelsOn : cat === 'projc' ? projLabelsOn && ctxMode !== 'hide' : true);
   });
 }
@@ -2792,7 +3097,15 @@ const stepFloor = (d) => { let f = sel.floor + d; if (f === 13) f += d; f = clam
 $('#floorUp').addEventListener('click', () => stepFloor(1)); $('#floorDown').addEventListener('click', () => stepFloor(-1));
 $('#btnBalcony').addEventListener('click', enterBalcony);
 $('#btnLocate').addEventListener('click', () => { if (mode === 'balcony') exitBalcony(true); else locateUnit(); });
-$('#balcExit').addEventListener('click', () => exitBalcony(true));
+$('#balcExit').addEventListener('click', () => goPreset('overview'));
+$('#balcCenter').addEventListener('click', centerView);
+$('#balcRig').addEventListener('click', () => { balcRigOn = !balcRigOn; $('#balcRig').classList.toggle('on', balcRigOn); balcRig.visible = balcRigOn && mode === 'balcony'; });
+$('#balcAR').addEventListener('click', () => { arOn = !arOn; $('#balcAR').classList.toggle('on', arOn); refreshLabels(); });
+$('#bfUp').addEventListener('click', () => balc && balcFloor(balc.f + 1));
+$('#bfDown').addEventListener('click', () => balc && balcFloor(balc.f - 1));
+document.querySelectorAll('#bvFloor .q button').forEach((b) => b.addEventListener('click', () => balcFloor(+b.dataset.f)));
+$('#sunRange').addEventListener('input', (e) => setClock(+e.target.value));
+document.querySelectorAll('#bvSun .qs button').forEach((b) => b.addEventListener('click', () => { const h = +b.dataset.h; setClock(h, false); }));
 $('#balcSweep').addEventListener('click', startSweep);
 document.querySelectorAll('#ctxSeg button').forEach((b) => b.addEventListener('click', () => setCtxMode(b.dataset.ctx)));
 function setRail(on) {
@@ -2843,7 +3156,7 @@ addEventListener('keydown', (e) => {
   if (e.target.tagName === 'SELECT') return;
   const k = e.key.toLowerCase();
   if (k === 'h') hudToggle(); else if (k === 'l') $('#btnLabels').click(); else if (k === 'f') fireworksShow();
-  else if (k === '1' || k === '2' || k === '3') setTOD(+k - 1); else if (k === 'c') goPreset('crown'); else if (k === 't') goPreset(mode === 'train' ? 'overview' : 'train'); else if (k === 'escape') { stopFollow(); if (mode === 'balcony') exitBalcony(true); $('#poiCard').classList.remove('show'); }
+  else if (k === '1' || k === '2' || k === '3') setTOD(+k - 1); else if (k === 'c') goPreset('crown'); else if (k === 't') goPreset(mode === 'train' ? 'overview' : 'train'); else if (k === 'escape') { stopFollow(); if (mode === 'balcony') goPreset('overview'); $('#poiCard').classList.remove('show'); }
 });
 // Bấm vào tháp để chọn căn
 const ray = new THREE.Raycaster(); let downAt = null;
@@ -2909,7 +3222,7 @@ applyTOD(0); todApplied = 0;
 renderPanel(); highlight(); refreshLabels();
 { const v = presetView('overview'); camera.position.copy(v.p).add(new THREE.Vector3(0, 220, 0)).multiplyScalar(1.25); controls.target.copy(v.t); camera.lookAt(v.t); flyTo(v.p, v.t, 3.2, { arc: 0 }); }
 loop();
-window.__sandtable = { setRail: (v) => setRail(v), setTrainRun: (v) => setTrainRun(v), skip: () => { if (tween) { tween.t = tween.dur; updateTween(0); } todCur = todTarget; }, scene, camera, controls, TOWERS, selectUnit, goPreset, setCtxMode, startFollow, stopFollow, HSR, setTOD, fireworksShow, enterBalcony, exitBalcony, renderer };
+window.__sandtable = { setRail: (v) => setRail(v), setTrainRun: (v) => setTrainRun(v), skip: () => { if (tween) { tween.t = tween.dur; updateTween(0); } todCur = todTarget; }, scene, camera, controls, TOWERS, selectUnit, goPreset, setCtxMode, startFollow, stopFollow, HSR, setTOD, fireworksShow, enterBalcony, exitBalcony, renderer, setClock, enterBalcony13, balcFloor, centerView };
 </script>
 <script>
   // Thông báo lỗi tải thư viện (ví dụ không có mạng tới CDN)

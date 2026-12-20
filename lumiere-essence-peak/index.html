@@ -1667,7 +1667,7 @@ function balconyOf(key, f, u) {
       cx = d[0] * at + n[0] * uu; cz = d[1] * at + n[1] * uu; nx = d[0]; nz = d[1];
     }
   }
-  return { ...g, cx, cz, nx, nz, w, up: /↑/.test(u.code) };
+  return { ...g, cx, cz, nx, nz, w, tip, u, up: /↑/.test(u.code) };
 }
 function buildUnitBalconies(key) {
   const T = TOWERS[key], items = [];
@@ -1731,42 +1731,69 @@ function buildUnitBalconies(key) {
   T.group.add(instanced(postG, inox, posts, (d, { b, o }) => slide(d, b, o)));
   T.group.add(instanced(finG, HERO.champ, fins, (d, { b, o }) => { slide(d, b, o); d.scale.set(1, hOf(b.f), 1); }));
 }
-// Trụ trang trí xám than (gân sọc): dịch dọc mặt dựng để né lô gia từng tầng; gom các tầng liền nhau cùng độ dịch thành 1 đoạn trụ
+// Trụ trang trí xám than (gân sọc) — mảnh 0,38 × 0,32 m, đặt theo căn hộ của từng tầng:
+//   (1) tại chỗ tiếp giáp giữa 2 căn kề nhau trên mặt dựng; (2) giữa lô gia và vách kính phòng ngủ (căn ≥ 65 m², phía còn rộng của căn).
+//   Không bao giờ chồng lên lô gia; các tầng liền nhau cùng vị trí được gộp thành 1 đoạn trụ liền.
 function buildPilasters(key, items) {
-  const T = TOWERS[key], P = T.P, geos = [];
+  const T = TOWERS[key], geos = [], PW = 0.38, PD = 0.32;
   const byF = {}; for (const b of items) (byF[b.f] ||= []).push(b);
+  const outl = {}, getO = (s) => {
+    if (outl[s]) return outl[s];
+    const pts = ensureCCW(scalePts(T.P, s)), cum = [0];
+    for (let i = 0; i < pts.length; i++) { const a = pts[i], c = pts[(i + 1) % pts.length]; cum.push(cum[i] + Math.hypot(c[0] - a[0], c[1] - a[1])); }
+    const L = cum[pts.length];
+    const param = (x, z) => { let best = null;
+      for (let i = 0; i < pts.length; i++) { const a = pts[i], c = pts[(i + 1) % pts.length], ex = c[0] - a[0], ez = c[1] - a[1], l2 = ex * ex + ez * ez; if (l2 < 1e-8) continue;
+        const t = clamp(((x - a[0]) * ex + (z - a[1]) * ez) / l2, 0, 1), d2 = (a[0] + ex * t - x) ** 2 + (a[1] + ez * t - z) ** 2;
+        if (!best || d2 < best.d2) best = { d2, u: cum[i] + t * Math.sqrt(l2) }; }
+      return best.u; };
+    const point = (u) => { u = ((u % L) + L) % L; let i = 0; while (i < pts.length - 1 && cum[i + 1] < u) i++;
+      const a = pts[i], c = pts[(i + 1) % pts.length], l = cum[i + 1] - cum[i], t = l ? (u - cum[i]) / l : 0, ex = (c[0] - a[0]) / (l || 1), ez = (c[1] - a[1]) / (l || 1);
+      return { x: a[0] + (c[0] - a[0]) * t, z: a[1] + (c[1] - a[1]) * t, nx: ez, nz: -ex, edgeD: Math.min(u - cum[i], cum[i + 1] - u) }; };
+    return (outl[s] = { L, param, point });
+  };
+  const nearTip = (q, s) => T.cfg.arms.some((A) => { const d = [Math.cos(A.a * DEG), Math.sin(A.a * DEG)]; return q.x * d[0] + q.z * d[1] > A.L * s - 3.2; });
   const clear = (q, f) => (byF[f] || []).every((b) => {
     const dx = q.x - b.cx, dz = q.z - b.cz;
-    return Math.abs(dx * b.nx + dz * b.nz) > 2.5 || Math.abs(dx * b.nz - dz * b.nx) > b.w / 2 + 0.16 + 0.45 + 0.1;
+    return Math.abs(dx * b.nx + dz * b.nz) > 2.5 || Math.abs(dx * b.nz - dz * b.nx) > b.w / 2 + 0.16 + PW / 2 + 0.05;
   });
-  const SH = [0]; for (let k = 1; k <= 36; k++) SH.push(k * 0.1, -k * 0.1);   // ưu tiên dịch ít nhất, tối đa ±3,6 m (nửa bước trụ)
-  const at = (p, t) => { const h = projectToOutline(P, p.x + p.tx * t, p.z + p.tz * t); return { x: h.x, z: h.z, nx: h.nx, nz: h.nz }; };
-  const floors = []; for (let n = 2; n <= 45; n++) if (n !== 13) floors.push(n);
+  const runs = new Map();   // khóa vị trí → đoạn trụ đang mở
+  const segs = [];
   const top = (n) => (n === 12 ? fy(13) : n === 45 ? ROOF : fy(n + 1));
-  const seg = (q, y0, y1) => {
-    const hh = y1 - y0, bg = new THREE.BoxGeometry(0.9, hh, 0.75), uv = bg.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 0.9, uv.getY(i) * hh / 1.2);
-    bg.translate(0, y0 + hh / 2, 0.3); bg.rotateY(Math.atan2(q.nx, q.nz)); bg.translate(q.x, 0, q.z); geos.push(bg);
-  };
-  let moved = 0, dropped = 0;
-  for (const p0 of T.cfg.pil) {
-    const h0 = projectToOutline(P, p0.x, p0.z), p = { x: p0.x, z: p0.z, tx: h0.tx, tz: h0.tz };
-    const ok = (t, n) => { const q = at(p, t); return Math.abs((q.x - p.x) * p.tz - (q.z - p.z) * p.tx) < 0.05 && clear(q, n); };   // không vượt qua góc gãy
-    // trụ nào không có chỗ né lô gia ở quá 3 tầng → bỏ hẳn cả trụ (tránh trụ đứt quãng)
-    if (floors.filter((n) => !SH.some((t) => ok(t, n))).length > 3) { dropped++; continue; }
-    let run = null;
-    const flush = () => { if (run) { seg(at(p, run.t), fy(run.a), top(run.b)); if (run.t) moved++; run = null; } };
-    for (const n of floors) {
-      if (run && run.b === n - 1 && ok(run.t, n)) { run.b = n; continue; }   // tầng 13 (kính sky garden) luôn tách đoạn
-      flush();
-      const t = SH.find((t) => ok(t, n));
-      if (t === undefined) continue;   // ≤3 tầng: để trống đoạn trụ tại tầng đó
-      run = { t, a: n, b: n };
+  for (let f = 2; f <= 45; f++) {
+    if (f === 13) continue;
+    const s = wallScaleFor(f), O = getO(s), lay = layoutFor(key, f).list;
+    const us = lay.map((u) => { const g = unitGeom(key, f, u); return { u, p: O.param(g.hit.x, g.hit.z) }; }).sort((a, b) => a.p - b.p);
+    const spots = [];
+    for (let i = 0; i < us.length; i++) {                                  // (1) ranh giới 2 căn kề nhau
+      const A = us[i], B = us[(i + 1) % us.length]; let d = B.p - A.p; if (d <= 0) d += O.L;
+      if (d > 2 && d < 22) spots.push(A.p + d / 2);
     }
-    flush();
+    for (const b of byF[f] || []) {                                         // (2) giữa lô gia và phòng ngủ
+      if (b.tip || b.u.area < 65) continue;
+      const pb = O.param(b.cx, b.cz), me = us.findIndex((x) => x.u === b.u); if (me < 0) continue;
+      const prev = us[(me - 1 + us.length) % us.length].p, next = us[(me + 1) % us.length].p;
+      const room = (x, y) => { let d = y - x; if (d < 0) d += O.L; return d; };
+      const sg = room(pb, next) >= room(prev, pb) ? 1 : -1;
+      spots.push(pb + sg * (b.w / 2 + 0.16 + PW / 2 + 0.12));
+    }
+    const live = new Set();
+    for (const u of spots) {
+      const q = O.point(u); if (nearTip(q, s) || q.edgeD < 0.5 || !clear(q, f)) continue;
+      const k = `${s}|${Math.round(((u % O.L) + O.L) % O.L * 10)}`;
+      if (live.has(k)) continue; live.add(k);
+      const r = runs.get(k);
+      if (r && r.b === f - 1) r.b = f; else { if (r) segs.push(r); runs.set(k, { q, a: f, b: f }); }
+    }
   }
-  const pm = new THREE.Mesh(mergeGeometries(geos), HERO.charcoal); pm.castShadow = true; pm.receiveShadow = true; T.group.add(pm);
-  T.pilStat = { moved, dropped };
+  for (const r of runs.values()) segs.push(r);
+  for (const { q, a, b } of segs) {
+    const y0 = fy(a), y1 = top(b), hh = y1 - y0, bg = new THREE.BoxGeometry(PW, hh, PD), uv = bg.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * PW, uv.getY(i) * hh / 1.2);
+    bg.translate(0, y0 + hh / 2, PD / 2 - 0.02); bg.rotateY(Math.atan2(q.nx, q.nz)); bg.translate(q.x, 0, q.z); geos.push(bg);
+  }
+  if (geos.length) { const pm = new THREE.Mesh(mergeGeometries(geos), HERO.charcoal); pm.castShadow = true; pm.receiveShadow = true; T.group.add(pm); }
+  T.pilStat = { segs: segs.length };
 }
 buildUnitBalconies('P1'); buildUnitBalconies('P2');
 const inTower = (x, z, s = 1.25) => ['P1', 'P2'].some((k) => { const T = TOWERS[k]; return pointInPoly(scalePts(T.P, s), x - T.cfg.x, z - T.cfg.z); });

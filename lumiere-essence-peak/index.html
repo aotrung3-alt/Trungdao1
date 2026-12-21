@@ -1977,15 +1977,21 @@ function buildTower(key, cfg) {
   const yP = ROOF + 0.3;                     // chân mũ vương miện — đặt trên mái, không cắt qua lô gia tầng 44–45
   // Vương miện chữ V ngắn: trục sống lên tới mái thì tách 2 nhánh cong sang 2 bên (đứng → ngang), đỉnh các chữ V
   // nối liền với nhau bằng dải vàng đồng chạy quanh mái. m = ma trận: X ngang mặt dựng, Y đứng, Z vào trong; x0 = nửa khoảng cách chân, span = độ vươn mỗi nhánh
-  const CRV = { y0: ROOF - 5.2, H: 5.0 };   // chữ V nằm trên mặt dựng 2 tầng trên cùng, đỉnh chạm đai vàng mép mái
-  function crownV(m, x0, span) {
-    const H = CRV.H, top = (sg) => sg * (x0 + span);
+  const CRV = { y0: ROOF - 6.7, H: 6.5 };   // chữ V nằm trên mặt dựng 2 tầng trên cùng, đỉnh chạm đai vàng mép mái
+  // sharp = true: chữ V giữa tòa — 2 nhánh gặp nhau tại 1 điểm ở đáy
+  // sharp = false: chữ V đầu cánh — 2 nhánh chéo vào gần chạm nhau (cách 2·x0) rồi bẻ thẳng xuống thành cặp gờ trang trí dọc tháp
+  function crownV(m, x0, span, sharp = false) {
+    const H = CRV.H, y0 = CRV.y0;
+    const arc = (sg, z, dy = 0) => new THREE.CubicBezierCurve3(
+      new THREE.Vector3(sg * x0, y0 - (sharp ? 0 : 0.2), z),
+      sharp ? new THREE.Vector3(sg * span * 0.14, y0 + H * 0.22, z) : new THREE.Vector3(sg * x0, y0 + H * 0.24, z),
+      new THREE.Vector3(sg * (x0 + span * 0.5), y0 + H * 0.6, z),
+      new THREE.Vector3(sg * (x0 + span), y0 + H - dy, z));
     for (const sg of [-1, 1]) {
-      const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(sg * x0, CRV.y0 - 0.2, -0.25), new THREE.Vector3(sg * x0, CRV.y0 + H, -0.25), new THREE.Vector3(top(sg), CRV.y0 + H, -0.25));
-      put(new THREE.TubeGeometry(c, 24, 0.28, 6, false), 'spine', m);
-      const cl = new THREE.QuadraticBezierCurve3(new THREE.Vector3(sg * x0, CRV.y0, -0.62), new THREE.Vector3(sg * x0, CRV.y0 + H - 0.1, -0.62), new THREE.Vector3(top(sg), CRV.y0 + H - 0.1, -0.62));
-      put(new THREE.TubeGeometry(cl, 24, 0.07, 4, false), 'led', m);
+      put(new THREE.TubeGeometry(arc(sg, -0.25), 32, 0.28, 6, false), 'spine', m);
+      put(new THREE.TubeGeometry(arc(sg, -0.62, 0.1), 32, 0.07, 4, false), 'led', m);
     }
+    if (sharp) put(new THREE.SphereGeometry(0.36, 10, 8).translate(0, y0, -0.25), 'spine', m);   // nút đáy chữ V
   }
   const tsArm = cfg.arms.filter((A) => A.a !== cfg.lakeArm).reduce((p, q) => (Math.sin(q.a * DEG) < Math.sin(p.a * DEG) ? q : p));
   const PHI = 0.36;                           // độ mở của cánh sen
@@ -2002,20 +2008,20 @@ function buildTower(key, cfg) {
     // tầng 13: mảng tường đặc espresso nhấn ở đầu cánh
     put(new THREE.BoxGeometry(A.W * 0.62, F13H - 0.3, 0.5).translate(0, (F13H - 0.3) / 2, 0.25), 'esp', tipM(A.a, A.L * 0.935 + 0.45, fy(13) + 0.15));
     const sy0 = fy(2), sH = CRV.y0 + 0.1 - sy0;   // trục sống chạy thẳng lên mái rồi tách thành chữ V
-    put(new THREE.BoxGeometry(3.0, sH, 0.8).translate(0, sH / 2, 0.4), 'esp', tipM(A.a, A.L + 1.3, sy0));
+    put(new THREE.BoxGeometry(1.9, sH, 0.8).translate(0, sH / 2, 0.4), 'esp', tipM(A.a, A.L + 1.3, sy0));
     for (const s of [-1, 1]) {
-      put(new THREE.BoxGeometry(0.55, sH, 1.05).translate(s * 1.7, sH / 2, 0.5), 'spine', tipM(A.a, A.L + 1.5, sy0));
-      put(new THREE.BoxGeometry(0.14, sH, 0.1).translate(s * 1.7, sH / 2, 0.05), 'led', tipM(A.a, A.L + 1.6, sy0));
+      put(new THREE.BoxGeometry(0.55, sH, 1.05).translate(s * 1.05, sH / 2, 0.5), 'spine', tipM(A.a, A.L + 1.5, sy0));
+      put(new THREE.BoxGeometry(0.14, sH, 0.1).translate(s * 1.05, sH / 2, 0.05), 'led', tipM(A.a, A.L + 1.6, sy0));
     }
     // ===== Vương miện đầu cánh: cặp gờ trục sống tách thành chữ V ngắn cong sang 2 bên, đỉnh nối vào dải vàng quanh mái
     {
-      crownV(tipM(A.a, A.L + 1.5, 0), 1.7, Math.max(2.6, h - 1.4));
+      crownV(tipM(A.a, A.L + 1.5, 0), 1.05, Math.max(3.2, h - 0.8));
       if (A.a === cfg.lakeArm || A === tsArm) {
         // logo chữ M cách điệu trên ô vuông vàng đồng, giữa mặt mũ (hướng Hồ Thiên Nga & Đại lộ Trường Sa)
-        put(new THREE.BoxGeometry(2.5, 2.5, 0.25).translate(0, 0, -0.35), 'champ', tipM(A.a, A.L + 1.5, CRV.y0 + CRV.H * 0.55));
+        put(new THREE.BoxGeometry(2.3, 2.3, 0.25).translate(0, 0, -0.35), 'champ', tipM(A.a, A.L + 1.5, CRV.y0 + CRV.H * 0.58));
         const mp = [[-2.1, 0], [-1.35, 0], [-1.35, 2.4], [0, 0.9], [1.35, 2.4], [1.35, 0], [2.1, 0], [2.1, 3.8], [1.45, 3.8], [0, 2.0], [-1.45, 3.8], [-2.1, 3.8]];
         const mg = new THREE.ExtrudeGeometry(new THREE.Shape(mp.map((p) => new THREE.Vector2(p[0] * 0.45, p[1] * 0.45 - 0.86))), { depth: 0.2, bevelEnabled: false });
-        put(mg.translate(0, 0, -0.68), 'logo', tipM(A.a, A.L + 1.5, CRV.y0 + CRV.H * 0.55));
+        put(mg.translate(0, 0, -0.68), 'logo', tipM(A.a, A.L + 1.5, CRV.y0 + CRV.H * 0.58));
       }
     }
   }
@@ -2049,18 +2055,25 @@ function buildTower(key, cfg) {
         const nHit = (px, pz, fa, fb) => logg.reduce((k, b) => { if (b.f < fa || b.f > fb) return k; const rx = px - b.cx, rz = pz - b.cz, a = rx * b.nx + rz * b.nz, l = rx * b.nz - rz * b.nx; return k + (a > -0.6 && a < 4.5 && Math.abs(l) < b.w / 2 + 0.6 ? 1 : 0); }, 0);
         const pick = (fa, fb) => { let best = 2.6, bk = 1e9; for (let o = 0.3; o <= 12.01; o += 0.1) { const k = nHit(cx + d[0] * o + n[0] * 0.35, cz + d[1] * o + n[1] * 0.35, fa, fb); if (k < bk || (k === bk && Math.abs(o - 2.6) < Math.abs(best - 2.6))) { bk = k; best = o; } } return best; };
         const Rr = 2.4;
-        for (const [y0, y1, bend, fa, fb] of [[fy(2), fy(13) - 0.5, true, 2, 12], [ft(13) + 0.6, fy(27) - 0.45, true, 14, 26], [ft(27) + 0.5, CRV.y0 + 0.1, false, 28, 45]]) {
+        for (const [y0, y1, bend, fa, fb] of [[fy(2), fy(13) - 0.5, true, 2, 12], [ft(13) + 0.6, fy(27) - 0.45, true, 14, 26], [ft(27) + 0.5, ROOF - 0.2, false, 28, 45]]) {
           const oS = pick(fa, fb), bx = cx + d[0] * oS + n[0] * 0.35, bz = cz + d[1] * oS + n[1] * 0.35;
           const V = (o, y) => new THREE.Vector3(bx + d[0] * o, y, bz + d[1] * o);
           const cp = new THREE.CurvePath();
           if (bend) { cp.add(new THREE.LineCurve3(V(0, y0), V(0, y1 - Rr))); cp.add(new THREE.QuadraticBezierCurve3(V(0, y1 - Rr), V(0, y1), V(Rr, y1))); cp.add(new THREE.LineCurve3(V(Rr, y1), V(Rr + 2.5, y1))); }
           else cp.add(new THREE.LineCurve3(V(0, y0), V(0, y1)));
           put(new THREE.TubeGeometry(cp, bend ? 60 : 8, 0.26, 6, false), 'spine', new THREE.Matrix4());
-          if (!bend) {   // đỉnh trục sống ở hốc lõm chữ Y cũng tách thành chữ V ngắn cong sang 2 bên
-            const Yv = new THREE.Vector3(0, 1, 0), Zv = new THREE.Vector3(-n[0], 0, -n[1]), Xv = new THREE.Vector3().crossVectors(Yv, Zv);
-            crownV(new THREE.Matrix4().makeBasis(Xv, Yv, Zv).setPosition(bx, 0, bz), 0.05, 3.2);
-          }
         }
+      }
+      // MỘT chữ V giữa tòa cho mỗi hốc lõm: đáy tại góc lõm, 2 nhánh chéo mở sang 2 mặt, đỉnh chạm đai vàng mép mái
+      {
+        const span = 4.6, H = CRV.H, y0 = CRV.y0;
+        for (const [d, n] of [[I.d, I.n], [J.d, [-J.n[0], -J.n[1]]]]) {
+          const P = (o, y, off) => new THREE.Vector3(cx + d[0] * o + n[0] * off, y, cz + d[1] * o + n[1] * off);
+          const arm = (off, dy) => new THREE.CubicBezierCurve3(P(0.35, y0, off), P(span * 0.16, y0 + H * 0.22, off), P(span * 0.55, y0 + H * 0.6, off), P(span, y0 + H - dy, off));
+          put(new THREE.TubeGeometry(arm(0.45, 0), 32, 0.28, 6, false), 'spine', new THREE.Matrix4());
+          put(new THREE.TubeGeometry(arm(0.82, 0.1), 32, 0.07, 4, false), 'led', new THREE.Matrix4());
+        }
+        put(new THREE.SphereGeometry(0.4, 10, 8).translate(cx + (I.n[0] - J.n[0]) * 0.3, y0, cz + (I.n[1] - J.n[1]) * 0.3), 'spine', new THREE.Matrix4());   // nút đáy chữ V
       }
     }
   }

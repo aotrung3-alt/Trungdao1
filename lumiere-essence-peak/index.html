@@ -698,7 +698,7 @@ const ROOF = ft(45);                                     // ~153,5 m — mái t�
 const CROWN_TOP = ROOF + 7.2;                          // đỉnh các khối vương miện chữ V trên mái
 // Phân lớp cao độ chống Z-fighting
 // Trung tâm Hội chợ Triển lãm Quốc gia Cổ Loa (VEC) — vị trí/xoay/tỷ lệ cụm công trình (toạ độ site, 1 unit = 1 m).
-// rotationY = 0: sảnh chính "đầu Kim Quy" quay về phía Tây Bắc (−X), nhìn qua Hồ Thiên Nga sang 2 tháp Essence Peak.
+// rotationY = 0: sảnh chính "đầu Kim Quy" quay về phía Đông Nam (+X, hướng đường 60 m / cầu Tứ Liên); Khối A chạy dọc rìa bờ Hồ Thiên Nga.
 const VEC_CONFIG = { x: 830, z: 430, rotationY: 0, scale: 1 };
 const Y = { ground: 0.0, grass: 0.08, water: 0.10, paving: 0.14, court: 0.155, courtLine: 0.165, sidewalk: 0.18, poolCoping: 0.19, poolWater: 0.22, road: 0.24, marking: 0.27, glow: 0.30 };
 
@@ -2690,14 +2690,14 @@ vietnamExpositionCenterGroup.name = 'vietnamExpositionCenterGroup';
   { const pts = []; for (let i = 0; i < 160; i += 2) for (const k of [0, 1]) { const a = ((i + k) / 160) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * 202, Y.marking, Math.sin(a) * 202)); }
     vg.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xf2f2f2 }))); }
   // hồ gương / đài phun nước Ø46 m trước trục sảnh chính
-  flatShape(circlePts(-262, 0, 26, 64), Y.sidewalk + 0.01, layered(std(0xf4f4f2, 0.5), 4), [], vg);
-  flatShape(circlePts(-262, 0, 23, 64), Y.poolWater, pondMat, [], vg);
-  { const jet = new THREE.Mesh(new THREE.ConeGeometry(2.2, 9, 12, 1, true), new THREE.MeshStandardMaterial({ color: 0xe8fbff, transparent: true, opacity: 0.45, roughness: 0.1, depthWrite: false })); jet.position.set(-262, 4.6, 0); vg.add(jet); }
+  flatShape(circlePts(262, 0, 26, 64), Y.sidewalk + 0.01, layered(std(0xf4f4f2, 0.5), 4), [], vg);
+  flatShape(circlePts(262, 0, 23, 64), Y.poolWater, pondMat, [], vg);
+  { const jet = new THREE.Mesh(new THREE.ConeGeometry(2.2, 9, 12, 1, true), new THREE.MeshStandardMaterial({ color: 0xe8fbff, transparent: true, opacity: 0.45, roughness: 0.1, depthWrite: false })); jet.position.set(262, 4.6, 0); vg.add(jet); }
   // 4 quảng trường Đông–Tây–Nam–Bắc: dải cỏ uốn lượn + mái che màng căng
   const wave = (x0, x1, z0, amp, w, ph) => { const top = [], bot = []; for (let i = 0; i <= 40; i++) { const x = x0 + (x1 - x0) * i / 40, z = z0 + Math.sin(i / 40 * Math.PI * 2 + ph) * amp; top.push([x, z - w / 2]); bot.push([x, z + w / 2]); } return top.concat(bot.reverse()); };
   for (const [z0, ph] of [[-238, 0], [-262, 1.4], [-290, 2.6], [242, 0.6], [268, 2], [300, 3.1]]) flatShape(wave(-150, 150, z0, 7, 6, ph), Y.court, grassV, [], vg);
-  for (const [x0, ph] of [[-300, 0], [-320, 1.6]]) { const p = wave(-170, 170, 0, 6, 5, ph).map(([a, b]) => [x0 + b, a]); flatShape(p, Y.court, grassV, [], vg); }
-  { const tents = []; for (const [x, z] of [[-120, -255], [-60, -275], [60, -255], [120, -275], [-110, 260], [-40, 285], [40, 260], [110, 285], [232, -120], [232, 120], [236, -40], [236, 40]]) tents.push({ x, z });
+  for (const [x0, ph] of [[306, 0], [324, 1.6]]) { const p = wave(-170, 170, 0, 6, 5, ph).map(([a, b]) => [x0 + b, a]); flatShape(p, Y.court, grassV, [], vg); }
+  { const tents = []; for (const [x, z] of [[-120, -255], [-60, -275], [60, -255], [120, -275], [-110, 260], [-40, 285], [40, 260], [110, 285], [-232, -120], [-232, 120], [-236, -40], [-236, 40]]) tents.push({ x, z });
     vg.add(instanced(new THREE.ConeGeometry(7, 4.5, 4, 1, true).translate(0, 4.5 / 2 + 3.2, 0), tentMat, tents, (d, t) => { d.position.set(t.x, 0, t.z); d.rotation.set(0, Math.PI / 4, 0); }, { cast: true }));
     vg.add(instanced(new THREE.CylinderGeometry(0.15, 0.15, 3.4, 5).translate(0, 1.7, 0), steelMat, tents, (d, t) => d.position.set(t.x, 0, t.z))); }
 
@@ -2754,17 +2754,17 @@ vietnamExpositionCenterGroup.name = 'vietnamExpositionCenterGroup';
     if (name) addLabel(name, 'lbl', hg, a * 0.6, b + 6, 0, 'proj');
     return hg;
   }
-  // sảnh chính: khung vòm vươn cao (tall 1.45) — biểu tượng đầu Thần Kim Quy
-  hall(Math.PI, R0 - 6, 48, 30, 42, 5, 1.45);
+  // sảnh chính: khung vòm vươn cao (tall 1.45) — biểu tượng đầu Thần Kim Quy, quay về +X
+  hall(0, R0 - 6, 48, 30, 42, 5, 1.45);
   { // vòm khung lớn đứng tự do vươn cao trước sảnh
-    const big = new THREE.Mesh(arcG(50, 52, 1.4), goldMat); big.position.set(-(R0 + 30), 0, 0); big.castShadow = true; vg.add(big);
-    const bl = new THREE.Mesh(arcG(51.6, 53.6, 0.45), vecLed); bl.position.set(-(R0 + 30.8), 0, 0); vg.add(bl);
+    const big = new THREE.Mesh(arcG(50, 52, 1.4), goldMat); big.position.set(R0 + 30, 0, 0); big.castShadow = true; vg.add(big);
+    const bl = new THREE.Mesh(arcG(51.6, 53.6, 0.45), vecLed); bl.position.set(R0 + 30.8, 0, 0); vg.add(bl);
   }
-  [40, 80, 120, 160].forEach((d, k) => { for (const sgn of [-1, 1]) hall(Math.PI + sgn * d * DEG, R0 - 3, 18, 14, 17, 3, 1.15); });
+  [40, 80, 120, 160].forEach((d, k) => { for (const sgn of [-1, 1]) hall(sgn * d * DEG, R0 - 3, 18, 14, 17, 3, 1.15); });
 
-  // ---- Khối A — Nhà triển lãm thường xuyên 2 tầng, mái uốn lượn dọc rìa phía Đông Nam (+X)
+  // ---- Khối A — Nhà triển lãm thường xuyên 2 tầng, mái uốn lượn dọc rìa phía bờ hồ (−X)
   {
-    const AX = 282, AL = 460;
+    const AX = -282, AL = 460;
     const body = new THREE.Mesh(new THREE.BoxGeometry(40, 10, AL).translate(AX, 5, 0), lowE); body.castShadow = true; vg.add(body);
     for (const y of [0.2, 5.2]) { const sl = new THREE.Mesh(new THREE.BoxGeometry(41.5, 0.6, AL + 1.5).translate(AX, y, 0), std(0xe9e6df, 0.6)); vg.add(sl); }
     const rg = new THREE.PlaneGeometry(52, AL + 16, 8, 120).rotateX(-Math.PI / 2), rp = rg.attributes.position;

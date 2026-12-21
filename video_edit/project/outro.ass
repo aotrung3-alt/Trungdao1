@@ -1,0 +1,45 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Be Vietnam Pro ExtraBold,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,5,2,5,30,30,0,1
+Style: Tag,Be Vietnam Pro Black,36,&H00000000,&H00000000,&H0000E5FF,&H00000000,0,0,0,0,100,100,1,0,3,12,0,5,30,30,0,1
+Style: TagDark,Be Vietnam Pro Black,30,&H0000E5FF,&H0000E5FF,&H00402010,&H00000000,0,0,0,0,100,100,2,0,3,10,0,5,30,30,0,1
+Style: Sub,Be Vietnam Pro Bold,30,&H00FFFFFF,&H00FFFFFF,&H00402010,&H00000000,0,0,0,0,100,100,0,0,3,10,0,5,30,30,0,1
+Style: Big,Be Vietnam Pro Black,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,3,5,30,30,0,1
+Style: BigRed,Be Vietnam Pro Black,62,&H00FFFFFF,&H00FFFFFF,&H001C1CD0,&H80000000,0,0,0,0,100,100,0,0,1,7,3,5,30,30,0,1
+Style: Card,Be Vietnam Pro ExtraBold,42,&H00FFFFFF,&H00FFFFFF,&H00402010,&H00000000,0,0,0,0,100,100,0,0,3,16,0,5,30,30,0,1
+Style: Feat,Be Vietnam Pro Black,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,3,5,30,30,0,1
+Style: Huge,Be Vietnam Pro Black,120,&H0000E5FF,&H0000E5FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,9,4,5,20,20,0,1
+Style: Huge2,Be Vietnam Pro Black,72,&H0000E5FF,&H0000E5FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,7,3,5,20,20,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.27,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Muốn{\c&H00FFFFFF&} xem sa bàn
+Dialogue: 0,0:00:00.27,0:00:00.49,Cap,,0,0,0,,{\an5\pos(360,985)}Muốn {\c&H0000E5FF&}xem{\c&H00FFFFFF&} sa bàn
+Dialogue: 0,0:00:00.49,0:00:00.71,Cap,,0,0,0,,{\an5\pos(360,985)}Muốn xem {\c&H0000E5FF&}sa{\c&H00FFFFFF&} bàn
+Dialogue: 0,0:00:00.71,0:00:00.89,Cap,,0,0,0,,{\an5\pos(360,985)}Muốn xem sa {\c&H0000E5FF&}bàn{\c&H00FFFFFF&}
+Dialogue: 0,0:00:00.89,0:00:01.15,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}ảo{\c&H00FFFFFF&} và chính sách
+Dialogue: 0,0:00:01.15,0:00:01.55,Cap,,0,0,0,,{\an5\pos(360,985)}ảo {\c&H0000E5FF&}và{\c&H00FFFFFF&} chính sách
+Dialogue: 0,0:00:01.55,0:00:01.79,Cap,,0,0,0,,{\an5\pos(360,985)}ảo và {\c&H0000E5FF&}chính{\c&H00FFFFFF&} sách
+Dialogue: 0,0:00:01.79,0:00:02.01,Cap,,0,0,0,,{\an5\pos(360,985)}ảo và chính {\c&H0000E5FF&}sách{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.01,0:00:02.19,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}bán{\c&H00FFFFFF&} hàng đi kèm,
+Dialogue: 0,0:00:02.19,0:00:02.35,Cap,,0,0,0,,{\an5\pos(360,985)}bán {\c&H0000E5FF&}hàng{\c&H00FFFFFF&} đi kèm,
+Dialogue: 0,0:00:02.35,0:00:02.49,Cap,,0,0,0,,{\an5\pos(360,985)}bán hàng {\c&H0000E5FF&}đi{\c&H00FFFFFF&} kèm,
+Dialogue: 0,0:00:02.49,0:00:02.89,Cap,,0,0,0,,{\an5\pos(360,985)}bán hàng đi {\c&H0000E5FF&}kèm,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.89,0:00:03.47,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}vào{\c&H00FFFFFF&} ngay trungdaoproperty.com
+Dialogue: 0,0:00:03.47,0:00:03.77,Cap,,0,0,0,,{\an5\pos(360,985)}vào {\c&H0000E5FF&}ngay{\c&H00FFFFFF&} trungdaoproperty.com
+Dialogue: 0,0:00:03.77,0:00:05.73,Cap,,0,0,0,,{\an5\pos(360,985)}vào ngay {\c&H0000E5FF&}trungdaoproperty.com{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.73,0:00:06.43,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}hoặc{\c&H00FFFFFF&} nhắn cho Trung
+Dialogue: 0,0:00:06.43,0:00:06.67,Cap,,0,0,0,,{\an5\pos(360,985)}hoặc {\c&H0000E5FF&}nhắn{\c&H00FFFFFF&} cho Trung
+Dialogue: 0,0:00:06.67,0:00:06.83,Cap,,0,0,0,,{\an5\pos(360,985)}hoặc nhắn {\c&H0000E5FF&}cho{\c&H00FFFFFF&} Trung
+Dialogue: 0,0:00:06.83,0:00:07.01,Cap,,0,0,0,,{\an5\pos(360,985)}hoặc nhắn cho {\c&H0000E5FF&}Trung{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.01,0:00:07.48,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}nhé.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:07.48,Tag,,0,0,0,,{\an5\pos(360,120)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)}SA BÀN ẢO 3D + CHÍNH SÁCH BÁN HÀNG
+Dialogue: 1,0:00:03.67,0:00:07.48,Huge2,,0,0,0,,{\an5\pos(360,215)\fs62\fscx40\fscy40\alpha&HFF&\t(0,140,\fscx112\fscy112\alpha&H00&)\t(140,260,\fscx100\fscy100)}trungdaoproperty.com
+Dialogue: 1,0:00:06.38,0:00:07.48,Card,,0,0,0,,{\an5\pos(360,320)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)}hoặc nhắn trực tiếp cho Trung

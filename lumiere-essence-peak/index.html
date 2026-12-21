@@ -953,9 +953,41 @@ function makeHeroFacade({ cols = 8, rows = 16, cw = 72, ch = 56, dbl = false, li
   }
   return { map: canvasTex(c), emi: canvasTex(e) };
 }
+// ---- Bản đồ phụ cho kính thật: normal (mỗi tấm kính hơi phồng/lệch → phản chiếu méo nhẹ như kính cường lực thật)
+//      & roughness (kính bóng, khung nhôm & spandrel mờ hơn) — cùng lưới ô với makeHeroFacade
+function heroGlassAux({ cols = 8, rows = 16, cw = 72, ch = 56, dbl = false, seed = 7 }) {
+  const W = cols * cw, H = rows * ch, rnd = mulberry32(seed * 13 + 5);
+  const n = document.createElement('canvas'); n.width = W; n.height = H; const x = n.getContext('2d');
+  const r = document.createElement('canvas'); r.width = W; r.height = H; const y = r.getContext('2d');
+  x.fillStyle = 'rgb(128,128,255)'; x.fillRect(0, 0, W, H);
+  y.fillStyle = 'rgb(150,150,150)'; y.fillRect(0, 0, W, H);              // khung/spandrel: nhám vừa
+  const step = dbl ? 2 : 1;
+  for (let rr = 0; rr < rows; rr += step) {
+    const cellH = ch * step, t0 = H - (rr + step) * ch, sh = Math.round(ch * 0.3), gh = cellH - sh;
+    for (let k = 0; k < cols; k++) {
+      const qx = k * cw + 22, qw = cw - 22;
+      // mỗi tấm kính: lệch pháp tuyến ngẫu nhiên nhỏ + phồng nhẹ theo chiều ngang (gradient trái → phải)
+      const tx = (rnd() - 0.5) * 22, ty = (rnd() - 0.5) * 22, bow = 6 + rnd() * 10;
+      const g = x.createLinearGradient(qx, 0, qx + qw, 0);
+      g.addColorStop(0, `rgb(${(128 + tx - bow) | 0},${(128 + ty) | 0},250)`); g.addColorStop(0.5, `rgb(${(128 + tx) | 0},${(128 + ty) | 0},255)`); g.addColorStop(1, `rgb(${(128 + tx + bow) | 0},${(128 + ty) | 0},250)`);
+      x.fillStyle = g; x.fillRect(qx, t0, qw, gh);
+      const gv = x.createLinearGradient(0, t0, 0, t0 + gh);   // phồng theo chiều đứng
+      gv.addColorStop(0, `rgba(128,${128 + bow},255,0.5)`); gv.addColorStop(0.5, 'rgba(128,128,255,0)'); gv.addColorStop(1, `rgba(128,${128 - bow},255,0.5)`);
+      x.fillStyle = gv; x.fillRect(qx, t0, qw, gh);
+      const rv = 10 + rnd() * 14;                                   // kính: rất bóng, mỗi tấm khác nhau chút
+      y.fillStyle = `rgb(${rv | 0},${rv | 0},${rv | 0})`; y.fillRect(qx, t0, qw, gh);
+      y.fillStyle = 'rgb(95,95,95)'; y.fillRect(k * cw, t0, 22, gh);           // đố nhôm: bán bóng
+    }
+  }
+  const mk = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; return t; };
+  return { normal: mk(n), rough: mk(r) };
+}
 const facHero = makeHeroFacade({ lit: 0.5, seed: 11 });
+Object.assign(facHero, heroGlassAux({ seed: 11 }));
 const facHeroDuplex = makeHeroFacade({ dbl: true, lit: 0.55, seed: 23, top: '#a6b8c4' });
+Object.assign(facHeroDuplex, heroGlassAux({ dbl: true, seed: 23 }));
 const facHeroPH = makeHeroFacade({ lit: 0.6, seed: 31, top: '#a9bac5', bot: '#5c6f7d' });
+Object.assign(facHeroPH, heroGlassAux({ seed: 31 }));
 // Gân sọc ngang mảnh (fluted/ribbed cladding) cho trụ biên xám than
 function flutedTex(bump = false) {
   const c = document.createElement('canvas'); c.width = 32; c.height = 64; const x = c.getContext('2d');
@@ -1079,7 +1111,11 @@ const HERO = {
   f13Ceil: reg('warm', std(0xfff0d0, 0.6, 0, { emissive: 0xFFD98E, emissiveIntensity: 0.5 }), 0.75),
   plant: std(0x3f7a3a, 0.9),
 };
-const heroGlass = (fac, base = 1) => reg('glass', reg('win', new THREE.MeshPhysicalMaterial({ map: fac.map, emissiveMap: fac.emi, emissive: 0xffffff, emissiveIntensity: 0, color: 0xffffff, metalness: 0.3, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.05, reflectivity: 0.95, envMapIntensity: 0.95 }), base), 0.95);
+// Kính Low-E hộp 2 lớp: điện môi (metalness thấp) → phản chiếu mạnh theo góc nghiêng (Fresnel), nhìn thẳng thấy chiều sâu phòng;
+// tông xám xanh hơi tối, mỗi tấm méo phản chiếu nhẹ (normalMap), khung nhôm nhám hơn kính (roughnessMap)
+const heroGlass = (fac, base = 1) => reg('glass', reg('win', new THREE.MeshPhysicalMaterial({ map: fac.map, emissiveMap: fac.emi, emissive: 0xffffff, emissiveIntensity: 0, color: 0xeef2f5,
+  metalness: 0.42, roughness: 1, roughnessMap: fac.rough || null, normalMap: fac.normal || null, normalScale: new THREE.Vector2(0.25, 0.25),
+  ior: 1.52, specularIntensity: 0.9, specularColor: 0xe8eef4, clearcoat: 0.5, clearcoatRoughness: 0.05, envMapIntensity: 1.45 }), base), 1.45);
 
 /* =====================================================================
    5. HÌNH HỌC CƠ BẢN
@@ -1900,7 +1936,7 @@ function buildTower(key, cfg) {
   samplePerimeter(S(0.92), PIL, 1.2).forEach((p) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, LOBBY, 8), M.bronze); c.position.set(p.x, LOBBY / 2, p.z); g.add(c); });
 
   // ===== Thân tháp kính Low-E kịch trần (tầng 2–12, 14–26, 28–34) — MeshPhysicalMaterial + clearcoat =====
-  const shiftTex = (m) => { m.map = m.map.clone(); m.emissiveMap = m.emissiveMap.clone(); m.map.offset.x = m.emissiveMap.offset.x = cfg.uOff; m.map.needsUpdate = m.emissiveMap.needsUpdate = true; return m; };
+  const shiftTex = (m) => { for (const k of ['map', 'emissiveMap', 'normalMap', 'roughnessMap']) if (m[k]) { m[k] = m[k].clone(); m[k].offset.x = cfg.uOff; m[k].needsUpdate = true; } return m; };
   const myGlass = shiftTex(heroGlass(facHero, 1));
   for (const [a, b] of [[2, 12], [14, 26], [28, 34]]) wall(P, fy(a), ft(b), myGlass);
 
@@ -2572,8 +2608,8 @@ function lowRiseBlock(xa, xb, zs, street = true) {
 const CTX_H = 155;                                   // 45 tầng ≈ 155 m
 const facCtx = makeFacade({ gA: '#9fb0b6', gB: '#6b7d86', frame: '#cfc8b8', span: '#d8d2c6', lit: 0.2, seed: 61 });
 const facCtx2 = makeFacade({ gA: '#93aebf', gB: '#5a7286', frame: '#c4ccd2', span: '#b9c2c8', lit: 0.28, seed: 67 });
-const ctxGlass = reg('glass', reg('win', new THREE.MeshStandardMaterial({ map: facCtx.map, emissiveMap: facCtx.emi, emissive: 0xffffff, emissiveIntensity: 0, metalness: 0.45, roughness: 0.32, envMapIntensity: 0.7 }), 0.42), 0.7);
-const ctxGlass2 = reg('glass', reg('win', new THREE.MeshStandardMaterial({ map: facCtx2.map, emissiveMap: facCtx2.emi, emissive: 0xffffff, emissiveIntensity: 0, metalness: 0.6, roughness: 0.2, envMapIntensity: 0.9 }), 0.5), 0.9);
+const ctxGlass = reg('glass', reg('win', new THREE.MeshStandardMaterial({ map: facCtx.map, emissiveMap: facCtx.emi, emissive: 0xffffff, emissiveIntensity: 0, color: 0xd2d9de, metalness: 0.2, roughness: 0.1, envMapIntensity: 1.1 }), 0.42), 1.1);
+const ctxGlass2 = reg('glass', reg('win', new THREE.MeshStandardMaterial({ map: facCtx2.map, emissiveMap: facCtx2.emi, emissive: 0xffffff, emissiveIntensity: 0, color: 0xd2d9de, metalness: 0.25, roughness: 0.08, envMapIntensity: 1.2 }), 0.5), 1.2);
 const ctxSolid = std(0xd9d4ca, 0.8, 0.05);
 const ctxWarm = reg('warm', new THREE.MeshStandardMaterial({ color: 0xe9dcc4, emissive: 0xffc98a, emissiveIntensity: 0.1, roughness: 0.6 }), 0.35);
 const ctxMass = new THREE.MeshStandardMaterial({ color: 0xf4f2ed, roughness: 0.92, transparent: true, opacity: 0.5 });
@@ -2923,9 +2959,17 @@ const envMaps = [];
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene(), u = makeSkyUniforms();
   envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({ uniforms: u, vertexShader: SKY_VS, fragmentShader: SKY_FS, side: THREE.BackSide })));
+  // phản chiếu thật hơn trên kính: mặt đất + dải cao tầng xa quanh chân trời (kính phản chiếu thành phố, không chỉ gradient trời)
+  const envGround = new THREE.MeshBasicMaterial({ color: 0x9ba79a }), envCity = new THREE.MeshBasicMaterial({ color: 0xb9c3cc }), envCity2 = new THREE.MeshBasicMaterial({ color: 0xa3aeb9 });
+  { const gd = new THREE.Mesh(new THREE.CircleGeometry(49, 32).rotateX(-Math.PI / 2), envGround); gd.position.y = -1.5; envScene.add(gd); }
+  { const er = mulberry32(777);
+    for (let i = 0; i < 90; i++) { const a = (i / 90) * Math.PI * 2 + er() * 0.04, d = 38 + er() * 8, h = 1.5 + er() * er() * 9, w = 1.2 + er() * 2.2;
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), er() < 0.5 ? envCity : envCity2); b.position.set(Math.cos(a) * d, -1.5 + h / 2, Math.sin(a) * d); b.lookAt(0, b.position.y, 0); envScene.add(b); } }
   TODS.forEach((t, i) => {
     u.top.value.set(t.top); u.horizon.value.set(t.hor); u.bottom.value.set(t.bot); u.sunColor.value.set(t.sunCol).multiplyScalar(i === 2 ? 0.3 : 0.6);
     u.sunDir.value.copy(sunVector(t.sunEl, t.sunAz)); u.glow.value = t.glow;
+    const k = i === 2 ? 0.12 : i === 1 ? 0.55 : 1;   // đêm: mặt đất/thành phố tối hẳn
+    envGround.color.setHex(0x9ba79a).multiplyScalar(k); envCity.color.setHex(0xb9c3cc).multiplyScalar(k); envCity2.color.setHex(0xa3aeb9).multiplyScalar(k);
     envMaps.push(pmrem.fromScene(envScene, 0.035).texture);
   });
   pmrem.dispose();

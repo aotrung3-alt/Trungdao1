@@ -1,0 +1,30 @@
+import subprocess
+exec(open("build_v4.py").read().split("files=list")[0])   # -> segs (talking timeline)
+exec(open("overlay_v5.py").read().split("keys=list")[0])  # -> P, SRC, END, BASE
+TH=[s for s in segs][:11]                                  # talking-head segments up to 58.53
+assert abs(sum(b-a for _,a,b in TH)-P[0][0])<0.01
+ZOOM=[1.0,1.3,1.0,1.18,1.35,1.0,1.2,1.0,1.32,1.32,1.12]    # punch-ins alternate at each cut
+FX,FY=300,430
+U="/root/.claude/uploads/006ebd5b-6217-55ca-870d-d94cbcf5ba61/"
+inputs=[BASE]+list(dict.fromkeys([U+f for f,_,_ in TH]))+[SRC[k] for k in "ABC"]
+ix={p:i for i,p in enumerate(inputs)}
+fc=[];cat=""
+for n,((f,a,b),z) in enumerate(zip(TH,ZOOM)):
+    w=round(720/z/2)*2; h=round(1280/z/2)*2
+    x=min(max(0,FX-w//2),720-w); y=min(max(0,int(FY-0.36*h)),1280-h)
+    fc.append(f"[{ix[U+f]}:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,fps=24,crop={w}:{h}:{x}:{y},scale=720:1280:flags=lanczos,setsar=1[t{n}]")
+    cat+=f"[t{n}]"
+for n,(t0,k,s,sp) in enumerate(P):
+    t1=P[n+1][0] if n+1<len(P) else END; d=t1-t0; e=s+d*sp+0.3; F=max(1,round(d*24))
+    i=ix[SRC[k]]
+    fc.append(f"[{i}:v]trim=start={s}:end={e},setpts=(PTS-STARTPTS)/{sp},fps=24,tpad=stop_mode=clone:stop_duration=0.5,trim=duration={d:.4f},setsar=1,split[p{n}a][p{n}b]")
+    fc.append(f"[p{n}b]scale=-2:1280,crop=720:1280,boxblur=25:2,eq=brightness=-0.10[p{n}bg]")
+    fc.append(f"[p{n}a]scale=720:-2[p{n}fg]")
+    flash=",fade=t=in:st=0:d=0.22:color=white" if n in (0,10) else ""
+    fc.append(f"[p{n}bg][p{n}fg]overlay=(W-w)/2:(H-h)/2,scale=1440:2560,zoompan=z='1+0.05*on/{F}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=720x1280:fps=24,setsar=1{flash},setpts=PTS-STARTPTS[p{n}]")
+    cat+=f"[p{n}]"
+fc.append(f"{cat}concat=n={len(TH)+len(P)}:v=1:a=0,ass=v8.ass:fontsdir=/root/.fonts[v]")
+args=["ffmpeg","-v","error","-y"]
+for p in inputs: args+=["-i",p]
+args+=["-filter_complex",";".join(fc),"-map","[v]","-map","0:a","-c:v","libx264","-crf","18","-preset","slow","-pix_fmt","yuv420p","-r","24","-c:a","copy","-shortest","-movflags","+faststart","/home/user/Trungdao1/video_edit/masterise_coloa_v8_noSFX.tmp.mp4"]
+subprocess.run(args,check=True); print("done")

@@ -1,0 +1,410 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Be Vietnam Pro ExtraBold,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,5,2,5,30,30,0,1
+Style: Tag,Be Vietnam Pro Black,36,&H00000000,&H00000000,&H0000E5FF,&H00000000,0,0,0,0,100,100,1,0,3,12,0,5,30,30,0,1
+Style: TagDark,Be Vietnam Pro Black,30,&H0000E5FF,&H0000E5FF,&H00402010,&H00000000,0,0,0,0,100,100,2,0,3,10,0,5,30,30,0,1
+Style: Sub,Be Vietnam Pro Bold,30,&H00FFFFFF,&H00FFFFFF,&H00402010,&H00000000,0,0,0,0,100,100,0,0,3,10,0,5,30,30,0,1
+Style: Big,Be Vietnam Pro Black,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,3,5,30,30,0,1
+Style: BigRed,Be Vietnam Pro Black,62,&H00FFFFFF,&H00FFFFFF,&H001C1CD0,&H80000000,0,0,0,0,100,100,0,0,1,7,3,5,30,30,0,1
+Style: Card,Be Vietnam Pro ExtraBold,42,&H00FFFFFF,&H00FFFFFF,&H00402010,&H00000000,0,0,0,0,100,100,0,0,3,16,0,5,30,30,0,1
+Style: Feat,Be Vietnam Pro Black,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,3,5,30,30,0,1
+Style: Huge,Be Vietnam Pro Black,120,&H0000E5FF,&H0000E5FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,9,4,5,20,20,0,1
+Style: Huge2,Be Vietnam Pro Black,72,&H0000E5FF,&H0000E5FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,7,3,5,20,20,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.26,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Nếu{\c&H00FFFFFF&} bạn có người
+Dialogue: 0,0:00:00.26,0:00:00.42,Cap,,0,0,0,,{\an5\pos(360,985)}Nếu {\c&H0000E5FF&}bạn{\c&H00FFFFFF&} có người
+Dialogue: 0,0:00:00.42,0:00:00.60,Cap,,0,0,0,,{\an5\pos(360,985)}Nếu bạn {\c&H0000E5FF&}có{\c&H00FFFFFF&} người
+Dialogue: 0,0:00:00.60,0:00:00.76,Cap,,0,0,0,,{\an5\pos(360,985)}Nếu bạn có {\c&H0000E5FF&}người{\c&H00FFFFFF&}
+Dialogue: 0,0:00:00.76,0:00:01.00,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}thân{\c&H00FFFFFF&} đã mua chung
+Dialogue: 0,0:00:01.00,0:00:01.18,Cap,,0,0,0,,{\an5\pos(360,985)}thân {\c&H0000E5FF&}đã{\c&H00FFFFFF&} mua chung
+Dialogue: 0,0:00:01.18,0:00:01.42,Cap,,0,0,0,,{\an5\pos(360,985)}thân đã {\c&H0000E5FF&}mua{\c&H00FFFFFF&} chung
+Dialogue: 0,0:00:01.42,0:00:01.64,Cap,,0,0,0,,{\an5\pos(360,985)}thân đã mua {\c&H0000E5FF&}chung{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.64,0:00:01.82,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}cư{\c&H00FFFFFF&} của Masterise tại
+Dialogue: 0,0:00:01.82,0:00:02.02,Cap,,0,0,0,,{\an5\pos(360,985)}cư {\c&H0000E5FF&}của{\c&H00FFFFFF&} Masterise tại
+Dialogue: 0,0:00:02.02,0:00:02.60,Cap,,0,0,0,,{\an5\pos(360,985)}cư của {\c&H0000E5FF&}Masterise{\c&H00FFFFFF&} tại
+Dialogue: 0,0:00:02.60,0:00:02.84,Cap,,0,0,0,,{\an5\pos(360,985)}cư của Masterise {\c&H0000E5FF&}tại{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.84,0:00:03.08,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Cổ{\c&H00FFFFFF&} Loa,
+Dialogue: 0,0:00:03.08,0:00:03.54,Cap,,0,0,0,,{\an5\pos(360,985)}Cổ {\c&H0000E5FF&}Loa,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.54,0:00:04.04,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}thì{\c&H00FFFFFF&} mấy hôm nay
+Dialogue: 0,0:00:04.04,0:00:04.22,Cap,,0,0,0,,{\an5\pos(360,985)}thì {\c&H0000E5FF&}mấy{\c&H00FFFFFF&} hôm nay
+Dialogue: 0,0:00:04.22,0:00:04.38,Cap,,0,0,0,,{\an5\pos(360,985)}thì mấy {\c&H0000E5FF&}hôm{\c&H00FFFFFF&} nay
+Dialogue: 0,0:00:04.38,0:00:04.62,Cap,,0,0,0,,{\an5\pos(360,985)}thì mấy hôm {\c&H0000E5FF&}nay{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.62,0:00:05.12,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}nhớ{\c&H00FFFFFF&} để ý họ
+Dialogue: 0,0:00:05.12,0:00:05.24,Cap,,0,0,0,,{\an5\pos(360,985)}nhớ {\c&H0000E5FF&}để{\c&H00FFFFFF&} ý họ
+Dialogue: 0,0:00:05.24,0:00:05.42,Cap,,0,0,0,,{\an5\pos(360,985)}nhớ để {\c&H0000E5FF&}ý{\c&H00FFFFFF&} họ
+Dialogue: 0,0:00:05.42,0:00:05.58,Cap,,0,0,0,,{\an5\pos(360,985)}nhớ để ý {\c&H0000E5FF&}họ{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.58,0:00:05.74,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}một{\c&H00FFFFFF&} chút nhé.
+Dialogue: 0,0:00:05.74,0:00:05.94,Cap,,0,0,0,,{\an5\pos(360,985)}một {\c&H0000E5FF&}chút{\c&H00FFFFFF&} nhé.
+Dialogue: 0,0:00:05.94,0:00:06.40,Cap,,0,0,0,,{\an5\pos(360,985)}một chút {\c&H0000E5FF&}nhé.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.40,0:00:06.60,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Không{\c&H00FFFFFF&} phải vì chung
+Dialogue: 0,0:00:06.60,0:00:06.74,Cap,,0,0,0,,{\an5\pos(360,985)}Không {\c&H0000E5FF&}phải{\c&H00FFFFFF&} vì chung
+Dialogue: 0,0:00:06.74,0:00:06.86,Cap,,0,0,0,,{\an5\pos(360,985)}Không phải {\c&H0000E5FF&}vì{\c&H00FFFFFF&} chung
+Dialogue: 0,0:00:06.86,0:00:07.04,Cap,,0,0,0,,{\an5\pos(360,985)}Không phải vì {\c&H0000E5FF&}chung{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.04,0:00:07.18,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}cư{\c&H00FFFFFF&} xuống giá đâu,
+Dialogue: 0,0:00:07.18,0:00:07.38,Cap,,0,0,0,,{\an5\pos(360,985)}cư {\c&H0000E5FF&}xuống{\c&H00FFFFFF&} giá đâu,
+Dialogue: 0,0:00:07.38,0:00:07.58,Cap,,0,0,0,,{\an5\pos(360,985)}cư xuống {\c&H0000E5FF&}giá{\c&H00FFFFFF&} đâu,
+Dialogue: 0,0:00:07.58,0:00:08.02,Cap,,0,0,0,,{\an5\pos(360,985)}cư xuống giá {\c&H0000E5FF&}đâu,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.02,0:00:08.26,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}mà{\c&H00FFFFFF&} vì họ đang
+Dialogue: 0,0:00:08.26,0:00:08.40,Cap,,0,0,0,,{\an5\pos(360,985)}mà {\c&H0000E5FF&}vì{\c&H00FFFFFF&} họ đang
+Dialogue: 0,0:00:08.40,0:00:08.60,Cap,,0,0,0,,{\an5\pos(360,985)}mà vì {\c&H0000E5FF&}họ{\c&H00FFFFFF&} đang
+Dialogue: 0,0:00:08.60,0:00:08.78,Cap,,0,0,0,,{\an5\pos(360,985)}mà vì họ {\c&H0000E5FF&}đang{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.78,0:00:08.94,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}có{\c&H00FFFFFF&} một đặc quyền.
+Dialogue: 0,0:00:08.94,0:00:09.10,Cap,,0,0,0,,{\an5\pos(360,985)}có {\c&H0000E5FF&}một{\c&H00FFFFFF&} đặc quyền.
+Dialogue: 0,0:00:09.10,0:00:09.28,Cap,,0,0,0,,{\an5\pos(360,985)}có một {\c&H0000E5FF&}đặc{\c&H00FFFFFF&} quyền.
+Dialogue: 0,0:00:09.28,0:00:09.96,Cap,,0,0,0,,{\an5\pos(360,985)}có một đặc {\c&H0000E5FF&}quyền.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.96,0:00:10.20,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Và{\c&H00FFFFFF&} biết đâu bạn
+Dialogue: 0,0:00:10.20,0:00:10.36,Cap,,0,0,0,,{\an5\pos(360,985)}Và {\c&H0000E5FF&}biết{\c&H00FFFFFF&} đâu bạn
+Dialogue: 0,0:00:10.36,0:00:10.56,Cap,,0,0,0,,{\an5\pos(360,985)}Và biết {\c&H0000E5FF&}đâu{\c&H00FFFFFF&} bạn
+Dialogue: 0,0:00:10.56,0:00:10.84,Cap,,0,0,0,,{\an5\pos(360,985)}Và biết đâu {\c&H0000E5FF&}bạn{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.84,0:00:11.00,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}cũng{\c&H00FFFFFF&} có phần.
+Dialogue: 0,0:00:11.00,0:00:11.16,Cap,,0,0,0,,{\an5\pos(360,985)}cũng {\c&H0000E5FF&}có{\c&H00FFFFFF&} phần.
+Dialogue: 0,0:00:11.16,0:00:11.64,Cap,,0,0,0,,{\an5\pos(360,985)}cũng có {\c&H0000E5FF&}phần.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.64,0:00:11.98,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Nhà{\c&H00FFFFFF&} phát triển dự
+Dialogue: 0,0:00:11.98,0:00:12.14,Cap,,0,0,0,,{\an5\pos(360,985)}Nhà {\c&H0000E5FF&}phát{\c&H00FFFFFF&} triển dự
+Dialogue: 0,0:00:12.14,0:00:12.30,Cap,,0,0,0,,{\an5\pos(360,985)}Nhà phát {\c&H0000E5FF&}triển{\c&H00FFFFFF&} dự
+Dialogue: 0,0:00:12.30,0:00:12.50,Cap,,0,0,0,,{\an5\pos(360,985)}Nhà phát triển {\c&H0000E5FF&}dự{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.50,0:00:12.70,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}án{\c&H00FFFFFF&} Masterise Homes
+Dialogue: 0,0:00:12.70,0:00:13.28,Cap,,0,0,0,,{\an5\pos(360,985)}án {\c&H0000E5FF&}Masterise{\c&H00FFFFFF&} Homes
+Dialogue: 0,0:00:13.28,0:00:13.64,Cap,,0,0,0,,{\an5\pos(360,985)}án Masterise {\c&H0000E5FF&}Homes{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.64,0:00:13.96,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}vừa{\c&H00FFFFFF&} công bố quà
+Dialogue: 0,0:00:13.96,0:00:14.12,Cap,,0,0,0,,{\an5\pos(360,985)}vừa {\c&H0000E5FF&}công{\c&H00FFFFFF&} bố quà
+Dialogue: 0,0:00:14.12,0:00:14.32,Cap,,0,0,0,,{\an5\pos(360,985)}vừa công {\c&H0000E5FF&}bố{\c&H00FFFFFF&} quà
+Dialogue: 0,0:00:14.32,0:00:14.58,Cap,,0,0,0,,{\an5\pos(360,985)}vừa công bố {\c&H0000E5FF&}quà{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.58,0:00:14.74,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}tri{\c&H00FFFFFF&} ân giảm 20%
+Dialogue: 0,0:00:14.74,0:00:14.98,Cap,,0,0,0,,{\an5\pos(360,985)}tri {\c&H0000E5FF&}ân{\c&H00FFFFFF&} giảm 20%
+Dialogue: 0,0:00:14.98,0:00:15.60,Cap,,0,0,0,,{\an5\pos(360,985)}tri ân {\c&H0000E5FF&}giảm{\c&H00FFFFFF&} 20%
+Dialogue: 0,0:00:15.60,0:00:16.18,Cap,,0,0,0,,{\an5\pos(360,985)}tri ân giảm {\c&H0000E5FF&}20%{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.18,0:00:16.46,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}giá{\c&H00FFFFFF&} trị căn hộ
+Dialogue: 0,0:00:16.46,0:00:16.60,Cap,,0,0,0,,{\an5\pos(360,985)}giá {\c&H0000E5FF&}trị{\c&H00FFFFFF&} căn hộ
+Dialogue: 0,0:00:16.60,0:00:16.80,Cap,,0,0,0,,{\an5\pos(360,985)}giá trị {\c&H0000E5FF&}căn{\c&H00FFFFFF&} hộ
+Dialogue: 0,0:00:16.80,0:00:16.96,Cap,,0,0,0,,{\an5\pos(360,985)}giá trị căn {\c&H0000E5FF&}hộ{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.96,0:00:17.44,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Lumière{\c&H00FFFFFF&} Essence Peak
+Dialogue: 0,0:00:17.44,0:00:17.84,Cap,,0,0,0,,{\an5\pos(360,985)}Lumière {\c&H0000E5FF&}Essence{\c&H00FFFFFF&} Peak
+Dialogue: 0,0:00:17.84,0:00:18.06,Cap,,0,0,0,,{\an5\pos(360,985)}Lumière Essence {\c&H0000E5FF&}Peak{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.06,0:00:18.58,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}tại{\c&H00FFFFFF&} Global Gate Cổ
+Dialogue: 0,0:00:18.58,0:00:18.94,Cap,,0,0,0,,{\an5\pos(360,985)}tại {\c&H0000E5FF&}Global{\c&H00FFFFFF&} Gate Cổ
+Dialogue: 0,0:00:18.94,0:00:19.24,Cap,,0,0,0,,{\an5\pos(360,985)}tại Global {\c&H0000E5FF&}Gate{\c&H00FFFFFF&} Cổ
+Dialogue: 0,0:00:19.24,0:00:19.60,Cap,,0,0,0,,{\an5\pos(360,985)}tại Global Gate {\c&H0000E5FF&}Cổ{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.60,0:00:19.92,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Loa{\c&H00FFFFFF&} trước VAT và
+Dialogue: 0,0:00:19.92,0:00:20.44,Cap,,0,0,0,,{\an5\pos(360,985)}Loa {\c&H0000E5FF&}trước{\c&H00FFFFFF&} VAT và
+Dialogue: 0,0:00:20.44,0:00:20.88,Cap,,0,0,0,,{\an5\pos(360,985)}Loa trước {\c&H0000E5FF&}VAT{\c&H00FFFFFF&} và
+Dialogue: 0,0:00:20.88,0:00:21.18,Cap,,0,0,0,,{\an5\pos(360,985)}Loa trước VAT {\c&H0000E5FF&}và{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.18,0:00:21.38,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}kinh{\c&H00FFFFFF&} phí bảo trì.
+Dialogue: 0,0:00:21.38,0:00:21.52,Cap,,0,0,0,,{\an5\pos(360,985)}kinh {\c&H0000E5FF&}phí{\c&H00FFFFFF&} bảo trì.
+Dialogue: 0,0:00:21.52,0:00:21.70,Cap,,0,0,0,,{\an5\pos(360,985)}kinh phí {\c&H0000E5FF&}bảo{\c&H00FFFFFF&} trì.
+Dialogue: 0,0:00:21.70,0:00:22.22,Cap,,0,0,0,,{\an5\pos(360,985)}kinh phí bảo {\c&H0000E5FF&}trì.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.22,0:00:22.60,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Nhưng{\c&H00FFFFFF&} không phải ai
+Dialogue: 0,0:00:22.60,0:00:22.84,Cap,,0,0,0,,{\an5\pos(360,985)}Nhưng {\c&H0000E5FF&}không{\c&H00FFFFFF&} phải ai
+Dialogue: 0,0:00:22.84,0:00:23.00,Cap,,0,0,0,,{\an5\pos(360,985)}Nhưng không {\c&H0000E5FF&}phải{\c&H00FFFFFF&} ai
+Dialogue: 0,0:00:23.00,0:00:23.20,Cap,,0,0,0,,{\an5\pos(360,985)}Nhưng không phải {\c&H0000E5FF&}ai{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.20,0:00:23.34,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}cũng{\c&H00FFFFFF&} được đâu nhé.
+Dialogue: 0,0:00:23.34,0:00:23.52,Cap,,0,0,0,,{\an5\pos(360,985)}cũng {\c&H0000E5FF&}được{\c&H00FFFFFF&} đâu nhé.
+Dialogue: 0,0:00:23.52,0:00:23.66,Cap,,0,0,0,,{\an5\pos(360,985)}cũng được {\c&H0000E5FF&}đâu{\c&H00FFFFFF&} nhé.
+Dialogue: 0,0:00:23.66,0:00:24.10,Cap,,0,0,0,,{\an5\pos(360,985)}cũng được đâu {\c&H0000E5FF&}nhé.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.10,0:00:24.30,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Phải{\c&H00FFFFFF&} đủ 4 điều
+Dialogue: 0,0:00:24.30,0:00:24.48,Cap,,0,0,0,,{\an5\pos(360,985)}Phải {\c&H0000E5FF&}đủ{\c&H00FFFFFF&} 4 điều
+Dialogue: 0,0:00:24.48,0:00:24.66,Cap,,0,0,0,,{\an5\pos(360,985)}Phải đủ {\c&H0000E5FF&}4{\c&H00FFFFFF&} điều
+Dialogue: 0,0:00:24.66,0:00:24.84,Cap,,0,0,0,,{\an5\pos(360,985)}Phải đủ 4 {\c&H0000E5FF&}điều{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.84,0:00:25.45,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}kiện.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.54,0:00:26.04,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}1.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.04,0:00:26.36,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Chỉ{\c&H00FFFFFF&} áp dụng tại
+Dialogue: 0,0:00:26.36,0:00:26.52,Cap,,0,0,0,,{\an5\pos(360,985)}Chỉ {\c&H0000E5FF&}áp{\c&H00FFFFFF&} dụng tại
+Dialogue: 0,0:00:26.52,0:00:26.72,Cap,,0,0,0,,{\an5\pos(360,985)}Chỉ áp {\c&H0000E5FF&}dụng{\c&H00FFFFFF&} tại
+Dialogue: 0,0:00:26.72,0:00:26.88,Cap,,0,0,0,,{\an5\pos(360,985)}Chỉ áp dụng {\c&H0000E5FF&}tại{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.88,0:00:27.30,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Lumière{\c&H00FFFFFF&} Essence Peak.
+Dialogue: 0,0:00:27.30,0:00:27.66,Cap,,0,0,0,,{\an5\pos(360,985)}Lumière {\c&H0000E5FF&}Essence{\c&H00FFFFFF&} Peak.
+Dialogue: 0,0:00:27.66,0:00:27.86,Cap,,0,0,0,,{\an5\pos(360,985)}Lumière Essence {\c&H0000E5FF&}Peak.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.86,0:00:29.01,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}2.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.08,0:00:29.28,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Dành{\c&H00FFFFFF&} cho khách đã
+Dialogue: 0,0:00:29.28,0:00:29.40,Cap,,0,0,0,,{\an5\pos(360,985)}Dành {\c&H0000E5FF&}cho{\c&H00FFFFFF&} khách đã
+Dialogue: 0,0:00:29.40,0:00:29.60,Cap,,0,0,0,,{\an5\pos(360,985)}Dành cho {\c&H0000E5FF&}khách{\c&H00FFFFFF&} đã
+Dialogue: 0,0:00:29.60,0:00:29.76,Cap,,0,0,0,,{\an5\pos(360,985)}Dành cho khách {\c&H0000E5FF&}đã{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.76,0:00:29.98,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}mua{\c&H00FFFFFF&} sản phẩm cao
+Dialogue: 0,0:00:29.98,0:00:30.16,Cap,,0,0,0,,{\an5\pos(360,985)}mua {\c&H0000E5FF&}sản{\c&H00FFFFFF&} phẩm cao
+Dialogue: 0,0:00:30.16,0:00:30.34,Cap,,0,0,0,,{\an5\pos(360,985)}mua sản {\c&H0000E5FF&}phẩm{\c&H00FFFFFF&} cao
+Dialogue: 0,0:00:30.34,0:00:30.60,Cap,,0,0,0,,{\an5\pos(360,985)}mua sản phẩm {\c&H0000E5FF&}cao{\c&H00FFFFFF&}
+Dialogue: 0,0:00:30.60,0:00:30.80,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}tầng{\c&H00FFFFFF&} của Masterise
+Dialogue: 0,0:00:30.80,0:00:30.98,Cap,,0,0,0,,{\an5\pos(360,985)}tầng {\c&H0000E5FF&}của{\c&H00FFFFFF&} Masterise
+Dialogue: 0,0:00:30.98,0:00:31.50,Cap,,0,0,0,,{\an5\pos(360,985)}tầng của {\c&H0000E5FF&}Masterise{\c&H00FFFFFF&}
+Dialogue: 0,0:00:31.50,0:00:31.80,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Homes{\c&H00FFFFFF&} tại Global Gate
+Dialogue: 0,0:00:31.80,0:00:32.10,Cap,,0,0,0,,{\an5\pos(360,985)}Homes {\c&H0000E5FF&}tại{\c&H00FFFFFF&} Global Gate
+Dialogue: 0,0:00:32.10,0:00:32.42,Cap,,0,0,0,,{\an5\pos(360,985)}Homes tại {\c&H0000E5FF&}Global{\c&H00FFFFFF&} Gate
+Dialogue: 0,0:00:32.42,0:00:32.70,Cap,,0,0,0,,{\an5\pos(360,985)}Homes tại Global {\c&H0000E5FF&}Gate{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.70,0:00:32.96,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Cổ{\c&H00FFFFFF&} Loa.
+Dialogue: 0,0:00:32.96,0:00:33.44,Cap,,0,0,0,,{\an5\pos(360,985)}Cổ {\c&H0000E5FF&}Loa.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.44,0:00:33.78,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Và{\c&H00FFFFFF&} người thân,
+Dialogue: 0,0:00:33.78,0:00:33.96,Cap,,0,0,0,,{\an5\pos(360,985)}Và {\c&H0000E5FF&}người{\c&H00FFFFFF&} thân,
+Dialogue: 0,0:00:33.96,0:00:34.59,Cap,,0,0,0,,{\an5\pos(360,985)}Và người {\c&H0000E5FF&}thân,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.68,0:00:34.94,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}bố{\c&H00FFFFFF&} mẹ ruột,
+Dialogue: 0,0:00:34.94,0:00:35.12,Cap,,0,0,0,,{\an5\pos(360,985)}bố {\c&H0000E5FF&}mẹ{\c&H00FFFFFF&} ruột,
+Dialogue: 0,0:00:35.12,0:00:35.77,Cap,,0,0,0,,{\an5\pos(360,985)}bố mẹ {\c&H0000E5FF&}ruột,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:35.78,0:00:36.10,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}bố{\c&H00FFFFFF&} mẹ chồng hoặc
+Dialogue: 0,0:00:36.10,0:00:36.28,Cap,,0,0,0,,{\an5\pos(360,985)}bố {\c&H0000E5FF&}mẹ{\c&H00FFFFFF&} chồng hoặc
+Dialogue: 0,0:00:36.28,0:00:36.60,Cap,,0,0,0,,{\an5\pos(360,985)}bố mẹ {\c&H0000E5FF&}chồng{\c&H00FFFFFF&} hoặc
+Dialogue: 0,0:00:36.60,0:00:37.10,Cap,,0,0,0,,{\an5\pos(360,985)}bố mẹ chồng {\c&H0000E5FF&}hoặc{\c&H00FFFFFF&}
+Dialogue: 0,0:00:37.10,0:00:37.71,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}vợ,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:37.92,0:00:38.12,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}anh{\c&H00FFFFFF&} chị em ruột,
+Dialogue: 0,0:00:38.12,0:00:38.30,Cap,,0,0,0,,{\an5\pos(360,985)}anh {\c&H0000E5FF&}chị{\c&H00FFFFFF&} em ruột,
+Dialogue: 0,0:00:38.30,0:00:38.50,Cap,,0,0,0,,{\an5\pos(360,985)}anh chị {\c&H0000E5FF&}em{\c&H00FFFFFF&} ruột,
+Dialogue: 0,0:00:38.50,0:00:39.12,Cap,,0,0,0,,{\an5\pos(360,985)}anh chị em {\c&H0000E5FF&}ruột,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:39.12,0:00:39.34,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}con{\c&H00FFFFFF&} ruột và đối
+Dialogue: 0,0:00:39.34,0:00:39.68,Cap,,0,0,0,,{\an5\pos(360,985)}con {\c&H0000E5FF&}ruột{\c&H00FFFFFF&} và đối
+Dialogue: 0,0:00:39.68,0:00:40.28,Cap,,0,0,0,,{\an5\pos(360,985)}con ruột {\c&H0000E5FF&}và{\c&H00FFFFFF&} đối
+Dialogue: 0,0:00:40.28,0:00:40.48,Cap,,0,0,0,,{\an5\pos(360,985)}con ruột và {\c&H0000E5FF&}đối{\c&H00FFFFFF&}
+Dialogue: 0,0:00:40.48,0:00:40.64,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}tượng{\c&H00FFFFFF&} khác theo chính
+Dialogue: 0,0:00:40.64,0:00:40.88,Cap,,0,0,0,,{\an5\pos(360,985)}tượng {\c&H0000E5FF&}khác{\c&H00FFFFFF&} theo chính
+Dialogue: 0,0:00:40.88,0:00:41.06,Cap,,0,0,0,,{\an5\pos(360,985)}tượng khác {\c&H0000E5FF&}theo{\c&H00FFFFFF&} chính
+Dialogue: 0,0:00:41.06,0:00:41.20,Cap,,0,0,0,,{\an5\pos(360,985)}tượng khác theo {\c&H0000E5FF&}chính{\c&H00FFFFFF&}
+Dialogue: 0,0:00:41.20,0:00:41.40,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}sách{\c&H00FFFFFF&} bán hàng.
+Dialogue: 0,0:00:41.40,0:00:41.56,Cap,,0,0,0,,{\an5\pos(360,985)}sách {\c&H0000E5FF&}bán{\c&H00FFFFFF&} hàng.
+Dialogue: 0,0:00:41.56,0:00:42.06,Cap,,0,0,0,,{\an5\pos(360,985)}sách bán {\c&H0000E5FF&}hàng.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:42.06,0:00:42.69,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}3.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:42.98,0:00:43.24,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Ký{\c&H00FFFFFF&} hợp đồng mua
+Dialogue: 0,0:00:43.24,0:00:43.42,Cap,,0,0,0,,{\an5\pos(360,985)}Ký {\c&H0000E5FF&}hợp{\c&H00FFFFFF&} đồng mua
+Dialogue: 0,0:00:43.42,0:00:43.58,Cap,,0,0,0,,{\an5\pos(360,985)}Ký hợp {\c&H0000E5FF&}đồng{\c&H00FFFFFF&} mua
+Dialogue: 0,0:00:43.58,0:00:43.78,Cap,,0,0,0,,{\an5\pos(360,985)}Ký hợp đồng {\c&H0000E5FF&}mua{\c&H00FFFFFF&}
+Dialogue: 0,0:00:43.78,0:00:44.04,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}bán{\c&H00FFFFFF&} muộn nhất ngày
+Dialogue: 0,0:00:44.04,0:00:44.44,Cap,,0,0,0,,{\an5\pos(360,985)}bán {\c&H0000E5FF&}muộn{\c&H00FFFFFF&} nhất ngày
+Dialogue: 0,0:00:44.44,0:00:44.64,Cap,,0,0,0,,{\an5\pos(360,985)}bán muộn {\c&H0000E5FF&}nhất{\c&H00FFFFFF&} ngày
+Dialogue: 0,0:00:44.64,0:00:44.90,Cap,,0,0,0,,{\an5\pos(360,985)}bán muộn nhất {\c&H0000E5FF&}ngày{\c&H00FFFFFF&}
+Dialogue: 0,0:00:44.90,0:00:45.30,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}31{\c&H00FFFFFF&} tháng 1 năm
+Dialogue: 0,0:00:45.30,0:00:45.62,Cap,,0,0,0,,{\an5\pos(360,985)}31 {\c&H0000E5FF&}tháng{\c&H00FFFFFF&} 1 năm
+Dialogue: 0,0:00:45.62,0:00:45.84,Cap,,0,0,0,,{\an5\pos(360,985)}31 tháng {\c&H0000E5FF&}1{\c&H00FFFFFF&} năm
+Dialogue: 0,0:00:45.84,0:00:46.22,Cap,,0,0,0,,{\an5\pos(360,985)}31 tháng 1 {\c&H0000E5FF&}năm{\c&H00FFFFFF&}
+Dialogue: 0,0:00:46.22,0:00:47.46,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}2027.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:47.46,0:00:47.78,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Ai{\c&H00FFFFFF&} tính lướt sóng
+Dialogue: 0,0:00:47.78,0:00:47.98,Cap,,0,0,0,,{\an5\pos(360,985)}Ai {\c&H0000E5FF&}tính{\c&H00FFFFFF&} lướt sóng
+Dialogue: 0,0:00:47.98,0:00:48.16,Cap,,0,0,0,,{\an5\pos(360,985)}Ai tính {\c&H0000E5FF&}lướt{\c&H00FFFFFF&} sóng
+Dialogue: 0,0:00:48.16,0:00:48.36,Cap,,0,0,0,,{\an5\pos(360,985)}Ai tính lướt {\c&H0000E5FF&}sóng{\c&H00FFFFFF&}
+Dialogue: 0,0:00:48.36,0:00:48.48,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}thì{\c&H00FFFFFF&} bỏ qua nhé.
+Dialogue: 0,0:00:48.48,0:00:48.64,Cap,,0,0,0,,{\an5\pos(360,985)}thì {\c&H0000E5FF&}bỏ{\c&H00FFFFFF&} qua nhé.
+Dialogue: 0,0:00:48.64,0:00:48.88,Cap,,0,0,0,,{\an5\pos(360,985)}thì bỏ {\c&H0000E5FF&}qua{\c&H00FFFFFF&} nhé.
+Dialogue: 0,0:00:48.88,0:00:49.44,Cap,,0,0,0,,{\an5\pos(360,985)}thì bỏ qua {\c&H0000E5FF&}nhé.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:49.44,0:00:50.05,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}4.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:50.06,0:00:50.12,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Và{\c&H00FFFFFF&} nhớ kỹ,
+Dialogue: 0,0:00:50.12,0:00:50.34,Cap,,0,0,0,,{\an5\pos(360,985)}Và {\c&H0000E5FF&}nhớ{\c&H00FFFFFF&} kỹ,
+Dialogue: 0,0:00:50.34,0:00:50.95,Cap,,0,0,0,,{\an5\pos(360,985)}Và nhớ {\c&H0000E5FF&}kỹ,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:51.04,0:00:51.16,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}căn{\c&H00FFFFFF&} hưởng ưu đãi
+Dialogue: 0,0:00:51.16,0:00:51.34,Cap,,0,0,0,,{\an5\pos(360,985)}căn {\c&H0000E5FF&}hưởng{\c&H00FFFFFF&} ưu đãi
+Dialogue: 0,0:00:51.34,0:00:51.54,Cap,,0,0,0,,{\an5\pos(360,985)}căn hưởng {\c&H0000E5FF&}ưu{\c&H00FFFFFF&} đãi
+Dialogue: 0,0:00:51.54,0:00:51.70,Cap,,0,0,0,,{\an5\pos(360,985)}căn hưởng ưu {\c&H0000E5FF&}đãi{\c&H00FFFFFF&}
+Dialogue: 0,0:00:51.70,0:00:51.86,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}này{\c&H00FFFFFF&} không được chuyển
+Dialogue: 0,0:00:51.86,0:00:52.22,Cap,,0,0,0,,{\an5\pos(360,985)}này {\c&H0000E5FF&}không{\c&H00FFFFFF&} được chuyển
+Dialogue: 0,0:00:52.22,0:00:52.38,Cap,,0,0,0,,{\an5\pos(360,985)}này không {\c&H0000E5FF&}được{\c&H00FFFFFF&} chuyển
+Dialogue: 0,0:00:52.38,0:00:52.60,Cap,,0,0,0,,{\an5\pos(360,985)}này không được {\c&H0000E5FF&}chuyển{\c&H00FFFFFF&}
+Dialogue: 0,0:00:52.60,0:00:52.82,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}nhượng{\c&H00FFFFFF&} cho tới khi
+Dialogue: 0,0:00:52.82,0:00:53.04,Cap,,0,0,0,,{\an5\pos(360,985)}nhượng {\c&H0000E5FF&}cho{\c&H00FFFFFF&} tới khi
+Dialogue: 0,0:00:53.04,0:00:53.18,Cap,,0,0,0,,{\an5\pos(360,985)}nhượng cho {\c&H0000E5FF&}tới{\c&H00FFFFFF&} khi
+Dialogue: 0,0:00:53.18,0:00:53.34,Cap,,0,0,0,,{\an5\pos(360,985)}nhượng cho tới {\c&H0000E5FF&}khi{\c&H00FFFFFF&}
+Dialogue: 0,0:00:53.34,0:00:53.54,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}bàn{\c&H00FFFFFF&} giao.
+Dialogue: 0,0:00:53.54,0:00:54.17,Cap,,0,0,0,,{\an5\pos(360,985)}bàn {\c&H0000E5FF&}giao.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:54.20,0:00:54.60,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Đủ{\c&H00FFFFFF&} điều kiện rồi
+Dialogue: 0,0:00:54.60,0:00:54.72,Cap,,0,0,0,,{\an5\pos(360,985)}Đủ {\c&H0000E5FF&}điều{\c&H00FFFFFF&} kiện rồi
+Dialogue: 0,0:00:54.72,0:00:54.96,Cap,,0,0,0,,{\an5\pos(360,985)}Đủ điều {\c&H0000E5FF&}kiện{\c&H00FFFFFF&} rồi
+Dialogue: 0,0:00:54.96,0:00:55.20,Cap,,0,0,0,,{\an5\pos(360,985)}Đủ điều kiện {\c&H0000E5FF&}rồi{\c&H00FFFFFF&}
+Dialogue: 0,0:00:55.20,0:00:55.50,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}thì{\c&H00FFFFFF&} đừng chọn căn
+Dialogue: 0,0:00:55.50,0:00:55.68,Cap,,0,0,0,,{\an5\pos(360,985)}thì {\c&H0000E5FF&}đừng{\c&H00FFFFFF&} chọn căn
+Dialogue: 0,0:00:55.68,0:00:55.88,Cap,,0,0,0,,{\an5\pos(360,985)}thì đừng {\c&H0000E5FF&}chọn{\c&H00FFFFFF&} căn
+Dialogue: 0,0:00:55.88,0:00:56.04,Cap,,0,0,0,,{\an5\pos(360,985)}thì đừng chọn {\c&H0000E5FF&}căn{\c&H00FFFFFF&}
+Dialogue: 0,0:00:56.04,0:00:56.22,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}qua{\c&H00FFFFFF&} tờ giấy.
+Dialogue: 0,0:00:56.22,0:00:56.38,Cap,,0,0,0,,{\an5\pos(360,985)}qua {\c&H0000E5FF&}tờ{\c&H00FFFFFF&} giấy.
+Dialogue: 0,0:00:56.38,0:00:56.64,Cap,,0,0,0,,{\an5\pos(360,985)}qua tờ {\c&H0000E5FF&}giấy.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:56.64,0:00:57.26,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Mình{\c&H00FFFFFF&} mở sa bàn
+Dialogue: 0,0:00:57.26,0:00:57.44,Cap,,0,0,0,,{\an5\pos(360,985)}Mình {\c&H0000E5FF&}mở{\c&H00FFFFFF&} sa bàn
+Dialogue: 0,0:00:57.44,0:00:57.58,Cap,,0,0,0,,{\an5\pos(360,985)}Mình mở {\c&H0000E5FF&}sa{\c&H00FFFFFF&} bàn
+Dialogue: 0,0:00:57.58,0:00:57.76,Cap,,0,0,0,,{\an5\pos(360,985)}Mình mở sa {\c&H0000E5FF&}bàn{\c&H00FFFFFF&}
+Dialogue: 0,0:00:57.76,0:00:57.92,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}ảo{\c&H00FFFFFF&} cho xem.
+Dialogue: 0,0:00:57.92,0:00:58.04,Cap,,0,0,0,,{\an5\pos(360,985)}ảo {\c&H0000E5FF&}cho{\c&H00FFFFFF&} xem.
+Dialogue: 0,0:00:58.04,0:00:58.65,Cap,,0,0,0,,{\an5\pos(360,985)}ảo cho {\c&H0000E5FF&}xem.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:58.70,0:00:58.84,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Xoay{\c&H00FFFFFF&} toàn cảnh dự
+Dialogue: 0,0:00:58.84,0:00:59.02,Cap,,0,0,0,,{\an5\pos(360,985)}Xoay {\c&H0000E5FF&}toàn{\c&H00FFFFFF&} cảnh dự
+Dialogue: 0,0:00:59.02,0:00:59.22,Cap,,0,0,0,,{\an5\pos(360,985)}Xoay toàn {\c&H0000E5FF&}cảnh{\c&H00FFFFFF&} dự
+Dialogue: 0,0:00:59.22,0:00:59.38,Cap,,0,0,0,,{\an5\pos(360,985)}Xoay toàn cảnh {\c&H0000E5FF&}dự{\c&H00FFFFFF&}
+Dialogue: 0,0:00:59.38,0:00:59.74,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}án,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:59.74,0:00:59.96,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}hồ{\c&H00FFFFFF&} ở đâu,
+Dialogue: 0,0:00:59.96,0:01:00.12,Cap,,0,0,0,,{\an5\pos(360,985)}hồ {\c&H0000E5FF&}ở{\c&H00FFFFFF&} đâu,
+Dialogue: 0,0:01:00.12,0:01:00.44,Cap,,0,0,0,,{\an5\pos(360,985)}hồ ở {\c&H0000E5FF&}đâu,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:00.44,0:01:00.60,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}đường{\c&H00FFFFFF&} ở đâu,
+Dialogue: 0,0:01:00.60,0:01:00.72,Cap,,0,0,0,,{\an5\pos(360,985)}đường {\c&H0000E5FF&}ở{\c&H00FFFFFF&} đâu,
+Dialogue: 0,0:01:00.72,0:01:01.18,Cap,,0,0,0,,{\an5\pos(360,985)}đường ở {\c&H0000E5FF&}đâu,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:01.18,0:01:01.44,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}rồi{\c&H00FFFFFF&} đổi từ ngày
+Dialogue: 0,0:01:01.44,0:01:01.68,Cap,,0,0,0,,{\an5\pos(360,985)}rồi {\c&H0000E5FF&}đổi{\c&H00FFFFFF&} từ ngày
+Dialogue: 0,0:01:01.68,0:01:01.82,Cap,,0,0,0,,{\an5\pos(360,985)}rồi đổi {\c&H0000E5FF&}từ{\c&H00FFFFFF&} ngày
+Dialogue: 0,0:01:01.82,0:01:02.06,Cap,,0,0,0,,{\an5\pos(360,985)}rồi đổi từ {\c&H0000E5FF&}ngày{\c&H00FFFFFF&}
+Dialogue: 0,0:01:02.06,0:01:02.28,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}sang{\c&H00FFFFFF&} hoàng hôn,
+Dialogue: 0,0:01:02.28,0:01:02.50,Cap,,0,0,0,,{\an5\pos(360,985)}sang {\c&H0000E5FF&}hoàng{\c&H00FFFFFF&} hôn,
+Dialogue: 0,0:01:02.50,0:01:02.90,Cap,,0,0,0,,{\an5\pos(360,985)}sang hoàng {\c&H0000E5FF&}hôn,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:02.90,0:01:03.00,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}sang{\c&H00FFFFFF&} đêm.
+Dialogue: 0,0:01:03.00,0:01:03.61,Cap,,0,0,0,,{\an5\pos(360,985)}sang {\c&H0000E5FF&}đêm.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:03.70,0:01:03.96,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Bảng{\c&H00FFFFFF&} hàng nằm ngay
+Dialogue: 0,0:01:03.96,0:01:04.18,Cap,,0,0,0,,{\an5\pos(360,985)}Bảng {\c&H0000E5FF&}hàng{\c&H00FFFFFF&} nằm ngay
+Dialogue: 0,0:01:04.18,0:01:04.42,Cap,,0,0,0,,{\an5\pos(360,985)}Bảng hàng {\c&H0000E5FF&}nằm{\c&H00FFFFFF&} ngay
+Dialogue: 0,0:01:04.42,0:01:04.62,Cap,,0,0,0,,{\an5\pos(360,985)}Bảng hàng nằm {\c&H0000E5FF&}ngay{\c&H00FFFFFF&}
+Dialogue: 0,0:01:04.62,0:01:04.78,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}trên{\c&H00FFFFFF&} tòa nhà,
+Dialogue: 0,0:01:04.78,0:01:04.96,Cap,,0,0,0,,{\an5\pos(360,985)}trên {\c&H0000E5FF&}tòa{\c&H00FFFFFF&} nhà,
+Dialogue: 0,0:01:04.96,0:01:05.51,Cap,,0,0,0,,{\an5\pos(360,985)}trên tòa {\c&H0000E5FF&}nhà,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:05.58,0:01:05.74,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}chọn{\c&H00FFFFFF&} tháp,
+Dialogue: 0,0:01:05.74,0:01:06.18,Cap,,0,0,0,,{\an5\pos(360,985)}chọn {\c&H0000E5FF&}tháp,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:06.18,0:01:06.28,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}chọn{\c&H00FFFFFF&} tầng,
+Dialogue: 0,0:01:06.28,0:01:06.90,Cap,,0,0,0,,{\an5\pos(360,985)}chọn {\c&H0000E5FF&}tầng,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:06.90,0:01:07.02,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}căn{\c&H00FFFFFF&} nào còn là
+Dialogue: 0,0:01:07.02,0:01:07.18,Cap,,0,0,0,,{\an5\pos(360,985)}căn {\c&H0000E5FF&}nào{\c&H00FFFFFF&} còn là
+Dialogue: 0,0:01:07.18,0:01:07.40,Cap,,0,0,0,,{\an5\pos(360,985)}căn nào {\c&H0000E5FF&}còn{\c&H00FFFFFF&} là
+Dialogue: 0,0:01:07.40,0:01:07.54,Cap,,0,0,0,,{\an5\pos(360,985)}căn nào còn {\c&H0000E5FF&}là{\c&H00FFFFFF&}
+Dialogue: 0,0:01:07.54,0:01:07.68,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}thấy{\c&H00FFFFFF&} ngay.
+Dialogue: 0,0:01:07.68,0:01:08.14,Cap,,0,0,0,,{\an5\pos(360,985)}thấy {\c&H0000E5FF&}ngay.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:08.14,0:01:08.38,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Phân{\c&H00FFFFFF&} vân thì đặt
+Dialogue: 0,0:01:08.38,0:01:08.56,Cap,,0,0,0,,{\an5\pos(360,985)}Phân {\c&H0000E5FF&}vân{\c&H00FFFFFF&} thì đặt
+Dialogue: 0,0:01:08.56,0:01:08.70,Cap,,0,0,0,,{\an5\pos(360,985)}Phân vân {\c&H0000E5FF&}thì{\c&H00FFFFFF&} đặt
+Dialogue: 0,0:01:08.70,0:01:08.90,Cap,,0,0,0,,{\an5\pos(360,985)}Phân vân thì {\c&H0000E5FF&}đặt{\c&H00FFFFFF&}
+Dialogue: 0,0:01:08.90,0:01:09.10,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}tối{\c&H00FFFFFF&} đa 4 căn
+Dialogue: 0,0:01:09.10,0:01:09.28,Cap,,0,0,0,,{\an5\pos(360,985)}tối {\c&H0000E5FF&}đa{\c&H00FFFFFF&} 4 căn
+Dialogue: 0,0:01:09.28,0:01:09.50,Cap,,0,0,0,,{\an5\pos(360,985)}tối đa {\c&H0000E5FF&}4{\c&H00FFFFFF&} căn
+Dialogue: 0,0:01:09.50,0:01:09.72,Cap,,0,0,0,,{\an5\pos(360,985)}tối đa 4 {\c&H0000E5FF&}căn{\c&H00FFFFFF&}
+Dialogue: 0,0:01:09.72,0:01:09.90,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}cạnh{\c&H00FFFFFF&} nhau.
+Dialogue: 0,0:01:09.90,0:01:10.51,Cap,,0,0,0,,{\an5\pos(360,985)}cạnh {\c&H0000E5FF&}nhau.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:10.60,0:01:11.00,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Diện{\c&H00FFFFFF&} tích,
+Dialogue: 0,0:01:11.00,0:01:11.57,Cap,,0,0,0,,{\an5\pos(360,985)}Diện {\c&H0000E5FF&}tích,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:11.62,0:01:12.27,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}hướng,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:12.28,0:01:12.48,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}tầm{\c&H00FFFFFF&} nhìn,
+Dialogue: 0,0:01:12.48,0:01:13.11,Cap,,0,0,0,,{\an5\pos(360,985)}tầm {\c&H0000E5FF&}nhìn,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:13.12,0:01:13.20,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}so{\c&H00FFFFFF&} từng dòng.
+Dialogue: 0,0:01:13.20,0:01:13.46,Cap,,0,0,0,,{\an5\pos(360,985)}so {\c&H0000E5FF&}từng{\c&H00FFFFFF&} dòng.
+Dialogue: 0,0:01:13.46,0:01:13.94,Cap,,0,0,0,,{\an5\pos(360,985)}so từng {\c&H0000E5FF&}dòng.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:13.94,0:01:14.20,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Chỗ{\c&H00FFFFFF&} mình thích nhất.
+Dialogue: 0,0:01:14.20,0:01:14.36,Cap,,0,0,0,,{\an5\pos(360,985)}Chỗ {\c&H0000E5FF&}mình{\c&H00FFFFFF&} thích nhất.
+Dialogue: 0,0:01:14.36,0:01:14.54,Cap,,0,0,0,,{\an5\pos(360,985)}Chỗ mình {\c&H0000E5FF&}thích{\c&H00FFFFFF&} nhất.
+Dialogue: 0,0:01:14.54,0:01:15.11,Cap,,0,0,0,,{\an5\pos(360,985)}Chỗ mình thích {\c&H0000E5FF&}nhất.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:15.26,0:01:15.58,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Bước{\c&H00FFFFFF&} ra ban công.
+Dialogue: 0,0:01:15.58,0:01:15.72,Cap,,0,0,0,,{\an5\pos(360,985)}Bước {\c&H0000E5FF&}ra{\c&H00FFFFFF&} ban công.
+Dialogue: 0,0:01:15.72,0:01:15.88,Cap,,0,0,0,,{\an5\pos(360,985)}Bước ra {\c&H0000E5FF&}ban{\c&H00FFFFFF&} công.
+Dialogue: 0,0:01:15.88,0:01:16.47,Cap,,0,0,0,,{\an5\pos(360,985)}Bước ra ban {\c&H0000E5FF&}công.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:16.54,0:01:16.72,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Đổi{\c&H00FFFFFF&} tầng để xem
+Dialogue: 0,0:01:16.72,0:01:16.94,Cap,,0,0,0,,{\an5\pos(360,985)}Đổi {\c&H0000E5FF&}tầng{\c&H00FFFFFF&} để xem
+Dialogue: 0,0:01:16.94,0:01:17.10,Cap,,0,0,0,,{\an5\pos(360,985)}Đổi tầng {\c&H0000E5FF&}để{\c&H00FFFFFF&} xem
+Dialogue: 0,0:01:17.10,0:01:17.30,Cap,,0,0,0,,{\an5\pos(360,985)}Đổi tầng để {\c&H0000E5FF&}xem{\c&H00FFFFFF&}
+Dialogue: 0,0:01:17.30,0:01:17.48,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}view{\c&H00FFFFFF&} khác nhau thế
+Dialogue: 0,0:01:17.48,0:01:17.66,Cap,,0,0,0,,{\an5\pos(360,985)}view {\c&H0000E5FF&}khác{\c&H00FFFFFF&} nhau thế
+Dialogue: 0,0:01:17.66,0:01:17.84,Cap,,0,0,0,,{\an5\pos(360,985)}view khác {\c&H0000E5FF&}nhau{\c&H00FFFFFF&} thế
+Dialogue: 0,0:01:17.84,0:01:17.96,Cap,,0,0,0,,{\an5\pos(360,985)}view khác nhau {\c&H0000E5FF&}thế{\c&H00FFFFFF&}
+Dialogue: 0,0:01:17.96,0:01:18.48,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}nào,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:18.48,0:01:18.72,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}rồi{\c&H00FFFFFF&} kéo thanh giờ
+Dialogue: 0,0:01:18.72,0:01:18.98,Cap,,0,0,0,,{\an5\pos(360,985)}rồi {\c&H0000E5FF&}kéo{\c&H00FFFFFF&} thanh giờ
+Dialogue: 0,0:01:18.98,0:01:19.22,Cap,,0,0,0,,{\an5\pos(360,985)}rồi kéo {\c&H0000E5FF&}thanh{\c&H00FFFFFF&} giờ
+Dialogue: 0,0:01:19.22,0:01:19.40,Cap,,0,0,0,,{\an5\pos(360,985)}rồi kéo thanh {\c&H0000E5FF&}giờ{\c&H00FFFFFF&}
+Dialogue: 0,0:01:19.40,0:01:19.72,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}xem{\c&H00FFFFFF&} lúc nào nắng
+Dialogue: 0,0:01:19.72,0:01:19.88,Cap,,0,0,0,,{\an5\pos(360,985)}xem {\c&H0000E5FF&}lúc{\c&H00FFFFFF&} nào nắng
+Dialogue: 0,0:01:19.88,0:01:20.08,Cap,,0,0,0,,{\an5\pos(360,985)}xem lúc {\c&H0000E5FF&}nào{\c&H00FFFFFF&} nắng
+Dialogue: 0,0:01:20.08,0:01:20.32,Cap,,0,0,0,,{\an5\pos(360,985)}xem lúc nào {\c&H0000E5FF&}nắng{\c&H00FFFFFF&}
+Dialogue: 0,0:01:20.32,0:01:20.54,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}chiếu{\c&H00FFFFFF&} vào.
+Dialogue: 0,0:01:20.54,0:01:21.09,Cap,,0,0,0,,{\an5\pos(360,985)}chiếu {\c&H0000E5FF&}vào.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:21.26,0:01:21.68,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Bật{\c&H00FFFFFF&} nhãn khoảng cách,
+Dialogue: 0,0:01:21.68,0:01:21.90,Cap,,0,0,0,,{\an5\pos(360,985)}Bật {\c&H0000E5FF&}nhãn{\c&H00FFFFFF&} khoảng cách,
+Dialogue: 0,0:01:21.90,0:01:22.08,Cap,,0,0,0,,{\an5\pos(360,985)}Bật nhãn {\c&H0000E5FF&}khoảng{\c&H00FFFFFF&} cách,
+Dialogue: 0,0:01:22.08,0:01:22.65,Cap,,0,0,0,,{\an5\pos(360,985)}Bật nhãn khoảng {\c&H0000E5FF&}cách,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:22.70,0:01:22.88,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}nhìn{\c&H00FFFFFF&} ra sông Hồng,
+Dialogue: 0,0:01:22.88,0:01:23.02,Cap,,0,0,0,,{\an5\pos(360,985)}nhìn {\c&H0000E5FF&}ra{\c&H00FFFFFF&} sông Hồng,
+Dialogue: 0,0:01:23.02,0:01:23.22,Cap,,0,0,0,,{\an5\pos(360,985)}nhìn ra {\c&H0000E5FF&}sông{\c&H00FFFFFF&} Hồng,
+Dialogue: 0,0:01:23.22,0:01:23.78,Cap,,0,0,0,,{\an5\pos(360,985)}nhìn ra sông {\c&H0000E5FF&}Hồng,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:23.78,0:01:23.94,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}cầu{\c&H00FFFFFF&} Tứ Liên là
+Dialogue: 0,0:01:23.94,0:01:24.10,Cap,,0,0,0,,{\an5\pos(360,985)}cầu {\c&H0000E5FF&}Tứ{\c&H00FFFFFF&} Liên là
+Dialogue: 0,0:01:24.10,0:01:24.34,Cap,,0,0,0,,{\an5\pos(360,985)}cầu Tứ {\c&H0000E5FF&}Liên{\c&H00FFFFFF&} là
+Dialogue: 0,0:01:24.34,0:01:24.66,Cap,,0,0,0,,{\an5\pos(360,985)}cầu Tứ Liên {\c&H0000E5FF&}là{\c&H00FFFFFF&}
+Dialogue: 0,0:01:24.66,0:01:24.82,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}biết{\c&H00FFFFFF&} cách bao xa.
+Dialogue: 0,0:01:24.82,0:01:25.00,Cap,,0,0,0,,{\an5\pos(360,985)}biết {\c&H0000E5FF&}cách{\c&H00FFFFFF&} bao xa.
+Dialogue: 0,0:01:25.00,0:01:25.16,Cap,,0,0,0,,{\an5\pos(360,985)}biết cách {\c&H0000E5FF&}bao{\c&H00FFFFFF&} xa.
+Dialogue: 0,0:01:25.16,0:01:25.42,Cap,,0,0,0,,{\an5\pos(360,985)}biết cách bao {\c&H0000E5FF&}xa.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:25.42,0:01:25.96,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Cuối{\c&H00FFFFFF&} cùng là vào
+Dialogue: 0,0:01:25.96,0:01:26.14,Cap,,0,0,0,,{\an5\pos(360,985)}Cuối {\c&H0000E5FF&}cùng{\c&H00FFFFFF&} là vào
+Dialogue: 0,0:01:26.14,0:01:26.28,Cap,,0,0,0,,{\an5\pos(360,985)}Cuối cùng {\c&H0000E5FF&}là{\c&H00FFFFFF&} vào
+Dialogue: 0,0:01:26.28,0:01:26.42,Cap,,0,0,0,,{\an5\pos(360,985)}Cuối cùng là {\c&H0000E5FF&}vào{\c&H00FFFFFF&}
+Dialogue: 0,0:01:26.42,0:01:26.96,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}nhà,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:26.96,0:01:27.26,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}tự{\c&H00FFFFFF&} đi dạo hoặc
+Dialogue: 0,0:01:27.26,0:01:27.44,Cap,,0,0,0,,{\an5\pos(360,985)}tự {\c&H0000E5FF&}đi{\c&H00FFFFFF&} dạo hoặc
+Dialogue: 0,0:01:27.44,0:01:27.70,Cap,,0,0,0,,{\an5\pos(360,985)}tự đi {\c&H0000E5FF&}dạo{\c&H00FFFFFF&} hoặc
+Dialogue: 0,0:01:27.70,0:01:28.06,Cap,,0,0,0,,{\an5\pos(360,985)}tự đi dạo {\c&H0000E5FF&}hoặc{\c&H00FFFFFF&}
+Dialogue: 0,0:01:28.06,0:01:28.24,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}để{\c&H00FFFFFF&} máy dẫn tham
+Dialogue: 0,0:01:28.24,0:01:28.50,Cap,,0,0,0,,{\an5\pos(360,985)}để {\c&H0000E5FF&}máy{\c&H00FFFFFF&} dẫn tham
+Dialogue: 0,0:01:28.50,0:01:28.66,Cap,,0,0,0,,{\an5\pos(360,985)}để máy {\c&H0000E5FF&}dẫn{\c&H00FFFFFF&} tham
+Dialogue: 0,0:01:28.66,0:01:28.86,Cap,,0,0,0,,{\an5\pos(360,985)}để máy dẫn {\c&H0000E5FF&}tham{\c&H00FFFFFF&}
+Dialogue: 0,0:01:28.86,0:01:29.36,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}quan,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:29.36,0:01:29.70,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}xem{\c&H00FFFFFF&} bản đầy đủ
+Dialogue: 0,0:01:29.70,0:01:29.90,Cap,,0,0,0,,{\an5\pos(360,985)}xem {\c&H0000E5FF&}bản{\c&H00FFFFFF&} đầy đủ
+Dialogue: 0,0:01:29.90,0:01:30.14,Cap,,0,0,0,,{\an5\pos(360,985)}xem bản {\c&H0000E5FF&}đầy{\c&H00FFFFFF&} đủ
+Dialogue: 0,0:01:30.14,0:01:30.28,Cap,,0,0,0,,{\an5\pos(360,985)}xem bản đầy {\c&H0000E5FF&}đủ{\c&H00FFFFFF&}
+Dialogue: 0,0:01:30.28,0:01:30.46,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}nội{\c&H00FFFFFF&} thất hoặc bản
+Dialogue: 0,0:01:30.46,0:01:30.68,Cap,,0,0,0,,{\an5\pos(360,985)}nội {\c&H0000E5FF&}thất{\c&H00FFFFFF&} hoặc bản
+Dialogue: 0,0:01:30.68,0:01:31.02,Cap,,0,0,0,,{\an5\pos(360,985)}nội thất {\c&H0000E5FF&}hoặc{\c&H00FFFFFF&} bản
+Dialogue: 0,0:01:31.02,0:01:31.20,Cap,,0,0,0,,{\an5\pos(360,985)}nội thất hoặc {\c&H0000E5FF&}bản{\c&H00FFFFFF&}
+Dialogue: 0,0:01:31.20,0:01:31.40,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}bàn{\c&H00FFFFFF&} giao.
+Dialogue: 0,0:01:31.40,0:01:32.03,Cap,,0,0,0,,{\an5\pos(360,985)}bàn {\c&H0000E5FF&}giao.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:32.04,0:01:32.44,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}Hãy{\c&H00FFFFFF&} cùng mình khám
+Dialogue: 0,0:01:32.44,0:01:32.58,Cap,,0,0,0,,{\an5\pos(360,985)}Hãy {\c&H0000E5FF&}cùng{\c&H00FFFFFF&} mình khám
+Dialogue: 0,0:01:32.58,0:01:32.76,Cap,,0,0,0,,{\an5\pos(360,985)}Hãy cùng {\c&H0000E5FF&}mình{\c&H00FFFFFF&} khám
+Dialogue: 0,0:01:32.76,0:01:33.00,Cap,,0,0,0,,{\an5\pos(360,985)}Hãy cùng mình {\c&H0000E5FF&}khám{\c&H00FFFFFF&}
+Dialogue: 0,0:01:33.00,0:01:33.20,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}phá{\c&H00FFFFFF&} căn hộ 4
+Dialogue: 0,0:01:33.20,0:01:33.40,Cap,,0,0,0,,{\an5\pos(360,985)}phá {\c&H0000E5FF&}căn{\c&H00FFFFFF&} hộ 4
+Dialogue: 0,0:01:33.40,0:01:33.56,Cap,,0,0,0,,{\an5\pos(360,985)}phá căn {\c&H0000E5FF&}hộ{\c&H00FFFFFF&} 4
+Dialogue: 0,0:01:33.56,0:01:33.78,Cap,,0,0,0,,{\an5\pos(360,985)}phá căn hộ {\c&H0000E5FF&}4{\c&H00FFFFFF&}
+Dialogue: 0,0:01:33.78,0:01:33.96,Cap,,0,0,0,,{\an5\pos(360,985)\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H0000E5FF&}phòng{\c&H00FFFFFF&} ngủ nhé.
+Dialogue: 0,0:01:33.96,0:01:34.16,Cap,,0,0,0,,{\an5\pos(360,985)}phòng {\c&H0000E5FF&}ngủ{\c&H00FFFFFF&} nhé.
+Dialogue: 0,0:01:34.16,0:01:34.73,Cap,,0,0,0,,{\an5\pos(360,985)}phòng ngủ {\c&H0000E5FF&}nhé.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:06.30,Tag,,0,0,0,,{\an5\pos(360,150)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}CÓ NGƯỜI THÂN ĐÃ MUA
+Dialogue: 1,0:00:00.00,0:00:06.30,Big,,0,0,0,,{\an5\pos(360,245)\fscx60\fscy60\alpha&HFF&\t(250,360,\fscx108\fscy108\alpha&H00&)\t(360,440,\fscx100\fscy100)\fad(0,120)}MASTERISE CỔ LOA?
+Dialogue: 1,0:00:06.40,0:00:09.05,Big,,0,0,0,,{\an5\pos(360,200)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}KHÔNG PHẢI\NXUỐNG GIÁ
+Dialogue: 1,0:00:09.10,0:00:11.55,Big,,0,0,0,,{\an5\pos(360,200)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}MÀ LÀ\N{\c&H0000E5FF&}ĐẶC QUYỀN
+Dialogue: 1,0:00:11.64,0:00:15.55,Tag,,0,0,0,,{\an5\pos(360,150)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}QUÀ TRI ÂN TỪ CĐT
+Dialogue: 1,0:00:11.90,0:00:15.55,Big,,0,0,0,,{\an5\pos(360,245)\fscx60\fscy60\alpha&HFF&\t(200,310,\fscx108\fscy108\alpha&H00&)\t(310,390,\fscx100\fscy100)\fad(0,120)}MASTERISE HOMES
+Dialogue: 1,0:00:15.60,0:00:22.15,Tag,,0,0,0,,{\an5\pos(360,110)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}ƯU ĐÃI ĐẶC QUYỀN TRI ÂN
+Dialogue: 1,0:00:15.60,0:00:22.15,Huge,,0,0,0,,{\an5\pos(360,220)\fscx40\fscy40\alpha&HFF&\t(0,140,\fscx118\fscy118\alpha&H00&)\t(140,260,\fscx100\fscy100)\fad(0,120)}-20%
+Dialogue: 1,0:00:16.90,0:00:19.85,Sub,,0,0,0,,{\an5\pos(360,335)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}Lumière Essence Peak · Global Gate
+Dialogue: 1,0:00:19.90,0:00:22.15,Sub,,0,0,0,,{\an5\pos(360,335)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}Trước VAT & kinh phí bảo trì
+Dialogue: 1,0:00:22.22,0:00:24.05,BigRed,,0,0,0,,{\an5\pos(360,200)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}KHÔNG PHẢI\NAI CŨNG ĐƯỢC
+Dialogue: 1,0:00:24.10,0:00:25.50,Big,,0,0,0,,{\an5\pos(360,200)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}PHẢI ĐỦ\N{\c&H0000E5FF&}4 ĐIỀU KIỆN
+Dialogue: 1,0:00:25.54,0:00:27.84,Tag,,0,0,0,,{\an5\pos(360,130)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}ĐIỀU KIỆN 1/4
+Dialogue: 1,0:00:25.54,0:00:27.84,Card,,0,0,0,,{\an5\pos(360,235)\fscx60\fscy60\alpha&HFF&\t(100,210,\fscx108\fscy108\alpha&H00&)\t(210,290,\fscx100\fscy100)\fad(0,120)}Chỉ áp dụng tại\NLumière Essence Peak
+Dialogue: 1,0:00:27.86,0:00:33.40,Tag,,0,0,0,,{\an5\pos(360,130)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}ĐIỀU KIỆN 2/4
+Dialogue: 1,0:00:27.86,0:00:33.40,Card,,0,0,0,,{\an5\pos(360,235)\fscx60\fscy60\alpha&HFF&\t(100,210,\fscx108\fscy108\alpha&H00&)\t(210,290,\fscx100\fscy100)\fad(0,120)}Đã mua căn cao tầng\NMasterise tại Global Gate
+Dialogue: 1,0:00:33.44,0:00:42.02,Tag,,0,0,0,,{\an5\pos(360,130)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}ĐIỀU KIỆN 2/4
+Dialogue: 1,0:00:33.44,0:00:42.02,Card,,0,0,0,,{\an5\pos(360,235)\fscx60\fscy60\alpha&HFF&\t(100,210,\fscx108\fscy108\alpha&H00&)\t(210,290,\fscx100\fscy100)\fad(0,120)}+ Người thân: bố mẹ, anh chị em,\Ncon ruột, bố mẹ chồng/vợ...
+Dialogue: 1,0:00:42.06,0:00:47.40,Tag,,0,0,0,,{\an5\pos(360,130)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}ĐIỀU KIỆN 3/4
+Dialogue: 1,0:00:42.06,0:00:47.40,Card,,0,0,0,,{\an5\pos(360,235)\fscx60\fscy60\alpha&HFF&\t(100,210,\fscx108\fscy108\alpha&H00&)\t(210,290,\fscx100\fscy100)\fad(0,120)}Ký HĐMB muộn nhất\N{\c&H0000E5FF&}31/01/2027
+Dialogue: 1,0:00:47.46,0:00:49.40,BigRed,,0,0,0,,{\an5\pos(360,200)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}LƯỚT SÓNG?\NBỎ QUA NHÉ!
+Dialogue: 1,0:00:49.44,0:00:54.15,Tag,,0,0,0,,{\an5\pos(360,130)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}ĐIỀU KIỆN 4/4
+Dialogue: 1,0:00:49.44,0:00:54.15,Card,,0,0,0,,{\an5\pos(360,235)\fscx60\fscy60\alpha&HFF&\t(100,210,\fscx108\fscy108\alpha&H00&)\t(210,290,\fscx100\fscy100)\fad(0,120)}Không được chuyển nhượng\Ncho tới khi bàn giao
+Dialogue: 1,0:00:54.20,0:00:56.60,Big,,0,0,0,,{\an5\pos(360,200)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}ĐỪNG CHỌN CĂN\NQUA TỜ GIẤY
+Dialogue: 1,0:00:56.64,0:00:58.50,Tag,,0,0,0,,{\an5\pos(360,200)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}MỞ SA BÀN ẢO 3D
+Dialogue: 1,0:00:58.53,0:01:01.08,TagDark,,0,0,0,,{\an5\pos(360,120)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}SA BÀN ẢO 3D
+Dialogue: 1,0:00:58.53,0:01:01.08,Feat,,0,0,0,,{\an5\pos(360,215)\fscx60\fscy60\alpha&HFF&\t(50,160,\fscx108\fscy108\alpha&H00&)\t(160,240,\fscx100\fscy100)\fad(0,120)}XOAY 360°
+Dialogue: 1,0:00:58.53,0:01:01.08,Sub,,0,0,0,,{\an5\pos(360,310)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}Hồ ở đâu, đường ở đâu
+Dialogue: 1,0:01:01.10,0:01:03.43,TagDark,,0,0,0,,{\an5\pos(360,120)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}SA BÀN ẢO 3D
+Dialogue: 1,0:01:01.10,0:01:03.43,Feat,,0,0,0,,{\an5\pos(360,245)\fscx60\fscy60\alpha&HFF&\t(50,160,\fscx108\fscy108\alpha&H00&)\t(160,240,\fscx100\fscy100)\fad(0,120)}NGÀY · HOÀNG HÔN · ĐÊM
+Dialogue: 1,0:01:03.45,0:01:08.03,TagDark,,0,0,0,,{\an5\pos(360,120)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}SA BÀN ẢO 3D
+Dialogue: 1,0:01:03.45,0:01:08.03,Feat,,0,0,0,,{\an5\pos(360,215)\fscx60\fscy60\alpha&HFF&\t(50,160,\fscx108\fscy108\alpha&H00&)\t(160,240,\fscx100\fscy100)\fad(0,120)}BẢNG HÀNG TRÊN TÒA
+Dialogue: 1,0:01:03.45,0:01:08.03,Sub,,0,0,0,,{\an5\pos(360,310)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}Chọn tháp · chọn tầng · căn còn trống
+Dialogue: 1,0:01:08.05,0:01:13.83,TagDark,,0,0,0,,{\an5\pos(360,120)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}SA BÀN ẢO 3D
+Dialogue: 1,0:01:08.05,0:01:13.83,Feat,,0,0,0,,{\an5\pos(360,215)\fscx60\fscy60\alpha&HFF&\t(50,160,\fscx108\fscy108\alpha&H00&)\t(160,240,\fscx100\fscy100)\fad(0,120)}SO SÁNH 4 CĂN
+Dialogue: 1,0:01:08.05,0:01:13.83,Sub,,0,0,0,,{\an5\pos(360,310)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}Diện tích · hướng · tầm nhìn
+Dialogue: 1,0:01:13.85,0:01:16.43,TagDark,,0,0,0,,{\an5\pos(360,120)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}SA BÀN ẢO 3D
+Dialogue: 1,0:01:13.85,0:01:16.43,Feat,,0,0,0,,{\an5\pos(360,245)\fscx60\fscy60\alpha&HFF&\t(50,160,\fscx108\fscy108\alpha&H00&)\t(160,240,\fscx100\fscy100)\fad(0,120)}BƯỚC RA BAN CÔNG
+Dialogue: 1,0:01:16.45,0:01:18.43,TagDark,,0,0,0,,{\an5\pos(360,120)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}SA BÀN ẢO 3D
+Dialogue: 1,0:01:16.45,0:01:18.43,Feat,,0,0,0,,{\an5\pos(360,245)\fscx60\fscy60\alpha&HFF&\t(50,160,\fscx108\fscy108\alpha&H00&)\t(160,240,\fscx100\fscy100)\fad(0,120)}ĐỔI TẦNG · ĐỔI VIEW
+Dialogue: 1,0:01:18.45,0:01:21.13,TagDark,,0,0,0,,{\an5\pos(360,120)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}SA BÀN ẢO 3D
+Dialogue: 1,0:01:18.45,0:01:21.13,Feat,,0,0,0,,{\an5\pos(360,215)\fscx60\fscy60\alpha&HFF&\t(50,160,\fscx108\fscy108\alpha&H00&)\t(160,240,\fscx100\fscy100)\fad(0,120)}KÉO THANH GIỜ
+Dialogue: 1,0:01:18.45,0:01:21.13,Sub,,0,0,0,,{\an5\pos(360,310)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}Xem lúc nào nắng chiếu vào
+Dialogue: 1,0:01:21.15,0:01:25.65,TagDark,,0,0,0,,{\an5\pos(360,120)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}SA BÀN ẢO 3D
+Dialogue: 1,0:01:21.15,0:01:25.65,Feat,,0,0,0,,{\an5\pos(360,215)\fscx60\fscy60\alpha&HFF&\t(50,160,\fscx108\fscy108\alpha&H00&)\t(160,240,\fscx100\fscy100)\fad(0,120)}NHÃN KHOẢNG CÁCH
+Dialogue: 1,0:01:21.15,0:01:25.65,Sub,,0,0,0,,{\an5\pos(360,310)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}Sông Hồng · Cầu Tứ Liên
+Dialogue: 1,0:01:25.67,0:01:32.00,TagDark,,0,0,0,,{\an5\pos(360,120)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}SA BÀN ẢO 3D
+Dialogue: 1,0:01:25.67,0:01:32.00,Feat,,0,0,0,,{\an5\pos(360,215)\fscx60\fscy60\alpha&HFF&\t(50,160,\fscx108\fscy108\alpha&H00&)\t(160,240,\fscx100\fscy100)\fad(0,120)}THAM QUAN TRONG NHÀ
+Dialogue: 1,0:01:25.67,0:01:32.00,Sub,,0,0,0,,{\an5\pos(360,310)\fscx60\fscy60\alpha&HFF&\t(0,110,\fscx108\fscy108\alpha&H00&)\t(110,190,\fscx100\fscy100)\fad(0,120)}Tự đi dạo · tour tự động · full nội thất / bàn giao
+Dialogue: 1,0:01:32.04,0:01:34.65,Huge2,,0,0,0,,{\an5\pos(360,230)\fscx40\fscy40\alpha&HFF&\t(0,140,\fscx112\fscy112\alpha&H00&)\t(140,260,\fscx100\fscy100)}KHÁM PHÁ\NCĂN 4 PHÒNG NGỦ

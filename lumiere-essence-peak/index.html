@@ -2531,12 +2531,14 @@ const ctxPick = [], CTX = [];
 const rotPts = (pts, cx, cz, rot) => { const c = Math.cos(rot), s = Math.sin(rot); return pts.map(([x, z]) => [cx + x * c - z * s, cz + x * s + z * c]); };
 const lOutline = (a, b, w) => [[0, 0], [a, 0], [a, w], [w, w], [w, b], [0, b]].map(([x, z]) => [x - a / 2, z - b / 2]);
 const yCtx = (L = 22, W = 14) => yOutline([{ a: 90, L, W }, { a: 210, L, W }, { a: 330, L, W }], 2, 4);
-// thân tháp: tường kính (UV theo mét) + mái + gờ mái + dải sảnh sáng ấm
+// thân tháp: tường kính (UV theo mét) + mái + gờ mái + sảnh kính tầng trệt sáng ấm
+// Chân tháp đặt sát mặt đất: không khối đế nhô ra — sảnh kính đi liền mặt dựng, quanh chân là sân lát ở cao độ vỉa hè
 function ctxTower(G, ptsIn, y0 = 0, h = CTX_H, glass = 'glass') {
   const pts = ensureCCW(ptsIn);
   G[glass].push(wallGeom(pts, y0 + 6, h, 19.2, 52.8));
   G.warm.push(wallGeom(pts, y0, y0 + 6, 4, 4));
-  G.solid.push(capGeom(pts, h + 0.02), prismGeom(scalePtsAbout(pts, 1.02), h, h + 2.4), prismGeom(scalePtsAbout(pts, 1.03), y0 + 6, y0 + 6.5));
+  G.solid.push(capGeom(pts, h + 0.02), prismGeom(scalePtsAbout(pts, 1.02), h, h + 2.4));
+  if (y0 === 0) flatShape(scalePtsAbout(pts, 1.14), Y.sidewalk, M.paving);
 }
 function scalePtsAbout(pts, s) { const c = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]); return pts.map(([x, z]) => [c[0] + (x - c[0]) * s, c[1] + (z - c[1]) * s]); }
 function ctxCluster(info, build) {
@@ -2560,7 +2562,6 @@ ctxCluster({ id: 'cont', short: 'ĐÔNG BẮC · BÊN KIA TRƯỜNG SA', name: '
   rel: 'Đối diện LUMIÈRE Essence Peak qua đại lộ Trường Sa (8 làn chính + Metro trên cao).' }, (G) => {
   flatRect(-60, -150, 110, -262, Y.paving, M.plaza);
   ctxTower(G, rotPts(yCtx(23, 15), -20, -190, 0.12)); ctxTower(G, rotPts(yCtx(23, 15), 72, -218, -0.2));
-  G.solid.push(boxUV(150, 5, 92, 25, -206));
 });
 // 2) LUMIÈRE Prime Hills (Masterise): Skyline B1 – Văn phòng – Cityline A1 (chữ L) + nhà xe nổi 5 tầng — Tây Bắc, cùng bên Trường Sa
 ctxCluster({ id: 'prime', short: 'TÂY BẮC · CÙNG BÊN TRƯỜNG SA', name: 'LUMIÈRE Prime Hills', lx: -430, lz: 0,
@@ -2587,9 +2588,8 @@ ctxCluster({ id: 'grand', short: 'TÂY BẮC · BÊN KIA TRƯỜNG SA', name: 'M
 ctxCluster({ id: 'cosmo', short: 'ĐÔNG NAM · CÁT TƯỜNG', name: 'Imperia Signature – The Cosmopolitan', lx: 700, lz: -195,
   title: 'Imperia Signature – The Cosmopolitan', dev: 'MIK Group', blocks: '3 tòa 45 tầng: M1 Mayfair (chữ L), M2 Monaco (chữ Y), M3 Madison (chữ L) trên khối đế 4 tầng TM + 4 tầng tiện ích', scale: 'Lô HH3, phân khu Cát Tường · công viên 1,5 ha',
   rel: 'Bên kia Hồ Thiên Nga và Trường Sa, gần Vincom Mega Mall.' }, (G) => {
-  const PH = 30;
-  G.warm.push(boxUV(200, 6, 84, 690, -185));
-  G.solid.push(boxUV(200, PH - 6, 84, 690, -185, 0, 6));
+  const PH = 0;   // tháp đặt thẳng xuống sân — bỏ khối đế cao
+  flatRect(588, -228, 792, -142, Y.court, M.plaza);
   for (let i = 0; i < 26; i++) addTree(R(600, 790), R(-138, -128), 1);
   ctxTower(G, rotPts(lOutline(40, 38, 16), 625, -170, Math.PI / 2), PH);     // M1 Mayfair — sát Trường Sa
   ctxTower(G, rotPts(yCtx(21, 15), 690, -192, 0.3), PH);                    // M2 Monaco
@@ -2597,12 +2597,11 @@ ctxCluster({ id: 'cosmo', short: 'ĐÔNG NAM · CÁT TƯỜNG', name: 'Imperia S
 });
 // 5) Tổ hợp khách sạn 5* & tháp văn phòng hạng A (góc hồ giáp Trường Sa)
 ctxCluster({ id: 'hotel', short: 'ĐÔNG NAM · BỜ HỒ THIÊN NGA', name: 'Khách sạn 5* & Văn phòng hạng A', lx: 576, lz: 18,
-  title: 'Tổ hợp Khách sạn 5* & Văn phòng hạng A', dev: 'Theo quy hoạch Vinhomes Global Gate', blocks: 'Tháp khách sạn & tháp văn phòng 45 tầng trên khối đế, cầu nối trên cao', scale: 'Góc Hồ Thiên Nga giáp đại lộ Trường Sa',
+  title: 'Tổ hợp Khách sạn 5* & Văn phòng hạng A', dev: 'Theo quy hoạch Vinhomes Global Gate', blocks: 'Tháp khách sạn & tháp văn phòng 45 tầng, sảnh kính sát mặt đất, cầu nối trên cao', scale: 'Góc Hồ Thiên Nga giáp đại lộ Trường Sa',
   rel: 'Điểm nhấn cao tầng bên kia hồ khi nhìn từ các căn hướng hồ của Peak 2.' }, (G) => {
   flatRect(505, -34, 650, 75, Y.paving, M.plaza);
-  G.warm.push(boxUV(120, 6, 84, 575, 18)); G.solid.push(boxUV(120, 10, 84, 575, 18, 0, 6));
-  ctxTower(G, roundRectPts(548, -2, 34, 28, 4, 3), 16, CTX_H, 'glass2');
-  ctxTower(G, roundRectPts(604, 40, 32, 28, 4, 3), 16, CTX_H - 10, 'glass');
+  ctxTower(G, roundRectPts(548, -2, 34, 28, 4, 3), 0, CTX_H, 'glass2');
+  ctxTower(G, roundRectPts(604, 40, 32, 28, 4, 3), 0, CTX_H - 10, 'glass');
   G.solid.push(boxUV(30, 8, 8, 576, 19, -0.95, 112));
 });
 const CTX_EP = 'Essence Peak: 2 tháp chữ Y trên 15.130 m², 14–21 căn/sàn, nhiều căn góc 3PN/4PN có Private Lift, tầng 13 tiện ích trong nhà.';

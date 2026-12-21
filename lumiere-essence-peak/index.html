@@ -1721,7 +1721,7 @@ function addLabel(html, cls, parent, x, y, z, cat = 'land', center = null) {
   const top = /\bdir\b/.test(cls) ? cat !== 'projc' : cls === 'lbl' && cat === 'land';
   parent.add(o); labelObjs.push({ obj: o, cat, top }); if (top) topLabels.push(el); return o;
 }
-const wallScaleFor = (f) => (f >= 43 ? 0.978 : f === 27 ? 0.955 : f === 13 ? 0.935 : 1);
+const wallScaleFor = (f) => (f === 27 ? 0.955 : f === 13 ? 0.935 : 1);   // mặt kính các tầng ở cùng mặt phẳng (chỉ tầng lánh nạn 27 & tiện ích 13 lùi)
 const PIL = 7.2;   // bước trụ đồng mặt dựng
 // Mái sảnh đón (canopy) — dựng trong hệ site; face = góc hướng ra ngoài (độ)
 function canopy(x, z, face, deep = 8, len = 15, parent = site) {
@@ -1936,13 +1936,14 @@ function buildTower(key, cfg) {
   const dMat = shiftTex(heroGlass(facHeroDuplex, 1.05));
   wall(P, fy(35), ft(42), dMat);
   // Tầng 43–45 — Penthouse
-  wall(S(0.978), fy(43), ROOF, shiftTex(heroGlass(facHeroPH, 1.15)));
+  wall(P, fy(43), ROOF, shiftTex(heroGlass(facHeroPH, 1.15)));
 
   // ===== Viền sàn ngang champagne xước #C9AD7F (tầng 13 nhô mạnh hơn để tách lớp) =====
   // ===== Dải viền sàn/ban công vàng đồng #D49B38 dày đều từng tầng (InstancedMesh) =====
-  const slabG = prismGeom(P, 0, 0.34);
+  // dải sàn vàng đồng chỉ nhô 5 cm khỏi mặt kính (kính không lõm sâu so với trang trí)
+  const slabG = prismGeom(offsetPoly(P, 0.05), 0, 0.34);
   const levels = []; for (let n = 2; n <= 45; n++) levels.push(n);
-  g.add(instanced(slabG, HERO.champ, levels, (d, n) => { const s = n === 13 || n === 14 || n === 27 || n === 28 ? 1.034 : 1.02; d.scale.set(s, 1, s); d.position.set(0, fy(n) - 0.34, 0); }, { cast: true }));
+  g.add(instanced(slabG, HERO.champ, levels, (d, n) => { d.position.set(0, fy(n) - 0.34, 0); }, { cast: true }));
   // đai ngang vàng đồng chuyển tầng 13 & 27 (nơi cặp gờ sống uốn cong tách nhánh) — chia tháp thành 3 khối 2–12 / 14–26 / 28–45
   for (const [y0, y1] of [[fy(13) - 0.95, fy(13)], [ft(13), ft(13) + 0.6], [fy(27) - 0.8, fy(27)], [ft(27), ft(27) + 0.5]]) {
     const belt = new THREE.Mesh(prismGeom(S(1.04), y0, y1), HERO.spine); belt.castShadow = true; g.add(belt);
@@ -1953,11 +1954,10 @@ function buildTower(key, cfg) {
   {
     const noses = [];
     for (const A of cfg.arms) for (let n = 2; n <= 45; n++) if (n !== 13) noses.push({ A, n });
-    const D = 1.25, noseG = new THREE.BoxGeometry(1, 0.36, D).translate(0, 0.18, D / 2);
-    const setN = (d, { A, n }, extra = 0) => { const a = A.a * DEG, L = A.L * wallScaleFor(n); d.position.set(Math.cos(a) * L, fy(n) - 0.34 + extra, Math.sin(a) * L); d.rotation.set(0, Math.PI / 2 - a, 0); d.scale.set(A.W * wallScaleFor(n) + 0.9, 1, 1); };
+    const D = 0.06, noseG = new THREE.BoxGeometry(1, 0.36, D + 0.4).translate(0, 0.18, (D - 0.4) / 2);   // mũi sàn đầu cánh chỉ nhô 5–6 cm khỏi kính
+    const setN = (d, { A, n }, extra = 0) => { const a = A.a * DEG, L = A.L * wallScaleFor(n); d.position.set(Math.cos(a) * L, fy(n) - 0.34 + extra, Math.sin(a) * L); d.rotation.set(0, Math.PI / 2 - a, 0); d.scale.set(A.W * wallScaleFor(n) + 0.1, 1, 1); };
     g.add(instanced(noseG, HERO.champ, noses, (d, o) => setN(d, o), { cast: true }));
-    const railG = new THREE.PlaneGeometry(1, 1.0).translate(0, 0.5 + 0.02, D - 0.06);
-    g.add(instanced(railG, HERO.rail, noses.filter((o) => o.n < 45), (d, o) => { setN(d, o); d.position.y += 0.36; d.scale.x -= 1.2; }));
+    // (bỏ lan can kính đua ở mũi đầu cánh — mặt kính đầu cánh phẳng, chỉ cách gờ trang trí ~5 cm)
   }
   // sàn mái: mặt mái tối (không úp nắp vàng), chỉ mép sàn viền vàng đồng
   { const re = new THREE.Mesh(wallGeom(S(1.012), ROOF - 0.5, ROOF, 4, 4), HERO.champ); re.castShadow = true; g.add(re);
@@ -2016,7 +2016,7 @@ function buildTower(key, cfg) {
       const y0 = fy(a) - 0.35, H = ft(b) + 0.35 - y0;
       const sh = rrPath(new THREE.Shape(), -fw, 0, fw, H, 2.6);
       sh.holes.push(rrPath(new THREE.Path(), -fw + 0.55, 0.55, fw - 0.55, H - 0.55, 2.05));
-      put(new THREE.ExtrudeGeometry(sh, { depth: 0.45, bevelEnabled: false, curveSegments: 6 }), 'champ', tipM(A.a, A.L + 0.9, y0));
+      put(new THREE.ExtrudeGeometry(sh, { depth: 0.45, bevelEnabled: false, curveSegments: 6 }), 'champ', tipM(A.a, A.L + 0.05, y0));
     }
     // trục sống đứng: nền espresso kẹp giữa cặp gờ vàng đồng, chạy từ tầng 2 lên tới chân cánh mái
     // tầng 13: mảng tường đặc espresso nhấn ở đầu cánh
@@ -2230,7 +2230,7 @@ function buildUnitBalconies(key) {
 //   (1) tại chỗ tiếp giáp giữa 2 căn kề nhau trên mặt dựng; (2) giữa lô gia và vách kính phòng ngủ (căn ≥ 65 m², phía còn rộng của căn).
 //   Không bao giờ chồng lên lô gia; các tầng liền nhau cùng vị trí được gộp thành 1 đoạn trụ liền.
 function buildPilasters(key, items) {
-  const T = TOWERS[key], geos = [], PW = 0.38, PD = 0.32, MULL = 19.2 / 8, MOFF = T.cfg.uOff * 19.2 + 0.05;   // bước & lệch đố kính theo UV mặt dựng
+  const T = TOWERS[key], geos = [], PW = 0.38, PD = 0.07, MULL = 19.2 / 8, MOFF = T.cfg.uOff * 19.2 + 0.05;   // bước & lệch đố kính theo UV mặt dựng
   const byF = {}; for (const b of items) (byF[b.f] ||= []).push(b);
   const outl = {}, getO = (s) => {
     if (outl[s]) return outl[s];

@@ -2580,21 +2580,21 @@ for (const p of samplePerimeter(roundRectPts(0, 0, 187.5, 71.5, 7.2), 14)) addGa
    ===================================================================== */
 const houseList = [];
 const LR_H = 4.2 + 4 * 3.35 + 1.0;   // tầng 1 shophouse 4,2 m + 4 tầng × 3,35 m + tường chắn mái 1 m ≈ 18,6 m
-function houseRow(xa, xb, rowZ, rot) {
+function houseRow(xa, xb, rowZ, rot, zone = 'th') {
   let x = xa + 3;
   while (x < xb - 6) {
     const villa = rand() < 0.2, w = villa ? 11 : 6.2, d = villa ? 12 : 14, h = LR_H;   // liền kề 5 tầng, mái bằng
     if (x + w > xb - 2) break;
-    houseList.push({ x: x + w / 2, z: rowZ, w, d, h, rot, villa });
+    houseList.push({ x: x + w / 2, z: rowZ, w, d, h, rot, villa, zone });
     x += w + (villa ? 5 : 0.25);
   }
 }
-function lowRiseBlock(xa, xb, zs, street = true) {
+function lowRiseBlock(xa, xb, zs, street = true, zone = 'th') {
   if (street) {
     flatRect(xa, zs, xb, zs + 12, Y.sidewalk, M.sidewalk); flatRect(xa, zs + 2, xb, zs + 10, Y.road, M.asphalt);
     for (let x = xa + 6; x < xb; x += 15) { addTree(x, zs + 1, 0.7); addTree(x + 7, zs + 11, 0.7); }
   }
-  houseRow(xa, xb, zs + 20.5, 0); houseRow(xa, xb, zs + 37.5, Math.PI);
+  houseRow(xa, xb, zs + 20.5, 0, zone); houseRow(xa, xb, zs + 37.5, Math.PI, zone);
 }
 // --- ĐB: Phân khu Thịnh Vượng bên kia Trường Sa — công viên, hồ cảnh quan riêng & thấp tầng (cao tầng: xem mục 11b)
 {
@@ -2608,8 +2608,17 @@ function lowRiseBlock(xa, xb, zs, street = true) {
   flatShape(offsetPoly(tvLake, 7), Y.sidewalk, M.sidewalk, [tvLake]);
   flatShape(tvLake, Y.water, M.water2);
   { const samp = samplePerimeter(offsetPoly(tvLake, 12), 14); samp.forEach((p) => addTree(p.x, p.z, 1.1)); }
-  for (let k = 0; k < 8; k++) lowRiseBlock(-700, 650, -400 - 46 * k, k > 0);
-  flatRect(-700, -400, 650, -388, Y.sidewalk, M.sidewalk); flatRect(-700, -398, 650, -390, Y.road, M.asphalt);
+  // Theo mặt bằng phân khu Global Gate: bên kia Trường Sa, hồ trung tâm Thịnh Vượng là ranh giới —
+  // phía Nội Bài (−X) là liền kề Thịnh Vượng, phía cầu Đông Trù (+X, Mega Grand World) là liền kề Cát Tường.
+  for (let k = 0; k < 8; k++) {
+    const zs = -400 - 46 * k;
+    lowRiseBlock(-820, 262, zs, k > 0, 'tv');
+    lowRiseBlock(298, zs > -530 ? 580 : 1150, zs, k > 0, 'ct');
+  }
+  for (let j = 1; j <= 5; j++) lowRiseBlock(-820, -566, -400 + 46 * j, true, 'tv');   // Thịnh Vượng ra sát mặt Trường Sa, sau Grand Avenue về hướng Nội Bài
+  flatRect(-820, -400, 1150, -388, Y.sidewalk, M.sidewalk); flatRect(-820, -398, 1150, -390, Y.road, M.asphalt);
+  flatRect(264, -388, 296, -770, Y.sidewalk, M.sidewalk); flatRect(272, -388, 288, -770, Y.road, M.asphalt);      // trục ranh Thịnh Vượng | Cát Tường
+  flatRect(-565, -112, -555, -388, Y.sidewalk, M.sidewalk);
 }
 // --- ĐN: Phân khu Cát Tường & Vincom Mega Mall (bên kia Trường Sa, cuối hồ)
 {
@@ -2617,7 +2626,7 @@ function lowRiseBlock(xa, xb, zs, street = true) {
   const m = new THREE.Mesh(boxUV(250, 26, 140, 930, -330), commMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
   const signMat = reg('led', new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffd2a0, emissiveIntensity: 0.5 }), 0.8);
   box(120, 3, 0.4, signMat, 930, 19, -259.6, 0, site, false);
-  for (let x = 840; x < 1140; x += 30) for (let z = -430; z > -515; z -= 40) houseList.push({ x, z, w: 11, d: 12, h: LR_H, rot: 0, villa: true, zone: 'ct' });
+  // liền kề Cát Tường: các dãy phố sau Mega Grand World (xem khối Thịnh Vượng/Cát Tường ở trên)
 }
 // --- ĐN: Công viên chủ đề trẻ em Wonderland 5,6 ha (dải bờ hồ phía Tây Bắc)
 {
@@ -2801,7 +2810,8 @@ function setCtxMode(m) {
   shadowDirty = 2; if (typeof refreshLabels === 'function') refreshLabels();
 }
 // --- TN: Phân khu thấp tầng Tinh Hoa (InstancedMesh, mái trung tính)
-for (let k = 0; k < 18; k++) { const zs = 47 + 46 * k; lowRiseBlock(-560, -119, zs, k > 0); lowRiseBlock(-95, 95, zs, k > 0); }
+for (let k = 0; k < 18; k++) { const zs = 47 + 46 * k; lowRiseBlock(-560, -119, zs, k > 0); lowRiseBlock(-95, 95, zs, k > 0); lowRiseBlock(-820, -584, zs, true); }
+flatRect(-584, 39, -560, 875, Y.sidewalk, M.sidewalk); flatRect(-580, 39, -564, 875, Y.road, M.asphalt);   // Tinh Hoa kéo dài về hướng Nội Bài
 {
   // dải đô thị trung bình giữa Tinh Hoa và sông Hồng
   const geoms = [], r3 = mulberry32(19);
@@ -2918,7 +2928,8 @@ function updateCars(dt) {
    13. NHÃN ĐỊA DANH & ĐIỂM GHIM TIỆN ÍCH
    ===================================================================== */
 addLabel('<b>ĐÔNG BẮC</b><span>Đại lộ Trường Sa · 72,5 m · Đường sắt cao tốc trên cao</span>', 'lbl dir', site, 20, 28, MZ, 'land');
-addLabel('<b>ĐÔNG BẮC</b><span>Phân khu Thịnh Vượng</span>', 'lbl dir', site, -20, 60, -330, 'land');
+addLabel('<b>ĐÔNG BẮC</b><span>Liền kề phân khu Thịnh Vượng</span>', 'lbl dir', site, -300, 50, -560, 'land');
+addLabel('<b>ĐÔNG BẮC</b><span>Liền kề phân khu Cát Tường</span>', 'lbl dir', site, 700, 50, -640, 'land');
 addLabel('<b>ĐÔNG NAM</b><span>Hồ Thiên Nga 32 ha</span>', 'lbl dir proj', site, 360, 30, 300, 'proj');
 addLabel('<b>ĐÔNG NAM</b><span>Vincom Mega Mall · thấp tầng Cát Tường</span>', 'lbl dir', site, 930, 60, -330, 'land');
 addLabel('<b>TÂY BẮC</b><span>Công viên cây xanh</span>', 'lbl dir', site, -181, 30, 0, 'land');

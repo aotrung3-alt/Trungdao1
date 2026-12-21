@@ -1880,7 +1880,7 @@ function boutiquePodium(T, cfg, S, g) {
 
 function buildTower(key, cfg) {
   const g = new THREE.Group(); g.position.set(cfg.x, 0, cfg.z); site.add(g);
-  const P = yOutline(cfg.arms, 2.2, 5);
+  const P = yOutline(cfg.arms, 0.02, 1);   // đầu cánh vuông góc theo mặt bằng tầng (không bo cong)
   const S = (s) => scalePts(P, s);
   const armOf = (a) => cfg.arms.find((A) => A.a === a);
   const arm = (a) => ({ d: [Math.cos(a * DEG), Math.sin(a * DEG)], n: [-Math.sin(a * DEG), Math.cos(a * DEG)] });
@@ -2061,6 +2061,8 @@ function buildTower(key, cfg) {
   // ===== Trục sống lớn ở các hốc lõm chữ Y (mặt tiền rộng): cặp gờ vàng đồng, uốn cong 90° tách sang 2 bên tại tầng 13 & 27 =====
   {
     const arms = [...cfg.arms].sort((p, q) => p.a - q.a);
+    const gapOf = (i) => (arms[(i + 1) % arms.length].a - arms[i].a + 360) % 360;
+    const mainV = [0, 1, 2].reduce((b, i) => (gapOf(i) > gapOf(b) ? i : b), 0);   // hốc rộng nhất = mặt tiền chính giữa tòa
     for (let i = 0; i < arms.length; i++) {
       const Ai = arms[i], Aj = arms[(i + 1) % arms.length], I = arm(Ai.a), J = arm(Aj.a), hi = Ai.W / 2, hj = Aj.W / 2;
       // giao 2 cạnh bên: n_i·h_i + d_i·s  =  −n_j·h_j + d_j·t
@@ -2084,7 +2086,8 @@ function buildTower(key, cfg) {
         }
       }
       // MỘT chữ V giữa tòa cho mỗi hốc lõm: thân đứng dày tại góc lõm (2 nhánh chung thân), vươn ra 2 mặt thành tấm mái đua
-      for (const [d, n] of [[I.d, I.n], [J.d, [-J.n[0], -J.n[1]]]]) {
+      // chỉ hốc mặt tiền chính (rộng nhất) có chữ V mái; 2 hốc hẹp còn lại không có
+      if (i === mainV) for (const [d, n] of [[I.d, I.n], [J.d, [-J.n[0], -J.n[1]]]]) {
         const Yv = new THREE.Vector3(0, 1, 0), Zv = new THREE.Vector3(-n[0], 0, -n[1]), Xv = new THREE.Vector3().crossVectors(Yv, Zv);
         const sg = Xv.x * d[0] + Xv.z * d[1] >= 0 ? 1 : -1;
         crownArm(new THREE.Matrix4().makeBasis(Xv, Yv, Zv).setPosition(cx + n[0] * 0.15, 0, cz + n[1] * 0.15), sg, CRV.t / 2, 5.6);

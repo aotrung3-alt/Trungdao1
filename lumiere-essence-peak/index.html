@@ -82,13 +82,21 @@ body.hud-off #hud{display:none}
 #units button .pr{display:block;font-size:9px;color:#ffd98e;font-weight:600}
 #units button.on .pr{color:#3a2c0c}
 #spec .price{margin-top:8px;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,rgba(215,180,112,.16),rgba(169,132,63,.08));border:1px solid rgba(215,180,112,.35)}
+#uSpec .price{margin-top:8px;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,rgba(215,180,112,.16),rgba(169,132,63,.08));border:1px solid rgba(215,180,112,.35)}
 #spec .price .big{font-family:var(--serif);font-size:20px;color:#ffd98e;font-weight:700}
+#uSpec .price .big{font-family:var(--serif);font-size:20px;color:#ffd98e;font-weight:700}
 #spec .price .big small{font-family:var(--sans);font-size:10.5px;color:var(--muted);font-weight:400;margin-left:4px}
+#uSpec .price .big small{font-family:var(--sans);font-size:10.5px;color:var(--muted);font-weight:400;margin-left:4px}
 #spec .price .row{display:flex;justify-content:space-between;font-size:11.5px;margin-top:3px;color:var(--ink)}
+#uSpec .price .row{display:flex;justify-content:space-between;font-size:11.5px;margin-top:3px;color:var(--ink)}
 #spec .price .row span:first-child{color:var(--muted)}
+#uSpec .price .row span:first-child{color:var(--muted)}
 #spec .st{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;letter-spacing:.04em}
+#uSpec .st{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;letter-spacing:.04em}
 #spec .st.ok{background:rgba(127,224,164,.16);color:#8fe8b0;border:1px solid rgba(127,224,164,.4)}
+#uSpec .st.ok{background:rgba(127,224,164,.16);color:#8fe8b0;border:1px solid rgba(127,224,164,.4)}
 #spec .st.no{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid rgba(255,255,255,.14)}
+#uSpec .st.no{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid rgba(255,255,255,.14)}
 #qcBox{position:absolute;left:18px;top:118px;width:360px;max-height:calc(100% - 190px);display:none;flex-direction:column;padding:12px 14px;z-index:6}
 #qcBox.show{display:flex;animation:pop .25s ease}
 #qcBox .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -141,6 +149,18 @@ body.hud-off #hud{display:none}
 #qcLeg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10px;color:var(--muted);margin-top:6px}
 #qcLeg span{display:inline-flex;align-items:center;gap:4px}
 #qcLeg span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+/* Thẻ căn từ bảng hàng: thông số + mặt bằng 2D trước, xem 3D sau */
+#uCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,calc(100% - 24px));max-height:calc(100% - 140px);overflow:auto;display:none;z-index:9;padding:14px 16px}
+#uCard.show{display:block;animation:none}
+#uCard .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#uCard .hd small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+#uCard .body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;align-items:start}
+#uPlan{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 50%,rgba(14,48,80,.75),rgba(4,22,41,.2));border-radius:12px;border:1px solid rgba(197,160,89,.18)}
+#uCard .cap{font-size:10.5px;color:var(--muted);margin-top:4px;text-align:center}
+#uCard .cta{grid-template-columns:1.4fr 1fr 1fr;margin-top:10px}
+#uCard .cta .btn-cmp{grid-column:auto}
+body.ucard-on #qcBox{filter:brightness(.55);pointer-events:none}
+@media (max-width:760px){#uCard{top:auto;bottom:calc(62px + env(safe-area-inset-bottom));transform:translateX(-50%);max-height:78vh}#uCard .body{grid-template-columns:1fr}#uCard .cta{grid-template-columns:1fr 1fr}#uCard .cta .btn-gold{grid-column:1/-1}}
 #presets button.qcb{color:#8fe8b0}
 #presets button.qcb.on{background:linear-gradient(135deg,#7fe0a4,#3f9e68);color:#06182c}
 body.balc-on #qcBox{display:none}
@@ -208,13 +228,21 @@ body.qc-on #legend,body.qc-on #poiCard,body.qc-on #ctxCard{display:none}
 #plan{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 50%,rgba(14,48,80,.75),rgba(4,22,41,.2));border-radius:12px;border:1px solid rgba(197,160,89,.18);margin-bottom:12px}
 #plan .u{cursor:pointer}
 #spec{border:1px solid rgba(197,160,89,.25);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:rgba(6,30,54,.55)}
+#uSpec{border:1px solid rgba(197,160,89,.25);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:rgba(6,30,54,.55)}
 #spec .code{font-family:var(--serif);font-size:24px;font-weight:700;color:#fff;letter-spacing:.03em}
+#uSpec .code{font-family:var(--serif);font-size:24px;font-weight:700;color:#fff;letter-spacing:.03em}
 #spec .code span{font-family:var(--sans);font-size:11px;color:var(--gold);letter-spacing:.12em;margin-left:6px;font-weight:500}
+#uSpec .code span{font-family:var(--sans);font-size:11px;color:var(--gold);letter-spacing:.12em;margin-left:6px;font-weight:500}
 #spec dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin-top:8px;font-size:12px}
+#uSpec dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin-top:8px;font-size:12px}
 #spec dt{color:var(--muted)}
+#uSpec dt{color:var(--muted)}
 #spec dd{text-align:right;color:var(--ink);font-weight:500}
+#uSpec dd{text-align:right;color:var(--ink);font-weight:500}
 #spec dd.yes{color:var(--gold2)}
+#uSpec dd.yes{color:var(--gold2)}
 #spec .note{font-size:10.5px;color:#c8b98f;margin-top:8px;line-height:1.45;font-style:italic}
+#uSpec .note{font-size:10.5px;color:#c8b98f;margin-top:8px;line-height:1.45;font-style:italic}
 .cta{display:grid;grid-template-columns:1.3fr 1fr;gap:6px}
 .btn-gold{padding:11px 10px;border-radius:11px;background:linear-gradient(135deg,#e0bf7c,#a9843f);color:#06182c;font-weight:600;font-size:13px;letter-spacing:.02em;box-shadow:0 6px 18px rgba(197,160,89,.25)}
 .btn-gold:hover{filter:brightness(1.08)}
@@ -617,6 +645,11 @@ body.portrait.balc-on #tape{height:44px}
       </div>
     </aside>
 
+    <section id="uCard" class="panel pe">
+      <div class="hd"><small id="uCardT">Thông số căn hộ · Mặt bằng tầng</small><button class="iconbtn" id="uCardClose" title="Đóng">×</button></div>
+      <div class="body"><div><svg id="uPlan" viewBox="0 0 240 230"></svg><div class="cap" id="uPlanCap"></div></div><div id="uSpec"></div></div>
+      <div class="cta"><button class="btn-gold" id="uGo3d">Xem vị trí trên sa bàn 3D ›</button><button class="btn-line" id="uBalc">Đứng ban công</button><button class="btn-cmp" id="uCmp">+ So sánh</button></div>
+    </section>
     <section id="qcBox" class="panel pe grid">
       <div class="hd"><div><small>Quỹ căn · Còn hàng</small><h3 id="qcTitle">Quỹ căn</h3><div class="src" id="qcSrc"></div></div><button class="iconbtn" id="qcClose" title="Đóng">×</button></div>
       <div class="stats" id="qcStats"></div>
@@ -4228,7 +4261,7 @@ function renderQCGrid() {
   const cols = [...codes].sort((a, b) => qcNum(a) - qcNum(b) || a.localeCompare(b));
   const cur = sel && sel.tower === tw ? `${sel.floor}-${sel.code}` : '';
   const hex = (n) => '#' + n.toString(16).padStart(6, '0');
-  let h = `<table><thead><tr><th class="f cr">Căn / Tầng</th>${cols.map((c) => `<th>${c.replace('CH-', '')}</th>`).join('')}</tr></thead><tbody>`;
+  let h = `<table><thead><tr><th class="f cr">Tầng / Căn</th>${cols.map((c) => `<th>${c.replace('CH-', '')}</th>`).join('')}</tr></thead><tbody>`;
   for (const f of floors) {
     if (f === 13) { h += `<tr class="amen"><td class="f">13</td><td class="am" colspan="${cols.length}">Tầng tiện ích · Bể bơi bốn mùa — không bán căn</td></tr>`; continue; }
     const n = qcCount(tw, f);
@@ -4251,16 +4284,32 @@ function renderQCGrid() {
   $('#qcLeg').innerHTML = types.map(([t, n]) => `<span style="--c:${hex(QC_COL[t])}">${n}</span>`).join('') + '<span style="--c:rgba(255,255,255,.12)">Đã bán / chưa mở bán</span><span style="color:#ffd98e">Số trong ô = giá TTS (tỷ) · ● = số căn còn hàng/tầng</span>';
   $('#qcGrid').querySelectorAll('td.c:not(.no)').forEach((el) => el.addEventListener('click', () => {
     const f = +el.dataset.f, code = el.dataset.c.replace('↑', ''), ff = el.dataset.c.includes('↑') ? f - 1 : f;
-    if (isNarrow()) setQcOpen(false);
-    if (mode === 'balcony') exitBalcony(false);
-    selectUnit(tw, ff, code);
+    openUnitCard(tw, ff, code);
   }));
 }
+// Bấm ô bảng hàng → hiện thẻ thông số + mặt bằng 2D tầng (căn được tô sáng) trước; camera chưa bay.
+function openUnitCard(tw, f, code) {
+  if (mode === 'balcony') exitBalcony(false);
+  selectUnit(tw, f, code, { fly: false });          // cập nhật bảng bên phải & thông số, không di chuyển camera
+  $('#uSpec').innerHTML = $('#spec').innerHTML;
+  $('#uPlan').innerHTML = $('#plan').innerHTML;
+  $('#uPlanCap').textContent = `Mặt bằng tầng ${sel.floor} · ${TOWERS[sel.tower].cfg.name} — căn ${sel.code.replace('CH-', '')} tô sáng · bấm căn khác để xem`;
+  $('#uPlan').querySelectorAll('.u').forEach((g) => { g.style.cursor = 'pointer'; g.addEventListener('click', () => openUnitCard(sel.tower, sel.floor, g.dataset.code)); });
+  syncUnitCardCmp();
+  $('#uCard').classList.add('show'); document.body.classList.add('ucard-on');
+}
+function closeUnitCard() { $('#uCard').classList.remove('show'); document.body.classList.remove('ucard-on'); }
+function syncUnitCardCmp() { const on = sel && inCmp(sel.tower, sel.floor, sel.code); $('#uCmp').classList.toggle('on', !!on); $('#uCmp').textContent = on ? '✓ Đang so sánh' : '+ So sánh'; }
+$('#uCardClose').addEventListener('click', closeUnitCard);
+$('#uGo3d').addEventListener('click', () => { closeUnitCard(); if (isNarrow()) setQcOpen(false); locateUnit(); });
+$('#uBalc').addEventListener('click', () => { closeUnitCard(); setQcOpen(false); enterBalcony(); });
+$('#uCmp').addEventListener('click', () => { cmpToggle(sel.tower, sel.floor, sel.code); syncUnitCardCmp(); });
 $('#qcView').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
   qcF.view = b.dataset.v; $('#qcView').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
   $('#qcBox').classList.toggle('grid', qcF.view === 'grid'); renderQC();
 }));
 function setQcOpen(v) {
+  if (!v) closeUnitCard();
   $('#qcBox').classList.toggle('show', v); document.body.classList.toggle('qc-on', v); $('#btnQC').classList.toggle('on', v);
   if (v) { $('#qcGrid').dataset.tw = ''; if ($('#cmpBox').classList.contains('show')) setCmpOpen(false); if (isNarrow()) setPanelOpen(false); else { $('#poiCard').classList.remove('show'); } renderQC(); }
   syncQcMarks();

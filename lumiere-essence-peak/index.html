@@ -118,12 +118,14 @@ body.hud-off #hud{display:none}
 #qcView button{flex:1;font-size:11.5px;padding:6px 8px;background:rgba(10,36,64,.55)}
 #qcView button.on{background:linear-gradient(135deg,#d7b470,#a9843f);color:#06182c;font-weight:600}
 #qcBox.grid{width:min(980px,calc(100% - 410px))}
-#qcBox.grid #qcList,#qcBox.grid #qcSort{display:none}
+#qcBox.grid #qcList,#qcBox.grid #qcSort,#qcBox.grid #qcView,#qcBox.grid #qcType,#qcBox.grid .tools{display:none}   /* bấm Quỹ căn → vào thẳng bảng hàng, chỉ còn nút Peak 1 / Peak 2 */
+#qcBox.grid #qcTower button{font-size:12px;padding:6px 16px}
+#qcGrid th.f.cr{font-size:10.5px;color:#ffd98e;text-align:center}
 #qcBox:not(.grid) #qcGrid,#qcBox:not(.grid) #qcLeg{display:none}
 #qcGrid{overflow:auto;flex:1;min-height:120px;border-radius:10px;border:1px solid rgba(197,160,89,.18);scrollbar-width:thin}
 #qcGrid table{border-collapse:separate;border-spacing:2px;font-size:10.5px}
 #qcGrid th{position:sticky;top:0;z-index:2;background:#0a2240;color:var(--gold);font-weight:600;padding:5px 2px;min-width:44px}
-#qcGrid th.f,#qcGrid td.f{position:sticky;left:0;z-index:1;background:#0a2240;color:#fff;text-align:left;padding:3px 6px;min-width:62px;white-space:nowrap}
+#qcGrid th.f,#qcGrid td.f{position:sticky;left:0;z-index:1;background:#0a2240;color:#fff;text-align:left;padding:3px 6px;min-width:70px;white-space:nowrap}
 #qcGrid th.f{z-index:3}
 #qcGrid td.f small{color:#ffd98e;margin-left:3px}
 #qcGrid td.c{height:30px;min-width:44px;border-radius:5px;text-align:center;line-height:1.05;cursor:pointer;padding:1px 2px}
@@ -615,11 +617,11 @@ body.portrait.balc-on #tape{height:44px}
       </div>
     </aside>
 
-    <section id="qcBox" class="panel pe">
+    <section id="qcBox" class="panel pe grid">
       <div class="hd"><div><small>Quỹ căn · Còn hàng</small><h3 id="qcTitle">Quỹ căn</h3><div class="src" id="qcSrc"></div></div><button class="iconbtn" id="qcClose" title="Đóng">×</button></div>
       <div class="stats" id="qcStats"></div>
       <div id="qcView"><button data-v="list" class="on">Danh sách</button><button data-v="grid">Bảng hàng (lưới tầng × căn)</button></div>
-      <div class="chips" id="qcTower"><button data-t="" class="on">Cả 2 tòa</button><button data-t="P1">Peak 1</button><button data-t="P2">Peak 2</button></div>
+      <div class="chips" id="qcTower"><button data-t="P1">Peak 1</button><button data-t="P2" class="on">Peak 2</button></div>
       <div class="chips" id="qcType"></div>
       <div class="tools"><select id="qcSort"><option value="p+">Giá TTS thấp → cao</option><option value="p-">Giá TTS cao → thấp</option><option value="f-">Tầng cao → thấp</option><option value="a-">Diện tích lớn → nhỏ</option><option value="d+">Đơn giá thấp → cao</option></select><button class="btn-line on" id="qc3d" title="Đánh dấu các căn còn hàng (theo bộ lọc) trên mặt tháp">Hiện trên tháp</button></div>
       <div id="qcList"></div>
@@ -4170,7 +4172,7 @@ addEventListener('keydown', (e) => {
 });
 // ---- Bảng quỹ căn: lọc · sắp xếp · đánh dấu căn còn hàng trên mặt tháp
 const QC_CHIPS = [['', 'Tất cả'], ['S', 'Studio'], ['1', '1PN'], ['1+', '1PN+'], ['2', '2PN'], ['2+', '2PN+'], ['3', '3PN'], ['L', 'Lift']];
-const qcF = { t: '', type: '', sort: 'p+', on3d: true, view: 'list' };
+const qcF = { t: 'P2', type: '', sort: 'p+', on3d: true, view: 'grid' };   // mặc định: bảng hàng Peak 2
 $('#qcType').innerHTML = QC_CHIPS.map(([k, n]) => `<button data-k="${k}" class="${k === '' ? 'on' : ''}">${n}</button>`).join('');
 const qcMatch = (o) => (!qcF.t || o.tower === qcF.t) && (!qcF.type || (qcF.type === 'L' ? /L$/.test(o.t) : o.t === qcF.type));
 const QC_COL = { S: 0xcfc8bb, 1: 0xd9a77f, '1+': 0xe8b98a, 2: 0x8fe8b0, '2+': 0x6fd6c0, 3: 0x7fb8ff, '2L': 0xffd36a, '3L': 0xffd36a, '4L': 0xffd36a };
@@ -4219,18 +4221,18 @@ function renderQC() {
 //      ô xám = đã bán / chưa mở bán, ô trống = không có căn này ở tầng đó. Bấm ô để bay tới căn.
 const qcNum = (c) => { const m = /(\d+)([A-Z]?)/.exec(c) || [0, 999, '']; return +m[1] + (m[2] ? 0.5 : 0); };
 function renderQCGrid() {
-  const tw = qcF.t || (sel && sel.tower) || 'P2', TN = tw === 'P1' ? 'Peak 1 (Y2)' : 'Peak 2 (Y3)';
-  const floors = []; for (let f = 45; f >= 2; f--) floors.push(f);
+  const tw = qcF.t || (sel && sel.tower) || 'P2';
+  const floors = []; for (let f = 2; f <= 45; f++) floors.push(f);   // tầng thấp ở trên, càng xuống càng cao
   const codes = new Set(), lay = {};
   for (const f of floors) { if (f === 13) continue; lay[f] = new Map(layoutFor(tw, f).list.map((u) => [u.code, u])); lay[f].forEach((_, c) => codes.add(c.replace('↑', ''))); }
   const cols = [...codes].sort((a, b) => qcNum(a) - qcNum(b) || a.localeCompare(b));
   const cur = sel && sel.tower === tw ? `${sel.floor}-${sel.code}` : '';
   const hex = (n) => '#' + n.toString(16).padStart(6, '0');
-  let h = `<table><thead><tr><th class="f">${TN}</th>${cols.map((c) => `<th>${c.replace('CH-', '')}</th>`).join('')}</tr></thead><tbody>`;
+  let h = `<table><thead><tr><th class="f cr">Căn / Tầng</th>${cols.map((c) => `<th>${c.replace('CH-', '')}</th>`).join('')}</tr></thead><tbody>`;
   for (const f of floors) {
-    if (f === 13) { h += `<tr class="amen"><td class="f">Tầng 13</td><td class="am" colspan="${cols.length}">Tầng tiện ích · Bể bơi bốn mùa — không bán căn</td></tr>`; continue; }
+    if (f === 13) { h += `<tr class="amen"><td class="f">13</td><td class="am" colspan="${cols.length}">Tầng tiện ích · Bể bơi bốn mùa — không bán căn</td></tr>`; continue; }
     const n = qcCount(tw, f);
-    h += `<tr><td class="f">Tầng ${f}${n ? `<small>● ${n}</small>` : ''}</td>`;
+    h += `<tr><td class="f">${f}${n ? `<small>● ${n}</small>` : ''}</td>`;
     for (const c of cols) {
       const u = lay[f].get(c) || lay[f].get(c + '↑');
       if (!u) { h += '<td class="c no"></td>'; continue; }
@@ -4243,7 +4245,8 @@ function renderQCGrid() {
     }
     h += '</tr>';
   }
-  $('#qcGrid').innerHTML = h + '</tbody></table>';
+  const G = $('#qcGrid'), keep = G.dataset.tw === tw ? [G.scrollTop, G.scrollLeft] : [0, 0];   // mở / đổi tòa: bắt đầu từ tầng 2; chọn căn: giữ vị trí cuộn
+  G.innerHTML = h + '</tbody></table>'; G.dataset.tw = tw; G.scrollTop = keep[0]; G.scrollLeft = keep[1];
   const types = [['S', 'Studio'], ['1', '1PN'], ['1+', '1PN+'], ['2', '2PN'], ['2+', '2PN+'], ['3', '3PN'], ['3L', 'Lift']];
   $('#qcLeg').innerHTML = types.map(([t, n]) => `<span style="--c:${hex(QC_COL[t])}">${n}</span>`).join('') + '<span style="--c:rgba(255,255,255,.12)">Đã bán / chưa mở bán</span><span style="color:#ffd98e">Số trong ô = giá TTS (tỷ) · ● = số căn còn hàng/tầng</span>';
   $('#qcGrid').querySelectorAll('td.c:not(.no)').forEach((el) => el.addEventListener('click', () => {
@@ -4252,8 +4255,6 @@ function renderQCGrid() {
     if (mode === 'balcony') exitBalcony(false);
     selectUnit(tw, ff, code);
   }));
-  const on = $('#qcGrid').querySelector('td.on'), G = $('#qcGrid');   // cuộn trong khung bảng (không dùng scrollIntoView để trang không bị đẩy)
-  if (on) { G.scrollTop = on.offsetTop - G.clientHeight / 2 + on.offsetHeight / 2; G.scrollLeft = on.offsetLeft - G.clientWidth / 2 + on.offsetWidth / 2; }
 }
 $('#qcView').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
   qcF.view = b.dataset.v; $('#qcView').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
@@ -4261,7 +4262,7 @@ $('#qcView').querySelectorAll('button').forEach((b) => b.addEventListener('click
 }));
 function setQcOpen(v) {
   $('#qcBox').classList.toggle('show', v); document.body.classList.toggle('qc-on', v); $('#btnQC').classList.toggle('on', v);
-  if (v) { if ($('#cmpBox').classList.contains('show')) setCmpOpen(false); if (isNarrow()) setPanelOpen(false); else { $('#poiCard').classList.remove('show'); } renderQC(); }
+  if (v) { $('#qcGrid').dataset.tw = ''; if ($('#cmpBox').classList.contains('show')) setCmpOpen(false); if (isNarrow()) setPanelOpen(false); else { $('#poiCard').classList.remove('show'); } renderQC(); }
   syncQcMarks();
 }
 $('#btnQC').textContent = `Quỹ căn (${QC_LIST.length})`;

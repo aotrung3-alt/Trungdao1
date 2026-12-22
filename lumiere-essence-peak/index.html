@@ -181,6 +181,22 @@ body.balc-on #qcBox{display:none}
 #presets button.cmpb{color:#9fd2ff;display:none}
 #presets button.cmpb.has{display:inline-block}
 #presets button.cmpb.on{background:linear-gradient(135deg,#9fd2ff,#4f8fc7);color:#06182c}
+/* Nút So sánh tách khỏi thanh dưới cùng → nút nổi riêng #cmpFab */
+#presets button.cmpb,#presets button.cmpb.has{display:none}
+#cmpFab{position:absolute;right:18px;bottom:86px;z-index:9;display:none;align-items:center;gap:8px;padding:11px 16px 11px 12px;border-radius:14px;background:linear-gradient(135deg,#a9dbff,#4f8fc7);color:#06182c;font-weight:700;font-size:13.5px;box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.3) inset;animation:pop .25s ease}
+#cmpFab.has{display:flex}
+#cmpFab i{font-style:normal;min-width:22px;height:22px;border-radius:11px;background:#06182c;color:#9fd2ff;display:grid;place-items:center;font-size:12px}
+body.cmp-on #cmpFab,body.balc-on #cmpFab,body.ucard-on #cmpFab{display:none}
+/* Chế độ chọn căn để so sánh ngay trên bảng hàng */
+#cmpPickBar{display:none;align-items:center;gap:8px;margin:0 0 6px;padding:7px 8px 7px 10px;border-radius:10px;border:1px solid rgba(127,200,255,.55);background:rgba(127,200,255,.12);color:#cfe9ff;font-size:11.5px;line-height:1.35}
+#cmpPickBar span{flex:1}
+#cmpPickBar b{color:#9fd2ff}
+#cmpPickBar button{flex:none;font-size:11.5px;padding:6px 12px;border-radius:9px;background:#9fd2ff;color:#06182c;font-weight:700}
+body.cmp-pick #cmpPickBar{display:flex}
+body.cmp-pick #qcGrid td.c:not(.no){cursor:copy}
+#qcGrid td.c[data-n]{position:relative;outline:2px solid #9fd2ff;outline-offset:-1px;box-shadow:0 0 10px rgba(127,200,255,.7)}
+#qcGrid td.c[data-n]::after{content:attr(data-n);position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;background:#9fd2ff;color:#06182c;font-size:9px;font-weight:700;line-height:14px;text-align:center}
+#cmpTbl th.add{cursor:pointer}
 #qcList .it{position:relative;padding-right:34px}
 #qcList .it .add{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:7px;border:1px solid rgba(127,200,255,.5);color:#9fd2ff;font-size:14px;line-height:20px;text-align:center}
 #qcList .it .add.on{background:#9fd2ff;color:#06182c;border-color:transparent}
@@ -234,6 +250,8 @@ body.qc-on #legend,body.qc-on #poiCard,body.qc-on #ctxCard{display:none}
   #cmpTbl{font-size:11.5px}
   #cmpTbl th,#cmpTbl td{padding:5px 6px}
   #qcBox{left:8px;right:8px;width:auto;top:auto;bottom:calc(62px + env(safe-area-inset-bottom));max-height:62vh}
+  body.cmp-has #qcBox{bottom:calc(118px + env(safe-area-inset-bottom));max-height:56vh}
+  #cmpFab{left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));justify-content:center}
   #qcBox.grid{width:auto;max-height:74vh}
 }
 #plan{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 50%,rgba(14,48,80,.75),rgba(4,22,41,.2));border-radius:12px;border:1px solid rgba(197,160,89,.18);margin-bottom:12px}
@@ -666,6 +684,7 @@ body.portrait.balc-on #tape{height:44px}
       <div class="hd"><div><small>Quỹ căn · Còn hàng</small><h3 id="qcTitle">Quỹ căn</h3><div class="src" id="qcSrc"></div></div><button class="iconbtn" id="qcClose" title="Đóng">×</button></div>
       <div class="stats" id="qcStats"></div>
       <div id="qcView"><button data-v="list" class="on">Danh sách</button><button data-v="grid">Bảng hàng (lưới tầng × căn)</button></div>
+      <div id="cmpPickBar"><span><b>Chế độ so sánh</b> · chạm vào căn để thêm / bỏ · đã chọn <b id="cmpPickN">0/4</b></span><button id="cmpPickDone">Xong</button></div>
       <div class="chips" id="qcTower"><button data-t="P1">Peak 1</button><button data-t="P2" class="on">Peak 2</button></div>
       <div class="chips" id="qcType"></div>
       <div class="tools"><select id="qcSort"><option value="p+">Giá TTS thấp → cao</option><option value="p-">Giá TTS cao → thấp</option><option value="f-">Tầng cao → thấp</option><option value="a-">Diện tích lớn → nhỏ</option><option value="d+">Đơn giá thấp → cao</option></select><button class="btn-line on" id="qc3d" title="Đánh dấu các căn còn hàng (theo bộ lọc) trên mặt tháp">Hiện trên tháp</button></div>
@@ -679,6 +698,8 @@ body.portrait.balc-on #tape{height:44px}
       <div id="cmpWrap"><table id="cmpTbl"></table></div>
       <div class="foot">★ = tốt nhất trong nhóm so sánh (giá thấp nhất · đơn giá thấp nhất · diện tích lớn nhất · tầng cao nhất). Hướng ban công tính theo pháp tuyến mặt dựng trên mô hình; giá theo bảng hàng <span id="cmpDate"></span>.</div>
     </section>
+
+    <button id="cmpFab" class="pe" title="Mở bảng so sánh"><i id="cmpFabN">0</i><span>So sánh căn ›</span></button>
 
     <nav id="presets" class="panel pe">
       <button data-preset="overview" class="on">Toàn khu</button>
@@ -3998,6 +4019,7 @@ controls.addEventListener('start', () => { sweep = null; });
    ===================================================================== */
 let sel = { tower: 'P2', floor: 30, code: 'CH-03' };
 const cmp = [];   // danh sách căn đang so sánh {tower, f, code}
+let cmpPick = false;   // đang ở chế độ chạm chọn căn trên bảng hàng
 const currentUnit = () => layoutFor(sel.tower, sel.floor).list.find((u) => u.code === sel.code);
 function highlight() {
   for (const k of ['P1', 'P2']) { const T = TOWERS[k]; T.band.visible = T.unitBox.visible = T.pin.visible = false; }
@@ -4296,8 +4318,9 @@ function renderQCGrid() {
   $('#qcLeg').innerHTML = types.map(([t, n]) => `<span style="--c:${hex(QC_COL[t])}">${n}</span>`).join('') + '<span style="--c:rgba(255,255,255,.12)">Đã bán / chưa mở bán</span><span style="color:#ffd98e">Số trong ô = giá TTS (tỷ) · ● = số căn còn hàng/tầng</span>';
   $('#qcGrid').querySelectorAll('td.c:not(.no)').forEach((el) => el.addEventListener('click', () => {
     const f = +el.dataset.f, code = el.dataset.c.replace('↑', ''), ff = el.dataset.c.includes('↑') ? f - 1 : f;
-    openUnitCard(tw, ff, code);
+    if (cmpPick) cmpToggle(tw, ff, code); else openUnitCard(tw, ff, code);
   }));
+  markGridCmp();
 }
 // Layout 2D chi tiết từng căn (ảnh trong thư mục layouts/) — theo hồ sơ Tòa Peak 2.
 // Khớp: cùng tòa + cùng loại căn + DT thông thủy lệch ≤ 1 m²; trùng mã căn & tầng trong fl = layout đúng căn, còn lại = layout tham khảo cùng loại.
@@ -4349,13 +4372,35 @@ function syncUnitCardCmp() { const on = sel && inCmp(sel.tower, sel.floor, sel.c
 $('#uCardClose').addEventListener('click', closeUnitCard);
 $('#uGo3d').addEventListener('click', () => { closeUnitCard(); if (isNarrow()) setQcOpen(false); locateUnit(); });
 $('#uBalc').addEventListener('click', () => { closeUnitCard(); setQcOpen(false); enterBalcony(); });
-$('#uCmp').addEventListener('click', () => { cmpToggle(sel.tower, sel.floor, sel.code); syncUnitCardCmp(); });
+$('#uCmp').addEventListener('click', () => {
+  if (inCmp(sel.tower, sel.floor, sel.code)) { cmpToggle(sel.tower, sel.floor, sel.code); syncUnitCardCmp(); return; }
+  cmpToggle(sel.tower, sel.floor, sel.code); closeUnitCard(); setCmpPick(true);   // vào thẳng bảng hàng để chạm chọn thêm căn
+});
+// ---- Chế độ chọn so sánh trên bảng hàng: chạm ô = thêm/bỏ căn, nút nổi "So sánh căn" để mở bảng so sánh
+function setCmpPick(v) {
+  cmpPick = v; document.body.classList.toggle('cmp-pick', v);
+  if (v) {
+    if (!$('#qcBox').classList.contains('show')) setQcOpen(true);
+    if (qcF.view !== 'grid') $('#qcView').querySelector('[data-v="grid"]').click();
+  }
+  syncCmpUI();
+}
+function markGridCmp() {
+  const tw = $('#qcGrid').dataset.tw;
+  $('#qcGrid').querySelectorAll('td.c[data-f]').forEach((el) => {
+    const f = +el.dataset.f, code = el.dataset.c.replace('↑', ''), ff = el.dataset.c.includes('↑') ? f - 1 : f;
+    const i = cmp.findIndex((c) => c.tower === tw && c.f === ff && c.code === code);
+    if (i >= 0) el.dataset.n = i + 1; else delete el.dataset.n;
+  });
+}
+$('#cmpPickDone').addEventListener('click', () => setCmpPick(false));
+$('#cmpFab').addEventListener('click', () => setCmpOpen(true));
 $('#qcView').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
   qcF.view = b.dataset.v; $('#qcView').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
   $('#qcBox').classList.toggle('grid', qcF.view === 'grid'); renderQC();
 }));
 function setQcOpen(v) {
-  if (!v) closeUnitCard();
+  if (!v) { closeUnitCard(); if (cmpPick) setCmpPick(false); }
   $('#qcBox').classList.toggle('show', v); document.body.classList.toggle('qc-on', v); $('#btnQC').classList.toggle('on', v);
   if (v) { $('#qcGrid').dataset.tw = ''; if ($('#cmpBox').classList.contains('show')) setCmpOpen(false); if (isNarrow()) setPanelOpen(false); else { $('#poiCard').classList.remove('show'); } renderQC(); }
   syncQcMarks();
@@ -4397,6 +4442,8 @@ function buildCmpPins() {
 function syncCmpUI() {
   const n = cmp.length, b = $('#btnCmp');
   b.textContent = `So sánh (${n})`; b.classList.toggle('has', n > 0); b.classList.toggle('on', $('#cmpBox').classList.contains('show'));
+  $('#cmpFab').classList.toggle('has', n > 0); $('#cmpFabN').textContent = n; document.body.classList.toggle('cmp-has', n > 0);
+  $('#cmpPickN').textContent = `${n}/${CMP_MAX}`; if (typeof markGridCmp === 'function') markGridCmp();
   const a = $('#btnCmpAdd');
   if (!sel || sel.floor === 13) { a.disabled = true; a.textContent = 'So sánh: chọn một căn ở tầng ở'; a.classList.remove('on'); }
   else if (inCmp(sel.tower, sel.floor, sel.code)) { a.disabled = false; a.classList.add('on'); a.textContent = `✓ Đang so sánh (${n}/${CMP_MAX}) · bỏ căn này`; }
@@ -4414,7 +4461,7 @@ function renderCmp() {
   $('#cmpTitle').textContent = it.length ? `So sánh ${it.length} căn` : 'So sánh căn';
   $('#cmpSrc').textContent = it.length ? it.map((o) => cmpMa(o.c)).join(' · ') : '';
   if (!it.length) {
-    $('#cmpTbl').innerHTML = `<tbody><tr><td style="text-align:center;padding:22px 10px;color:var(--muted);line-height:1.7">Chưa có căn nào.<br>Chọn căn ở bảng <b style="color:var(--gold2)">Chọn căn hộ</b> → bấm <b style="color:#9fd2ff">+ Thêm vào so sánh</b>,<br>hoặc mở <b style="color:#8fe8b0">Quỹ căn</b> và bấm <b style="color:#9fd2ff">+</b> ở từng dòng.</td></tr></tbody>`;
+    $('#cmpTbl').innerHTML = `<tbody><tr><td style="text-align:center;padding:22px 10px;color:var(--muted);line-height:1.7">Chưa có căn nào.<br>Mở <b style="color:#8fe8b0">Quỹ căn</b> → bấm một căn → <b style="color:#9fd2ff">+ So sánh</b>,<br>rồi chạm thêm các căn khác ngay trên bảng hàng.</td></tr></tbody>`;
     return;
   }
   const num = (v, d = 1) => v.toFixed(d).replace('.', ',');
@@ -4432,7 +4479,7 @@ function renderCmp() {
   const sec = (t) => `<tr class="sec"><td colspan="${it.length + 1}">${t}</td>${pad}</tr>`;
   const minTts = Math.min(...it.filter((o) => o.q).map((o) => o.q.tts));
   let h = `<colgroup><col class="k">${it.map(() => '<col class="c">').join('')}${free ? '<col class="c">' : ''}</colgroup>`;
-  h += `<thead><tr><th class="k">Căn hộ</th>${it.map((o, i) => `<th><div class="hc"><button class="x" data-rm="${i}" title="Bỏ khỏi so sánh">×</button><span class="n">${i + 1}</span><b>${o.u.code.replace('CH-', '')}</b><span>${o.c.tower === 'P1' ? 'PEAK 1 · Y2' : 'PEAK 2 · Y3'} · T${o.c.f}</span></div></th>`).join('')}${free ? `<th class="add"><div class="hc" style="color:var(--muted);font-weight:400;font-size:10.5px;line-height:1.5">+ còn ${free} chỗ<br>chọn căn → <b style="color:#9fd2ff">+ So sánh</b></div></th>` : ''}</tr></thead><tbody>`;
+  h += `<thead><tr><th class="k">Căn hộ</th>${it.map((o, i) => `<th><div class="hc"><button class="x" data-rm="${i}" title="Bỏ khỏi so sánh">×</button><span class="n">${i + 1}</span><b>${o.u.code.replace('CH-', '')}</b><span>${o.c.tower === 'P1' ? 'PEAK 1 · Y2' : 'PEAK 2 · Y3'} · T${o.c.f}</span></div></th>`).join('')}${free ? `<th class="add"><div class="hc" style="color:var(--muted);font-weight:400;font-size:10.5px;line-height:1.5">+ còn ${free} chỗ<br>chạm để <b style="color:#9fd2ff">+ Thêm căn</b> từ bảng hàng</div></th>` : ''}</tr></thead><tbody>`;
   h += sec('Thông tin căn');
   h += row('Mã bảng hàng', it.map((o) => cmpMa(o.c)));
   h += row('Loại căn', it.map((o) => `${o.u.type}${o.u.loai ? `<small>${o.u.loai}</small>` : ''}`));
@@ -4453,6 +4500,7 @@ function renderCmp() {
   h += row('DT bảng hàng', it.map((o) => (o.q ? `${o.q.type} · ${num(o.q.area)} m²` : null)));
   h += `<tr><td class="k">Thao tác</td>${it.map((o, i) => `<td><div class="acts"><button class="g" data-bc="${i}">Đứng ban công ›</button><button data-go="${i}">Xem vị trí</button></div></td>`).join('')}${pad}</tr></tbody>`;
   const tb = $('#cmpTbl'); tb.innerHTML = h;
+  tb.querySelector('th.add')?.addEventListener('click', () => { setCmpOpen(false); setCmpPick(true); });
   // ô "+ còn chỗ" kéo dài hết bảng
   const addCells = tb.querySelectorAll('tbody td.add'); if (addCells.length) { const first = addCells[0]; first.rowSpan = tb.tBodies[0].rows.length; addCells.forEach((td, i) => { if (i) td.remove(); }); }
   const at = (el, k) => it[+el.dataset[k]].c;
@@ -4469,7 +4517,7 @@ function renderCmp() {
 }
 function setCmpOpen(v) {
   $('#cmpBox').classList.toggle('show', v); document.body.classList.toggle('cmp-on', v);
-  if (v) { if ($('#qcBox').classList.contains('show')) setQcOpen(false); if (isNarrow()) setPanelOpen(false); renderCmp(); }
+  if (v) { if (cmpPick) setCmpPick(false); if ($('#qcBox').classList.contains('show')) setQcOpen(false); if (isNarrow()) setPanelOpen(false); renderCmp(); }
   syncCmpUI(); if (typeof syncQcMarks === 'function') syncQcMarks();
 }
 $('#btnCmpAdd').addEventListener('click', () => { if (sel) cmpToggle(sel.tower, sel.floor, sel.code); });

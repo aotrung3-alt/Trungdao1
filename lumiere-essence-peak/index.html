@@ -4296,8 +4296,8 @@ function renderQCGrid() {
     openUnitCard(tw, ff, code);
   }));
 }
-// Layout 2D chi tiết từng căn (ảnh trong thư mục layouts/) — theo hồ sơ Tòa Peak 2 tầng điển hình 3–12.
-// Khớp: cùng tòa + cùng loại căn + DT thông thủy lệch ≤ 1 m²; trùng mã căn & tầng 2–12 = layout đúng căn, còn lại = layout tham khảo cùng loại.
+// Layout 2D chi tiết từng căn (ảnh trong thư mục layouts/) — theo hồ sơ Tòa Peak 2.
+// Khớp: cùng tòa + cùng loại căn + DT thông thủy lệch ≤ 1 m²; trùng mã căn & tầng trong fl = layout đúng căn, còn lại = layout tham khảo cùng loại.
 const UNIT_LAYOUTS = [
   { tower: 'P2', code: 'CH-01', type: '2PN', a: [92.0, 92.0] },
   { tower: 'P2', code: 'CH-06', type: '2PN', a: [86.1, 86.3] },
@@ -4305,13 +4305,19 @@ const UNIT_LAYOUTS = [
   { tower: 'P2', code: 'CH-10', type: '2PN+', a: [87.6, 88.2] },
   { tower: 'P2', code: 'CH-12', type: '1PN+', a: [50.0, 50.0] },
   { tower: 'P2', code: 'CH-12A', type: '1PN+', a: [49.2, 49.7] },
-].map((L) => ({ ...L, src: `layouts/${L.tower}-${L.code}.webp` }));
+  { tower: 'P2', code: 'CH-02', type: '1PN', a: [53.0, 53.0] },
+  { tower: 'P2', code: 'CH-05', type: '1PN', a: [68.6, 68.6] },
+  { tower: 'P2', code: 'CH-02', type: '3PN-Lift', a: [146.4, 147.5], fl: [14, 45], file: 'CH-02-LIFT' },
+  { tower: 'P2', code: 'CH-03', type: '4PN-Lift', a: [181.6, 182.7], fl: [14, 45], file: 'CH-03-LIFT' },
+].map((L) => ({ fl: [2, 12], ...L, src: `layouts/${L.tower}-${L.file || L.code}.webp` }));
 function unitLayoutFor(tower, f, u) {
   const t = u.type.replace(' góc', ''), gap = (L) => Math.max(0, L.a[0] - u.area, u.area - L.a[1]);
   const C = UNIT_LAYOUTS.filter((L) => L.tower === tower && L.type === t && gap(L) <= 1.0);
   if (!C.length) return null;
   C.sort((a, b) => (b.code === u.code) - (a.code === u.code) || gap(a) - gap(b));
-  return { L: C[0], exact: C[0].code === u.code && f <= 12 };
+  C.sort((a, b) => (b.code === u.code && f >= b.fl[0] && f <= b.fl[1]) - (a.code === u.code && f >= a.fl[0] && f <= a.fl[1]));
+  const L = C[0];
+  return { L, exact: L.code === u.code && f >= L.fl[0] && f <= L.fl[1] };
 }
 function setUnitLayout() {
   const u = currentUnit(), m = u && unitLayoutFor(sel.tower, sel.floor, u), card = $('#uCard');
@@ -4319,7 +4325,7 @@ function setUnitLayout() {
   if (!m) return;
   $('#uLayImg').src = m.L.src;
   $('#uLayCap').innerHTML = m.exact ? `<b>Layout 2D căn ${u.code}</b> · ${TOWERS[sel.tower].cfg.name} · theo hồ sơ mặt bằng căn hộ · bấm ảnh để phóng to`
-    : `<b>Layout tham khảo</b> — cùng loại ${u.type} & diện tích với căn ${m.L.code} tầng điển hình; bố trí thực tế của ${u.code} tầng ${sel.floor} có thể đối xứng/xoay theo vị trí · bấm ảnh để phóng to`;
+    : `<b>Layout tham khảo</b> — cùng loại ${u.type} & diện tích với căn ${m.L.code} tầng ${m.L.fl[0]}–${m.L.fl[1]}; bố trí thực tế của ${u.code} tầng ${sel.floor} có thể đối xứng/xoay theo vị trí · bấm ảnh để phóng to`;
 }
 $('#uLayImg').addEventListener('click', () => $('#uCard').classList.toggle('zoom'));
 // Bấm ô bảng hàng → hiện thẻ thông số + mặt bằng 2D tầng (căn được tô sáng) trước; camera chưa bay.

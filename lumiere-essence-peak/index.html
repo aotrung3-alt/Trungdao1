@@ -155,6 +155,9 @@ body.hud-off #hud{display:none}
 #uCard .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 #uCard .hd small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 #uCard .body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;align-items:start}
+/* Ẩn sơ đồ chấm mặt bằng tầng trong thẻ căn — chỉ giữ layout 2D + thông số */
+#uCard .body>div:first-child{display:none}
+#uCard .body,#uCard.has-lay .body{grid-template-columns:1fr}
 #uPlan{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 50%,rgba(14,48,80,.75),rgba(4,22,41,.2));border-radius:12px;border:1px solid rgba(197,160,89,.18)}
 #uCard .cap{font-size:10.5px;color:var(--muted);margin-top:4px;text-align:center}
 #uLay{display:none;margin-bottom:10px}

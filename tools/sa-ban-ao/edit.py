@@ -8,28 +8,37 @@ Full=(2,2,1090)
 A=('A',)
 def S(b,r,c=Full): return ('S',b,r,c,'')
 def C(b,r,h,c=Full): return ('C',b,r,c,h)
-T=[
-('19676',.35,3.12,75,[(0,)+A,(1.05,)+S(8.4,1.4)]),
-('19676',3.42,4.36,75,[(0,)+A]),
-('19676',5.04,8.75,75,[(0,)+A]),
-('19676',10.3,15.95,75,[(0,)+S(54,1.6,(0,170,790)),(14.3,)+S(222,1.2)]),
-('19676',16.65,19.75,75,[(0,)+A]),
-('19676',20.45,24.95,75,[(0,)+C(63.2,1.0,'CHỈ VÀI CLICK'),(23.0,)+C(2.2,1.05,'SA BÀN ẢO 3D')]),
-('19676',25.9,28.6,75,[(0,)+C(4.25,1.6,'SA BÀN ẢO 3D'),(27.0,)+C(8.2,1.1,'GHI TÊN TỪNG VỊ TRÍ',(150,20,880))]),
-('19679',0,3.95,0,[(0,)+A,(1.75,)+C(24,2,'NGÀY · HOÀNG HÔN · ĐÊM'),(2.5,)+C(33.3,2.2,'BẮN PHÁO HOA',(80,0,900))]),
-('19679',4.6,9.5,0,[(0,)+C(45.48,1.0,'VÀO BẢNG HÀNG'),(5.85,)+C(52,1.5,'CĂN CÒN SÁNG LÊN',(0,150,800)),(6.95,)+C(57.5,.6,'GIÁ GHI NGAY TRONG Ô',(110,290,600)),(8.15,)+C(60,1.2,'MỖI MÀU MỘT LOẠI CĂN',(0,170,790))]),
-('19678',.3,6.95,60,[(0,)+A,(2.45,)+S(66.2,.4),(3.25,)+S(150.9,.6,(20,330,560)),(5.05,)+S(152.3,.25,(20,330,560))]),
-('19678',7.2,9.85,60,[(0,)+S(151.5,.25,(465,280,570)),(8.7,)+A]),
-('19677',0,4.15,60,[(0,)+A,(2.35,)+C(106,3.2,'SO SÁNH TỐI ĐA 4 CĂN',(140,130,830))]),
-('19677',4.55,9.65,60,[(0,)+A,(5.9,)+C(205.5,8,'ĐỔI VIEW TỪNG TẦNG'),(7.25,)+C(227,2.6,'KHOẢNG CÁCH THỰC TẾ',(200,130,770))]),
-('19682',0,3.05,60,[(0,)+A,(1.2,)+S(237,4.2)]),
-('19682',3.9,9.45,60,[(0,)+A,(6.05,)+S(275.7,3.0),(7.85,)+A]),
-('19681',0,6.0,0,[(0,)+A,(4.65,)+C(296,1.6,'SƠ ĐỒ Ở GÓC MÀN HÌNH',(500,20,590))]),
-('19681',6.55,9.65,0,[(0,)+C(305,1.5,'NỘI THẤT / BÀN GIAO'),(8.05,)+A]),
-('19683',.22,3.62,75,[(0,)+A]),
-('19683',4.2,9.5,75,[(0,)+S(2.2,1.6),(5.2,)+A]),
+def D(b,r,h,c,b2,r2,c2): return ('D',b,r,c,h,(b2,r2,c2))
+def V(b,r,h,x=200): return ('T',b,r,(x,2,684),h)
+TBL=(0,170,790)
+T=[ # clip, in, out, speaker crop y, layers, speed
+# --- opening: speaker
+('19738',1.0,4.95,150,[(0,)+A,(2.12,)+S(8.4,1.2),(4.1,)+A],1.05),
+('19738',9.98,12.78,150,[(0,)+A],1.05),
+('19738',13.02,13.95,150,[(0,)+S(54,1.6,TBL)],1.05),
+('19738',16.52,18.25,150,[(0,)+S(55.5,1.6,TBL),(17.4,)+S(224,1.2)],1.05),
+('19738',19.74,23.5,150,[(0,)+A,(20.68,)+S(66,.4),(22.05,)+S(107,1.5,(140,130,830))],1.1),
+('19738',24.42,26.0,150,[(0,)+S(146,.3)],1.1),
+('19738',26.46,27.95,150,[(0,)+A],1.1),
+# --- middle: site model only
+('19676',20.45,24.95,0,[(0,)+C(63.2,1.0,'CHỈ VÀI CLICK'),(23.0,)+V(2.2,1.05,'SA BÀN ẢO 3D',230)],1.1),
+('19676',25.9,28.6,0,[(0,)+V(4.25,1.6,'XOAY MỌI GÓC',230),(27.0,)+C(8.2,1.1,'GHI TÊN TỪNG VỊ TRÍ',(150,20,880))],1.1),
+('19682',3.98,9.3,0,[(0,)+C(144.0,1.0,'CHỌN CĂN BẤT KỲ'),(6.05,)+V(275.7,2.2,'BẤM VÀO LÀ ĐI'),(7.85,)+V(288.6,2.2,'NHƯ XEM NHÀ MẪU')],1.1),
+('19681',0,6.0,0,[(0,)+V(292.3,1.5,'TỰ ĐI TỪNG PHÒNG'),(1.2,)+V(297.5,2.6,'XOAY 360 ĐỘ'),(3.05,)+C(283.6,1.3,'BẤM TỰ CHẠY',(230,10,620)),(4.65,)+D(301,1.4,'SƠ ĐỒ Ở GÓC MÀN HÌNH',Full,301,1.4,(800,85,285))],1.12),
+('19681',6.55,9.65,0,[(0,)+V(305.5,1.5,'NỘI THẤT / BÀN GIAO',180),(8.05,)+D(308.6,1.3,'BẤM LÀ ĐỔI',Full,308.6,1.3,(240,45,420))],1.1),
+('19679',4.6,9.5,0,[(0,)+C(45.48,1.0,'VÀO BẢNG HÀNG'),(5.85,)+C(52,1.5,'CĂN CÒN SÁNG LÊN',(0,150,800)),(6.95,)+D(57.5,.6,'GIÁ GHI NGAY TRONG Ô',(0,170,790),57.5,.6,(110,330,520)),(8.15,)+C(60,1.2,'MỖI MÀU MỘT LOẠI CĂN',TBL)],1.05),
+('19678',.3,6.95,0,[(0,)+C(64.4,.9,'BẤM CĂN NÀO RA CĂN ĐÓ'),(2.45,)+D(66.2,.2,'DIỆN TÍCH · HƯỚNG · VIEW',(40,110,1000),151.5,.1,(60,325,470)),(5.05,)+D(147,.2,'GIÁ NIÊM YẾT · TT SỚM',(40,110,1000),152.95,.1,(60,325,470))],1.15),
+('19678',7.2,9.85,0,[(0,)+C(151.5,.25,'XEM TUỔI · PHONG THỦY',(465,280,570)),(8.7,)+C(151.5,.25,'HỢP HAY KHÔNG?',(468,345,510))],1.05),
+('19677',0,4.15,0,[(0,)+C(156.2,1.5,'SO SÁNH TỐI ĐA 4 CĂN'),(2.35,)+C(106,3.2,'ƯU · NHƯỢC ĐIỂM · GIÁ',(140,130,830))],1.0),
+('19677',4.55,9.65,0,[(0,)+V(221.5,1.2,'ĐỨNG BAN CÔNG'),(5.4,)+C(203.8,7,'ĐỔI VIEW TỪNG TẦNG'),(7.25,)+C(227,2.6,'KHOẢNG CÁCH THỰC TẾ',(200,130,770))],1.05),
+('19682',0,3.05,0,[(0,)+C(235.3,2.4,'KÉO GIỜ TỪ SÁNG TỚI TỐI'),(1.4,)+V(239.6,3.2,'NẮNG RA SAO, XEM NGAY',330)],1.0),
+('19679',0,3.95,0,[(0,)+V(17.6,3.2,'NGÀY · HOÀNG HÔN · ĐÊM'),(2.5,)+V(33.3,2.2,'BẮN PHÁO HOA',130)],1.0),
+# --- closing: speaker
+('19739',.52,3.8,150,[(0,)+A],1.05),
+('19739',4.02,4.72,150,[(0,)+A],1.05),
+('19739',4.98,9.0,150,[(0,)+A],1.05),
 ]
-SP=[1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.0,1.05,1.15,1.05,1.0,1.05,1.0,1.05,1.12,1.1,1.15,1.15]
+SP=[x[5] for x in T]; T=[x[:5] for x in T]
 assert len(SP)==len(T)
 CAP={
 '19676':"LUMIÈRE Essence Peak|2028 bàn giao,|chưa có nhà mẫu.|Muốn ưu đãi 20%|thì 31 tháng 1|phải ký.|Cùng một trục căn|lên mấy tầng,|chênh mấy trăm triệu,|view hồ lại giá khác.|Bỏ từng ấy tiền|không được xem thật|thì ai chẳng lăn tăn.|Giờ chỉ cần|vài click trên laptop|hay mở điện thoại|là xem trọn dự án.|Xoay mọi góc,|có gì đều ghi tên hết.",
@@ -81,6 +90,12 @@ for i,(k,a,b,y0,L) in enumerate(T):
     n=round((b-a)/SP[i]*24); segs.append((n0,n)); n0+=n
 TOT=n0
 caps=[]
+XC={'19738':[(1.0,2.16,'Anh chị tìm hiểu'),(2.16,2.9,'LUMIÈRE Essence Peak'),(2.9,4.16,'mà không có nhiều thời gian'),(4.16,4.95,'đi xem thực tế.'),
+(10.0,11.3,'Mà căn giá trị lớn'),(11.3,12.78,'thì không thể xem qua loa được,'),(13.02,13.95,'vì giá chênh'),(16.55,17.4,'rất nhiều giữa từng tầng'),(17.42,18.25,'và hướng view.'),
+(19.78,20.72,'Cùng diện tích'),(20.72,21.65,'mà khác thiết kế,'),(22.1,23.5,'đơn giá cũng chênh không nhiều.'),
+(24.45,25.4,'Mấy căn không vuông'),(25.4,26.8,'thì không biết'),(26.82,27.95,'trong nhà nhìn thế nào?')],
+'19739':[(.55,1.46,'Anh chị vào trải nghiệm'),(1.46,2.26,'sa bàn ảo tại'),(2.26,3.7,KEY),(4.05,4.72,'ưng căn nào,'),(5.0,5.78,'cứ để lại thông tin'),(5.78,6.82,'hoặc gọi hotline'),(6.82,7.9,'để em hỗ trợ nhé.')]}
+for k,l in XC.items(): caps+=[(k,)+x for x in l]
 for k,s in CAP.items():
     w=words(k); j=0
     for ph in s.split('|'):
@@ -99,18 +114,30 @@ def audio():
         q=480; y[:q]*=np.linspace(0,1,q); y[-q:]*=np.linspace(1,0,q); out.append(y)
     y=np.clip(np.concatenate(out),-1,1); y[-14400:]*=np.linspace(1,0,14400)
     w=wave.open('a.wav','wb'); w.setparams((1,2,48000,0,'NONE','')); w.writeframes((y*32000).astype(np.int16).tobytes()); w.close()
-def bro(B,L,t,t0):
-    _,kd,b,r,(x,y,w),h=L; el=t-t0
+def bro(B,b,r,c,el,PH=PH):
+    x,y,w=c; q=W/PH
     B.set(cv2.CAP_PROP_POS_FRAMES,int((b+el*r)*24)); im=B.read()[1]
-    z=1-.02*min(el,3); w2=w*z; h2=w2/1.5; x+= (w-w2)/2; y=min(y+(w/1.5-h2)/2,718-h2); y=max(y,0)
+    z=1-.02*min(el,3); w2=w*z; h2=w2/q; x+=(w-w2)/2; y=max(0,min(y+(w/q-h2)/2,718-h2))
     M=np.float32([[W/w2,0,-x*W/w2],[0,W/w2,-y*W/w2]])
     return cv2.warpAffine(im,M,(W,PH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+POL=['ƯU ĐÃI 20% cho cư dân Masterise Global Gate & người thân','Hạn ký: 31/01','Bàn giao: 2028','Xem sa bàn ảo: trungdaoproperty.com']
+def _tick():
+    f=F(38,'Bold'); d=ImageDraw.Draw(Image.new('RGB',(9,9))); g=70; L=int(sum(d.textlength(p,font=f)+g for p in POL)); im=Image.new('RGB',(L,76),(8,22,48)); d=ImageDraw.Draw(im); x=g/2
+    for i,p in enumerate(POL):
+        d.text((x,38),p,font=f,anchor='lm',fill=GOLD if i==0 else (255,255,255)); x+=d.textlength(p,font=f)+g
+        d.polygon([(x-g/2-9,38),(x-g/2,29),(x-g/2+9,38),(x-g/2,47)],fill=GOLD)
+    a=np.array(im)[...,::-1]; a=np.concatenate([a]*(2+W//L),1)
+    t='CHÍNH SÁCH BÁN HÀNG'; f=F(32); w=int(d.textlength(t,font=f))+44; p=Image.new('RGB',(w,76),GOLD); ImageDraw.Draw(p).text((w/2,38),t,font=f,anchor='mm',fill=(8,22,48))
+    return a,L,np.array(p)[...,::-1]
+TK,TL,TP=_tick(); TY=150
+def ticker(fr,n):
+    o=int(n*6.5)%TL; fr[TY:TY+76]=TK[:,o:o+W]; fr[TY:TY+76,:TP.shape[1]]=TP; fr[TY-3:TY]=GOLD[::-1]; fr[TY+76:TY+79]=GOLD[::-1]
 def render(ids,tag):
     P=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','18','-preset','fast','-threads','1','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709',f'p{tag}.mp4'],stdin=subprocess.PIPE)
     B=cv2.VideoCapture('B24.avi')
     for i in ids:
         k,a,b,y0,LL=T[i]; n=segs[i][1]
-        src=cv2.VideoCapture(('' if k=='19683' else 'c')+k+'.mp4'); f0=round(a*24); src.set(cv2.CAP_PROP_POS_FRAMES,f0); f=None; pos=f0
+        src=cv2.VideoCapture(k+'.mp4'); f0=round(a*24); src.set(cv2.CAP_PROP_POS_FRAMES,f0); f=None; pos=f0
         for j in range(n):
             t=a+j/24*SP[i]; want=round(t*24)
             while pos<=want:
@@ -118,21 +145,22 @@ def render(ids,tag):
             L=[x for x in LL if x[0]<=t+1e-6][-1]; t0=max(L[0],a); el=t-t0; kd=L[1]
             # alternate punch-in hides the jump cuts
             if kd=='A':
-                z=(1.06 if (i%2 and k=='19676') else 1.0)+.006*el; w=720/z; h=1280/z; x=(720-w)/2; y=(1280-h)*.3
+                z=(1.06 if (i in(1,6,20)) else 1.0)+.006*el; w=720/z; h=1280/z; x=(720-w)/2; y=(1280-h)*.3
                 fr=cv2.warpAffine(f,np.float32([[W/w,0,-x*W/w],[0,W/w,-y*W/w]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
             elif kd=='S':
-                fr=np.empty((H,W,3),np.float32); fr[:PH]=bro(B,L,t,t0)
+                fr=np.empty((H,W,3),np.float32); fr[:PH]=bro(B,*L[2:5],el)
                 fr[PH:]=cv2.resize(f[y0:y0+800],(W,H-PH),interpolation=cv2.INTER_CUBIC); fr[PH-3:PH+3]=GOLD[::-1]
                 if el<.17 and LL[max(0,LL.index(L)-1)][1]=='A':
                     e=1-(1-el/.17)**2; full=cv2.resize(f,(W,H),interpolation=cv2.INTER_LINEAR).astype(np.float32); fr=full*(1-e)+fr*e
             else:
-                im=bro(B,L,t,t0); s=cv2.resize(im,(160,107)); s=cv2.GaussianBlur(s,(0,0),6)[:, 50:110]
+                P1={'C':[(560,720)],'T':[(370,1130)],'D':[(370,560),(946,560)]}[kd]; src_=[L[2:5]]+([L[6]] if kd=='D' else [])
+                ims=[bro(B,*p,el,h) for p,(_,h) in zip(src_,P1)]
+                s=cv2.resize(ims[0],(160,107)); s=cv2.GaussianBlur(s,(0,0),6)[:,50:110]
                 fr=cv2.resize(s,(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)*.42+np.float32([22,12,5])
-                Y=560; fr[Y:Y+PH]=im; fr[Y-4:Y]=GOLD[::-1]; fr[Y+PH:Y+PH+4]=GOLD[::-1]; paste(fr,head_img(L[5]),370,min(1,el/.15+.2))
-            if k=='19676' and 5.2<=t<8.75: paste(fr,box_img('ƯU ĐÃI 20%','Hạn ký: 31/01'),1290,min(1,(t-5.2)/.2))
-            if k=='19683':
-                if t<3.7: paste(fr,box_img('ƯU ĐÃI 20%','Cư dân Masterise Global Gate & người thân'),1290,min(1,(t-.22)/.2+.1))
-                if t>=5.2: paste(fr,box_img(KEY,'Xem sa bàn ảo 3D  •  Liên hệ hotline'),1290,min(1,(t-5.2)/.2))
+                for im,(Y,h) in zip(ims,P1): fr[Y:Y+h]=im; fr[Y-4:Y]=GOLD[::-1]; fr[Y+h:Y+h+4]=GOLD[::-1]
+                paste(fr,head_img(L[5]),370 if kd=='C' else 229,min(1,el/.15+.2))
+            if k=='19739' and t>=2.26: paste(fr,box_img(KEY,'Trải nghiệm sa bàn ảo 3D  •  Gọi hotline'),1290,min(1,(t-2.26)/.2))
+            ticker(fr,segs[i][0]+j)
             for q,(ck,s,e,tx) in enumerate(caps):
                 if ck==k:
                     nx=caps[q+1][1] if q+1<len(caps) and caps[q+1][0]==k else 99

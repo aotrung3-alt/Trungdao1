@@ -40,11 +40,10 @@ for (k,a,b,_,LL),sp,(f0,n) in zip(T,SP,segs):
     L=[x for x in LL if x[0]<=a+1e-6][-1:]+[x for x in LL if x[0]>a+1e-6]
     for x in L:
         at=f0/24+(max(x[0],a)-a)/sp; kd=x[1]
-        if prev and (kd!=prev or (kd=='C' and x[5]!=ph)):
-            up=kd!='A'; put(at-.2,whoosh(.45 if up else .34,up),-17 if up else -23,.25*(-1)**len(log),'whoosh')
-        prev=kd; ph=x[5] if kd=='C' else ''
+        if prev and (kd!=prev or (kd not in 'AS' and x[5]!=ph)):
+            up=kd!='A'; put(max(0,at-.2),whoosh(.45 if up else .34,up),(-18 if len(log)%2 else -21) if up else -24,.25*(-1)**len(log),'whoosh')
+        prev=kd; ph=x[5] if kd not in 'AS' else ''
 E=lambda k,t,x,db,nm,pan=0:put(otime(k,t),x,db,pan,nm)
-E('19676',5.2,pop(420),-14,'pop'); E('19676',5.28,bell(1318,.9),-24,'bell')
 for t in(21.6,21.85): E('19676',t,click(),-15,'click')
 E('19676',23.4,pop(560),-18,'pop')
 for t,f in((.5,1046),(1.2,880),(1.9,659)): E('19679',t,bell(f,.8),-23,'bell')
@@ -60,8 +59,9 @@ E('19677',7.35,pop(620),-16,'pop'); E('19677',8.4,tick(2400),-20,'tick')
 for i in range(9): E('19682',.3+i*.14,tick(1500-70*i),-24,'slider')
 E('19682',6.15,click(),-15,'click'); E('19682',6.7,bell(1318,1.3),-17,'elevator')
 E('19681',3.42,click(),-15,'click'); E('19681',5.1,pop(600),-18,'pop'); E('19681',8.95,click(),-14,'click')
-E('19683',.32,pop(420),-15,'pop'); E('19683',5.26,pop(480),-13,'pop'); E('19683',5.3,bell(1568,1.),-23,'bell')
-E('19683',8.15,chime(),-18,'end')
+E('19738',2.2,pop(480),-17,'pop'); E('19738',24.5,pop(420),-17,'pop')
+for i,t in enumerate((16.6,16.85,17.1)): E('19738',t,pop(480+90*i),-20,'pop')
+E('19739',2.28,pop(480),-13,'pop'); E('19739',2.32,bell(1568,1.),-23,'bell'); E('19739',7.85,chime(),-18,'end')
 y=np.clip(buf[:TOT*2000],-1,1); y[-9600:]*=np.linspace(1,0,9600)[:,None]
 w=wave.open('sfx.wav','wb'); w.setparams((2,2,R,0,'NONE','')); w.writeframes((y*32767).astype(np.int16).tobytes()); w.close()
 print(len(log),'sfx'); print(sorted(log))

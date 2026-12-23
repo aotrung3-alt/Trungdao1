@@ -27,7 +27,7 @@ T=[
 ('19683',.22,3.62,75,[(0,)+A]),
 ('19683',4.2,9.5,75,[(0,)+S(2.2,1.6),(5.2,)+A]),
 ]
-SP=[1.18,1.12,1.0,1.15,1.08,1.0,1.05,1.15,1.05,1.0,1.05,1.0,1.05,1.12,1.1,1.15,1.15]
+SP=[1.0,1.0,1.0,1.06,1.05,1.0,1.05,1.15,1.05,1.0,1.05,1.0,1.05,1.12,1.1,1.15,1.15]
 assert len(SP)==len(T)
 CAP={
 '19676':"LUMIÈRE Essence Peak|2028 bàn giao,|chưa có nhà mẫu.|Muốn ưu đãi 20%|thì 31 tháng 1|phải ký.|Cùng một trục căn|lên mấy tầng,|chênh mấy trăm triệu,|view hồ lại giá khác.|Bỏ từng ấy tiền|không được xem thật|thì ai chẳng lăn tăn.|Giờ chỉ cần|vài click trên laptop|hay mở điện thoại|là xem trọn dự án.|Xoay mọi góc,|có gì đều ghi tên hết.",

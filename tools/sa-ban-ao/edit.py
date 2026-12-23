@@ -13,13 +13,13 @@ def V(b,r,h,x=200): return ('T',b,r,(x,2,684),h)
 TBL=(0,170,790)
 T=[ # clip, in, out, speaker crop y, layers, speed
 # --- opening: speaker
-('19738',1.0,4.95,150,[(0,)+A,(2.12,)+S(8.4,1.2),(4.1,)+A],1.05),
-('19738',9.98,12.78,150,[(0,)+A],1.05),
-('19738',13.02,13.95,150,[(0,)+S(54,1.6,TBL)],1.05),
-('19738',16.52,18.25,150,[(0,)+S(55.5,1.6,TBL),(17.4,)+S(224,1.2)],1.05),
-('19738b',19.74,23.5,150,[(0,)+A,(20.68,)+S(66,.4),(22.05,)+S(107,1.5,(140,130,830))],1.1),
-('19738',24.42,26.0,150,[(0,)+S(146,.3)],1.1),
-('19738',26.46,27.95,150,[(0,)+A],1.1),
+('19738',1.0,4.95,200,[(0,)+A,(2.12,)+S(8.4,1.2),(4.1,)+A],1.05),
+('19738',9.98,12.78,200,[(0,)+A],1.05),
+('19738',13.02,13.95,200,[(0,)+S(54,1.6,TBL)],1.05),
+('19738',16.52,18.25,200,[(0,)+S(55.5,1.6,TBL),(17.4,)+S(224,1.2)],1.05),
+('19738b',19.74,23.5,200,[(0,)+A,(20.68,)+S(66,.4),(22.05,)+S(107,1.5,(140,130,830))],1.1),
+('19738',24.42,26.0,200,[(0,)+S(146,.3)],1.1),
+('19738',26.46,27.95,200,[(0,)+A],1.1),
 # --- middle: site model only
 ('19676',20.45,24.95,0,[(0,)+C(63.2,1.0,'CHỈ VÀI CLICK'),(23.0,)+V(2.2,1.05,'SA BÀN ẢO 3D',230)],1.1),
 ('19676',25.9,28.6,0,[(0,)+V(4.25,1.6,'XOAY MỌI GÓC',230),(27.0,)+C(8.2,1.1,'GHI TÊN TỪNG VỊ TRÍ',(150,20,880))],1.1),
@@ -34,9 +34,9 @@ T=[ # clip, in, out, speaker crop y, layers, speed
 ('19682',0,3.05,0,[(0,)+C(235.3,2.4,'KÉO GIỜ TỪ SÁNG TỚI TỐI'),(1.4,)+V(239.6,3.2,'NẮNG RA SAO, XEM NGAY',330)],1.0),
 ('19679',0,3.95,0,[(0,)+V(17.6,3.2,'NGÀY · HOÀNG HÔN · ĐÊM'),(2.5,)+V(33.3,2.2,'BẮN PHÁO HOA',130)],1.0),
 # --- closing: speaker
-('19739',.52,3.8,150,[(0,)+A],1.05),
-('19739',4.02,4.72,150,[(0,)+A],1.05),
-('19739',4.98,9.0,150,[(0,)+A],1.05),
+('19739',.52,3.8,200,[(0,)+A],1.05),
+('19739',4.02,4.72,200,[(0,)+A],1.05),
+('19739',4.98,9.0,200,[(0,)+A],1.05),
 ]
 SP=[x[5] for x in T]; T=[x[:5] for x in T]
 assert len(SP)==len(T)
@@ -120,7 +120,7 @@ def bro(B,b,r,c,el,PH=PH):
     z=1-.02*min(el,3); w2=w*z; h2=w2/q; x+=(w-w2)/2; y=max(0,min(y+(w/q-h2)/2,718-h2))
     M=np.float32([[W/w2,0,-x*W/w2],[0,W/w2,-y*W/w2]])
     return cv2.warpAffine(im,M,(W,PH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
-POL=['ƯU ĐÃI 20% cho khách Masterise Global Gate & người thân','Ký HĐMB đến 31/01/2027','THANH TOÁN SỚM CK 17%','THANH TOÁN TIẾN ĐỘ CK 8%','VAY 70% · HTLS 0%','HỖ TRỢ PHÍ QUẢN LÝ 24 THÁNG']
+POL=['ƯU ĐÃI 20% cho khách Masterise Global Gate & người thân','CỘNG THÊM CK 17% khi thanh toán sớm','HOẶC CỘNG THÊM CK 8% khi thanh toán tiến độ','Ký HĐMB đến 31/01/2027','VAY 70% · HTLS 0%','HỖ TRỢ PHÍ QUẢN LÝ 24 THÁNG']
 def _tick():
     f=F(38,'Bold'); d=ImageDraw.Draw(Image.new('RGB',(9,9))); g=70; L=int(sum(d.textlength(p,font=f)+g for p in POL)); im=Image.new('RGB',(L,76),(8,22,48)); d=ImageDraw.Draw(im); x=g/2
     for i,p in enumerate(POL):
@@ -148,8 +148,10 @@ def render(ids,tag):
                 z=(1.06 if (i in(1,6,20)) else 1.0)+.006*el; w=720/z; h=1280/z; x=(720-w)/2; y=(1280-h)*.3
                 fr=cv2.warpAffine(f,np.float32([[W/w,0,-x*W/w],[0,W/w,-y*W/w]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
             elif kd=='S':
-                fr=np.empty((H,W,3),np.float32); fr[:PH]=bro(B,*L[2:5],el)
-                fr[PH:]=cv2.resize(f[y0:y0+800],(W,H-PH),interpolation=cv2.INTER_CUBIC); fr[PH-3:PH+3]=GOLD[::-1]
+                # policy ticker on its own dark strip, footage below it, speaker under that
+                Y1,Y2=232,892; im=bro(B,*L[2:5],el,Y2-Y1); bg=cv2.GaussianBlur(cv2.resize(im,(160,98)),(0,0),6)
+                fr=np.empty((H,W,3),np.float32); fr[:Y1]=cv2.resize(bg[:30],(W,Y1),interpolation=cv2.INTER_CUBIC).astype(np.float32)*.3+np.float32([22,12,5]); fr[Y1:Y2]=im
+                fr[Y2:]=cv2.resize(f[y0:y0+685],(W,H-Y2),interpolation=cv2.INTER_CUBIC); fr[Y2-3:Y2+3]=GOLD[::-1]
                 if el<.17 and LL[max(0,LL.index(L)-1)][1]=='A':
                     e=1-(1-el/.17)**2; full=cv2.resize(f,(W,H),interpolation=cv2.INTER_LINEAR).astype(np.float32); fr=full*(1-e)+fr*e
             else:

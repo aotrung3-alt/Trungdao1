@@ -120,18 +120,18 @@ def bro(B,b,r,c,el,PH=PH):
     z=1-.02*min(el,3); w2=w*z; h2=w2/q; x+=(w-w2)/2; y=max(0,min(y+(w/q-h2)/2,718-h2))
     M=np.float32([[W/w2,0,-x*W/w2],[0,W/w2,-y*W/w2]])
     return cv2.warpAffine(im,M,(W,PH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
-POL=['ƯU ĐÃI 20% cho cư dân Masterise Global Gate & người thân','Hạn ký: 31/01','Bàn giao: 2028','Xem sa bàn ảo: trungdaoproperty.com']
+POL=['ƯU ĐÃI 20% cho khách Masterise Global Gate & người thân','Ký HĐMB đến 31/01/2027','THANH TOÁN SỚM CK 17%','THANH TOÁN TIẾN ĐỘ CK 8%','VAY 70% · HTLS 0%','HỖ TRỢ PHÍ QUẢN LÝ 24 THÁNG']
 def _tick():
     f=F(38,'Bold'); d=ImageDraw.Draw(Image.new('RGB',(9,9))); g=70; L=int(sum(d.textlength(p,font=f)+g for p in POL)); im=Image.new('RGB',(L,76),(8,22,48)); d=ImageDraw.Draw(im); x=g/2
     for i,p in enumerate(POL):
-        d.text((x,38),p,font=f,anchor='lm',fill=GOLD if i==0 else (255,255,255)); x+=d.textlength(p,font=f)+g
+        d.text((x,38),p,font=f,anchor='lm',fill=GOLD if i%2==0 else (255,255,255)); x+=d.textlength(p,font=f)+g
         d.polygon([(x-g/2-9,38),(x-g/2,29),(x-g/2+9,38),(x-g/2,47)],fill=GOLD)
     a=np.array(im)[...,::-1]; a=np.concatenate([a]*(2+W//L),1)
-    t='CHÍNH SÁCH BÁN HÀNG'; f=F(32); w=int(d.textlength(t,font=f))+44; p=Image.new('RGB',(w,76),GOLD); ImageDraw.Draw(p).text((w/2,38),t,font=f,anchor='mm',fill=(8,22,48))
+    t='LUMIÈRE Essence Peak'; f=F(32); w=int(d.textlength(t,font=f))+44; p=Image.new('RGB',(w,76),GOLD); ImageDraw.Draw(p).text((w/2,38),t,font=f,anchor='mm',fill=(8,22,48))
     return a,L,np.array(p)[...,::-1]
 TK,TL,TP=_tick(); TY=150
 def ticker(fr,n):
-    o=int(n*6.5)%TL; fr[TY:TY+76]=TK[:,o:o+W]; fr[TY:TY+76,:TP.shape[1]]=TP; fr[TY-3:TY]=GOLD[::-1]; fr[TY+76:TY+79]=GOLD[::-1]
+    o=int(n*6.5-TP.shape[1]+10)%TL; fr[TY:TY+76]=TK[:,o:o+W]; fr[TY:TY+76,:TP.shape[1]]=TP; fr[TY-3:TY]=GOLD[::-1]; fr[TY+76:TY+79]=GOLD[::-1]
 def render(ids,tag):
     P=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','18','-preset','fast','-threads','1','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709',f'p{tag}.mp4'],stdin=subprocess.PIPE)
     B=cv2.VideoCapture('B24.avi')

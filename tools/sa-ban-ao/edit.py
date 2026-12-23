@@ -18,8 +18,8 @@ T=[ # clip, in, out, speaker crop y, layers, speed
 ('19738',13.02,13.95,200,[(0,)+S(54,1.6,TBL)],1.05),
 ('19738',16.52,18.25,200,[(0,)+S(55.5,1.6,TBL),(17.4,)+S(224,1.2)],1.05),
 ('19738b',19.74,23.5,200,[(0,)+A,(20.68,)+S(66,.4),(22.05,)+S(107,1.5,(140,130,830))],1.1),
-('19738',24.42,26.0,200,[(0,)+S(146,.3)],1.1),
-('19738',26.46,27.95,200,[(0,)+A],1.1),
+('19738',24.42,26.0,200,[(0,)+S('ch06.png',0)],1.1),
+('19738',26.46,27.95,200,[(0,)+S('ch06.png',1.58)],1.1),
 # --- middle: site model only
 ('19676',20.45,24.95,0,[(0,)+C(63.2,1.0,'CHỈ VÀI CLICK'),(23.0,)+V(2.2,1.05,'SA BÀN ẢO 3D',230)],1.1),
 ('19676',25.9,28.6,0,[(0,)+V(4.25,1.6,'XOAY MỌI GÓC',230),(27.0,)+C(8.2,1.1,'GHI TÊN TỪNG VỊ TRÍ',(150,20,880))],1.1),
@@ -116,6 +116,9 @@ def audio():
     w=wave.open('a.wav','wb'); w.setparams((1,2,48000,0,'NONE','')); w.writeframes((y*32000).astype(np.int16).tobytes()); w.close()
 def bro(B,b,r,c,el,PH=PH):
     x,y,w=c; q=W/PH
+    if isinstance(b,str):   # still image overlay, slow push-in; r = seconds already shown
+        im=cv2.imread(b); h0,w0=im.shape[:2]; z=1-.012*(el+r); w2=w0*z; h2=h0*z; k=W/w2
+        return cv2.warpAffine(cv2.GaussianBlur(im,(0,0),.7),np.float32([[k,0,-(w0-w2)*.5*k],[0,k,-(h0-h2)*.5*k]]),(W,PH),flags=cv2.INTER_AREA)
     B.set(cv2.CAP_PROP_POS_FRAMES,int((b+el*r)*24)); im=B.read()[1]
     z=1-.02*min(el,3); w2=w*z; h2=w2/q; x+=(w-w2)/2; y=max(0,min(y+(w/q-h2)/2,718-h2))
     M=np.float32([[W/w2,0,-x*W/w2],[0,W/w2,-y*W/w2]])

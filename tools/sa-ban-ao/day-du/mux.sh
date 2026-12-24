@@ -1,0 +1,1 @@
+ffmpeg -v error -y -f concat -i l.txt -i a.wav -i sfx.wav -filter_complex "[1:a]highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,pan=stereo|c0=c0|c1=c0[v];[v][2:a]amix=2:normalize=0:duration=first,alimiter=limit=0.84:level=0[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out.mp4

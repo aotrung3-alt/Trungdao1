@@ -13,10 +13,10 @@ def V(b,r,h,x=200): return ('T',b,r,(x,2,684),h)
 TBL=(0,170,790)
 # footage time: t = 5:13 recording, 1000+t = clip 19769 (tower next door), 2000+t = clip 19770 (row houses)
 R=[ # clip, in, out, speaker crop y, layers, speed   (pauses inside are removed automatically)
-('19765',.54,9.24,200,[(0,)+A,(4.55,)+S(57.5,.5,TBL),(5.78,)+S(2000.3,1.0)],1.14),
+('19765',.54,9.24,200,[(0,)+S('poster.png',0),(4.55,)+S(57.5,.5,TBL),(5.78,)+S(2000.3,1.0)],1.14),
 ('19765',10.06,10.55,200,[(0,)+A],1.14),
-('19765',11.27,28.68,200,[(0,)+A,(12.95,)+S(2016.8,.2,(0,228,500)),(15.55,)+S(229.55,.27,(508,230,480)),(20.0,)+S(1001.6,2.2),(22.8,)+S(1008.5,2.6),(25.2,)+A],1.14),
-('19768',.42,15.08,130,[(0,)+A,(3.6,)+S(52,1.6,(0,150,800)),(5.55,)+D(147,.2,'NIÊM YẾT · THANH TOÁN SỚM',(40,110,1000),152.95,.1,(60,325,470)),(7.8,)+A,(9.9,)+D(2001,.4,'TẦNG 6 SO VỚI TẦNG 12',(290,150,800),2016.6,.3,(290,150,800)),(12.8,)+S(230.05,.15,(508,230,480)),(14.3,)+S(1001.6,2)],1.15),
+('19765',11.27,28.68,200,[(0,)+A,(12.95,)+S(2016.8,.2,(0,195,500)),(15.55,)+S(229.55,.27,(508,205,480)),(20.0,)+S(1001.6,2.2),(22.8,)+S(1008.5,2.6),(25.2,)+A],1.14),
+('19768',.42,15.08,130,[(0,)+A,(3.6,)+S(52,1.6,(0,150,800)),(5.55,)+D(147,.2,'NIÊM YẾT · THANH TOÁN SỚM',(40,110,1000),152.95,.1,(60,325,470)),(7.8,)+A,(9.9,)+D(2001,.4,'TẦNG 6 SO VỚI TẦNG 12',(290,150,800),2016.6,.3,(290,150,800)),(12.8,)+S(230.05,.15,(508,205,480)),(14.3,)+S(1001.6,2)],1.15),
 ('19768',15.62,19.42,130,[(0,)+S(1003,4),(16.75,)+A,(18.0,)+S(1008.8,3.4)],1.15),
 # --- features carried over from the first video (voice only, fully covered)
 ('19676',20.45,24.95,0,[(0,)+C(63.2,1.0,'CHỈ VÀI CLICK'),(23.0,)+V(2.2,1.05,'SA BÀN ẢO 3D',230)],1.1),
@@ -137,23 +137,13 @@ def bro(B,b,r,c,el,PH=PH):
     x,y,w=c; q=W/PH
     if isinstance(b,str):   # still image overlay, slow push-in; r = seconds already shown
         im=cv2.imread(b); h0,w0=im.shape[:2]; z=1-.012*(el+r); w2=w0*z; h2=h0*z; k=W/w2
+        if b=='poster.png':   # bottom-aligned, plain green continues above it
+            return cv2.warpAffine(cv2.GaussianBlur(im,(0,0),.5),np.float32([[k,0,-(w0-w2)*.5*k],[0,k,PH-h0*k+(h0-h2)*.5*k]]),(W,PH),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE)
         return cv2.warpAffine(cv2.GaussianBlur(im,(0,0),.7),np.float32([[k,0,-(w0-w2)*.5*k],[0,k,(PH-h0*k)*.5]]),(W,PH),flags=cv2.INTER_AREA,borderValue=(255,255,255))
     B.set(cv2.CAP_PROP_POS_FRAMES,int((b+el*r)*24)); im=B.read()[1]
     z=1-.02*min(el,3); w2=w*z; h2=w2/q; x+=(w-w2)/2; y=max(0,min(y+(w/q-h2)/2,718-h2))
     M=np.float32([[W/w2,0,-x*W/w2],[0,W/w2,-y*W/w2]])
     return cv2.warpAffine(im,M,(W,PH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
-POL=['ƯU ĐÃI 20% cho khách Masterise Global Gate & người thân','CỘNG THÊM CK 17% khi thanh toán sớm','HOẶC CỘNG THÊM CK 8% khi thanh toán tiến độ','Ký HĐMB đến 31/01/2027','VAY 70% · HTLS 0%','HỖ TRỢ PHÍ QUẢN LÝ 24 THÁNG']
-def _tick():
-    f=F(38,'Bold'); d=ImageDraw.Draw(Image.new('RGB',(9,9))); g=70; L=int(sum(d.textlength(p,font=f)+g for p in POL)); im=Image.new('RGB',(L,76),(8,22,48)); d=ImageDraw.Draw(im); x=g/2
-    for i,p in enumerate(POL):
-        d.text((x,38),p,font=f,anchor='lm',fill=GOLD if i%2==0 else (255,255,255)); x+=d.textlength(p,font=f)+g
-        d.polygon([(x-g/2-9,38),(x-g/2,29),(x-g/2+9,38),(x-g/2,47)],fill=GOLD)
-    a=np.array(im)[...,::-1]; a=np.concatenate([a]*(2+W//L),1)
-    t='LUMIÈRE Essence Peak'; f=F(32); w=int(d.textlength(t,font=f))+44; p=Image.new('RGB',(w,76),GOLD); ImageDraw.Draw(p).text((w/2,38),t,font=f,anchor='mm',fill=(8,22,48))
-    return a,L,np.array(p)[...,::-1]
-TK,TL,TP=_tick(); TY=150
-def ticker(fr,n):
-    o=int(n*6.5-TP.shape[1]+10)%TL; fr[TY:TY+76]=TK[:,o:o+W]; fr[TY:TY+76,:TP.shape[1]]=TP; fr[TY-3:TY]=GOLD[::-1]; fr[TY+76:TY+79]=GOLD[::-1]
 def render(ids,tag):
     P=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','18','-preset','fast','-threads','1','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709',f'p{tag}.mp4'],stdin=subprocess.PIPE)
     B=[cv2.VideoCapture(f) for f in('B24.avi','B69.avi','B70.avi')]
@@ -170,10 +160,10 @@ def render(ids,tag):
                 z=(1.06 if i%2 else 1.0)+.006*el; w=720/z; h=1280/z; x=(720-w)/2; y=(1280-h)*.3
                 fr=cv2.warpAffine(f,np.float32([[W/w,0,-x*W/w],[0,W/w,-y*W/w]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
             elif kd=='S':
-                # policy ticker on its own dark strip, footage below it, speaker under that
-                Y1,Y2=232,892; im=bro(B,*L[2:5],el,Y2-Y1); bg=cv2.GaussianBlur(cv2.resize(im,(160,98)),(0,0),6)
-                fr=np.empty((H,W,3),np.float32); fr[:Y1]=cv2.resize(bg[:30],(W,Y1),interpolation=cv2.INTER_CUBIC).astype(np.float32)*.3+np.float32([22,12,5]); fr[Y1:Y2]=im
-                fr[Y2:]=cv2.resize(f[y0:y0+685],(W,H-Y2),interpolation=cv2.INTER_CUBIC); fr[Y2-3:Y2+3]=GOLD[::-1]
+                # footage on top, speaker below
+                Y2=PH; im=bro(B,*L[2:5],el)
+                fr=np.empty((H,W,3),np.float32); fr[:Y2]=im
+                fr[Y2:]=cv2.resize(f[y0:y0+800],(W,H-Y2),interpolation=cv2.INTER_CUBIC); fr[Y2-3:Y2+3]=GOLD[::-1]
                 if el<.17 and LL[max(0,LL.index(L)-1)][1]=='A':
                     e=1-(1-el/.17)**2; full=cv2.resize(f,(W,H),interpolation=cv2.INTER_LINEAR).astype(np.float32); fr=full*(1-e)+fr*e
             else:
@@ -184,7 +174,6 @@ def render(ids,tag):
                 for im,(Y,h) in zip(ims,P1): fr[Y:Y+h]=im; fr[Y-4:Y]=GOLD[::-1]; fr[Y+h:Y+h+4]=GOLD[::-1]
                 paste(fr,head_img(L[5]),370 if kd=='C' else 229,min(1,el/.15+.2))
             if k=='19764' and t>=2.92: paste(fr,box_img(KEY,'Tự kiểm chứng trên sa bàn ảo 3D'),1290,min(1,(t-2.92)/.2))
-            ticker(fr,segs[i][0]+j)
             for q,(ck,s,e,tx) in enumerate(caps):
                 if ck==k:
                     nx=caps[q+1][1] if q+1<len(caps) and caps[q+1][0]==k else 99

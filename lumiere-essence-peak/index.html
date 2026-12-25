@@ -4017,7 +4017,7 @@ function renderBalcCard() {
   } else {
     const f = balc.f, view = viewOf(balc.tower, f, u);
     const v1 = f >= 28 ? 'Tầng cao: view thoáng, vượt mái thấp tầng & cây xanh' : f >= 14 ? 'Tầng trung: view mở, cân bằng độ cao & kết nối nội khu' : 'Tầng thấp: gần nội khu, hồ bơi & tàu cao tốc';
-    const v2 = /Đông Nam|Nam/.test(wn) && !/Tây/.test(wn) ? `Hướng ${wn}: mát, đón gió nồm — hướng được ưa chuộng` : /Đông/.test(wn) ? `Hướng ${wn}: nắng sáng dịu, chiều mát` : /Tây/.test(wn) ? `Hướng ${wn}: nắng chiều — nên dùng rèm/kính Low-E` : `Hướng ${wn}: ánh sáng ổn định, ít nắng trực tiếp`;
+    const v2 = /Đông Nam|Nam/.test(wn) && !/Tây/.test(wn) ? `Hướng ${wn}: mát, đón gió nồm — hướng được ưa chuộng` : /Đông/.test(wn) ? `Hướng ${wn}: nắng sáng dịu, chiều mát` : /Tây/.test(wn) ? `Hướng ${wn}: nắng chiều — bàn giao kính Low-E đã giảm nóng, nên thêm rèm` : `Hướng ${wn}: ánh sáng ổn định, ít nắng trực tiếp`;
     const v3 = u.lift || u.area >= 110 ? 'Phù hợp: tích sản · gia đình đa thế hệ' : u.area < 55 ? 'Phù hợp: đầu tư cho thuê · dòng tiền ổn định' : u.area < 90 ? 'Phù hợp: gia đình trẻ ở thực · đầu tư' : 'Phù hợp: ở thực cho gia đình 3–4 người';
     el.innerHTML = `<div class="h"><div class="ti">${T.cfg.name} • Tầng ${f} • ${u.code}</div>${u.lift ? '<span class="pl">PRIVATE LIFT</span>' : ''}<span class="tg">${el.classList.contains('mini') ? '+' : '–'}</span></div>
       <dl><dt>Loại căn</dt><dd>${u.type}${u.loai ? ' · ' + u.loai : ''}</dd>
@@ -4056,7 +4056,7 @@ function updateSunBadge() {
   else if (s.el < 10) t = clockH < 12 ? `${hh} • Nắng sớm xiên nhẹ • Mát mẻ` : `${hh} • Hoàng hôn hướng ${windName(s.az)} • Ánh vàng ấm`;
   else if (clockH < 10) t = `${hh} • Nắng sáng dịu • Mát mẻ`;
   else if (clockH < 14) t = `${hh} • Nắng trưa ${s.el > 70 ? 'gần đỉnh đầu' : 'gắt'} • Nên che rèm`;
-  else t = `${hh} • Nắng chiều ${windName(s.az)} • Nên kéo rèm Low-E`;
+  else t = `${hh} • Nắng chiều ${windName(s.az)} • Kính Low-E bàn giao đã giảm nóng, kéo thêm rèm`;
   $('#sunBadge').textContent = t;
 }
 // ---- La bàn ngang (compass tape) & radar phễu tầm nhìn
@@ -4607,7 +4607,7 @@ function unitPosLines(tw, f, u, F = unitFace(tw, f, u)) {
     else if (f === 5) add('w', `≈${h} m: ngang mái dãy liền kề Tinh Hoa, tầm nhìn chưa thoáng hẳn`);
     else if (f <= 17) add('g', `≈${h} m: đã vượt mái dãy liền kề (~18 m), nhìn thoáng ra phân khu Tinh Hoa`);
     else add('g', `≈${h} m: toàn cảnh sông Hồng & thấp tầng Tinh Hoa phía Tây Nam`);
-    add(F.w === 'Tây' || F.w === 'Tây Nam' ? 'x' : 'w', `Hướng ${F.w}: nắng chiều gắt mùa hè — nên rèm cản nhiệt / kính Low-E`);
+    add('w', `Hướng ${F.w}: có nắng chiều mùa hè — kính Low-E bàn giao đã cản bớt nhiệt, chỉ cần thêm rèm`);
   } else if (F.k === 'court') {
     if (f <= 3) add('w', `Nhìn xuống bể bơi resort, sân pickleball nội khu — buổi tối có thể ồn (ưu tiên T4–5 trở lên)`);
     else if (f <= 11) add('g', `Nhìn xuống bể bơi, vườn nhiệt đới, sân chơi trẻ em nội khu — yên tĩnh hơn mặt đường`);
@@ -4640,7 +4640,8 @@ function unitPosLines(tw, f, u, F = unitFace(tw, f, u)) {
 function ageEval(tw, f, u, p, F = unitFace(tw, f, u)) {
   const fit = ageFit(p, f), why = [], P = PERSONAS[p], add = (k, t) => why.push({ k, t });
   let sc = fit === 2 ? 2 : fit === 1 ? 1 : -1;
-  add(fit === 2 ? 'g' : fit === 1 ? 'w' : 'x', fit === 2 ? `Tầng ${f} nằm trong khoảng hợp nhất ${rangesTxt(P.best)}` : fit === 1 ? `Tầng ${f} thuộc khoảng hợp ${rangesTxt(P.ok)} (hợp nhất ${rangesTxt(P.best)})` : `Tầng ${f} ngoài khoảng gợi ý (hợp nhất ${rangesTxt(P.best)}, hợp ${rangesTxt(P.ok)})`);
+  const lo = Math.min(...P.best.map((r) => r[0]));
+  add(fit === 2 ? 'g' : fit === 1 ? 'w' : 'x', fit === 2 ? `Tầng ${f} là tầng đẹp nhất cho nhóm khách này (${rangesTxt(P.best)})` : fit === 1 ? `Tầng ${f} ở mức chấp nhận được — tầng đẹp nhất cho nhóm này là ${rangesTxt(P.best)}` : `Tầng ${f} ${f < lo ? 'thấp' : 'cao'} hơn tầng nên ở cho nhóm này — đẹp nhất ${rangesTxt(P.best)}, chấp nhận được ${rangesTxt(P.ok)}`);
   const road = F.k === 'road', h = mH(f), small = /^1|Studio/.test(u.type);
   if (p === 'senior') {
     if (road && f <= 11) { sc -= 2; add('x', `Mặt Trường Sa ở ≈${h} m còn ồn — người lớn tuổi rất nhạy tiếng ồn giao thông`); }
@@ -4655,18 +4656,18 @@ function ageEval(tw, f, u, p, F = unitFace(tw, f, u)) {
     else if (road && f <= 11) { sc -= 1; add('x', 'Mặt Trường Sa: còn ồn, bụi giao thông'); }
     if (F.k === 'court' && f >= 4) { sc += 1; add('g', 'Nhìn xuống sân chơi trẻ em, bể bơi nội khu — dễ trông con'); }
     if (F.k === 'lake') { sc += 1; add('g', 'Mặt hồ, gần Wonderland — không gian cho trẻ vận động'); }
-    if (small) { sc -= 1; add('x', `Căn ${u.type} ${u.area.toFixed(1).replace('.', ',')} m² chật cho gia đình có con`); }
+    if (small) { sc -= 1; add('x', `Căn ${u.type} chỉ 1 phòng ngủ — không có phòng riêng cho con`); }
   } else if (p === 'biz') {
     if (u.lift) { sc += 1; add('g', 'Thang máy riêng mở thẳng vào nhà — riêng tư, đẳng cấp'); }
     if (F.k === 'lake') { sc += 1; add('g', 'View trực diện Hồ Thiên Nga — giữ giá & thanh khoản tốt nhất'); }
     if (road && f <= 11) { sc -= 1; add('x', 'Mặt đường tầng thấp — kém sang, ồn'); }
-    if (small) { sc -= 1; add('x', `Căn ${u.type} nhỏ so với nhu cầu ở thực của gia đình lõi`); }
+    if (small) { sc -= 1; add('x', `Căn ${u.type} ít phòng ngủ so với nhu cầu ở thực của gia đình lõi`); }
   } else {
     if (f >= 18 && F.k !== 'court' && F.k !== 'tmdv') { sc += 1; add('g', `≈${h} m: view ${F.k === 'lake' ? 'hồ' : F.k === 'low' ? 'sông Hồng' : 'đại lộ & Metro về đêm'} — hợp gu người trẻ`); }
     if (u.area > 100) { sc -= 1; add('x', `Diện tích ${u.area.toFixed(1).replace('.', ',')} m² lớn so với nhu cầu, áp lực tài chính`); }
     if (road && f <= 5) { sc -= 1; add('x', 'Tầng thấp mặt đường: ồn, khó cho thuê lại giá tốt'); }
   }
-  const verdict = sc >= 3 ? ['Rất hợp', 'g'] : sc >= 1 ? ['Hợp', 'g'] : sc === 0 ? ['Cân nhắc', 'w'] : ['Không khuyến nghị', 'x'];
+  const verdict = sc >= 3 ? ['Rất phù hợp', 'g'] : sc >= 1 ? ['Phù hợp', 'g'] : sc === 0 ? ['Tạm được', 'w'] : ['Chưa phù hợp', 'x'];
   return { sc, fit, why, verdict };
 }
 const faceShort = { road: 'mặt Trường Sa', lake: 'mặt hồ', low: 'liền kề → sông Hồng', court: 'nội khu', tmdv: 'khu TMDV' };
@@ -4678,7 +4679,9 @@ function ageAlternatives(tw, f, u, p, cur) {
     const u2 = layoutFor(tw, o.f).list.find((x) => x.code === o.code); if (!u2) continue;
     const F2 = unitFace(tw, o.f, u2), e = ageEval(tw, o.f, u2, p, F2);
     if (e.sc <= cur) continue;
-    out.push({ o, F2, e, same: bed(u2.type) === bed(u.type), d: q0 ? Math.abs(o.tts - q0.tts) : 0 });
+    const big = p === 'family' || p === 'biz';
+    if (big && !(+bed(u2.type) >= 2)) continue;   // gia đình / doanh nhân: chỉ gợi ý căn từ 2 phòng ngủ
+    out.push({ o, F2, e, same: big ? true : bed(u2.type) === bed(u.type), d: q0 ? Math.abs(o.tts - q0.tts) : 0 });
   }
   out.sort((a, b) => b.same - a.same || b.e.sc - a.e.sc || a.d - b.d);
   return out.slice(0, 4);
@@ -4695,9 +4698,10 @@ function renderUnitFloor() {
     const P = PERSONAS[p], e = ageEval(tw, f, u, p, F), alt = ageAlternatives(tw, f, u, p, e.sc), age = FS.year ? ageOf(FS.year) : null;
     h += `<div class="age"><b style="color:#8fe8b0">Hợp độ tuổi</b>${age ? ` · khách ${age} tuổi` : ''}
       <div class="grp"><span>Nhóm khách:</span>${Object.entries(PERSONAS).map(([k, v]) => `<button data-pp="${k}" class="${k === p ? 'on' : ''}">${v.label.split(' · ')[0]} · ${v.label.split(' · ')[1].split(' / ')[0]}</button>`).join('')}</div>
-      <div class="vd ${e.verdict[1]}"><div class="sc">${e.verdict[0]}</div><span>Căn ${u.code.replace('CH-', '')} tầng ${f}, ${faceShort[F.k]} — với nhóm ${P.label.split(' · ')[1].toLowerCase()}<small>Điểm ${e.sc > 0 ? '+' : ''}${e.sc}</small></span></div>
+      <div class="vd ${e.verdict[1]}"><div class="sc">${e.verdict[0]}</div><span>Căn ${u.code.replace('CH-', '')} tầng ${f} ${e.verdict[0].toLowerCase()} với ${P.label.split(' · ')[1].toLowerCase()}<small>${e.sc >= 1 ? 'Có thể tư vấn chốt căn này' : e.fit < 2 ? `Nên chọn tầng ${rangesTxt(P.best)} hoặc xem căn gợi ý bên dưới` : 'Nên xem căn gợi ý bên dưới'}</small></span></div>
+      <div class="adv"><b style="color:var(--ink)">Vì sao:</b></div>
       <ul class="ln">${e.why.map((x) => `<li class="${x.k}">${x.t}</li>`).join('')}</ul>
-      ${alt.length ? `<div class="alt"><b>Căn còn hàng hợp hơn cho nhóm này (${tw === 'P1' ? 'Peak 1' : 'Peak 2'}):</b>${alt.map((a) => `<button data-alt="${a.o.f}|${a.o.code}">${a.o.ma} · T${a.o.f} · ${a.o.type} ${a.o.area.toFixed(1).replace('.', ',')} m² · ${fmtTy1(a.o.tts)} tỷ<small>${a.F2.n} · ${a.e.verdict[0]} (${a.e.sc > 0 ? '+' : ''}${a.e.sc})</small></button>`).join('')}</div>` : `<div class="adv" style="color:#8fe8b0">Đây đã là một trong những căn hợp nhất còn hàng cho nhóm này.</div>`}</div>`;
+      ${alt.length ? `<div class="alt"><b>Căn còn hàng phù hợp hơn cho khách này (${tw === 'P1' ? 'Peak 1' : 'Peak 2'}):</b>${alt.map((a) => `<button data-alt="${a.o.f}|${a.o.code}">${a.o.ma} · T${a.o.f} · ${a.o.type} ${a.o.area.toFixed(1).replace('.', ',')} m² · ${fmtTy1(a.o.tts)} tỷ<small>${a.F2.n} · ${a.e.verdict[0]}</small></button>`).join('')}</div>` : `<div class="adv" style="color:#8fe8b0">Đây đã là một trong những căn hợp nhất còn hàng cho nhóm này.</div>`}</div>`;
   }
   box.innerHTML = h;
   box.querySelectorAll('[data-pp]').forEach((x) => x.addEventListener('click', () => { AGE.p = x.dataset.pp; renderUnitFloor(); if ($('#cmpBox').classList.contains('show')) renderCmp(); }));
@@ -4839,7 +4843,7 @@ function cmpProsCons(o, it) {
   // Hướng ban công (khí hậu Hà Nội: ưa Nam / Đông Nam, tránh nắng chiều Tây)
   if (b >= 112.5 && b < 202.5) pro.push(`Ban công hướng ${w} — đón gió mát mùa hè, tránh nắng chiều`);
   else if (b >= 67.5 && b < 112.5) pro.push('Ban công hướng Đông — nắng sáng dịu, chiều mát');
-  else if (b >= 202.5 && b < 292.5) con.push(`Ban công hướng ${w} — nắng chiều gắt, nên dùng rèm/kính Low-E`);
+  else if (b >= 202.5 && b < 292.5) con.push(`Ban công hướng ${w} — nắng chiều mùa hè (đã có kính Low-E bàn giao, nên thêm rèm)`);
   else if (b >= 292.5 && b < 337.5) con.push('Ban công hướng Tây Bắc — nắng chiều mùa hè, gió lạnh mùa đông');
   else con.push(`Ban công hướng ${w} — ít nắng, gió bấc mùa đông`);
   // Tầm nhìn
@@ -5022,7 +5026,7 @@ function renderCmp() {
       return `<td class="fit"><b style="color:#fff">${FF[i].n}</b><small style="display:block;color:var(--muted)">T${o.c.f} · ~${mH(o.c.f)} m</small><span style="display:block;margin-top:3px">${L[0].k === 'g' ? '✓' : L[0].k === 'x' ? '✕' : '!'} ${L[0].t}</span></td>`; }).join('')}${pad}</tr>`;
     let best = new Set(); if (ep && AE.length >= 2) { const v = AE.map((e) => e.sc), m = Math.max(...v); if (Math.min(...v) !== m) v.forEach((x, i) => { if (x === m) best.add(i); }); }
     h += `<tr><td class="k">Hợp độ tuổi${ep ? `<small>${FS.year && !AGE.p ? `khách ${ageOf(FS.year)} tuổi · ` : ''}${PERSONAS[ep].label}</small>` : '<small>nhập năm sinh ở trên để chấm</small>'}</td>${it.map((o, i) => { const e = AE[i];
-      return !e ? '<td class="fs na">—</td>' : `<td class="fs ${e.verdict[1]}${best.has(i) ? ' best' : ''}"><b>${e.verdict[0]} · ${e.sc > 0 ? '+' : ''}${e.sc}</b>${e.why.slice(0, 3).map((x) => `${x.k === 'g' ? '✓' : x.k === 'x' ? '✕' : '!'} ${x.t}`).join('<br>')}</td>`; }).join('')}${pad}</tr>`;
+      return !e ? '<td class="fs na">—</td>' : `<td class="fs ${e.verdict[1]}${best.has(i) ? ' best' : ''}"><b>${e.verdict[0]}</b>${e.why.slice(0, 3).map((x) => `${x.k === 'g' ? '✓' : x.k === 'x' ? '✕' : '!'} ${x.t}`).join('<br>')}</td>`; }).join('')}${pad}</tr>`;
 
   }
   {

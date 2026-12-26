@@ -2009,8 +2009,9 @@ HSR.P = HSR.carL + HSR.gap;
   const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0x00B43C, metalness: 0.1, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.15, emissive: 0x00B43C, emissiveIntensity: 0.1 });   // metro: xanh lá sọc trắng, tách khỏi mặt cầu xám, tháp màu đồng & tàu cao tốc Xanh – Đỏ
   todHooks.push((o) => { bodyMat.emissiveIntensity = 0.1 + 0.3 * Math.min(1, o.lamp); });   // đêm vẫn nhận ra màu thân
   const roofMat = std(0x0CC24A, 0.45, 0.05, { emissive: 0x00B43C, emissiveIntensity: 0.12 });
-  const cabMat = new THREE.MeshPhysicalMaterial({ color: 0x11151C, roughness: 0.05, metalness: 0.4, clearcoat: 1.0 });
+  const cabMat = new THREE.MeshPhysicalMaterial({ color: 0x0B0F15, roughness: 0.12, metalness: 0.2, clearcoat: 0.6, side: THREE.DoubleSide });
   const redMat = std(0xFFFFFF, 0.35, 0.05, { emissive: 0xffffff, emissiveIntensity: 0.12 });                     // sọc thân & viền kính lái: trắng
+  const rimMat = std(0xFFFFFF, 0.35, 0.05, { emissive: 0xffffff, emissiveIntensity: 0.12, side: THREE.DoubleSide });
   const gangMat = std(0x22252A, 0.9, 0.05);
   const winMat = new THREE.MeshPhysicalMaterial({ color: 0x11151C, roughness: 0.4, metalness: 0.1, clearcoat: 0.2, emissive: 0xFFF0CC, emissiveIntensity: 0.02 });
   todHooks.push((o) => { winMat.emissiveIntensity = 0.02 + Math.min(1, o.lamp); });   // ngày: kính đen, đêm: sáng ấm
@@ -2022,10 +2023,22 @@ HSR.P = HSR.carL + HSR.gap;
   const stripeNose = mergeGeometries([new THREE.BoxGeometry(17 * k, 0.34, 3.24).translate(8.5 * k, 1.75, 0), ...bands(0, 12.5 * k).slice(1)]);
   const roofMid = new THREE.BoxGeometry(HSR.carL - 0.4, 0.12, 2.3).translate(HSR.carL / 2, 3.88, 0);
   const roofNose = new THREE.BoxGeometry(12 * k, 0.12, 2.2).translate(6 * k, 3.83, 0);
-  const shield = new THREE.BoxGeometry(3.4 * k, 0.08, 2.3);
-  const vBar = new THREE.BoxGeometry(3.2 * k, 0.14, 0.12);
+  // kính lái ôm theo đúng mặt cong mũi tàu (cùng đường cong bậc 2 & độ bóp của noseG), tràn sang 2 bên hông
+  const wrap = (q0, q1, side, lift) => {
+    const P = [], I = [], N = 14, prof = []; let n = 0;
+    for (const sg of [-1, 1]) { const h = [[1.58 + lift, -1], [1.58 + lift, 0]]; for (const a of [60, 30, 0]) h.push([1.3 + (0.28 + lift) * Math.sin(a * DEG), (0.28 + lift) * Math.cos(a * DEG)]); if (sg > 0) h.reverse(); prof.push(...h.map(([z, d]) => [z * sg, d])); }
+    n = prof.length;
+    for (let i = 0; i <= N; i++) {
+      const f = i / N, q = lerp(q0, q1, f), a = (1 - q) ** 2, b = 2 * q * (1 - q), c = q * q, x = a * 23.9 + b * 22.6 + c * 13, y = a * 1.3 + b * 3 + c * 3.75;
+      let tx = 2 * (1 - q) * (22.6 - 23.9) + 2 * q * (13 - 22.6), ty = 2 * (1 - q) * 1.7 + 2 * q * 0.75; const l = Math.hypot(tx, ty); tx /= l; ty /= l;
+      for (const [z, d] of prof) { const o = d < 0 ? -side * (0.35 + 0.65 * Math.sin(Math.min(1, f * 1.25) * Math.PI * 0.8)) : d, X = x + ty * o, t = Math.max(0, (X - 14) / 10); P.push(X * k, y - tx * o, z * (1 - 0.42 * t * t)); }
+    }
+    for (let i = 0; i < N; i++) for (let j = 0; j < n - 1; j++) { const a = i * n + j, b = a + n; I.push(a, a + 1, b + 1, a, b + 1, b); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+  };
+  const shield = wrap(0.36, 0.76, 0.62, 0.05), shieldRim = wrap(0.32, 0.8, 0.78, 0.025);
   const bogie = new THREE.BoxGeometry(3.0, 0.55, 2.4);
-  const lampG = new THREE.BoxGeometry(0.45, 0.2, 0.45);
+  const lampG = new THREE.BoxGeometry(0.5, 0.22, 0.42);
   const gangG = new THREE.BoxGeometry(HSR.gap + 0.3, 3.0, 2.9);
   const panto = mergeGeometries([new THREE.BoxGeometry(2.4, 0.18, 0.5).translate(0, 0.09, 0), new THREE.BoxGeometry(1.9, 0.06, 0.06).rotateZ(0.55).translate(-0.2, 0.6, 0), new THREE.BoxGeometry(1.9, 0.06, 0.06).rotateZ(-0.55).translate(0.4, 1.3, 0), new THREE.BoxGeometry(0.08, 0.06, 1.8).translate(0.1, 1.85, 0)]);
   const beamMat = reg('lamp', layered(new THREE.MeshBasicMaterial({ map: beamTex(), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff2d8 }), 9), 0.8);
@@ -2040,10 +2053,8 @@ HSR.P = HSR.carL + HSR.gap;
       cg.add(new THREE.Mesh(end ? winNose : winMid, winMat), new THREE.Mesh(end ? stripeNose : stripeMid, redMat), new THREE.Mesh(end ? roofNose : roofMid, roofMat));
       for (const bx of end ? [4 * k, 15 * k] : [3.3, HSR.carL - 3.3]) { const b = new THREE.Mesh(bogie, gangMat); b.position.set(bx, 0.28, 0); cg.add(b); }
       if (end) {
-        const w = new THREE.Mesh(shield, cabMat); w.position.set(18.6 * k, 3.05, 0); w.rotation.z = -0.36; cg.add(w);
-        // viền chữ V đỏ ôm quanh kính buồng lái
-        for (const s of [-1, 1]) { const v = new THREE.Mesh(vBar, redMat); v.position.set(18.9 * k, 2.72, s * 1.3); v.rotation.set(0, s * 0.42, -0.34); cg.add(v); }
-        for (const z of [-0.75, 0.75]) { const l = new THREE.Mesh(lampG, c === 0 ? carHeadMat : carTailMat); l.position.set(22.9 * k, 1.35, z); cg.add(l); }
+        cg.add(new THREE.Mesh(shieldRim, rimMat), new THREE.Mesh(shield, cabMat));   // kính lái đen + viền trắng
+        for (const z of [-0.6, 0.6]) { const l = new THREE.Mesh(lampG, c === 0 ? carHeadMat : carTailMat); l.position.set(23.62 * k, 1.78, z); l.rotation.z = -0.95; cg.add(l); }   // nổi trên mặt mũi
       } else { const gw = new THREE.Mesh(gangG, gangMat); gw.position.set(HSR.carL + HSR.gap / 2, 2.1, 0); cg.add(gw); }
       if (c === 0) { const gw = new THREE.Mesh(gangG, gangMat); gw.position.set(-HSR.gap / 2, 2.1, 0); cg.add(gw); }
       if (c === 1 || c === 4) { const p = new THREE.Mesh(panto, M.dark); p.position.set(HSR.carL / 2, 3.94, 0); cg.add(p); }

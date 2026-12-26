@@ -1565,6 +1565,8 @@ function roundPoly(pts, r, seg = 8) {
   }
   return out;
 }
+const plantSwap = { shrub: [], tall: [], ball: [], hedge: [], low: [], lawn: [] };   // cây & rào quanh 2 tháp: thay mẫu ở mục 12 (giữ nguyên vị trí từng cây)
+const plantTag = (k, m) => { plantSwap[k].push(m); return m; };
 function instanced(geom, mat, list, setter, { cast = false, receive = true, colors = null } = {}) {
   const m = new THREE.InstancedMesh(geom, mat, Math.max(1, list.length));
   const d = new THREE.Object3D();
@@ -2243,10 +2245,10 @@ function grandLobby(T, cfg, S) {
   T.poolXZ = [L.x + dir[0] * pd, L.z + dir[1] * pd]; T.poolD = pd;
   // bụi cây thấp viền 2 bên đường xe vào + chậu topiary đối xứng 2 bên cửa sảnh
   const hb = []; for (let x = DX0 + 2; x < DX1 - 1; x += 1.2) for (const s of [-1, 1]) hb.push([x, s * (DW / 2 + 0.6)]);
-  lg.add(instanced(new THREE.BoxGeometry(1.15, 0.7, 0.9), LBM.topi, hb, (d, p) => d.position.set(p[0], 0.45, p[1]), { cast: true }));
+  lg.add(plantTag('low', instanced(new THREE.BoxGeometry(1.15, 0.7, 0.9), LBM.topi, hb, (d, p) => d.position.set(p[0], 0.45, p[1]), { cast: true })));
   const tp = [[xf + 0.9, VW / 2 + 1.7], [xf + 0.9, -VW / 2 - 1.7], [xf + 0.9, VW / 2 + 4.2], [xf + 0.9, -VW / 2 - 4.2]];
   lg.add(instanced(new THREE.CylinderGeometry(0.5, 0.42, 0.85, 14), LBM.pot, tp, (d, p) => d.position.set(p[0], 0.55, p[1]), { cast: true }));
-  lg.add(instanced(new THREE.SphereGeometry(0.62, 14, 10), LBM.topi, tp, (d, p) => d.position.set(p[0], 1.55, p[1]), { cast: true }));
+  lg.add(plantTag('ball', instanced(new THREE.SphereGeometry(0.62, 14, 10), LBM.topi, tp, (d, p) => d.position.set(p[0], 1.55, p[1]), { cast: true })));
   return lg;
 }
 /* Dải shop Boutique chân đế: khung vòm bo góc xám đá, mái hiên vàng đồng có LED hắt, kính kịch trần chia đố đồng tối, bảng tên tối giản */
@@ -2268,7 +2270,7 @@ function boutiquePodium(T, cfg, S, g) {
   // chậu cây tán tròn cắt tỉa giữa các gian shop
   const pl = bays.map((p) => ({ ...p, x: p.x + p.tx * (BW / 2 + 0.25), z: p.z + p.tz * (BW / 2 + 0.25) })).filter((p) => near(p.x, p.z));
   g.add(instanced(new THREE.CylinderGeometry(0.42, 0.36, 0.75, 12), LBM.pot, pl, (d, p) => rot(d, p, 1.5, 0.55), { cast: true }));
-  g.add(instanced(new THREE.SphereGeometry(0.55, 12, 8), LBM.topi, pl, (d, p) => rot(d, p, 1.5, 1.45), { cast: true }));
+  g.add(plantTag('ball', instanced(new THREE.SphereGeometry(0.55, 12, 8), LBM.topi, pl, (d, p) => rot(d, p, 1.5, 1.45), { cast: true })));
 }
 
 function buildTower(key, cfg) {
@@ -2315,9 +2317,9 @@ function buildTower(key, cfg) {
     const bx13 = d13[0] * LA13.L * 0.6 * s13 + n13[0] * (LA13.W / 2) * s13 * sg13, bz13 = d13[1] * LA13.L * 0.6 * s13 + n13[1] * (LA13.W / 2) * s13 * sg13;
     const clear13 = (pts) => pts.filter((p) => Math.hypot(p.x - bx13, p.z - bz13) > 6.5);
     const shr = clear13(samplePerimeter(S(0.9), 1.5));
-    g.add(instanced(new THREE.IcosahedronGeometry(0.75, 0), HERO.plant, shr, (d, p) => { d.position.set(p.x, fy(13) + 0.65, p.z); d.scale.set(R(0.8, 1.2), R(0.9, 1.5), R(0.8, 1.2)); }));
+    g.add(plantTag('shrub', instanced(new THREE.IcosahedronGeometry(0.75, 0), HERO.plant, shr, (d, p) => { d.position.set(p.x, fy(13) + 0.65, p.z); d.scale.set(R(0.8, 1.2), R(0.9, 1.5), R(0.8, 1.2)); })));
     const tall = clear13(samplePerimeter(S(0.86), 5.5, 2));
-    g.add(instanced(new THREE.ConeGeometry(1.0, 3.6, 7).translate(0, 1.8, 0), HERO.plant, tall, (d, p) => { d.position.set(p.x, fy(13) + 0.6, p.z); d.scale.setScalar(R(0.8, 1.15)); }));
+    g.add(plantTag('tall', instanced(new THREE.ConeGeometry(1.0, 3.6, 7).translate(0, 1.8, 0), HERO.plant, tall, (d, p) => { d.position.set(p.x, fy(13) + 0.6, p.z); d.scale.setScalar(R(0.8, 1.15)); })));
   }
   // đèn fill ấm tầng 13 (1 đèn/tòa, chỉ bật khi Hoàng hôn & Đêm)
   const fill13 = new THREE.PointLight(0xFFD98E, 0, 70, 1.3); fill13.position.set(0, fy(13) + 3.6, 0); g.add(fill13);
@@ -2488,7 +2490,7 @@ function buildTower(key, cfg) {
     }
   }
   // ===== Vườn cây mái lấp ló giữa các cụm vương miện =====
-  g.add(instanced(new THREE.IcosahedronGeometry(0.9, 0), HERO.plant, [...samplePerimeter(S(0.82), 2.4, 0.5), ...samplePerimeter(S(0.6), 3.2, 1)], (d, p) => { d.position.set(p.x, ROOF + 0.6, p.z); d.scale.set(R(0.8, 1.4), R(0.9, 1.8), R(0.8, 1.4)); }, { cast: true }));
+  g.add(plantTag('shrub', instanced(new THREE.IcosahedronGeometry(0.9, 0), HERO.plant, [...samplePerimeter(S(0.82), 2.4, 0.5), ...samplePerimeter(S(0.6), 3.2, 1)], (d, p) => { d.position.set(p.x, ROOF + 0.6, p.z); d.scale.set(R(0.8, 1.4), R(0.9, 1.8), R(0.8, 1.4)); }, { cast: true })));
   for (const [k, mat] of [['lotus', HERO.lotus], ['champ', HERO.champ], ['spine', HERO.spine], ['esp', HERO.esp], ['led', HERO.led], ['logo', HERO.logo]]) {
     if (!BK[k].length) continue; const m = new THREE.Mesh(mergeGeometries(BK[k]), mat); m.castShadow = k !== 'led'; m.receiveShadow = k !== 'led'; g.add(m);
   }
@@ -2695,7 +2697,7 @@ const inTower = (x, z, s = 1.25) => ['P1', 'P2'].some((k) => { const T = TOWERS[
    10. CẢNH QUAN & 23 TIỆN ÍCH NGOẠI THẤT (theo mặt bằng tổng thể)
    ===================================================================== */
 const LOT = { x0: -97, x1: 97, z0: -39, z1: 39 };
-flatRect(LOT.x0, LOT.z0, LOT.x1, LOT.z1, Y.grass, M.grass);
+plantTag('lawn', flatRect(LOT.x0, LOT.z0, LOT.x1, LOT.z1, Y.grass, M.grass));
 // Đường dạo bộ bao quanh
 flatShape(roundRectPts(0, 0, 189, 73, 8), Y.paving, M.paving, [roundRectPts(0, 0, 186, 70, 6.5)]);
 function pathStrip(a, b, w, y = Y.paving, mat = M.paving) {
@@ -2717,7 +2719,7 @@ pathStrip([12, 14], [30, 26], 2.5, Y.paving + 0.003, M.paving);
   const inGap = (x, gaps) => gaps.some(([a, b]) => x > a && x < b);
   for (let x = LOT.x0; x < LOT.x1; x += 2.5) { const cx = x + 1.25; if (!inGap(cx, gapTop)) segs.push([cx, LOT.z0 + 0.6, 0]); if (!inGap(cx, gapBot)) segs.push([cx, LOT.z1 - 0.6, 0]); }
   for (let z = LOT.z0; z < LOT.z1; z += 2.5) { segs.push([LOT.x0 + 0.6, z + 1.25, 1]); segs.push([LOT.x1 - 0.6, z + 1.25, 1]); }
-  site.add(instanced(new THREE.BoxGeometry(2.5, 1.1, 1.0), M.hedge, segs, (d, s) => { d.position.set(s[0], 0.55, s[1]); d.rotation.set(0, s[2] ? Math.PI / 2 : 0, 0); }, { cast: true }));
+  site.add(plantTag('hedge', instanced(new THREE.BoxGeometry(2.5, 1.1, 1.0), M.hedge, segs, (d, s) => { d.position.set(s[0], 0.55, s[1]); d.rotation.set(0, s[2] ? Math.PI / 2 : 0, 0); }, { cast: true })));
 }
 // 15. Hồ bơi (làn bơi + hồ chính) · 16. Hồ ngâm chân · 19. Hồ Jacuzzi
 flatRect(1.4, -20.6, 6.2, -11.5, Y.poolCoping, M.coping); flatRect(-1.6, -11.5, 6.2, 1.6, Y.poolCoping, M.coping);
@@ -2846,7 +2848,7 @@ function ramp(x, z, rotY) {
 ramp(-67, -30, Math.PI); ramp(45, -31, 0);
 pathStrip([-60, -30], [-59, -30], 6.4, Y.road, M.asphalt); pathStrip([37, -31], [37.6, -31], 6.4, Y.road, M.asphalt);
 // 23. Vườn thiên nhiên — rừng cây nhiều tầng tán & suối nhỏ
-flatRect(52, -37, 90, -16, Y.court, layered(std(0x3c6534, 0.95), 3));
+plantTag('lawn', flatRect(52, -37, 90, -16, Y.court, layered(std(0x3c6534, 0.95), 3)));
 {
   const brook = []; for (let i = 0; i <= 12; i++) { const t = i / 12; brook.push([54 + t * 34, -26.5 + Math.sin(t * 7) * 3.5]); }
   for (let i = 0; i < brook.length - 1; i++) pathStrip(brook[i], brook[i + 1], 1.8, Y.poolWater - 0.02, M.poolWater);
@@ -3345,6 +3347,7 @@ function lsPath(pts, w, y, mat, parent, closed = false) {
   const m = new THREE.Mesh(g, mat); m.receiveShadow = true; parent.add(m); return out;
 }
 // --- Texture procedural (canvas 256–512 px, lặp liền mép, không tải ảnh ngoài). m = số mét của 1 ô lặp
+const lsMeterUV = (m) => { const P = m.geometry.attributes.position, U = m.geometry.attributes.uv; for (let i = 0; i < P.count; i++) U.setXY(i, P.getX(i) + m.position.x, -P.getZ(i) - m.position.z); return m; };   // UV theo mét cho flatRect
 function lsTex(n, m, draw, seed) {
   const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), r = mulberry32(seed);
   const wrap = (px, py, q, f) => { for (const a of [-n, 0, n]) for (const b of [-n, 0, n]) if (px + a > -q && px + a < n + q && py + b > -q && py + b < n + q) f(px + a, py + b); };
@@ -3409,36 +3412,36 @@ const lsPalm = (x, z, s, y = LSY.lawn, r = LR(0, 6.28)) => { s *= LR(0.86, 1.14)
 const lsPalms = (x, z, n = 3, q = 1.5, y = LSY.lawn) => { const a0 = LR(0, 6.28); for (let i = 0; i < n; i++) { const a = a0 + i * 6.283 / n; lsPalm(x + Math.cos(a) * q, z + Math.sin(a) * q, LR(0.82, 1.12), y, -a); } };   // khóm 2–3 cây, thân ngả ra ngoài
 const lsBush = (x, z, s, hex, y = LSY.lawn) => LSI.bush.push({ x, z, y: y - SINK, s: s * LR(0.85, 1.15), r: LR(0, 6.28), c: hex });
 const lsLamp = (x, z, y, rot, s = 1, px = x, pz = z, r = 5.5) => { LSI.lamp.push({ x, z, y, rot, s }); if (r) lamps.pools.push({ x: px, z: pz, r, y: LSY.path + 0.05 }); };   // (px, pz): tâm vệt sáng trên nền
-function lsFlush(parent) {
   // UV nửa trái atlas theo mặt chiếu gần nhất
-  const leafUV = (g, k = 1) => { const P = g.attributes.position, U = new Float32Array(P.count * 2), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const lsLeafUV = (g, k = 1) => { const P = g.attributes.position, U = new Float32Array(P.count * 2), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
     for (let i = 0; i < P.count; i += 3) { a.fromBufferAttribute(P, i); b.fromBufferAttribute(P, i + 1).sub(a); c.fromBufferAttribute(P, i + 2).sub(a); b.cross(c); const nx = Math.abs(b.x), ny = Math.abs(b.y), nz = Math.abs(b.z), o = (i * 0.013) % 0.05;
       for (let j = i; j < i + 3; j++) { const X = P.getX(j) * k, Y = P.getY(j) * k, Z = P.getZ(j) * k, [p, q] = ny > nx && ny > nz ? [X, Z] : nx > nz ? [Z, Y] : [X, Y]; U[j * 2] = clamp(0.25 + p * 0.2 + o, 0.01, 0.49); U[j * 2 + 1] = clamp(0.5 + q * 0.42, 0.02, 0.98); } }
     g.setAttribute('uv', new THREE.BufferAttribute(U, 2)); return g; };
   // tán lá: 5 khối đa diện bóp méo lệch tâm + chùm lá cắt nền phá viền tròn
-  const crown = (seed) => {
-    const r = mulberry32(seed), L = [], cen = [[0, 0.15, 0, 1.75]];
-    for (let i = 0; i < 4; i++) { const a = i * 1.571 + r() * 0.9, q = 1.25 + r() * 0.5; cen.push([Math.cos(a) * q, -0.75 + r() * 1.15, Math.sin(a) * q, 1.15 + r() * 0.42]); }
+  const lsCrown = (seed, { cen = null, cards = 1, y0 = 5.35, det = 1 } = {}) => {
+    const r = mulberry32(seed), L = []; if (!cen) { cen = [[0, 0.15, 0, 1.75]];
+    for (let i = 0; i < 4; i++) { const a = i * 1.571 + r() * 0.9, q = 1.25 + r() * 0.5; cen.push([Math.cos(a) * q, -0.75 + r() * 1.15, Math.sin(a) * q, 1.15 + r() * 0.42]); } }
     const full = new THREE.Vector3(), nrm = new THREE.Vector3();
     const finish = (g, soft) => { const P = g.attributes.position, N = g.attributes.normal, C = new Float32Array(P.count * 3); for (let i = 0; i < P.count; i++) { full.set(P.getX(i), P.getY(i) * 1.15 + 0.55, P.getZ(i)).normalize(); nrm.set(N.getX(i), N.getY(i), N.getZ(i)).lerp(full, soft).normalize(); N.setXYZ(i, nrm.x, nrm.y, nrm.z); const out = clamp(Math.hypot(P.getX(i), P.getY(i), P.getZ(i)) / 2.5, 0, 1), v = (0.5 + 0.62 * clamp((P.getY(i) + 1.9) / 3.6, 0, 1)) * (0.62 + 0.48 * out); C[i * 3] = v * (0.98 + 0.1 * out); C[i * 3 + 1] = v; C[i * 3 + 2] = v * 0.9; } g.setAttribute('color', new THREE.BufferAttribute(C, 3)); return g; };
     for (const [x, y, z, q] of cen) {
-      const g = new THREE.IcosahedronGeometry(1, 1), P = g.attributes.position, f = [r() * 6, r() * 6, r() * 6]; leafUV(g);
+      const g = new THREE.IcosahedronGeometry(1, det), P = g.attributes.position, f = [r() * 6, r() * 6, r() * 6]; lsLeafUV(g);
       for (let i = 0; i < P.count; i++) { const X = P.getX(i), Y = P.getY(i), Z = P.getZ(i), n = 1 + 0.13 * Math.sin(X * 4.1 + f[0]) + 0.12 * Math.sin(Z * 4.7 + f[1]) + 0.09 * Math.sin(Y * 5.3 + f[2]); P.setXYZ(i, X * n * q + x, Y * n * q * 0.82 + y, Z * n * q + z); }
       L.push(finish(g, 0.45));
-      const m = q > 1.6 ? 9 : 7; for (let i = 0; i < m; i++) {   // thẻ lá áp ngoài mặt khối, 2 mặt
+      const m = Math.round((q > 1.6 ? 9 : 7) * cards); for (let i = 0; i < m; i++) {   // thẻ lá áp ngoài mặt khối, 2 mặt
         const u = 1 - 1.55 * (i + 0.5) / m, a = i * 2.4 + f[0], w = Math.sqrt(Math.max(0, 1 - u * u)), dir = new THREE.Vector3(Math.cos(a) * w, u, Math.sin(a) * w), sz = q * (1.15 + r() * 0.35), h = new THREE.PlaneGeometry(sz, sz).toNonIndexed(), U = h.attributes.uv; for (let j = 0; j < U.count; j++) U.setXY(j, 0.52 + U.getX(j) * 0.46, 0.03 + U.getY(j) * 0.94);
         h.rotateZ(r() * 6.28).rotateX((r() - 0.5) * 1.5).rotateY((r() - 0.5) * 1.5).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir)).translate(x + dir.x * q * 0.95, y + dir.y * q * 0.8, z + dir.z * q * 0.95);
         const k = h.clone(); for (const nm of ['position', 'uv']) { const A = k.attributes[nm], n = A.itemSize, ar = A.array; for (let t = 0; t < 6; t += 3) for (let e = 0; e < n; e++) { const o = (t + 1) * n + e, o2 = (t + 2) * n + e, v = ar[o]; ar[o] = ar[o2]; ar[o2] = v; } }
         L.push(finish(h, 1), finish(k, 1));
       }
     }
-    return mergeGeometries(L).translate(0, 5.35, 0);
+    return mergeGeometries(L).translate(0, y0, 0);
   };
-  const lsWarm = new THREE.Color(1.12, 1, 0.8), S = LSI.shade, put3 = (d, t) => { d.position.set(t.x, t.y, t.z); d.rotation.set(0, t.r, 0); d.scale.set(t.s * (t.w || 1), t.s * (t.v || 1), t.s * (t.w || 1)); };
-  const stem = [new THREE.CylinderGeometry(0.15, 0.27, 3.9, 7).translate(0, 1.95, 0), new THREE.CylinderGeometry(0.27, 0.4, 0.4, 7).translate(0, 0.2, 0)];   // thân thuôn, xoè gốc, 3 nhánh
-  for (let i = 0; i < 3; i++) stem.push(new THREE.CylinderGeometry(0.06, 0.12, 2.3, 5).translate(0, 1.15, 0).rotateZ(-0.62 - i * 0.08).rotateY(i * 2.1).translate(0, 2.7 + i * 0.3, 0));
-  parent.add(instanced(mergeGeometries(stem), LSM.trunk, S.filter((t) => !t.top), put3, { cast: true }));
-  for (const k of [0, 1]) parent.add(instanced(crown(11 + k * 7), LSM.leaf, S.filter((t) => t.k === k), put3, { cast: true, colors: (t) => new THREE.Color(t.c).multiplyScalar(1.75 * t.b).multiply(lsWarm) }));
+  const lsWarm = new THREE.Color(1.12, 1, 0.8);
+  const lsStem = () => { const L = [new THREE.CylinderGeometry(0.15, 0.27, 3.9, 7).translate(0, 1.95, 0), new THREE.CylinderGeometry(0.27, 0.4, 0.4, 7).translate(0, 0.2, 0)]; for (let i = 0; i < 3; i++) L.push(new THREE.CylinderGeometry(0.06, 0.12, 2.3, 5).translate(0, 1.15, 0).rotateZ(-0.62 - i * 0.08).rotateY(i * 2.1).translate(0, 2.7 + i * 0.3, 0)); return mergeGeometries(L); };   // thân thuôn, xoè gốc, 3 nhánh
+function lsFlush(parent) {
+  const S = LSI.shade, put3 = (d, t) => { d.position.set(t.x, t.y, t.z); d.rotation.set(0, t.r, 0); d.scale.set(t.s * (t.w || 1), t.s * (t.v || 1), t.s * (t.w || 1)); };
+  parent.add(instanced(lsStem(), LSM.trunk, S.filter((t) => !t.top), put3, { cast: true }));
+  for (const k of [0, 1]) parent.add(instanced(lsCrown(11 + k * 7), LSM.leaf, S.filter((t) => t.k === k), put3, { cast: true, colors: (t) => new THREE.Color(t.c).multiplyScalar(1.75 * t.b).multiply(lsWarm) }));
   // cọ/cau cảnh: thân mảnh cong nhẹ + 8 tàu lá vòng cung rủ
   parent.add(instanced(mergeGeometries([lsTube([[0, 0, 0], [0.1, 2.2, 0], [0.34, 4.4, 0], [0.72, 6.3, 0]], 0.15, 0x86745c, 8, 6), lsCyl(0.3, 0.17, 0.5, 0, 0, 0, 0x75644e, 7), lsBall(0.26, 0.72, 6.3, 0, 0x6c6a3e, 1.3, 0)]), lsVC(0.9), LSI.palm, put3, { cast: true }));
   const F = []; for (let i = 0; i < 8; i++) {
@@ -3448,7 +3451,7 @@ function lsFlush(parent) {
   }
   parent.add(instanced(mergeGeometries(F), std(0xffffff, 0.8, 0, { map: lsFrondTex, alphaTest: 0.35, side: THREE.DoubleSide }), LSI.palm, put3, { cast: true, colors: (t, i) => new THREE.Color(0x2d5e2e).multiplyScalar(1.45 + (i % 5) * 0.09) }));
   // bụi hoa cao 0,4–0,6 m: tầng lá nền + chùm hoa nhỏ (không đổ bóng để nhẹ GPU)
-  { const g = leafUV(new THREE.IcosahedronGeometry(1, 0), 0.8), n = g.attributes.position.count, P = g.attributes.position, C = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const v = 0.7 + 0.4 * (P.getY(i) + 1) / 2; C.fill(v, i * 3, i * 3 + 3); } g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.scale(0.66, 0.32, 0.66).translate(0, 0.2, 0);
+  { const g = lsLeafUV(new THREE.IcosahedronGeometry(1, 0), 0.8), n = g.attributes.position.count, P = g.attributes.position, C = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const v = 0.7 + 0.4 * (P.getY(i) + 1) / 2; C.fill(v, i * 3, i * 3 + 3); } g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.scale(0.66, 0.32, 0.66).translate(0, 0.2, 0);
     parent.add(lsNoRefl(instanced(g, LSM.leaf, LSI.bush, put3, { colors: (t, i) => new THREE.Color(LS_GREENS[i % 4]).multiplyScalar(1.35) }))); }
   const fl = []; for (let i = 0; i < 8; i++) { const a = i * 2.4, q = i ? 0.2 + (i % 3) * 0.13 : 0; fl.push(new THREE.OctahedronGeometry(0.1 + (i % 2) * 0.025, 0).scale(1, 0.75, 1).translate(Math.cos(a) * q, 0.55 - q * q * 0.75, Math.sin(a) * q)); }
   parent.add(lsNoRefl(instanced(mergeGeometries(fl), std(0xffffff, 0.8), LSI.bush, put3, { colors: (t, i) => new THREE.Color(t.c).multiplyScalar(0.9 + (i % 4) * 0.08) })));
@@ -3473,7 +3476,7 @@ function lsFlush(parent) {
 function buildLakesideRoadAndShore(scene) {
   const G = new THREE.Group(); G.name = 'lakesideRoadAndShore'; scene.add(G);
   // Lòng đường 12 m (x 101…113) — cùng cao độ với Trường Sa & đường nội khu nên các nút giao liền mặt
-  flatRect(101, -45, 113, 1010, LSY.road, LSM.road, G);
+  lsMeterUV(flatRect(101, -45, 113, 1010, LSY.road, LSM.road, G));
   const dash = []; for (let z = -36; z < 1006; z += 8) dash.push(z);
   G.add(instanced(new THREE.PlaneGeometry(0.16, 3.2).rotateX(-Math.PI / 2), LSM.dash, dash, (d, z) => d.position.set(107, LSY.road + 0.03, z)));
   // Vỉa hè 2 bên (khối nổi) + bó vỉa; phía Tây chừa miệng nút giao đường nội khu z 43…55
@@ -3738,15 +3741,36 @@ lsFlush(site);
    ===================================================================== */
 {
   const trunkG = new THREE.CylinderGeometry(0.16, 0.26, 1, 6).translate(0, 0.5, 0);
-  const crownA = new THREE.IcosahedronGeometry(1, 1), crownB = new THREE.ConeGeometry(1, 1, 7).translate(0, 0.5, 0);
+  const crownB = new THREE.ConeGeometry(1, 1, 7).translate(0, 0.5, 0);
   const greens = [0x3f6b34, 0x4a7a3a, 0x557f3f, 0x36603a, 0x5d8743, 0x47703f];
   // chốt màu tán trước rồi mới bỏ cây cũ ở dải ven hồ/công viên → màu cây các khu khác giữ nguyên
   for (const k of [0, 1]) for (const t of trees) if (t.t === k) t.c = new THREE.Color(greens[(rand() * greens.length) | 0]).multiplyScalar(k ? 0.85 : 1);
   { const kept = trees.filter((t) => !(t.x > 113 && t.x < 470 && t.z > -36 && t.z < 1012)); trees.length = 0; trees.push(...kept); }
-  site.add(instanced(trunkG, M.trunk, trees, (d, t) => { d.position.set(t.x, 0, t.z); d.rotation.set(0, 0, 0); d.scale.set(t.s, 2.6 * t.s, t.s); }, { cast: false }));
-  const A = trees.filter((t) => t.t === 0), B = trees.filter((t) => t.t === 1);
-  site.add(instanced(crownA, M.foliage, A, (d, t) => { d.position.set(t.x, 2.6 * t.s + 1.7 * t.s, t.z); d.rotation.set(0, t.x, 0); d.scale.set(2.4 * t.s, 2.0 * t.s, 2.4 * t.s); }, { cast: true, colors: (t) => t.c }));
-  site.add(instanced(crownB, M.foliage, B, (d, t) => { d.position.set(t.x, 1.8 * t.s, t.z); d.scale.set(1.5 * t.s, 6.5 * t.s, 1.5 * t.s); }, { cast: true, colors: (t) => t.c }));
+  const near = (t) => t.x > -330 && t.x < 480 && t.z > -116 && t.z < 205, N = trees.filter(near), far = trees.filter((t) => !near(t));
+  for (const t of N) { t.g = LS_GREENS[(lsRnd() * 4) | 0]; t.b = LR(0.88, 1.16); t.r = LR(0, 6.28); t.k = lsRnd() < 0.5 ? 0 : 1; t.w = LR(0.94, 1.1); t.v = LR(0.94, 1.06); }
+  // --- Quanh LUMIÈRE: cây bóng mát nhiều khối tán (t=0) & cây dáng tháp thon (t=1), cùng vị trí & cỡ cây cũ
+  const setN = (k) => (d, t) => { d.position.set(t.x, -SINK, t.z); d.rotation.set(0, t.r, 0); d.scale.set(t.s * k * t.w, t.s * k * t.v, t.s * k * t.w); }, colN = (m) => (t) => new THREE.Color(t.g).multiplyScalar(m * t.b).multiply(lsWarm);
+  const N0 = N.filter((t) => t.t === 0), N1 = N.filter((t) => t.t === 1);
+  site.add(instanced(lsStem(), LSM.trunk, N0, setN(0.85), { cast: true }));
+  for (const k of [0, 1]) site.add(instanced(lsCrown(11 + k * 7), LSM.leaf, N0.filter((t) => t.k === k), setN(0.85), { cast: true, colors: colN(1.75) }));
+  const spire = [[0, -2.1, 0, 1.3], [0.35, -1, 0.2, 1.15], [-0.25, 0.1, -0.2, 0.98], [0.12, 1.2, 0.1, 0.76], [0, 2.2, 0, 0.5]];
+  site.add(instanced(new THREE.CylinderGeometry(0.08, 0.2, 4.6, 6).translate(0, 2.3, 0), LSM.trunk, N1, setN(1), { cast: true }));
+  site.add(instanced(lsCrown(29, { cen: spire, y0: 4.75, cards: 0.8 }), LSM.leaf, N1, setN(1), { cast: true, colors: colN(1.45) }));
+  // --- Xa hơn: giữ số đa giác như cũ, chỉ đổi khối cầu trơn thành tán gồ ghề có vân lá để nối liền với cây gần
+  const A = far.filter((t) => t.t === 0), B = far.filter((t) => t.t === 1), rough = lsCrown(41, { cen: [[0, 0, 0, 1]], y0: 0, cards: 0 });
+  site.add(instanced(trunkG, M.trunk, far, (d, t) => { d.position.set(t.x, 0, t.z); d.rotation.set(0, 0, 0); d.scale.set(t.s, 2.6 * t.s, t.s); }, { cast: false }));
+  site.add(instanced(rough, LSM.leaf, A, (d, t) => { d.position.set(t.x, 4.3 * t.s, t.z); d.rotation.set(0, t.x, 0); d.scale.set(2.4 * t.s, 2.35 * t.s, 2.4 * t.s); }, { cast: true, colors: (t) => t.c.clone().multiplyScalar(1.55) }));
+  site.add(instanced(crownB, M.foliage, B, (d, t) => { d.position.set(t.x, 1.8 * t.s, t.z); d.rotation.set(0, 0, 0); d.scale.set(1.5 * t.s, 6.5 * t.s, 1.5 * t.s); }, { cast: true, colors: (t) => t.c }));
+  // --- Bụi, chậu cây, vườn tầng 13, vườn mái, hàng rào & thảm cỏ trong khuôn viên
+  const leafOf = (hex, m) => { const k = LSM.leaf.clone(); k.color.set(hex).multiplyScalar(m).multiply(lsWarm); return k; };
+  const swap = (k, geo, mat) => plantSwap[k].forEach((m) => { m.geometry.dispose(); m.geometry = geo; m.material = mat; m.receiveShadow = true; lsNoRefl(m); });
+  swap('shrub', lsCrown(51, { cen: [[0, 0, 0, 0.86]], y0: 0, cards: 0.75, det: 0 }), leafOf(0x3d7033, 1.6));
+  swap('ball', lsCrown(53, { cen: [[0, 0, 0, 0.6]], y0: 0, cards: 0.6 }), leafOf(0x37662e, 1.6));
+  { const c = lsCrown(57, { cards: 0.55 }), st = lsStem().toNonIndexed(), n = st.attributes.position.count, C = new Float32Array(n * 3), U = new Float32Array(n * 2).fill(0.25); for (let i = 0; i < n; i++) { C[i * 3] = 0.5; C[i * 3 + 1] = 0.24; C[i * 3 + 2] = 0.16; } st.setAttribute('color', new THREE.BufferAttribute(C, 3)); st.setAttribute('uv', new THREE.BufferAttribute(U, 2));
+    swap('tall', mergeGeometries([st, c]).scale(0.4, 0.44, 0.4), leafOf(0x3d7033, 1.6)); }
+  swap('hedge', lsBlock(2.52, 1.15, 1.0, 0, -0.6, 0, 1.3, 0.72, 0.14), LSM.hedge);
+  swap('low', lsBlock(1.22, 0.72, 0.9, 0, -0.36, 0, 1.3, 0.75, 0.1), LSM.hedge);
+  plantSwap.lawn.forEach((m, i) => { const g = layered(lsMat(LST.lawn, 0.92), i ? 3 : 1); g.onBeforeCompile = LSM.lawn.onBeforeCompile; m.material = g; lsMeterUV(m); });
 }
 let lampPoolMesh = null;
 {

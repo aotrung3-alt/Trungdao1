@@ -5168,10 +5168,27 @@ function exitBalcony(fly = true) {
   refreshLabels(); highlight(); renderPanel();
   if (fly) locateUnit();
 }
-function balcFloor(f) {
+/* Đổi tầng khi đứng ban công: đi theo TRỤC CĂN (vị trí + hướng ban công lúc bắt đầu), không theo mã căn —
+   vì cùng một mã ở nhóm tầng khác có thể nằm ở cánh khác. Mốc giữ nguyên suốt lúc lên/xuống nên quay lại đúng căn ban đầu. */
+let balcAxis = null;
+const axisPt = (key, f, u) => { const b = balconyOf(key, f, u); return { x: b.cx / b.s, z: b.cz / b.s, nx: b.nx, nz: b.nz }; };
+function axisUnit(key, A, f) {
+  let best = null, bc = 1e9;
+  for (const u of layoutFor(key, f).list) { const q = axisPt(key, f, u), c = Math.hypot(q.x - A.x, q.z - A.z) + 60 * (1 - (q.nx * A.nx + q.nz * A.nz)); if (c < bc) { bc = c; best = u; } }
+  return best;
+}
+function balcFloor(f, step = 0) {
   f = clamp(f, 2, 45);
-  if (f === 13) { enterBalcony13(sel.tower); return; }
-  selectUnit(sel.tower, f, sel.code);
+  if (f === 13 && step) f += step;   // nút ▲▼ bỏ qua tầng tiện ích để giữ hướng nhìn; muốn xem tầng 13 thì bấm T13
+  if (!balcAxis || balcAxis.at !== `${sel.tower}|${sel.floor}|${sel.code}`) { const u = currentUnit(); if (u) balcAxis = axisPt(sel.tower, sel.floor, u); }
+  if (f === 13) { if (balcAxis) balcAxis.at = `${sel.tower}|${sel.floor}|${sel.code}`; enterBalcony13(sel.tower); return; }
+  if (step && f === 27 && balcAxis) {   // tầng 27 có gian lánh nạn: trục nào không có căn cùng hướng thì đi tiếp 1 tầng
+    const q = axisPt(sel.tower, 27, axisUnit(sel.tower, balcAxis, 27));
+    if (q.nx * balcAxis.nx + q.nz * balcAxis.nz < 0.9 || Math.hypot(q.x - balcAxis.x, q.z - balcAxis.z) > 12) f += step;
+  }
+  const code = balcAxis ? axisUnit(sel.tower, balcAxis, f).code : sel.code;
+  if (balcAxis) balcAxis.at = `${sel.tower}|${f}|${code}`;
+  selectUnit(sel.tower, f, code);
 }
 function centerView() {
   if (!balc) return; sweep = null;
@@ -5485,8 +5502,8 @@ if (isNarrow()) setPanelOpen(false);   // điện thoại: bảng hàng thu gọ
 $('#panelToggle').addEventListener('click', () => { const c = $('#panel').classList.toggle('collapsed'); $('#panelToggle').textContent = c ? '+' : '–'; });
 document.querySelectorAll('#presets button[data-preset]').forEach((b) => b.addEventListener('click', () => { if (isNarrow()) setPanelOpen(false); goPreset(b.dataset.preset); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }));
 document.querySelectorAll('.towerbtns button').forEach((b) => b.addEventListener('click', () => selectUnit(b.dataset.tower, sel.floor, sel.code)));
-$('#floorSel').addEventListener('change', (e) => selectUnit(sel.tower, +e.target.value, sel.code));
-const stepFloor = (d) => { let f = sel.floor + d; if (f === 13) f += d; f = clamp(f, 2, 45); selectUnit(sel.tower, f, sel.code); };
+$('#floorSel').addEventListener('change', (e) => (mode === 'balcony' && balc ? balcFloor(+e.target.value) : selectUnit(sel.tower, +e.target.value, sel.code)));
+const stepFloor = (d) => { if (mode === 'balcony' && balc) { balcFloor(balc.f + d, d); return; } let f = sel.floor + d; if (f === 13) f += d; f = clamp(f, 2, 45); selectUnit(sel.tower, f, sel.code); };
 $('#floorUp').addEventListener('click', () => stepFloor(1)); $('#floorDown').addEventListener('click', () => stepFloor(-1));
 $('#btnBalcony').addEventListener('click', enterBalcony);
 $('#btnLocate').addEventListener('click', () => { if (mode === 'balcony') exitBalcony(true); else locateUnit(); });
@@ -5494,8 +5511,8 @@ $('#balcExit').addEventListener('click', () => goPreset('overview'));
 $('#balcCenter').addEventListener('click', centerView);
 $('#balcRig').addEventListener('click', () => { balcRigOn = !balcRigOn; $('#balcRig').classList.toggle('on', balcRigOn); balcRig.visible = balcRigOn && mode === 'balcony'; });
 $('#balcAR').addEventListener('click', () => { arOn = !arOn; $('#balcAR').classList.toggle('on', arOn); refreshLabels(); });
-$('#bfUp').addEventListener('click', () => balc && balcFloor(balc.f + 1));
-$('#bfDown').addEventListener('click', () => balc && balcFloor(balc.f - 1));
+$('#bfUp').addEventListener('click', () => balc && balcFloor(balc.f + 1, 1));
+$('#bfDown').addEventListener('click', () => balc && balcFloor(balc.f - 1, -1));
 document.querySelectorAll('#bvFloor .q button').forEach((b) => b.addEventListener('click', () => balcFloor(+b.dataset.f)));
 $('#sunRange').addEventListener('input', (e) => setClock(+e.target.value));
 document.querySelectorAll('#bvSun .qs button').forEach((b) => b.addEventListener('click', () => { const h = +b.dataset.h; setClock(h, false); }));

@@ -199,6 +199,14 @@ body.hud-off #hud{display:none}
 #uFs .in small{color:var(--muted);font-size:11px}
 #uFloor .face{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-bottom:6px;color:var(--ink)}
 #uFloor .face b{color:#fff;font-size:13px}
+.ar-off{visibility:hidden}
+#uFloor .vw{margin:2px 0 8px;padding:8px 10px;border-radius:10px;background:rgba(4,22,41,.55);border:1px solid rgba(217,185,120,.28)}
+#uFloor .vw>b{color:var(--gold);font-weight:600}#uFloor .vw>small{color:var(--muted);font-size:10.5px}
+#uFloor .vw dl{display:grid;grid-template-columns:86px 1fr;gap:5px 10px;margin:6px 0 0}
+#uFloor .vw dt{color:#fff;font-size:12px;line-height:1.3}#uFloor .vw dt small{display:block;color:var(--muted);font-size:10.5px}
+#uFloor .vw dd{margin:0;color:var(--ink);line-height:1.4}
+#uFloor .vw .no{margin-top:6px;padding-left:10px;border-left:2px solid #ffb347;color:#ffe7b5;line-height:1.4}
+#uFloor .vw .nt{margin-top:6px;color:var(--muted);font-size:10.5px}
 #uFloor ul.ln{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
 #uFloor ul.ln li{position:relative;padding-left:18px;color:var(--ink)}
 #uFloor ul.ln li::before{position:absolute;left:0;top:0;font-weight:700}
@@ -1787,6 +1795,7 @@ function layoutFor(tower, f) {
     else if (f <= 34) n(P2_F28, 'tầng 28–34');
     else if (f <= 42 && f % 2) { n(P2_F35, 'tầng 35–37–39–41'); note = 'CH-02 & CH-03 là căn Duplex Lift: tầng dưới 147,6 m² / 182,9 m², tầng trên 115,8 m² / 150,8 m² thông thủy.'; }
     else if (f <= 42) { n(P2_F36, 'tầng 36–38–40–42'); note = `02↑ / 03↑ là tầng trên của căn Duplex Lift CH-02 / CH-03 tầng ${f - 1}. Các căn còn lại đánh số lại theo hồ sơ.`; }
+    else if (f === 43) { n(P2_F28.map((u) => (u.code === 'CH-05' ? { ...u, code: 'CH-08A' } : u.code === 'CH-08A' ? { ...u, code: 'CH-05' } : u)), 'tạm theo tầng 28–34'); note = 'Tầng 43: chưa có mặt bằng Peak 2 trong hồ sơ gửi kèm — tạm theo tầng 28–34, riêng CH-05 lấy theo bảng hàng (3PN 108,6 m²).'; }
     else { n(P2_F28, 'tạm theo tầng 28–34'); note = `Tầng ${f}: chưa có mặt bằng Peak 2 trong hồ sơ gửi kèm — tạm hiển thị theo tầng 28–34.`; }
     return { list, cfg, note };
   }
@@ -3138,7 +3147,9 @@ function houseRow(xa, xb, rowZ, rot, zone = 'th') {
   }
 }
 const tnBlocks = [];   // dải lô phân khu Tinh Hoa / Thiên Nga → dựng ở mục 11e (houseRow vẫn chạy để giữ chuỗi số ngẫu nhiên)
+const viewBlocks = [], viewTowers = [], viewMid = []; let viewCtx = '';   // khối chắn tầm nhìn (mục TẦM NHÌN THẬT TỪNG CĂN)
 function lowRiseBlock(xa, xb, zs, street = true, zone = 'th') {
+  viewBlocks.push({ xa, xb, zs, zone });
   if (zone === 'th') tnBlocks.push([xa, xb, zs, street]);
   if (street) {
     if (zone !== 'th') { flatRect(xa, zs, xb, zs + 12, Y.sidewalk, M.sidewalk); flatRect(xa, zs + 2, xb, zs + 10, Y.road, M.asphalt); }
@@ -3412,7 +3423,7 @@ const yCtx = (L = 22, W = 14) => yOutline([{ a: 90, L, W }, { a: 210, L, W }, { 
 // thân tháp: tường kính (UV theo mét) + mái + gờ mái + sảnh kính tầng trệt sáng ấm
 // Chân tháp đặt sát mặt đất: không khối đế nhô ra — sảnh kính đi liền mặt dựng, quanh chân là sân lát ở cao độ vỉa hè
 function ctxTower(G, ptsIn, y0 = 0, h = CTX_H, glass = 'glass') {
-  const pts = ensureCCW(ptsIn);
+  const pts = ensureCCW(ptsIn); viewTowers.push({ id: viewCtx, pts, h: h + 2.4 });
   G[glass].push(glass === 'glass' ? wallGeom(pts, y0 + 6, h, 19.2, h - y0 - 6) : wallGeom(pts, y0 + 6, h, 19.2, 52.8));   // 'glass': texture phủ trọn tầng 2–45
   G.warm.push(wallGeom(pts, y0, y0 + 6, 4, 4));
   G.solid.push(capGeom(pts, h + 0.02), prismGeom(scalePtsAbout(pts, 1.02), h, h + 2.4));
@@ -3422,7 +3433,7 @@ function scalePtsAbout(pts, s) { const c = pts.reduce((a, p) => [a[0] + p[0] / p
 function ctxCluster(info, build) {
   const g = new THREE.Group(); site.add(g);
   const G = { glass: [], glass2: [], solid: [], warm: [] };
-  build(G);
+  viewCtx = info.id; build(G);
   const meshes = [], glassMat = info.fac ? ctxGlassMat(info.fac) : ctxGlass;
   for (const [k, mat] of [['glass', glassMat], ['glass2', ctxGlass2], ['solid', ctxSolid], ['warm', ctxWarm]]) {
     if (!G[k].length) continue;
@@ -3497,7 +3508,7 @@ flatRect(-584, 39, -560, 875, Y.sidewalk, M.sidewalk); flatRect(-580, 39, -564, 
 {
   // dải đô thị trung bình giữa Tinh Hoa và sông Hồng
   const geoms = [], r3 = mulberry32(19);
-  for (let i = 0; i < 70; i++) { const x = -620 + r3() * 1700, z = 900 + r3() * 520; if (x > 100 && x < 1150 && z < 1020) continue; if (x > R60[0] - 20 && x < R60[1] + 20) continue; geoms.push(boxUV(30 + r3() * 30, 12 + r3() * 26, 24 + r3() * 26, x, z, r3() * 0.3)); }
+  for (let i = 0; i < 70; i++) { const x = -620 + r3() * 1700, z = 900 + r3() * 520; if (x > 100 && x < 1150 && z < 1020) continue; if (x > R60[0] - 20 && x < R60[1] + 20) continue; const w = 30 + r3() * 30, h = 12 + r3() * 26, d = 24 + r3() * 26, ro = r3() * 0.3; viewMid.push([x, z, w, d, h, ro]); geoms.push(boxUV(w, h, d, x, z, ro)); }
   const m = new THREE.Mesh(mergeGeometries(geoms), cityMat); m.castShadow = true; m.receiveShadow = true; site.add(m);
 }
 {
@@ -4563,7 +4574,159 @@ function unitGeom(key, f, u) {
   let vx = hit.nx + (u.x / rl) * w, vz = hit.nz + (u.z / rl) * w; const vl = Math.hypot(vx, vz); vx /= vl; vz /= vl;
   return { T, hit, s, vx, vz, ang: norm360(Math.atan2(vz, vx) / DEG) };
 }
-const viewOf = (key, f, u) => u.view || derivedView(key, unitGeom(key, f, u).ang);
+/* ---- TẦM NHÌN THẬT TỪNG CĂN: bắn tia từ mắt người đứng ở lô gia (sàn + 1,65 m) ra ±60° quanh pháp tuyến ban công, mỗi 2° một tia.
+   Mỗi tia xét chiều cao mọi khối chắn (2 tòa Peak, liền kề, cao tầng quanh dự án, dải nhà ven sông, VEC) rồi mới kết luận thấy hồ / sông / công viên hay không. */
+const VW = { FOV: 60, MID: 20, STEP: 2, MIN: 0.06, cache: new Map(), occ: null, gnd: null };
+const vwRect = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+function vwScene() {
+  if (VW.occ) return;
+  const O = (VW.occ = []), G = (VW.gnd = []), add = (k, pts, h) => { let r = 0, cx = 0, cz = 0; for (const p of pts) { cx += p[0] / pts.length; cz += p[1] / pts.length; } for (const p of pts) r = Math.max(r, Math.hypot(p[0] - cx, p[1] - cz)); return { k, pts, h, cx, cz, r }; };
+  for (const k of ['P1', 'P2']) { const T = TOWERS[k]; O.push(add(k, T.P.map((p) => [p[0] + T.cfg.x, p[1] + T.cfg.z]), ROOF)); }
+  for (const b of viewBlocks) { const k = b.zone === 'th' ? 'tinhhoa' : 'bacTS'; for (const z of [20.5, 37.5]) O.push(add(k, vwRect(b.xa + 3, b.zs + z - 7, b.xb - 3, b.zs + z + 7), LR_H)); }
+  for (const c of viewTowers) O.push(add(c.id, c.pts, c.h));
+  for (const m of viewMid) { const c = Math.cos(m[5]), n = Math.sin(m[5]); O.push(add('dothi', vwRect(-m[2] / 2, -m[3] / 2, m[2] / 2, m[3] / 2).map(([a, b]) => [m[0] + a * c + b * n, m[1] - a * n + b * c]), m[4])); }
+  O.push(add('prime', vwRect(-304, -30, -250, 30), 17.5), add('mall', vwRect(805, -400, 1055, -260), 26));
+  { const C = VEC_CONFIG; for (const [r, h] of [[182, 9], [165, 28], [120, 44], [60, 55]]) O.push(add('vec', circlePts(C.x, C.z, r, 24), h)); O.push(add('vec', vwRect(C.x - 308, C.z - 238, C.x - 256, C.z + 238), 14), add('vec', vwRect(C.x + 39, C.z - 313, C.x + 201, C.z - 251), 24)); }
+  for (const zc of [1640, 1780]) O.push(add('cau', vwRect(1194, zc - 3, 1226, zc + 3), 104));
+  G.push(add('ho', lakePoly, 0), add('wonder', vwRect(126, 92, 232, 608), 0), add('song', vwRect(-5200, 1540, 5200, 1880), 0), add('ts', vwRect(-2600, -111, 2600, -41), 0),
+    add('noikhu', vwRect(-34, LOT.z0, 32, LOT.z1), 0), add('hoTV', vwRect(278, -230, 578, -34 - 0), 0), add('cvTB', vwRect(-245, -37, -118, 37), 0), add('cvTV', circlePts(-165, -225, 80, 16), 0));
+  G[5] = add('hoTV', roundRectPts(278, -230, 300, 196, 46, 3), 0);
+}
+const VW_NAME = { ho: 'Hồ Thiên Nga', wonder: 'công viên Wonderland', song: 'Sông Hồng', ts: 'đại lộ Trường Sa & metro', noikhu: 'nội khu', hoTV: 'hồ cảnh quan Thịnh Vượng', cvTB: 'công viên phía Tây Bắc', cvTV: 'công viên Thịnh Vượng',
+  tinhhoa: 'thấp tầng Tinh Hoa', bacTS: 'thấp tầng bên kia Trường Sa', P1: 'tòa Peak 1', P2: 'tòa Peak 2', cont: 'cao tầng The Continental', prime: 'cao tầng Prime Hills', grand: 'cao tầng Masteri Grand Avenue', cosmo: 'cao tầng The Cosmopolitan', hotel: 'khách sạn & văn phòng bên hồ', vec: 'Trung tâm Triển lãm VEC', cau: 'cầu Tứ Liên', dothi: 'khu dân cư ven sông', mall: 'Mega Mall' };
+function vwHits(pts, x, z, dx, dz) {   // các khoảng [vào, ra] của tia trong đa giác
+  const t = []; let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const ax = pts[j][0] - x, az = pts[j][1] - z, bx = pts[i][0] - x, bz = pts[i][1] - z, ca = dx * az - dz * ax, cb = dx * bz - dz * bx;
+    if ((ca > 0) === (cb > 0)) continue;
+    const s = ca / (ca - cb), d = (ax + (bx - ax) * s) * dx + (az + (bz - az) * s) * dz;
+    if (d > 0.05) t.push(d);
+  }
+  t.sort((a, b) => a - b); if (t.length % 2) t.unshift(0.05); return t;
+}
+// 1 mặt thoáng: x,z = điểm đứng (site), a = hướng pháp tuyến cục bộ (độ), e = cao độ mắt
+function vwScan(x, z, a, e) {
+  vwScene();
+  const S = [{}, {}, {}], n = [0, 0, 0], block = [{}, {}, {}], open = [0, 0, 0], D = 180 / Math.PI;
+  for (let da = -VW.FOV; da <= VW.FOV; da += VW.STEP) {
+    const si = da < -VW.MID ? 0 : da > VW.MID ? 2 : 1, dx = Math.cos((a + da) * DEG), dz = Math.sin((a + da) * DEG), H = [], got = {}; n[si]++;
+    for (const o of VW.occ) { const px = o.cx - x, pz = o.cz - z, along = px * dx + pz * dz; if (along < -o.r || Math.abs(px * dz - pz * dx) > o.r) continue; const t = vwHits(o.pts, x, z, dx, dz); for (let i = 0; i < t.length; i += 2) H.push([t[i], t[i + 1], o.h, o.k]); }
+    H.sort((p, q) => p[0] - q[0]);
+    let m = -9, top = null; const prof = [];   // prof: đường chân trời tích lũy theo khoảng cách
+    for (const [d0, d1, h, k] of H) {
+      const base = Math.max(m, -e / d0), s0 = (h - e) / d0, s = Math.max(s0, (h - e) / d1), v = (Math.atan(s) - Math.atan(base)) * D;
+      if (v > VW.MIN) { const g = (got[k] ||= { v: 0, d: d0 }); g.v += v; }
+      if (s > m) { m = s; if (s > 0) top ||= k; if (s > 0.03) block[si][k] = (block[si][k] || 0) + 1; }
+      prof.push([d0, m]);
+    }
+    for (const r of VW.gnd) {
+      const t = vwHits(r.pts, x, z, dx, dz); let v = 0, dn = 0;
+      for (let i = 0; i < t.length; i += 2) for (let j = 0, N = 10, p = Math.max(t[i], 1); j < N; j++) {
+        const q = t[i] + (t[i + 1] - t[i]) * (j + 1) / N; let mx = -9; for (const [d, s] of prof) { if (d > q) break; mx = s; }
+        const lo = Math.max(-e / p, mx), hi = -e / q; if (hi > lo) { v += (Math.atan(hi) - Math.atan(lo)) * D; dn ||= p; } p = q;
+      }
+      if (v > VW.MIN) got[r.k] = { v, d: dn };
+    }
+    if (m < 0.03) open[si]++;
+    for (const k in got) { const g = (S[si][k] ||= { c: 0, v: 0, d: 1e9 }); g.c++; g.v += got[k].v; g.d = Math.min(g.d, got[k].d); }
+  }
+  return S.map((s, i) => ({ open: open[i] / n[i], block: Object.entries(block[i]).map(([k, c]) => [k, c / n[i]]).sort((p, q) => q[1] - p[1]), see: Object.fromEntries(Object.entries(s).map(([k, g]) => [k, { c: g.c / n[i], v: g.v / g.c, d: g.d }])) }));
+}
+// các mặt thoáng của căn: mặt lô gia; căn đầu cánh có thêm mặt thứ hai
+function unitFaces(key, f, u) {
+  const b = balconyOf(key, f, u), T = TOWERS[key], out = [{ x: b.cx, z: b.cz, nx: b.nx, nz: b.nz }];
+  for (const A of T.cfg.arms) {
+    const d = [Math.cos(A.a * DEG), Math.sin(A.a * DEG)], n = [-d[1], d[0]], al = (u.x * d[0] + u.z * d[1]), ac = u.x * n[0] + u.z * n[1];
+    if (al < A.L * 0.7 || Math.abs(ac) > A.W * 0.7) continue;
+    const sg = ac >= 0 ? 1 : -1, tip = b.nx * d[0] + b.nz * d[1] > 0.7;
+    out.push(tip ? { x: d[0] * (A.L - 4) * b.s + n[0] * sg * A.W / 2 * b.s, z: d[1] * (A.L - 4) * b.s + n[1] * sg * A.W / 2 * b.s, nx: n[0] * sg, nz: n[1] * sg } : { x: d[0] * A.L * b.s + n[0] * sg * A.W * 0.28, z: d[1] * A.L * b.s + n[1] * sg * A.W * 0.28, nx: d[0], nz: d[1] });
+  }
+  return out.map((o) => ({ ...o, a: norm360(Math.atan2(o.nz, o.nx) / DEG), br: bearingOfLocalAngle(Math.atan2(o.nz, o.nx) / DEG) }));
+}
+const faceBr = (key, f, u) => { const b = balconyOf(key, f, u); return bearingOfLocalAngle(Math.atan2(b.nz, b.nx) / DEG); };   // hướng ban công = pháp tuyến mặt lô gia (không pha hướng góc)
+function viewScan(key, f, u) {
+  const id = `${key}|${f}|${u.x}|${u.z}|${u.area}`; let r = VW.cache.get(id); if (r) return r;
+  const c = TOWERS[key].cfg, e = fy(f) + 1.65, off = f === 27 ? 1.9 : 0.3;   // tầng 27 mặt kính lùi vào trong
+  r = unitFaces(key, f, u).map((o) => ({ ...o, w: windName(o.br), sec: vwScan(c.x + o.x + o.nx * off, c.z + o.z + o.nz * off, o.a, e) }));
+  VW.cache.set(id, r); return r;
+}
+/* Diễn giải: mức 2 = thấy rõ, 1 = thấp thoáng / một phần. c = tỷ lệ tia nhìn thấy trong cung, v = bề cao góc nhìn (độ) */
+function vwLvl(k, g) {
+  if (!g) return 0;
+  if (k === 'song') return g.c >= 0.5 && g.v >= 0.38 ? 2 : g.c >= 0.3 && g.v >= 0.2 ? 1 : 0;
+  if (k === 'ho' || k === 'wonder') return g.c >= 0.4 && g.v >= 1.5 ? 2 : g.c >= 0.14 && g.v >= 0.5 ? 1 : 0;
+  if (k === 'vec') return g.c >= 0.4 && g.v >= 1.2 ? 2 : g.c >= 0.2 && g.v >= 1 ? 1 : 0;
+  if (k === 'dothi' || k === 'mall') return 0;
+  if (k === 'noikhu') return g.c >= 0.4 && g.v >= 5 ? 2 : 0;
+  if (k === 'cau') return g.c >= 0.09 && g.v >= 2 ? 1 : 0;
+  return g.c >= 0.4 && g.v >= 2.5 ? 2 : g.c >= 0.14 && g.v >= 2 ? 1 : 0;
+}
+const vwTallK = new Set(['cont', 'prime', 'grand', 'cosmo', 'hotel', 'P1', 'P2']);
+const vwUp = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// Lời tả 1 cung nhìn: vật chắn (nếu có) rồi các lớp cảnh từ gần đến xa
+function vwSay(key, f, s, short = false) {
+  const e = fy(f) + 1.65, out = [], own = s.block.find(([k]) => k === key), b = s.block[0], low = e < LR_H;
+  const ks = Object.keys(s.see).map((k) => [k, s.see[k], vwLvl(k, s.see[k])]).filter((x) => x[2]).sort((p, q) => p[1].d - q[1].d);
+  if (b && b[1] >= 0.4) {
+    if (b[0] === key) out.push(`${b[1] > 0.75 ? 'bị' : 'một phần bị'} cánh bên của chính tòa nhà che`);
+    else out.push(`${b[1] > 0.75 ? 'bị' : 'một phần bị'} ${b[0] === 'tinhhoa' ? 'mái liền kề Tinh Hoa' : VW_NAME[b[0]]} chắn, cách ~${fmtDist(s.see[b[0]]?.d || 0)}`);
+  }
+  for (const [k, g, l] of ks) {
+    if (k === key || (b && b[1] >= 0.4 && k === b[0])) continue;
+    if (own && own[1] > 0.75 && g.c < 0.2) continue;
+    if (vwTallK.has(k)) { out.push(`${VW_NAME[k]} (cách ~${fmtDist(g.d)})`); continue; }
+    if (k === 'tinhhoa') { out.push(low ? 'ngang mái liền kề Tinh Hoa' : 'nhìn qua mái thấp tầng Tinh Hoa'); continue; }
+    if (k === 'song') { out.push(l === 2 ? `dải Sông Hồng ở xa (~${fmtDist(g.d)})` : `thấp thoáng Sông Hồng ở xa (~${fmtDist(g.d)})`); continue; }
+    if (k === 'ho') { out.push(l === 2 ? `Hồ Thiên Nga (cách ~${fmtDist(g.d)})` : `một phần Hồ Thiên Nga (cách ~${fmtDist(g.d)})`); continue; }
+    if (k === 'ts' && f >= 3 && f <= 4) { out.push('đại lộ Trường Sa, cầu cạn metro ngang tầm mắt'); continue; }
+    out.push((l === 1 ? 'một phần ' : '') + VW_NAME[k]);
+  }
+  if (f <= 3 && ks.some(([k]) => k === 'ho' || k === 'wonder')) out.push('tầng thấp nên có tán cây che bớt');
+  return out.length ? vwUp(out.join(' · ')) : 'Khu dân cư phía xa';
+}
+const VW_W = { ho: 4, wonder: 1.6, song: 14, ts: 1.3, noikhu: 0.7, tinhhoa: 0.8, hoTV: 1.3, cvTB: 1, cvTV: 1, bacTS: 0.6, vec: 1.6, cau: 1, cont: 0.7, prime: 0.7, grand: 0.7, cosmo: 0.5, hotel: 0.5, P1: 1, P2: 1 };
+// Tóm tắt có cấu trúc: has(tên) = mức thấy tốt nhất ở mặt ban công; mid(tên) = mức thấy chính diện; any(tên) = tính cả mặt thứ hai của căn góc
+function viewInfo(key, f, u) {
+  const F = viewScan(key, f, u); if (F.info) return F.info;
+  const A = F[0].sec, low = fy(f) + 1.65 < LR_H, lv = (k, S) => Math.max(...S.map((s) => vwLvl(k, s.see[k])));
+  const mid = (k) => lv(k, [A[1]]), has = (k) => lv(k, A), any = (k) => Math.max(...F.map((o) => lv(k, o.sec)));
+  const nm = (k) => (k === 'tinhhoa' ? (low ? 'Mái liền kề Tinh Hoa' : 'Thấp tầng Tinh Hoa') : k === 'P1' || k === 'P2' ? `Đối diện ${VW_NAME[k]}` : k === 'ts' ? 'Đại lộ Trường Sa' : k === 'song' && mid(k) < 2 ? 'thấp thoáng Sông Hồng' : k === 'song' ? 'Sông Hồng ở xa' : k === 'ho' && mid(k) < 2 ? 'một phần Hồ Thiên Nga' : VW_NAME[k]);
+  const top = Object.keys(A[1].see).filter((k) => k !== key && mid(k)).map((k) => [k, A[1].see[k].c * Math.min(18, A[1].see[k].v) * (VW_W[k] || 0.5)]).sort((p, q) => q[1] - p[1]).slice(0, 2).map((x) => x[0]);
+  if (mid('song') && !top.includes('song')) top.push('song');
+  const t = top.sort((p, q) => A[1].see[p].d - A[1].see[q].d).map(nm);
+  if (!t.length && A[1].block[0]?.[0] === key) t.push('Cánh bên của tòa nhà');
+  for (const k of ['ho', 'song']) if (!top.includes(k)) {
+    const l = lv(k, [A[0]]), r = lv(k, [A[2]]), s2 = F[1] ? lv(k, F[1].sec) : 0, m = Math.max(l, r, s2); if (!m || (k === 'song' && m < 2)) continue;
+    const nk = (m < 2 ? 'một phần ' : '') + VW_NAME[k]; t.push(l === m ? `chếch trái ${nk}` : r === m ? `chếch phải ${nk}` : `mặt ${F[1].w} thấy ${nk}`);
+  }
+  const opp = A[1].block.find(([k, c]) => (k === 'P1' || k === 'P2') && k !== key && c >= 0.3);
+  return (F.info = { F, mid, has, any, low, opp: opp ? VW_NAME[opp[0]] : '', open: A.reduce((n, s) => n + s.open, 0) / 3, text: vwUp(t.join(' · ')) || 'Khu dân cư phía xa' });
+}
+// Tầng đầu tiên trên cùng trục căn bắt đầu thấy k (0 = không tầng nào)
+function viewFrom(key, u, k) {
+  const id = `>${key}|${u.x}|${u.z}|${k}`; if (VW.cache.has(id)) return VW.cache.get(id);
+  let r = 0; for (let f = 2; f <= 45 && !r; f++) if (f !== 13 && viewInfo(key, f, u).any(k)) r = f;
+  VW.cache.set(id, r); return r;
+}
+function viewRows(key, f, u) {
+  const I = viewInfo(key, f, u), A = I.F[0], dn = (a) => windName(A.br + a);
+  const rows = [['Chính diện', A.w, vwSay(key, f, A.sec[1])], ['Chếch trái', dn(-40), vwSay(key, f, A.sec[0])], ['Chếch phải', dn(40), vwSay(key, f, A.sec[2])]];
+  if (I.F[1]) rows.push(['Mặt thứ hai', I.F[1].w, vwSay(key, f, I.F[1].sec[1])]);
+  return rows;
+}
+// Nói thẳng những thứ chưa thấy từ tầng này
+function viewMissing(key, f, u) {
+  const I = viewInfo(key, f, u), out = [], say = (k, n, why) => { if (I.any(k)) return; const m = viewFrom(key, u, k); if (m > f) out.push(`${n}: chưa thấy từ tầng ${f} vì ${why}. Cùng trục căn này, từ khoảng tầng ${m} mới bắt đầu thấy`); };
+  if (I.F.some((o) => o.br >= 180 && o.br <= 285)) say('song', 'Sông Hồng', 'bị dãy thấp tầng Tinh Hoa và nhà ven sông che');
+  if (I.F.some((o) => o.br >= 100 && o.br <= 245)) say('ho', 'Hồ Thiên Nga', 'bị công trình phía trước che');
+  return out;
+}
+function viewHTML(key, f, u) {
+  return `<div class="vw"><b>Tầm nhìn từ tầng ${f}</b> <small>mắt người ở ≈${Math.round(fy(f) + 1.65)} m</small>
+    <dl>${viewRows(key, f, u).map(([a, d, t]) => `<dt>${a}<small>${d}</small></dt><dd>${t}</dd>`).join('')}</dl>
+    ${viewMissing(key, f, u).map((t) => `<div class="no">${t}.</div>`).join('')}<div class="nt">Tính theo khối công trình trên sa bàn; công trình xây sau này có thể làm thay đổi tầm nhìn.</div></div>`;
+}
+const viewOf = (key, f, u) => viewInfo(key, f, u).text;   // thay nhãn view gán sẵn (u.view, derivedView) bằng kết quả bắn tia
 /* ---- QUỸ CĂN (bảng hàng còn hàng, nhập từ Google Sheet ngày 20/12/2026 — 247/247 căn, tất cả “Còn hàng”)
    Mỗi dòng: Mã căn · Giá niêm yết (tỷ) · Giá TTS (tỷ) · Đơn giá (triệu/m²) · Loại · Hướng · Diện tích (m²) */
 const QC_DATE = '20/12/2026';
@@ -4869,6 +5032,14 @@ const LANDMARKS = [
 ];
 const fmtDist = (m) => (m >= 1000 ? `${(m / 1000).toFixed(1).replace('.', ',')} km` : `${Math.round(m / 5) * 5} m`);
 const arLabels = LANDMARKS.map((L) => { const o = addLabel(`<b>${L.short}</b><span>—</span>`, 'lbl ar', site, 0, 0, 0, 'ar', [0.5, 1]); return o; });
+const VW_SPOT = { 'Hồ Thiên Nga': 'ho', 'Sông Hồng': 'song' };
+function vwSpot(c, L, x, z) {   // c = mắt (site)
+  vwScene(); const a = Math.atan2(z - c.z, x - c.x) / DEG, k = VW_SPOT[L.short];
+  if (k) { const S = vwScan(c.x, c.z, a, c.y); return vwLvl(k, S[1].see[k]) > 0; }
+  const D = Math.hypot(x - c.x, z - c.z), dx = (x - c.x) / D, dz = (z - c.z) / D, y = Math.max(L.y, 6), sl = (y - c.y) / D;
+  for (const o of VW.occ) { if (Math.hypot(o.cx - x, o.cz - z) < o.r + 5) continue; const t = vwHits(o.pts, c.x, c.z, dx, dz); for (let i = 0; i < t.length; i += 2) if (t[i] < D && Math.max((o.h - c.y) / t[i], (o.h - c.y) / Math.min(D, t[i + 1])) > sl) return false; }
+  return true;
+}
 function updateLandmarks() {
   if (!balc) return;
   const c = balc.siteC;
@@ -4876,7 +5047,8 @@ function updateLandmarks() {
     const [x, z] = L.at(c), w = toW(x, L.y, z), d = Math.hypot(x - c.x, z - c.z);
     const brg = norm360(Math.atan2(w.x - balc.C.x, -(w.z - balc.C.z)) / DEG);
     const o = arLabels[i]; o.position.set(x, Math.max(L.y, 6), z); o.element.querySelector('span').textContent = fmtDist(d);
-    return { ...L, brg, d, w };
+    const seen = vwSpot(site.worldToLocal(balc.C.clone().addScaledVector(balc.vW, 2.4)), L, x, z); o.element.classList.toggle('ar-off', !seen);
+    return { ...L, brg, d, w, seen };
   });
 }
 // ---- Đứng ban công: căn hộ (lô gia theo mặt bằng) hoặc ban công kính tràn tầng 13
@@ -4988,7 +5160,7 @@ function renderBalcCard() {
       <div class="ev"><b>Đánh giá nhanh</b><ul><li>Kính tràn kịch trần, tầng cao gấp 1,7 lần tầng căn hộ</li><li>Đón trọn Hồ Thiên Nga & nội khu ở cao độ ~50 m</li><li>Tiện ích dùng chung cho toàn bộ cư dân 2 tòa</li></ul></div>`;
   } else {
     const f = balc.f, view = viewOf(balc.tower, f, u);
-    const v1 = f >= 28 ? 'Tầng cao: view thoáng, vượt mái thấp tầng & cây xanh' : f >= 14 ? 'Tầng trung: view mở, cân bằng độ cao & kết nối nội khu' : 'Tầng thấp: gần nội khu, hồ bơi & tàu metro';
+    const VR = viewRows(balc.tower, f, u), v1 = `Chính diện: ${VR[0][2]}</li><li>Chếch trái (${VR[1][1]}): ${VR[1][2]}</li><li>Chếch phải (${VR[2][1]}): ${VR[2][2]}`;
     const v2 = /Đông Nam|Nam/.test(wn) && !/Tây/.test(wn) ? `Hướng ${wn}: mát, đón gió nồm — hướng được ưa chuộng` : /Đông/.test(wn) ? `Hướng ${wn}: nắng sáng dịu, chiều mát` : /Tây/.test(wn) ? `Hướng ${wn}: nắng chiều — bàn giao kính Low-E đã giảm nóng, nên thêm rèm` : `Hướng ${wn}: ánh sáng ổn định, ít nắng trực tiếp`;
     const v3 = u.lift || u.area >= 110 ? 'Phù hợp: tích sản · gia đình đa thế hệ' : u.area < 55 ? 'Phù hợp: đầu tư cho thuê · dòng tiền ổn định' : u.area < 90 ? 'Phù hợp: gia đình trẻ ở thực · đầu tư' : 'Phù hợp: ở thực cho gia đình 3–4 người';
     el.innerHTML = `<div class="h"><div class="ti">${T.cfg.name} • Tầng ${f} • ${u.code}</div>${u.lift ? '<span class="pl">PRIVATE LIFT</span>' : ''}<span class="tg">${el.classList.contains('mini') ? '+' : '–'}</span></div>
@@ -4996,7 +5168,7 @@ function renderBalcCard() {
       <dt>DT thông thủy${u.tim ? ' / tim tường' : ''}</dt><dd>${u.area.toFixed(1).replace('.', ',')}${u.tim ? ' / ' + u.tim.toFixed(1).replace('.', ',') : ''} m²</dd>
       <dt>Hướng ban công</dt><dd>${wn} (${b.toFixed(0)}°)</dd><dt>Tầm nhìn chính</dt><dd>${view}</dd>
       ${(() => { const q = qcOf(balc.tower, f, u.code); return q ? `<dt>Giá TTS · NY</dt><dd style="color:#ffd98e;font-weight:700">${fmtTy(q.tts)} · ${fmtTy(q.list)} tỷ</dd><dt>Tình trạng</dt><dd style="color:#8fe8b0">Còn hàng · ${q.ma}</dd>` : `<dt>Tình trạng</dt><dd>Không có trong quỹ căn</dd>`; })()}</dl>
-      <div class="ev"><b>Đánh giá nhanh</b><ul><li>${v1}${/Hồ/.test(view) ? ' · view hồ' : ''}</li><li>${v2}</li><li>${v3}</li></ul></div>`;
+      <div class="ev"><b>Đánh giá nhanh</b><ul><li>${v1}</li><li>${v2}</li><li>${v3}</li></ul></div>`;
   }
   el.querySelector('.h').onclick = () => { el.classList.toggle('mini'); el.querySelector('.tg').textContent = el.classList.contains('mini') ? '+' : '–'; };
 }
@@ -5050,7 +5222,7 @@ function drawTape(brg) {
   // mốc địa danh
   x.font = `600 ${9.5 * k}px Be Vietnam Pro, sans-serif`;
   const placed = [], cw = 24 * k, shown = [[cx - cw, cx + cw]]; let ahead = null;   // chừa ô giữa cho số độ
-  for (const L of [...(balc.lms || [])].sort((a, b) => Math.abs(angDiff(a.brg, brg)) < 87 ? -1 : 1)) {
+  for (const L of (balc.lms || []).filter((q) => q.seen).sort((a, b) => Math.abs(angDiff(a.brg, brg)) < 87 ? -1 : 1)) {
     if (L.tape === false) continue;
     const rel = angDiff(L.brg, brg);
     if (Math.abs(rel) > span - 3) {
@@ -5212,14 +5384,14 @@ function renderPanel() {
     box.appendChild(b);
   });
   const u = currentUnit(); if (!u) return;
-  const ug = unitGeom(sel.tower, sel.floor, u), bearing = bearingOfLocalAngle(ug.ang);
+  const ug = unitGeom(sel.tower, sel.floor, u), bearing = faceBr(sel.tower, sel.floor, u);
   $('#spec').innerHTML = `
     <div class="code">${u.code}<span>${TOWERS[sel.tower].cfg.name.toUpperCase()} · ${TOWERS[sel.tower].cfg.code} · TẦNG ${sel.floor}</span></div>
     <dl>
       <dt>Loại căn</dt><dd>${u.type}${u.loai ? ' · ' + u.loai : ''}</dd>
       ${u.tim ? `<dt>DT tim tường</dt><dd>${u.tim.toFixed(1).replace('.', ',')} m²</dd>` : ''}
       <dt>DT thông thủy</dt><dd>${u.area.toFixed(1).replace('.', ',')} m²</dd>
-      <dt>Hướng view</dt><dd>${u.view || derivedView(sel.tower, ug.ang)}</dd>
+      <dt>Hướng view</dt><dd>${viewOf(sel.tower, sel.floor, u)}</dd>
       <dt>Hướng ban công</dt><dd>${windName(bearing)} (${bearing.toFixed(0)}°)</dd>
       <dt>Private Lift</dt><dd class="${u.lift ? 'yes' : ''}">${u.lift ? 'Có — thang máy riêng' : 'Không'}</dd>
       <dt>Phân vùng</dt><dd>${zoneOf(sel.floor)}</dd>
@@ -5489,14 +5661,14 @@ function ageFit(p, f) { const P = PERSONAS[p]; if (!P || f === 13) return -1; re
 const rangesTxt = (R) => R.map(([a, b]) => (a === b ? `T${a}` : `T${a}–${b}`)).join(', ');
 // Lưu ý theo vị trí căn (mặt đường / mặt hồ / mặt liền kề / nội khu) — x: nên tránh · w: lưu ý · g: điểm cộng
 function cellNote(tw, f, u, p = AGE.p) {
-  const v = viewOf(tw, f, u);
-  if (f <= 5 && /Trường Sa|Đại lộ/.test(v)) return { k: 'x', t: 'Tầng thấp mặt đường Trường Sa 68 m — ồn & bụi lớn nhất tòa, nên tránh' };
-  if (f <= 4 && /[Tt]hấp tầng/.test(v)) return { k: 'w', t: 'Nhìn trực diện mái dãy liền kề Tinh Hoa (từ T6 mới thoáng)' };
-  if (f <= 3 && /Nội khu/.test(v)) return { k: 'w', t: 'Mặt nội khu T2–3: có thể nghe ồn bể bơi, pickleball buổi tối (ưu tiên T4–5)' };
+  const K = unitFace(tw, f, u).k;
+  if (f <= 5 && K === 'road') return { k: 'x', t: 'Tầng thấp mặt đường Trường Sa 68 m — ồn & bụi lớn nhất tòa, nên tránh' };
+  if (f <= 4 && K === 'low') return { k: 'w', t: 'Nhìn trực diện mái dãy liền kề Tinh Hoa (từ T6 mới thoáng)' };
+  if (f <= 3 && K === 'court') return { k: 'w', t: 'Mặt nội khu T2–3: có thể nghe ồn bể bơi, pickleball buổi tối (ưu tiên T4–5)' };
   if (f === 2) return { k: 'w', t: 'Tầng 2: ngay trên khu thương mại tầng trệt, nhộn nhịp hơn' };
   if (f === 12) return { k: 'w', t: 'Kiểm tra mặt bằng T13 phía trên: tránh căn dưới Gym, khu trẻ em, kỹ thuật bể bơi' };
   if (f === 43) return { k: 'w', t: 'Kiểm tra mặt bằng T44 (bể bơi / sân vườn Penthouse) tránh thấm, ồn' };
-  if (f <= 5 && tw === 'P2' && /Hồ Thiên Nga/.test(v)) return { k: 'g', t: 'Mặt đẹp nhất tầng thấp: view mặt Hồ Thiên Nga, tán cây ngang tầm mắt' };
+  if (f <= 5 && K === 'lake' && viewInfo(tw, f, u).mid('ho') === 2) return { k: 'g', t: 'Mặt đẹp nhất tầng thấp: view mặt Hồ Thiên Nga, tán cây ngang tầm mắt' };
   if (p === 'senior' && f > 16 && f !== 27) return { k: 'w', t: 'Trên T16: cấp cứu y tế chậm hơn — cân nhắc nếu có bệnh tim mạch, huyết áp' };
   return null;
 }
@@ -5552,12 +5724,12 @@ function renderUnitFloor_v1() {   // bản cũ (khoảng tầng chung) — giữ
 // ---- VỊ TRÍ & TẦNG cụ thể từng căn: mặt nhìn theo hướng ban công thật trên mô hình + độ cao tầng → tư vấn theo độ tuổi
 // 4 mặt dự án: ĐB = đại lộ Trường Sa 68 m · ĐN = Peak 2 giáp Hồ Thiên Nga 32 ha & Wonderland (Peak 1: nội khu & Peak 2) · TN = dãy liền kề Tinh Hoa → sông Hồng · TB = Peak 2: nội khu & Peak 1 (Peak 1: khu TMDV, đô thị)
 const FACES = {
-  P2: { NE: { k: 'road', n: 'Đông Bắc · mặt đại lộ Trường Sa' }, SE: { k: 'lake', n: 'Đông Nam · mặt Hồ Thiên Nga' }, SW: { k: 'low', n: 'Tây Nam · liền kề Tinh Hoa → sông Hồng' }, NW: { k: 'court', n: 'Tây Bắc · nội khu & Peak 1', other: 'Peak 1' } },
-  P1: { NE: { k: 'road', n: 'Đông Bắc · mặt đại lộ Trường Sa' }, SE: { k: 'court', n: 'Đông Nam · nội khu & Peak 2', other: 'Peak 2' }, SW: { k: 'low', n: 'Tây Nam · liền kề Tinh Hoa → sông Hồng' }, NW: { k: 'tmdv', n: 'Tây Bắc · khu TMDV & đô thị' } },
+  P2: { NE: { k: 'road', n: 'Đông Bắc · mặt đại lộ Trường Sa' }, SE: { k: 'lake', n: 'Đông Nam · mặt Hồ Thiên Nga' }, SW: { k: 'low', n: 'Tây Nam · phía thấp tầng Tinh Hoa' }, NW: { k: 'court', n: 'Tây Bắc · nội khu & Peak 1', other: 'Peak 1' } },
+  P1: { NE: { k: 'road', n: 'Đông Bắc · mặt đại lộ Trường Sa' }, SE: { k: 'court', n: 'Đông Nam · nội khu & Peak 2', other: 'Peak 2' }, SW: { k: 'low', n: 'Tây Nam · phía thấp tầng Tinh Hoa' }, NW: { k: 'tmdv', n: 'Tây Bắc · khu TMDV & đô thị' } },
 };
 function unitFace(tw, f, u) {
-  const br = bearingOfLocalAngle(unitGeom(tw, f, u).ang), q = ['NE', 'SE', 'SW', 'NW'][Math.floor(norm360(br) / 90) % 4];
-  return { br, w: windName(br), q, ...FACES[tw][q], v: viewOf(tw, f, u) };
+  const br = faceBr(tw, f, u), q = ['NE', 'SE', 'SW', 'NW'][Math.floor(norm360(br) / 90) % 4];
+  return { br, w: windName(br), q, ...FACES[tw][q], get v() { return viewOf(tw, f, u); }, get I() { return viewInfo(tw, f, u); } };
 }
 const mH = (f) => Math.round(fy(f));
 // Nhận xét cụ thể của căn: mặt nhìn ở đúng độ cao tầng, nắng, PCCC, cấp cứu, tiện ích
@@ -5567,31 +5739,26 @@ function unitPosLines(tw, f, u, F = unitFace(tw, f, u)) {
     if (f <= 5) add('x', `Ban công nhìn thẳng ra đại lộ Trường Sa 68 m (8 làn, cầu cạn tàu metro) — ở ≈${h} m, tầng ${f} chịu ồn & bụi giao thông lớn nhất tòa`);
     else if (f <= 11) add('w', `Nhìn ra đại lộ Trường Sa — ở ≈${h} m đã qua lớp bụi mặt đất nhưng vẫn nghe rõ tiếng xe & tàu metro; đóng kính thì êm`);
     else if (f <= 17) add('w', `Nhìn ra đại lộ Trường Sa — ở ≈${h} m tiếng ồn giảm nhiều, ban đêm vẫn nghe tàu metro chạy qua`);
-    else add('g', `Ở ≈${h} m gần như cắt hết ồn bụi Trường Sa; nhìn xuống trục đại lộ, ga Metro & dải đèn cầu cạn về đêm`);
+    else add('g', `Ở ≈${h} m gần như cắt hết ồn bụi Trường Sa; về đêm nhìn xuống dải đèn đại lộ & cầu cạn metro`);
     add('g', `Hướng ${F.w}: không nắng chiều, mát vào hè`);
   } else if (F.k === 'lake') {
-    if (f <= 5) add('g', `Mặt Hồ Thiên Nga 32 ha & tán cây ngang tầm mắt (≈${h} m) — mặt đẹp nhất của khối tầng thấp`);
-    else if (f <= 17) add('g', `Nhìn trọn mặt Hồ Thiên Nga 32 ha & công viên Wonderland 5,6 ha từ ≈${h} m`);
-    else add('g', `Ở ≈${h} m bao quát toàn bộ hồ 32 ha, Wonderland và trục đô thị phía Đông Nam`);
+    if (F.I.mid('ho') === 2) add('g', f <= 5 ? `Nhìn thẳng mặt Hồ Thiên Nga ở tầm gần, tán cây ngang tầm mắt (≈${h} m)` : `Chính diện là mặt Hồ Thiên Nga 32 ha, nhìn từ ≈${h} m`);
+    else if (F.I.has('ho')) add('w', 'Hồ Thiên Nga nằm chếch bên, không phải chính diện');
     add('g', `Hướng ${F.w}: nắng sáng dịu, chiều mát, đón gió hồ mùa hè`);
   } else if (F.k === 'low') {
-    if (f <= 4) add('x', `Nhìn trực diện mái / tường dãy liền kề Tinh Hoa 4–5 tầng (~18 m) — ở ≈${h} m tầm nhìn bị chắn`);
+    if (f <= 4) add('x', `Nhìn trực diện mái / tường dãy liền kề Tinh Hoa 5 tầng (~18,6 m) — ở ≈${h} m tầm nhìn bị chắn`);
     else if (f === 5) add('w', `≈${h} m: ngang mái dãy liền kề Tinh Hoa, tầm nhìn chưa thoáng hẳn`);
-    else if (f <= 17) add('g', `≈${h} m: đã vượt mái dãy liền kề (~18 m), nhìn thoáng ra phân khu Tinh Hoa`);
-    else add('g', `≈${h} m: toàn cảnh sông Hồng & thấp tầng Tinh Hoa phía Tây Nam`);
+    else add('g', `≈${h} m: đã vượt mái dãy liền kề (~18,6 m), phía trước thoáng, nhìn trên các mái nhà Tinh Hoa`);
     add('w', `Hướng ${F.w}: có nắng chiều mùa hè — kính Low-E bàn giao đã cản bớt nhiệt, chỉ cần thêm rèm`);
   } else if (F.k === 'court') {
     if (f <= 3) add('w', `Nhìn xuống bể bơi resort, sân pickleball nội khu — buổi tối có thể ồn (ưu tiên T4–5 trở lên)`);
     else if (f <= 11) add('g', `Nhìn xuống bể bơi, vườn nhiệt đới, sân chơi trẻ em nội khu — yên tĩnh hơn mặt đường`);
-    else add('g', `≈${h} m: nhìn qua nội khu giữa 2 tòa, tầm xa thoáng`);
-    add('w', `Đối diện tòa ${F.other} qua sân nội khu — riêng tư hạn chế hơn các mặt ngoài`);
+    if (F.I.opp) add('w', `Đối diện ${F.I.opp} qua sân nội khu — riêng tư hạn chế hơn các mặt ngoài`);
     if (F.q === 'NW') add('w', `Hướng ${F.w}: nắng chiều mùa hè, gió lạnh mùa đông`); else add('g', `Hướng ${F.w}: nắng sáng dịu, chiều mát`);
   } else {
     if (f <= 5) add('w', `Giáp khu thương mại dịch vụ phía Tây Bắc — người, xe ra vào cả ngày`);
-    else add('g', `≈${h} m: nhìn toàn cảnh đô thị phía Tây Bắc`);
     add('w', `Hướng ${F.w}: nắng chiều mùa hè, gió lạnh mùa đông`);
   }
-  if (u.corner && F.k !== 'lake' && /Hồ Thiên Nga/.test(F.v)) add('g', 'Căn góc: nhìn chéo được về Hồ Thiên Nga');
   if (f === 27) add('g', 'Cùng tầng gian lánh nạn PCCC (T27) — sơ tán tại chỗ nhanh nhất');
   else if (h <= 52) add('g', `Độ cao ≈${h} m: trong tầm xe thang chữa cháy phổ biến (32–52 m)`);
   else if (h <= 72) add('g', `Độ cao ≈${h} m: trong tầm xe thang chữa cháy chuyên dụng (72 m), tòa có PCCC tự động`);
@@ -5631,18 +5798,18 @@ function ageEval(tw, f, u, p, F = unitFace(tw, f, u)) {
     if (small) { sc -= 1; add('x', `Căn ${u.type} chỉ 1 phòng ngủ — không có phòng riêng cho con`); }
   } else if (p === 'biz') {
     if (u.lift) { sc += 1; add('g', 'Thang máy riêng mở thẳng vào nhà — riêng tư, đẳng cấp'); }
-    if (F.k === 'lake') { sc += 1; add('g', 'View trực diện Hồ Thiên Nga — giữ giá & thanh khoản tốt nhất'); }
+    if (F.I.mid('ho') === 2) { sc += 1; add('g', 'View trực diện Hồ Thiên Nga — giữ giá & thanh khoản tốt nhất'); }
     if (road && f <= 11) { sc -= 1; add('x', 'Mặt đường tầng thấp — kém riêng tư, còn tiếng ồn'); }
     if (small) { sc -= 1; add('x', `Căn ${u.type} ít phòng ngủ so với nhu cầu ở thực của gia đình lõi`); }
   } else {
-    if (f >= 18 && F.k !== 'court' && F.k !== 'tmdv') { sc += 1; add('g', `≈${h} m: view ${F.k === 'lake' ? 'hồ' : F.k === 'low' ? 'sông Hồng' : 'đại lộ & Metro về đêm'} — hợp gu người trẻ`); }
+    if (f >= 18 && F.k !== 'court' && F.k !== 'tmdv') { const vv = F.I.has('ho') === 2 ? 'Hồ Thiên Nga' : F.k === 'road' ? 'đại lộ & Metro về đêm' : F.I.has('song') === 2 ? 'xa tới Sông Hồng' : ''; if (vv) { sc += 1; add('g', `≈${h} m: view ${vv} — hợp gu người trẻ`); } }
     if (u.area > 100) { sc -= 1; add('x', `Diện tích ${u.area.toFixed(1).replace('.', ',')} m² lớn so với nhu cầu, áp lực tài chính`); }
     if (road && f <= 5) { sc -= 1; add('x', 'Tầng thấp mặt đường: ồn, khó cho thuê lại giá tốt'); }
   }
   const verdict = sc >= 3 ? ['Rất phù hợp', 'g'] : sc >= 1 ? ['Phù hợp', 'g'] : sc === 0 ? ['Khá phù hợp', 'w'] : ['Chưa thật phù hợp', 'x'];
   return { sc, fit, why, verdict };
 }
-const faceShort = { road: 'mặt Trường Sa', lake: 'mặt hồ', low: 'liền kề → sông Hồng', court: 'nội khu', tmdv: 'khu TMDV' };
+const faceShort = { road: 'mặt Trường Sa', lake: 'mặt hồ', low: 'phía thấp tầng Tinh Hoa', court: 'nội khu', tmdv: 'khu TMDV' };
 // Căn cụ thể còn hàng (cùng tòa) hợp nhóm tuổi hơn — ưu tiên cùng số phòng ngủ, rồi điểm, rồi giá gần
 function ageAlternatives(tw, f, u, p, cur) {
   const q0 = qcOf(tw, f, u.code), bed = (t) => (t.match(/^(\d)/) || [0, 0])[1], out = [];
@@ -5663,6 +5830,7 @@ function renderUnitFloor() {
   const tw = sel.tower, f = sel.floor, b = bandOf(f), F = unitFace(tw, f, u), L = unitPosLines(tw, f, u, F);
   let h = `<h4>▤ Vị trí & tầng <span>Căn ${u.code.replace('CH-', '')} · tầng ${f} (≈${mH(f)} m) · ${b ? b.name : ''}</span></h4>
     <div class="face">Ban công <b>${F.w} ${F.br.toFixed(0)}°</b><span>→ ${F.n}</span></div>
+    ${viewHTML(tw, f, u)}
     <ul class="ln">${L.map((x) => `<li class="${x.k}">${x.t}</li>`).join('')}</ul>`;
   const p = effPersona();
   if (!p) h += `<div class="age"><b style="color:#8fe8b0">Phù hợp với anh/chị:</b> nhập năm sinh ở trên để xem căn này có hợp với độ tuổi & nhu cầu của mình</div>`;
@@ -5811,7 +5979,7 @@ function syncCmp() { syncCmpUI(); buildCmpPins(); if ($('#cmpBox').classList.con
 // ---- Ưu / nhược điểm tự đánh giá từ dữ liệu căn (hướng, tầm nhìn, tầng, loại, giá trong nhóm) — mang tính tham khảo
 const o2f = (it, i) => it[i].c.f;
 function cmpProsCons(o, it) {
-  const pro = [], con = [], { u, c, q, br } = o, f = c.f, v = viewOf(c.tower, f, u), b = norm360(br), w = windName(b);
+  const pro = [], con = [], { u, c, q, br } = o, f = c.f, I = viewInfo(c.tower, f, u), b = norm360(br), w = windName(b);
   // Hướng ban công (khí hậu Hà Nội: ưa Nam / Đông Nam, tránh nắng chiều Tây)
   if (b >= 112.5 && b < 202.5) pro.push(`Ban công hướng ${w} — đón gió mát mùa hè, tránh nắng chiều`);
   else if (b >= 67.5 && b < 112.5) pro.push('Ban công hướng Đông — nắng sáng dịu, chiều mát');
@@ -5819,12 +5987,13 @@ function cmpProsCons(o, it) {
   else if (b >= 292.5 && b < 337.5) con.push('Ban công hướng Tây Bắc — nắng chiều mùa hè, gió lạnh mùa đông');
   else con.push(`Ban công hướng ${w} — ít nắng, gió bấc mùa đông`);
   // Tầm nhìn
-  if (/Hồ Thiên Nga/.test(v)) pro.push('View Hồ Thiên Nga 32 ha');
-  if (/Sông Hồng/.test(v)) (f >= 14 ? pro : con).push(f >= 14 ? 'Tầm nhìn xa hướng Sông Hồng' : 'Hướng Sông Hồng nhưng tầng thấp — tầm nhìn bị thấp tầng che');
-  if (/Trường Sa/.test(v)) { pro.push('Mặt đại lộ Trường Sa, sát ga Metro'); con.push(f <= 12 ? 'Gần đại lộ & tàu metro — ồn, bụi rõ ở tầng thấp' : 'Hướng đại lộ & tàu metro — có tiếng ồn giao thông'); }
-  if (/Nội khu/.test(v)) pro.push('Nhìn nội khu — yên tĩnh');
-  if (/Peak [12]/.test(v)) con.push('Nhìn sang tòa đối diện — hạn chế riêng tư');
-  if (/[Tt]hấp tầng|[Cc]ông viên/.test(v) && f >= 14) pro.push('Tầm nhìn thoáng qua khu thấp tầng / công viên');
+  if (I.mid('ho') === 2) pro.push('Chính diện Hồ Thiên Nga 32 ha'); else if (I.any('ho')) pro.push(I.has('ho') ? 'Nhìn chếch thấy Hồ Thiên Nga' : `Mặt ${I.F[1].w} của căn góc thấy Hồ Thiên Nga`);
+  if (I.any('song') === 2) pro.push('Tầm nhìn xa tới Sông Hồng'); else if (I.any('song') === 1) pro.push('Thấp thoáng Sông Hồng ở xa');
+  if (I.mid('ts')) { pro.push('Mặt đại lộ Trường Sa, sát ga Metro'); con.push(f <= 12 ? 'Gần đại lộ & tàu metro — ồn, bụi rõ ở tầng thấp' : 'Hướng đại lộ & tàu metro — có tiếng ồn giao thông'); }
+  if (I.mid('noikhu') && !I.mid('ts')) pro.push('Nhìn nội khu — yên tĩnh');
+  if (I.opp) con.push(`Đối diện ${I.opp} — hạn chế riêng tư`);
+  if (I.F[0].sec[1].block.some(([k, c]) => k === 'tinhhoa' && c >= 0.4)) con.push('Chính diện bị mái liền kề Tinh Hoa chắn');
+  else if (I.open >= 0.85) pro.push('Phía trước thoáng, không bị nhà cao tầng chắn');
   // Tầng
   if (f <= 12) { pro.push('Tầng thấp — lên xuống nhanh, giá mềm'); con.push('Tầm nhìn hạn chế hơn tầng cao'); }
   else if (f <= 26) pro.push('Tầng trung — cân bằng tầm nhìn & giá');
@@ -5899,7 +6068,7 @@ const effPersona = () => AGE.p || (FS.year ? personaOfAge(ageOf(FS.year)) : '');
 let fsLastYear = null;   // đổi năm sinh → bỏ chọn nhóm khách thủ công, tự xếp lại theo tuổi
 function fsFull(tw, f, u) {
   if (!FS.year || f === 13) return null;
-  const br = bearingOfLocalAngle(unitGeom(tw, f, u).ang), d = fsEval(br), M = menhOf(FS.year), fl = floorRel(M, f), p = effPersona(), ag = ageFit(p, f);
+  const br = faceBr(tw, f, u), d = fsEval(br), M = menhOf(FS.year), fl = floorRel(M, f), p = effPersona(), ag = ageFit(p, f);
   const dS = d.sao[1] >= 3 ? 2 : d.sao[1] > 0 ? 1 : d.sao[1] >= -2 ? -1 : -2, aS = ag === 2 ? 2 : ag === 1 ? 1 : -1, total = dS + fl.s;   // phong thủy: hướng + tầng mệnh (độ tuổi tách riêng)
   const verdict = total >= 3 ? ['Rất hợp', 'g'] : total >= 1 ? ['Hợp', 'g'] : total === 0 ? ['Trung bình', 'w'] : ['Chưa hợp tuổi', 'x'];
   const P = PERSONAS[p], b = bandOf(f), tips = [];
@@ -5934,7 +6103,7 @@ function renderUnitFs() {
   $('#ufsSex').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.s === FS.sex));
   const u = sel && typeof currentUnit === 'function' && currentUnit(), out = $('#ufsOut');
   if (!u) { out.innerHTML = ''; return; }
-  const br = bearingOfLocalAngle(unitGeom(sel.tower, sel.floor, u).ang), w = windName(br);
+  const br = faceBr(sel.tower, sel.floor, u), w = windName(br);
   $('#uCustInfo').innerHTML = FS.year ? `<b style="color:#fff">${ageOf(FS.year)} tuổi</b> · ${fsCanChi(FS.year)} · ${FS.sex === 'm' ? 'Nam' : 'Nữ'} — để gợi ý tầng & phong thủy phù hợp với anh/chị` : 'Anh/chị nhập năm sinh để xem căn này có phù hợp với độ tuổi & phong thủy của mình';
   $('#uFsSub').textContent = 'hướng ban công (Bát trạch) · tầng hợp mệnh';
   if (!FS.year) { out.innerHTML = `<div class="cung">Ban công hướng <b>${w}</b> (${br.toFixed(0)}°) · anh/chị nhập năm sinh ở trên để xem căn này có hợp tuổi</div>`; return; }
@@ -5960,7 +6129,7 @@ function renderCmp() {
   $('#cmpDate').textContent = QC_DATE;
   const it = cmp.map((c) => {
     const u = layoutFor(c.tower, c.f).list.find((x) => x.code === c.code), q = qcOf(c.tower, c.f, c.code);
-    const ug = u && unitGeom(c.tower, c.f, u), br = ug ? bearingOfLocalAngle(ug.ang) : 0;
+    const ug = u && unitGeom(c.tower, c.f, u), br = ug ? faceBr(c.tower, c.f, u) : 0;
     return { c, u, q, br };
   }).filter((o) => o.u);
   $('#cmpTitle').textContent = it.length ? `So sánh ${it.length} căn` : 'So sánh căn';
@@ -6020,7 +6189,9 @@ function renderCmp() {
   h += sec('Hướng & tầm nhìn');
   h += row('Hướng ban công', it.map((o) => `${windName(o.br)}<small>${o.br.toFixed(0)}°</small>`));
   h += row('Hướng (bảng hàng)', it.map((o) => (o.q ? o.q.dir : null)));
-  h += row('Tầm nhìn', it.map((o) => `<span style="font-size:11px">${viewOf(o.c.tower, o.c.f, o.u)}</span>`));
+{ const V = it.map((o) => viewRows(o.c.tower, o.c.f, o.u)), sm = (t) => (t ? `<span style="font-size:11px">${t[2]}</span><small>${t[1]}</small>` : null);
+    h += row('Tầm nhìn chung', it.map((o) => `<span style="font-size:11px">${viewOf(o.c.tower, o.c.f, o.u)}</span>`));
+    ['Chính diện', 'Chếch trái', 'Chếch phải'].forEach((n, i) => { h += row(n, V.map((r) => sm(r[i]))); }); if (V.some((r) => r[3])) h += row('Mặt thứ hai (căn góc)', V.map((r) => sm(r[3]))); }
   h += sec(`Giá · bảng hàng ${QC_DATE}`);
   h += row('Tình trạng', it.map((o) => (o.q ? '<span style="color:#8fe8b0">● Còn hàng</span>' : '<span style="color:var(--muted)">Không trong quỹ</span>')));
   h += row('Giá TTS', it.map((o) => (o.q ? `${fmtTy(o.q.tts)} tỷ${it.length > 1 && o.q.tts > minTts ? `<small>+${fmtTy(o.q.tts - minTts)} tỷ so với căn rẻ nhất</small>` : ''}` : null)), it.map((o) => o.q?.tts ?? null), 'min');

@@ -3869,7 +3869,7 @@ function buildThienNga(scene) {
       }
       for (const [on, x, sg] of [[cl, a0, 1], [cr, a1, -1]]) if (on) put(ped, x + sg * c / 2, D - c / 2, LR_H - 0.05, { rot: rot - sg * Math.PI / 4 });
       if (!cr) {   // khe thoáng: lát đá sáng + bồn hoa
-        S.gaps++; const g0 = a1, g1 = a1 + TN.gap; walk.quad(H.w([g0, D], TN.walk), H.w([g1, D], TN.walk), H.w([g1, -D], TN.walk), H.w([g0, -D], TN.walk));
+        S.gaps++;
         for (const q of [3.2, -2.6]) { put(beds, a1 + TN.gap / 2, q, TN.walk); for (const o of near ? [-0.55, 0.55] : [0]) { const p = H.w([a1 + TN.gap / 2 + o, q], 0); lsBush(p[0], p[2], 1.25, LS_FLOWERS[(r() * 5) | 0], TN.walk + 0.35); } }
       }
       a = a1 + TN.gap;
@@ -3903,7 +3903,7 @@ function buildThienNga(scene) {
     if (vil) { rowVilla(h0, h1, zs + 20.5, -1); rowVilla(h0, h1, zs + 37.5, 1); }
     else if (near && !lake) { rowHouse(h0, h1, zs + 20.5, -1, true); rowHouse(h0, h1, zs + 37.5, 1, true); }
     else { rowHouse(h0, h1, zs + 20.5, -1, lake); rowHouse(h0, h1, zs + 37.5, 1, lake); }
-    rect(walk, X0, zs + 44.5, X1, zs + 46, TN.walk); for (const [p, q] of [[X0, h0], [h1, X1]]) rect(walk, p, zs + 13.5, q, zs + 44.5, TN.walk);   // sân lề trước nhà & đầu hồi
+    rect(walk, X0, zs + 44.5, X1, zs + 46, TN.walk); for (const [p, q] of vil ? [[X0, h0], [h1, X1]] : [[X0, X1]]) rect(walk, p, zs + 13.5, q, zs + 44.5, TN.walk);   // lát đá: khe thoáng, ngõ sau, chân lô góc & đầu hồi
     if (!street) { rect(walk, X0, zs + 12, X1, zs + 13.5, TN.walk); continue; }
     rect(walk, X0, zs, X1, zs + 1.8, TN.walk); rect(walk, X0, zs + 10.2, X1, zs + 13.5, TN.walk); rect(road, X0, zs + 2, X1, zs + 10, Y.road);
     for (const [z0, z1, zi] of [[zs + 1.8, zs + 2, zs + 2], [zs + 10, zs + 10.2, zs + 10]]) { rect(solid, X0, z0, X1, z1, TN.walk + 0.02, 0xC6CBD0); if (zi === z1) solid.quad([X0, 0.1, zi], [X1, 0.1, zi], [X1, TN.walk + 0.02, zi], [X0, TN.walk + 0.02, zi], 0xC6CBD0); else solid.quad([X1, 0.1, zi], [X0, 0.1, zi], [X0, TN.walk + 0.02, zi], [X1, TN.walk + 0.02, zi], 0xC6CBD0); }

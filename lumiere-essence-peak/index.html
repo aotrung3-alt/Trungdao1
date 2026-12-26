@@ -135,6 +135,10 @@ body.hud-off #hud{display:none}
 #qcGrid th{position:sticky;top:0;z-index:2;background:#0a2240;color:var(--gold);font-weight:600;padding:5px 2px;min-width:44px}
 #qcGrid th.f,#qcGrid td.f{position:sticky;left:0;z-index:1;background:#0a2240;color:#fff;text-align:left;padding:3px 6px;min-width:70px;white-space:nowrap}
 #qcGrid th.f{z-index:3}
+#qcGrid tr.dr th{top:var(--hh,24px);z-index:1;background:#123257;color:#e9f1fb;font-size:10.5px;line-height:1.1;padding:4px 2px;box-shadow:0 0 0 2px #0a2240}
+#qcGrid tr.dr th small{display:block;font-size:8.5px;font-weight:500;color:#9fc3e6}
+#qcGrid tr.dr th.f{z-index:2;color:#ffd98e;padding:4px 6px;min-width:70px}
+#qcGrid tr.dr th.f small{color:#cfdcec;font-size:9.5px}
 #qcGrid td.f small{color:#ffd98e;margin-left:3px}
 #qcGrid td.c{height:30px;min-width:44px;border-radius:5px;text-align:center;line-height:1.05;cursor:pointer;padding:1px 2px}
 #qcGrid td.c b{display:block;font-size:11px}
@@ -5597,6 +5601,20 @@ function renderQC() {
 // ---- Bảng hàng dạng lưới: hàng = tầng (45 → 2), cột = mã căn; ô màu = còn hàng (màu theo loại căn, ghi giá TTS),
 //      ô xám = đã bán / chưa mở bán, ô trống = không có căn này ở tầng đó. Bấm ô để bay tới căn.
 const qcNum = (c) => { const m = /(\d+)([A-Z]?)/.exec(c) || [0, 999, '']; return +m[1] + (m[2] ? 0.5 : 0); };
+const DIR_S = { 'Bắc': 'B', 'Đông Bắc': 'ĐB', 'Đông': 'Đ', 'Đông Nam': 'ĐN', 'Nam': 'N', 'Tây Nam': 'TN', 'Tây': 'T', 'Tây Bắc': 'TB' };
+// Hướng ban công theo mã căn, gộp các tầng liền nhau có cùng hướng; đổi hướng ở bất kỳ mã căn nào thì mở nhóm tầng mới
+const qcDirCache = {};
+function qcDirBands(tw) {
+  if (qcDirCache[tw]) return qcDirCache[tw];
+  const out = []; let b = null;
+  for (let f = 2; f <= 45; f++) {
+    if (f === 13) continue;
+    const M = new Map(), list = layoutFor(tw, f).list;
+    for (const up of [true, false]) for (const u of list) if (u.code.includes('↑') === up) { const F = unitFaces(tw, f, u); M.set(u.code.replace('↑', ''), [windName(F[0].br), F[1] ? windName(F[1].br) : '']); }
+    if (b && [...M].every(([c, d]) => !b.M.has(c) || b.M.get(c).join() === d.join())) { b.hi = f; M.forEach((d, c) => b.M.set(c, d)); } else out.push((b = { lo: f, hi: f, M }));
+  }
+  return (qcDirCache[tw] = out);
+}
 function renderQCGrid() {
   const tw = qcF.t || (sel && sel.tower) || 'P2';
   const floors = []; for (let f = 2; f <= 45; f++) floors.push(f);   // tầng thấp ở trên, càng xuống càng cao
@@ -5606,7 +5624,10 @@ function renderQCGrid() {
   const cur = sel && sel.tower === tw ? `${sel.floor}-${sel.code}` : '';
   const hex = (n) => '#' + n.toString(16).padStart(6, '0');
   let h = `<table><thead><tr><th class="f cr">Tầng / Căn</th>${cols.map((c) => `<th>${c.replace('CH-', '')}</th>`).join('')}</tr></thead><tbody>`;
+  const dirRow = (b) => `<tr class="dr" data-lo="${b.lo}" data-hi="${b.hi}"><th class="f">Hướng<small>Tầng ${b.lo}${b.hi > b.lo ? `–${b.hi}` : ''}</small></th>${cols.map((c) => { const d = b.M.get(c); return d ? `<th title="Căn ${c.replace('CH-', '')} · tầng ${b.lo}${b.hi > b.lo ? `–${b.hi}` : ''}: ban công ${d[0]}${d[1] ? `, mặt thứ hai ${d[1]}` : ''}">${DIR_S[d[0]]}${d[1] ? `<small>+${DIR_S[d[1]]}</small>` : ''}</th>` : '<th></th>'; }).join('')}</tr>`;
+  const bands = qcDirBands(tw);
   for (const f of floors) {
+    const nb = bands.find((b) => b.lo === f); if (nb) h += dirRow(nb);
     if (f === 13) { h += `<tr class="amen"><td class="f" data-f="13">13</td><td class="am" colspan="${cols.length}">Tầng tiện ích · Bể bơi bốn mùa — không bán căn</td></tr>`; continue; }
     const n = qcCount(tw, f);
     h += `<tr><td class="f" data-f="${f}">${f}${n ? `<small>● ${n}</small>` : ''}</td>`;
@@ -5624,9 +5645,9 @@ function renderQCGrid() {
   }
   const G = $('#qcGrid'), keep = G.dataset.tw === tw ? [G.scrollTop, G.scrollLeft] : [0, 0];   // mở / đổi tòa: bắt đầu từ tầng 2; chọn căn: giữ vị trí cuộn
   if (!$('#qcAdvBody').querySelector('.bd')) renderAgeAdv();
-  G.innerHTML = h + '</tbody></table>'; G.dataset.tw = tw; G.scrollTop = keep[0]; G.scrollLeft = keep[1];
+  G.innerHTML = h + '</tbody></table>'; G.style.setProperty('--hh', `${(G.querySelector('thead tr').offsetHeight || 24) + 2}px`); G.dataset.tw = tw; G.scrollTop = keep[0]; G.scrollLeft = keep[1];
   const types = [['S', 'Studio'], ['1', '1PN'], ['1+', '1PN+'], ['2', '2PN'], ['2+', '2PN+'], ['3', '3PN'], ['3L', 'Lift']];
-  $('#qcLeg').innerHTML = types.map(([t, n]) => `<span style="--c:${hex(QC_COL[t])}">${n}</span>`).join('') + '<span style="--c:rgba(255,255,255,.12)">Đã bán / chưa mở bán</span><span style="color:#ffd98e">Số trong ô = giá TTS (tỷ) · ● = số căn còn hàng/tầng</span>';
+  $('#qcLeg').innerHTML = types.map(([t, n]) => `<span style="--c:${hex(QC_COL[t])}">${n}</span>`).join('') + '<span style="--c:rgba(255,255,255,.12)">Đã bán / chưa mở bán</span><span style="color:#ffd98e">Số trong ô = giá TTS (tỷ) · ● = số căn còn hàng/tầng</span><span style="color:#cfe0f3">Hướng ban công: ĐB Đông Bắc · ĐN Đông Nam · TN Tây Nam · TB Tây Bắc · dòng nhỏ “+” = mặt thoáng thứ hai của căn góc</span>';
   $('#qcGrid').querySelectorAll('td.c:not(.no)').forEach((el) => el.addEventListener('click', () => {
     const f = +el.dataset.f, code = el.dataset.c.replace('↑', ''), ff = el.dataset.c.includes('↑') ? f - 1 : f;
     if (cmpPick) cmpToggle(tw, ff, code); else openUnitCard(tw, ff, code);
@@ -5699,6 +5720,7 @@ function markGridAge() {
   const G = $('#qcGrid'), tw = G.dataset.tw, p = AGE.p;
   G.classList.toggle('hide0', !!p && AGE.hide);
   G.querySelectorAll('tbody tr').forEach((tr) => {
+    if (tr.dataset.lo) { let on = !p; for (let f = +tr.dataset.lo; f <= +tr.dataset.hi && !on; f++) on = f !== 13 && ageFit(p, f) > 0; tr.classList.toggle('fb0', !on); return; }   // hàng hướng: chỉ ẩn khi cả nhóm tầng bị ẩn
     const fc = tr.querySelector('td.f'), f = fc ? +fc.dataset.f : 0, s = p ? ageFit(p, f) : -1;
     tr.classList.toggle('fb2', s === 2); tr.classList.toggle('fb1', s === 1); tr.classList.toggle('fb0', s === 0);
   });
@@ -5733,7 +5755,7 @@ function showFloorBand(f) {
 }
 $('#qcAges').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
   AGE.p = b.dataset.p; localStorage.setItem('lep-age', JSON.stringify(AGE)); renderAgeAdv(); markGridAge();
-  if (AGE.p) { const P = PERSONAS[AGE.p], first = P.best[0][0], G = $('#qcGrid'), td = G.querySelector(`td.f[data-f="${first}"]`); if (td) G.scrollTop = Math.max(0, td.parentElement.offsetTop - 34); }
+  if (AGE.p) { const P = PERSONAS[AGE.p], first = P.best[0][0], G = $('#qcGrid'), td = G.querySelector(`td.f[data-f="${first}"]`); if (td) G.scrollTop = Math.max(0, td.parentElement.offsetTop - 66); }
 }));
 // Thẻ căn: khoảng tầng + lưu ý vị trí + mức hợp với độ tuổi đang chọn
 function renderUnitFloor_v1() {   // bản cũ (khoảng tầng chung) — giữ lại tham khảo

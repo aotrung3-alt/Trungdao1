@@ -5600,7 +5600,8 @@ function renderQC() {
 }
 // ---- Bảng hàng dạng lưới: hàng = tầng (45 → 2), cột = mã căn; ô màu = còn hàng (màu theo loại căn, ghi giá TTS),
 //      ô xám = đã bán / chưa mở bán, ô trống = không có căn này ở tầng đó. Bấm ô để bay tới căn.
-const qcNum = (c) => { const m = /(\d+)([A-Z]?)/.exec(c) || [0, 999, '']; return +m[1] + (m[2] ? 0.5 : 0); };
+const QC_ALIAS = { '05A': 4, '08A': 7, '12A': 13, '15A': 14, '18A': 17 };   // mã né số: 05A = căn 4, 08A = 7, 12A = 13, 15A = 14, 18A = 17
+const qcNum = (c) => { const m = /(\d+)([A-Z]?)/.exec(c) || [0, 999, '']; return QC_ALIAS[m[1] + m[2]] ?? +m[1] + (m[2] ? 0.5 : 0); };
 const DIR_S = { 'Bắc': 'B', 'Đông Bắc': 'ĐB', 'Đông': 'Đ', 'Đông Nam': 'ĐN', 'Nam': 'N', 'Tây Nam': 'TN', 'Tây': 'T', 'Tây Bắc': 'TB' };
 // Hướng ban công theo mã căn, gộp các tầng liền nhau có cùng hướng; đổi hướng ở bất kỳ mã căn nào thì mở nhóm tầng mới
 const qcDirCache = {};

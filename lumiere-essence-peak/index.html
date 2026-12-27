@@ -1360,7 +1360,8 @@ function textTex(text, sub, w = 1024, h = 256) {
   x.fillStyle = '#041629'; x.fillRect(0, 0, w, h);
   x.strokeStyle = '#C5A059'; x.lineWidth = 6; x.strokeRect(10, 10, w - 20, h - 20);
   x.fillStyle = '#e6cf98'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = '600 104px "Cormorant Garamond", Georgia, serif'; x.fillText(text, w / 2, h * 0.43);
+  x.font = '600 104px "Cormorant Garamond", Georgia, serif'; for (let q = 104; q > 40 && x.measureText(text).width > w - 90; q -= 4) x.font = `600 ${q}px "Cormorant Garamond", Georgia, serif`;   // font dự phòng rộng hơn: tự thu chữ cho vừa biển
+  x.fillText(text, w / 2, h * 0.43);
   x.font = '500 34px "Be Vietnam Pro", sans-serif'; x.fillStyle = '#C5A059'; x.fillText(sub, w / 2, h * 0.78);
   return canvasTex(c, false);
 }
@@ -2965,6 +2966,7 @@ const inTower = (x, z, s = 1.25) => ['P1', 'P2'].some((k) => { const T = TOWERS[
 const LOT = { x0: -97, x1: 97, z0: -39, z1: 39 };
 const CYS = { pave: [], drive: [], brook: [] };   // mặt nền dựng trước, gán vật liệu ở mục 11g
 const inCourt = (t) => t.x > -36 && t.x < 36.5 && t.z > -38 && t.z < 38;   // sân nội khu: cây do mục 11g trồng
+const cutTree = (t) => (t.z > -46 && t.z < -39 && [-38, -2, 34].some((x) => Math.abs(t.x - x) < 1)) || [[53.3, -34.4], [61.4, -11], [-72.7, -34.7]].some(([x, z]) => Math.hypot(t.x - x, t.z - z) < 1);   // cây chắn cổng, lối xe, mái che
 plantTag('lawn', flatRect(LOT.x0, LOT.z0, LOT.x1, LOT.z1, Y.grass, M.grass));
 // Đường dạo bộ bao quanh
 CYS.pave.push(flatShape(roundRectPts(0, 0, 189, 73, 8), Y.paving, M.paving, [roundRectPts(0, 0, 186, 70, 6.5)]));
@@ -4152,8 +4154,11 @@ function buildCourtyard(parent) {
     glass: reg('warm', std(0xdfe9ea, 0.08, 0.2, { transparent: true, opacity: 0.4, emissive: 0xffc77a, emissiveIntensity: 0.05, depthWrite: false }), 0.18),
     acr: layered(std(0x2F7062, 0.7), 2.2), sur: layered(std(0x566B62, 0.75), 1.8), mark: layered(std(0xffffff, 0.5), 2.8), epdm: layered(std(0xD8CFC0, 0.92), 1.8),
   };
+  // bỏ cột đèn cũ đứng giữa cổng, đường xe đón
+  const LANES = [[-59, -51], [-41.5, -33.5], [13.5, 20.5], [29.5, 36.5]], inWay = (p) => (p.z < -33 && p.z > -39 && (Math.abs(p.x + 1) < 3.6 || (p.x > -60 && p.x < -30) || (p.x > 13 && p.x < 37))) || (p.z > 33 && p.z < 39 && Math.abs(p.x - 48) < 5);
+  for (const k of ['poles', 'heads', 'pools']) lamps[k].splice(0, lamps[k].length, ...lamps[k].filter((p) => !inWay(p)));
   // ---------- gom hình học ----------
-  const C = { pave: [], edge: [], drive: [], line: [], lawn: [], bas: [], wpc: [], mos: [], water: [], mat: [], brz: [], hedge: [], led: [], under: [], glass: [], acr: [], sur: [], mark: [], epdm: [], lotus: [] };
+  const C = { foam: [], pave: [], edge: [], drive: [], line: [], lawn: [], bas: [], wpc: [], mos: [], water: [], mat: [], brz: [], hedge: [], led: [], under: [], glass: [], acr: [], sur: [], mark: [], epdm: [], lotus: [] };
   const plane = (x0, z0, x1, z1, y) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0).rotateX(-Math.PI / 2).translate((x0 + x1) / 2, y, (z0 + z1) / 2), P = g.attributes.position, U = g.attributes.uv; for (let i = 0; i < 4; i++) U.setXY(i, P.getX(i), -P.getZ(i)); return g.toNonIndexed(); };
   const shapeG = (pts, y, holes = []) => { const s = shapeXZ(pts); holes.forEach((h) => s.holes.push(pathXZ(h))); return new THREE.ShapeGeometry(s, 12).rotateX(-Math.PI / 2).translate(0, y, 0).toNonIndexed(); };
   const flat = (k, x0, z0, x1, z1, y) => C[k].push(plane(x0, z0, x1, z1, y));
@@ -4252,7 +4257,7 @@ function buildCourtyard(parent) {
   plot(-8.7, -13.6, -7, -1.4); hedge(-8.65, -13.5, -8.05, -1.5, 0.85); bed(-7.95, -13.4, -7.05, -1.5, [FP, FW, FY]); hedge(-7.35, -13.5, -7.02, -1.5, 0.42, 1); tree(-7.9, -12.4, 0.8, 0xB8973C); tree(-7.9, -2.3, 0.8, 0xC9C3AC);
   // ---------- LÕI: bể Jacuzzi bậc giật cấp ----------
   pool(-2.6, 3.2, 4.4, 11.2, 0.165, 0.52, 0.42); for (let i = 0; i < 3; i++) { const o = i * 0.55, t = 0.55, h = 0.44 - i * 0.085, a = -2.6 + o, b = 3.2 + o, c = 4.4 - o, d = 11.2 - o; const q = (x0, z0, x1, z1) => { const g = lsBlock(x1 - x0, h - 0.16, z1 - z0, (x0 + x1) / 2, 0.16, (z0 + z1) / 2); g.deleteAttribute('color'); C.mos.push(g); }; q(a, b, c, b + t); q(a, d - t, c, d); q(a, b + t, a + t, d - t); q(c - t, b + t, c, d - t); }
-  { const foam = []; for (let i = 0; i < 46; i++) { const a = CR(0, 6.28), r = Math.sqrt(cr()) * 1.15; foam.push(lsBall(CR(0.05, 0.11), 0.9 + Math.cos(a) * r, 0.49, 7.2 + Math.sin(a) * r, 0xf4fffd, 0.45, 0)); } for (let i = 0; i < 3; i++) foam.push(lsCyl(0.05, 0.02, 0.75 - i * 0.12, 0.4 + i * 0.5, 0.48, 7.2 + (i % 2) * 0.35, 0xeafffb, 6)); C.mat.push(...foam); }
+  { const foam = []; for (let i = 0; i < 46; i++) { const a = CR(0, 6.28), r = Math.sqrt(cr()) * 1.15; foam.push(lsBall(CR(0.05, 0.11), 0.9 + Math.cos(a) * r, 0.49, 7.2 + Math.sin(a) * r, 0xf4fffd, 0.45, 0)); } for (let i = 0; i < 3; i++) foam.push(lsCyl(0.05, 0.02, 0.75 - i * 0.12, 0.4 + i * 0.5, 0.48, 7.2 + (i % 2) * 0.35, 0xeafffb, 6)); C.foam.push(...foam); }
   for (let z = 4.2; z < 11; z += 1.65) { uw(-2.05, 0.3, z, Math.PI / 2); uw(3.85, 0.3, z, -Math.PI / 2); }
   deck(-6.3, 2.7, -3.05, 11.7); for (let i = 0; i < 3; i++) { L.lounger.push([-4.75, 4 + i * 2.95, Math.PI]); L.pot.push([-3.65, 5.5 + i * 2.95]); if (i < 2) L.umb.push([-5.7, 5.45 + i * 2.95]); } lamp(-6.1, 3, DK); lamp(-6.1, 11.4, DK);
   plot(-8.1, 2.5, -6.7, 14.4); hedge(-8.05, 2.6, -7.5, 14.3, 0.8); bed(-7.4, 2.7, -6.75, 14.2, [FY, FW]); tree(-7.4, 3.6, 0.8);
@@ -4261,7 +4266,7 @@ function buildCourtyard(parent) {
   grassBox(6.3, 2.8, 9.7, 12.4, 3.1); C.hedge.push(mul(lsBlock(0.18, 2.5, 5.2, 6.22, 0.2, 8.9, 1.2, 0.75), 1.25, 0.95, 0.9)); { const g = new THREE.BoxGeometry(0.06, 2.1, 1.1).toNonIndexed(); g.deleteAttribute('uv'); C.glass.push(g.clone().translate(9.74, 1.25, 5), g.translate(9.74, 1.25, 10)); }
   for (const x of [6.9, 7.7]) { bx('brz', 0.06, 2.2, 0.06, x, 0.15, 2.55, 0xb9b4aa); bx('brz', 0.24, 0.04, 0.24, x, 2.3, 2.4, 0xb9b4aa); }
   // vườn sỏi – rạch nước tối cuối bể
-  plot(-6.2, 12.4, 9.7, 14.5); blk('bas', -2.6, 0.05, 12.7, 4.4, 0.3, 14.2); flat('mos', -2.4, 12.9, 4.2, 14, 0.305); flat('water', -2.4, 12.9, 4.2, 14, 0.325); hedge(-6.1, 13.9, -2.8, 14.4, 0.6); hedge(4.6, 13.9, 9.6, 14.4, 0.6); bed(-6, 12.6, -2.8, 13.8, [FW, FY]); bed(4.7, 12.6, 9.6, 13.8, [FP, FY]); tree(8.6, 13.4, 0.8);
+  plot(-6.2, 12.4, 9.7, 14.5); blk('bas', -2.6, 0.05, 12.7, 4.4, 0.3, 14.2); flat('mos', -2.4, 12.9, 4.2, 14, 0.305); flat('water', -2.4, 12.9, 4.2, 14, 0.325); hedge(-6.1, 13.9, -2.8, 14.4, 0.6); hedge(4.6, 13.9, 9.6, 14.4, 0.6); bed(-6, 12.6, -2.8, 13.8, [FW, FY]); bed(4.7, 12.6, 9.6, 13.8, [FP, FY]);
   lotusArt(-9.55, 16, 0.95);
   // ---------- TÂY NAM: café dưới 3 mái vòm cong nối tiếp ----------
   plot(-7.9, 17.7, 14.4, 27); deck(-6.9, 18.5, 13.3, 26);
@@ -4278,11 +4283,11 @@ function buildCourtyard(parent) {
   // vườn thư giãn: ô cắt tỉa hình học quanh hai hiên gỗ nhỏ
   parterre(-34.3, 3.4, -30.4, 13.9, [FR, FY, FP]); parterre(-25, 8.9, -22, 13.9, [FW, FP]); parterre(-29.5, 10.2, -26, 13.9, [FY, FW]); deck(-29.4, 4, -25.9, 9.2, 0.26); L.bistro.push([-27.7, 5.4, 0], [-27.7, 7.9, 1]); plot(-25, 3.4, -22, 7.9); hedge(-24.9, 3.5, -22.1, 4.1, 0.8); hedge(-22.7, 4.1, -22.1, 7.8, 0.8); bed(-24.8, 4.2, -22.8, 7.8, [FY, FR]); tree(-32.4, 12.2, 0.95); lamp(-29.8, 9.6); lamp(-25.5, 9.6); lamp(-21.6, 14.6);
   // chòi nghỉ gia đình mái cỏ + vườn quanh
-  plot(-21.4, 17.7, -11.4, 27); ring(-21.3, 17.8, -11.5, 26.9, 0.65, 0.8, 0, { n: [-18.4, -14.6] }); flat('pave', -18.4, 17.7, -14.6, 19.8, YP + 0.028); grassBox(-20, 19.6, -12.9, 23.9, 2.95, true); bx('mat', 5, 0.42, 0.7, -16.45, 0.28, 22.9, CREAM); bx('mat', 5, 0.45, 0.18, -16.45, 0.7, 23.2, CREAM); bx('mat', 2.2, 0.38, 0.9, -16.45, 0.28, 21.4, SLAT); lamps.pools.push({ x: -16.4, z: 21.7, r: 4, y: 0.33 }); bed(-20.4, 24.4, -12.3, 26.1, [FR, FY, FW, FP]); tree(-20.2, 25.4, 0.95); tree(-12.6, 25.6, 0.8, 0xC9C3AC);
+  plot(-21.4, 17.7, -11.4, 27); ring(-21.3, 17.8, -11.5, 26.9, 0.65, 0.8, 0, { n: [-18.4, -14.6] }); flat('pave', -18.4, 17.7, -14.6, 19.8, YP + 0.028); grassBox(-20, 19.6, -12.9, 23.9, 2.95, true); bx('mat', 5, 0.42, 0.7, -16.45, 0.28, 22.9, CREAM); bx('mat', 5, 0.45, 0.18, -16.45, 0.7, 23.2, CREAM); bx('mat', 2.2, 0.38, 0.9, -16.45, 0.28, 21.4, SLAT); lamps.pools.push({ x: -16.4, z: 21.7, r: 4, y: 0.33 }); bed(-20.4, 24.4, -12.3, 26.1, [FR, FY, FW, FP]); tree(-20.6, 26.4, 0.88); tree(-12.2, 26.2, 0.8, 0xC9C3AC);
   // chòi ngắm cảnh bát giác
   plot(-34.2, 17.7, -22.6, 27); hedge(-34.1, 26.2, -22.7, 26.9, 0.8); hedge(-34.1, 17.8, -33.5, 26.2, 0.8); { const x = -28.2, z = 21.9, oc = (r, y0, y1, c) => C.mat.push(lsTint(new THREE.CylinderGeometry(r, r, y1 - y0, 8).translate(x, (y0 + y1) / 2, z), c)); oc(3.7, 0.06, 0.22, 0x46494e); oc(3.4, 0.22, 0.4, 0x7A5238);
     for (let i = 0; i < 8; i++) { const a = i * 0.7854 + 0.3927, px = x + Math.cos(a) * 3, pz = z + Math.sin(a) * 3; bx('brz', 0.16, 2.8, 0.16, px, 0.4, pz, BRZ2, -a); if (i !== 6) { const b = i * 0.7854, r = 2.72; bx('mat', 0.45, 0.42, 1.9, x + Math.cos(b) * r, 0.4, z + Math.sin(b) * r, CREAM, -b); } } C.brz.push(lsTint(new THREE.CylinderGeometry(0.6, 3.9, 1, 8).translate(x, 3.7, z), BRZ), lsTint(new THREE.CylinderGeometry(0.1, 0.95, 0.55, 8).translate(x, 4.6, z), BRZ2)); C.led.push((() => { const g = new THREE.TorusGeometry(2.6, 0.03, 4, 8).rotateX(Math.PI / 2).rotateY(0.3927).translate(x, 3.17, z).toNonIndexed(); g.deleteAttribute('uv'); return g; })()); lamps.pools.push({ x, z, r: 4.2, y: 0.45 }); flat('pave', -29.4, 17.7, -27, 18.7, YP + 0.028); }
-  bed(-33.3, 18.4, -31.9, 25.8, [FP, FW, FY]); tree(-32.6, 25, 1, undefined); tree(-24, 25, 0.95, 0xB8973C); tree(-23.6, 19, 0.88);
+  bed(-33.3, 18.4, -31.9, 25.8, [FP, FW, FY]); tree(-33.4, 26.3, 0.95); tree(-23.2, 26.2, 0.9, 0xB8973C); tree(-22.9, 18.1, 0.82);
   // dải vườn cắt tỉa giáp vỉa hè phía Tinh Hoa
   for (const [a, b, f] of [[-34.2, -22.6, [FY, FR, FP]], [-21.4, -11.4, [FW, FP]], [-7.9, 3, [FR, FY, FW]], [4, 14.4, [FP, FY]], [16.2, 35.2, [FY, FW, FP]]]) { parterre(a, 28.9, b, 34.7, f); if (a < -30 || a > 15) tree(a > 0 ? b - 1.6 : a + 1.6, 33, 1); else if (a < -10) tree(b - 1.4, 33.2, 0.9, 0xB8973C); lamp(a - 0.5, 28.4); lamp(b + 0.3, 28.4); }
   for (const [x, z] of [[-11.1, 0.6], [-8, 1.7], [-10.9, 14.6], [-22, 16.8], [-33.5, 14.7], [5.4, 1.9], [11.6, 14.4], [15.3, 21], [15.3, 27], [-11, 20], [-11, 25.6], [-8.2, 28], [-3.4, -37], [1.4, -37], [-3.3, -29.6], [1.3, -29.6], [-9.3, -13.4], [-9.3, -7], [22, 16.4], [31, 16.6]]) lamp(x, z);
@@ -4301,7 +4306,7 @@ function buildCourtyard(parent) {
     for (const q of [-1, 1]) { blk('bas', x + q * (wide / 2 + 1.7) - 0.9, 0.06, z - 0.7, x + q * (wide / 2 + 1.7) + 0.9, 0.62, z + 1.6 * 1 - 0.1); bed(x + q * (wide / 2 + 1.7) - 0.8, z - 0.6, x + q * (wide / 2 + 1.7) + 0.8, z + 1.4, [FY, FW], 0.6, 0.75, 0.8); }
     const m = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 1.3), sign); m.position.set(x, 7.2, z - dir * 0.02); m.rotation.y = dir > 0 ? Math.PI : 0; G.add(m); C.brz.push(lsBox(5.5, 1.5, 0.12, x, 6.44, z + dir * 0.1, BRZ)); lamps.pools.push({ x, z, r: 5, y: 0.33 });
   }
-  gateway(-1, -38.5, 6.4, 1); gateway(48, 38.4, 9, -1); booth(40.6, 32.8);
+  gateway(-1, -38.5, 6.4, 1); gateway(48, 38.4, 9, -1); flat('line', 43.3, 36.4, 52.7, 39, YP + 0.008); flat('pave', 43.43, 36.3, 52.57, 39, YP + 0.02); booth(40.6, 32.8);
   // ---------- lối xuống hầm: khung tối + mái lam + mảng xanh ----------
   for (const [cx, cz, d] of [[-67, -30, -1], [45, -31, 1]]) {
     const R1 = (x0, z0, x1, z1) => [Math.min(cx + d * x0, cx + d * x1), cz + z0, Math.max(cx + d * x0, cx + d * x1), cz + z1];
@@ -4315,7 +4320,7 @@ function buildCourtyard(parent) {
   // ---------- đổ hình học ----------
   const add = (k, mat, cast = false, rec = true) => { if (!C[k].length) return null; const m = new THREE.Mesh(mergeGeometries(C[k]), mat); m.castShadow = cast; m.receiveShadow = rec; m.name = 'cy-' + k; G.add(m); return m; };
   C.drive.shift();
-  for (const k of ['edge', 'pave', 'drive', 'line', 'lawn', 'mos', 'acr', 'sur', 'mark', 'epdm', 'led', 'under']) add(k, MT[k]); for (const k of ['bas', 'wpc', 'mat', 'brz', 'hedge', 'lotus']) add(k, MT[k], true); add('glass', MT.glass);
+  for (const k of ['edge', 'pave', 'drive', 'line', 'lawn', 'mos', 'acr', 'sur', 'mark', 'epdm', 'led', 'under']) add(k, MT[k]); for (const k of ['bas', 'wpc', 'mat', 'brz', 'hedge', 'lotus']) add(k, MT[k], true); add('glass', MT.glass); add('foam', reg('pool', std(0xf4fffd, 0.5, 0, { emissive: 0xa9f3e6, emissiveIntensity: 0.05 }), 0.45));
   { const w = add('water', MT.water); w.renderOrder = 2; w.onBeforeRender = () => { const t = performance.now() * 0.001; tRip.offset.set((t * 0.018) % 1, (t * 0.011) % 1); }; }
   const inst = (g, mat, list, set, o) => { if (!list.length) return null; const m = instanced(g, mat, list, set, o); m.computeBoundingSphere(); m.frustumCulled = true; G.add(m); return m; };
   const sl = (d, p) => { d.position.set(p[0], p[1], p[2]); d.rotation.set(0, p[3], p[4]); d.scale.set(1, 1, p[5]); };
@@ -4337,7 +4342,8 @@ function buildCourtyard(parent) {
   // sân xe đón, lối dạo cũ & vỉa hè giáp đường nhựa
   CYS.drive.forEach((m) => { m.material = MT.drive; lsMeterUV(m); }); CYS.pave.forEach((m) => { m.material = MT.pave; }); CYS.brook.forEach((m) => { m.material = MT.mos; });
   for (const [z0, z1] of [[-45, -39], [39, 43]]) lsMeterUV(flatRect(-97, z0, 97, z1, Y.sidewalk + 0.004, MT.walk, G));
-  const pit = trees.filter((t) => Math.abs(t.x) < 97 && ((t.z > -45 && t.z < -39) || (t.z > 39 && t.z < 43))); inst(new THREE.PlaneGeometry(1.7, 1.7).rotateX(-Math.PI / 2), layered(std(0xDCD6CA, 0.8), 6), pit, (d, t) => d.position.set(t.x, Y.sidewalk + 0.012, t.z)); inst(new THREE.PlaneGeometry(1.4, 1.4).rotateX(-Math.PI / 2), layered(std(0x4E7A3D, 0.95), 7), pit, (d, t) => d.position.set(t.x, Y.sidewalk + 0.018, t.z));
+  { const m = layered(MT.drive.clone(), 6); for (const [a, b] of LANES) lsMeterUV(flatRect(a, -45, b, -39, Y.sidewalk + 0.012, m, G)); }   // lối xe cắt qua vỉa hè
+  const pit = trees.filter((t) => !cutTree(t) && Math.abs(t.x) < 97 && ((t.z > -45 && t.z < -39) || (t.z > 39 && t.z < 43))); inst(new THREE.PlaneGeometry(1.7, 1.7).rotateX(-Math.PI / 2), layered(std(0xDCD6CA, 0.8), 6), pit, (d, t) => d.position.set(t.x, Y.sidewalk + 0.012, t.z)); inst(new THREE.PlaneGeometry(1.4, 1.4).rotateX(-Math.PI / 2), layered(std(0x4E7A3D, 0.95), 7), pit, (d, t) => d.position.set(t.x, Y.sidewalk + 0.018, t.z));
   G.traverse((m) => { if (m.isMesh || m.isLine) lsNoRefl(m); });
 }
 buildCourtyard(site);
@@ -4363,7 +4369,7 @@ lsFlush(site);
   for (const t of N) { t.g = LS_GREENS[(lsRnd() * 4) | 0]; t.b = LR(0.88, 1.16); t.r = LR(0, 6.28); t.k = lsRnd() < 0.5 ? 0 : 1; t.w = LR(0.94, 1.1); t.v = LR(0.94, 1.06); }
   // --- Quanh LUMIÈRE: cây bóng mát nhiều khối tán (t=0) & cây dáng tháp thon (t=1), cùng vị trí & cỡ cây cũ
   const setN = (k) => (d, t) => { d.position.set(t.x, -SINK, t.z); d.rotation.set(0, t.r, 0); d.scale.set(t.s * k * t.w, t.s * k * t.v, t.s * k * t.w); }, colN = (m) => (t) => new THREE.Color(t.g).multiplyScalar(m * t.b).multiply(lsWarm);
-  const N0 = N.filter((t) => t.t === 0 && !inCourt(t)), N1 = N.filter((t) => t.t === 1 && !inCourt(t));
+  const N0 = N.filter((t) => t.t === 0 && !inCourt(t) && !cutTree(t)), N1 = N.filter((t) => t.t === 1 && !inCourt(t) && !cutTree(t));
   site.add(instanced(lsStem(), LSM.trunk, N0, setN(0.85), { cast: true }));
   for (const k of [0, 1]) site.add(instanced(lsCrown(11 + k * 7), LSM.leaf, N0.filter((t) => t.k === k), setN(0.85), { cast: true, colors: colN(1.75) }));
   const spire = [[0, -2.1, 0, 1.3], [0.35, -1, 0.2, 1.15], [-0.25, 0.1, -0.2, 0.98], [0.12, 1.2, 0.1, 0.76], [0, 2.2, 0, 0.5]];

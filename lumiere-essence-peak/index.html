@@ -878,6 +878,7 @@ body.hud-off #wkJoy{display:none!important}
 
     <nav id="presets" class="panel pe">
       <button data-preset="overview" class="on">Toàn khu</button>
+      <button data-preset="walk" class="wkb" id="btnWalk">Đi dạo nội khu</button>
       <button class="qcb" id="btnQC">Quỹ căn</button>
       <button class="cmpb" id="btnCmp">So sánh</button>
       <button data-preset="p1">Peak 1 (Y2)</button>
@@ -887,7 +888,6 @@ body.hud-off #wkJoy{display:none!important}
       <button data-preset="rail">Trục Trường Sa &amp; Metro</button>
       <button data-preset="train">Tàu cao tốc</button>
       <button data-preset="balcony" class="balc">Đứng Ban Công</button>
-      <button data-preset="walk" class="wkb" id="btnWalk">Đi dạo nội khu</button>
     </nav>
 
     <div id="wkJoy" class="pe" aria-hidden="true"><i></i></div>
@@ -2596,7 +2596,9 @@ function grandLobby(T, cfg, S) {
     const strip = (k0, k1, y, dn) => { const Z = [...new Set([...zz(k0), ...(k1 ? zz(k1) : [])])].sort((a, b) => a - b); return geo(Z.map((z) => { const o = out(k0, z), i = Math.min(o, k1 && Math.abs(z) < sd(z).W2 * k1 ? Math.max(Inn(z), out(k1, z)) : Inn(z)), h = y + lift(z); return [[i, h, z], [o, h, z]]; }), dn); };
     const arc = (k, y0, y1, d = 0) => geo(zz(k).map((z) => { const o = Math.max(out(k, z), Inn(z)) + d, h = lift(z); return [[o, y0 + h, z], [o, y1 + h, z]]; }), false);
     const K = [1, 0.95, 0.76, 0.57, 0.38], hy = [H - 0.32, H - 0.36, H - 0.43, H - 0.5, H - 0.57];
-    add(strip(1, 0, H, false), LBM.roof, 0, 0, 0); add(mergeGeometries([arc(1, hy[0], H + 0.03), strip(1, K[1], hy[0], true)]), LBM.edge, 0, 0, 0);
+    add(strip(1, 0, H, false), LBM.roof, 0, 0, 0);
+    { const Z = Array.from({ length: 141 }, (_, i) => -7 + i * 0.1).filter((z) => fac(z) !== null); add(geo(Z.map((z) => [[Math.min(fac(z) - 0.5, Inn(z)), H - 0.02 + lift(z), z], [Inn(z) + 0.1, H - 0.02 + lift(z), z]]), false), LBM.roof, 0, 0, 0); }   // nối kín mái vào góc trong của khối đế
+    add(mergeGeometries([arc(1, hy[0], H + 0.03), strip(1, K[1], hy[0], true)]), LBM.edge, 0, 0, 0);
     add(mergeGeometries(K.slice(1).map((k, i) => strip(k, K[i + 2] || 0, hy[i + 1], true)).concat(K.slice(1).map((k, i) => arc(k, hy[i + 1], hy[i])))), LBM.soffit, 0, 0, 0, false);
     const tube = (k, y, r, d) => { const pts = zz(k, 60).filter((z) => out(k, z) > Inn(z) + 0.1).map((z) => new THREE.Vector3(out(k, z) + d, y + lift(z), z)); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 110, r, 5, false); };
     add(mergeGeometries([...K.slice(1).map((k, i) => tube(k, (hy[i] + hy[i + 1]) / 2 - 0.004, 0.026, 0.014)), tube(1, H - 0.2, 0.026, 0.03)]), LBM.lobLed, 0, 0, 0, false);

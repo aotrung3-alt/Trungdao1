@@ -5231,11 +5231,11 @@ const LIFE = (() => {
     westG: both([[-88.5, -16], [-89.4, -8], [-87.2, 1], [-88.6, 9], [-87, 15], [-85.5, 20.5], [-79, 23], [-74.4, 27.6], [-69.4, 28.5]], 0.4), nwG: both([[-91, -20.7], [-88.5, -22.5], [-87.5, -28], [-81, -30.5], [-77.6, -33.4]], 0.36), pet: both([[-23.3, -26.8], [-23, -29.4], [-22.2, -31.2], [-20.2, -32]], 0.26) };
   { const sh = (d) => offsetPoly(lakePoly, d).filter((p) => p[0] < 262 && p[1] > 50 && p[1] < 380), mkL = (a, b) => { const A = sh(a), B = sh(b).reverse(), thin = (L) => L.map((p) => [p[0], p[1], 0]); return route([...thin(A), ...thin(B)], { closed: true, ds: 0.5, lat: 9, y: () => LSY.path }); }; PR.lake = mkL(2.1, 2.95); PR.jog = mkL(3.75, 4.3); }
   stroll(PR.ring, 24); stroll(PR.n1, 4); stroll(PR.n2, 5); stroll(PR.n3, 5); stroll(PR.lakeRd, 14); stroll(PR.gate, 7); stroll(PR.core, 8, { pair: 0 }); stroll(PR.mid, 4, { pair: 0 }); stroll(PR.west, 3, { pair: 0 }); stroll(PR.south, 5, { pair: 0 }); stroll(PR.nat, 5, { pair: 0 }); stroll(PR.nat2, 2, { pair: 0 }); stroll(PR.eastG, 5, { pair: 0 }); stroll(PR.westG, 6, { pair: 0 }); stroll(PR.nwG, 2, { pair: 0 }); stroll(PR.pet, 2, { dog: true }); stroll(PR.lake, 30, { pair: 0.4 }); stroll(PR.jog, 14, { run: true });
-  // ngồi café / làm việc ngoài trời, đứng trò chuyện ở sảnh
+  // ngồi café / làm việc ngoài trời
   const still = []; const sit = (x, y, z, a) => still.push(Object.assign(body('sit', (() => { const f = rr() < 0.5, p = pk(PANT); return [pk(TOP), f ? pk(SKIRT) : p, f ? SKIN : p]; })()), { x, y, z, a, sc: 0.98 }));
   (CYS.bistro || []).forEach((p, i) => { if (rr() > 0.42) return; const n = rr() < 0.5 ? 1 : 2, y = p[3] ?? 0.26, ry = p[0] * 1.7 + p[1]; for (let k = 0; k < n; k++) { const a = [0.3, 2.4, 4.5][(k + i) % 3] + ry; sit(p[0] + Math.cos(a) * 0.85, y, p[1] - Math.sin(a) * 0.85, a + Math.PI); } });
   (CYS.table || []).forEach((p, i) => { for (const [x, s] of [[-0.85, 1], [0, -1], [0.85, 1]]) if (rr() < 0.55) sit(p[0] + x, 0.3, p[1] + s * 0.75, s * Math.PI / 2); void i; });
-  const stand = (x, y, z, a, k) => still.push(Object.assign(person(k), { x, y, z, a }));
+  const stand = (x, y, z, a, k) => { person(k); };   // người đứng không đã bỏ; chỉ giữ thứ tự số ngẫu nhiên
   for (const [F, L] of [[FOY.P1, [[1.15, 4.5, 2.6], [1.15, 5.3, 0.4], [1.0, -4.6, 1.57]]], [FOY.P2, [[1.0, -4.5, 0.4], [1.0, -5.3, 2.7], [1.0, 4.7, 1.57]]]]) L.forEach(([u, v, a], i) => { const [x, z] = F.S(F.xf + u, v); stand(x, 0.15, z, F.r + a, i % 2 ? 'wom' : 'man'); });
   for (const [x, z, a] of [[-12.6, 18.9, 0.6], [-8.6, 21.6, 0], [-8.6, 22.5, 0.3], [12.4, 1.6, 2.2], [11.9, 3.4, -1.2]]) stand(x, 0.15, z, a);
   // ---------- đón khách: xe dừng dưới mái đón, khách tự vào sảnh · 1 bảo vệ mở cửa, cúi chào ----------

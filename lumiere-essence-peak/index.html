@@ -4932,7 +4932,7 @@ for (let i = 0; i < 852; i++) rand();                       // giữ nguyên chu
    Mẫu gốc: Microsoft Rocketbox Avatar Library, giấy phép MIT © 2020 Microsoft. Chưa tải xong hoặc ở xa thì vẫn hiện mẫu nhẹ.
    ===================================================================== */
 const REAL = (() => {
-  const M = {}, C = {}, FILE = ['dong-tac', 'bao-ve', 'le-tan', 'nam-1', 'nu-1', 'nam-2', 'nu-2', 'nam-3', 'nu-3', 'nam-4', 'nam-chay', 'nu-chay'], few = matchMedia('(pointer:coarse)').matches, MAX = few ? 6 : 12, LIVE = [], V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(); let asked = false, lamp = 0, reach = 24, D = [], fr = 0, num = 0;
+  const M = {}, C = {}, FILE = ['dong-tac', 'bao-ve', 'le-tan', 'nam-1', 'nu-1', 'nam-2', 'nu-2', 'nam-3', 'nu-3', 'nam-4', 'nam-chay', 'nu-chay'], few = matchMedia('(pointer:coarse)').matches, MAX = few ? 6 : 9, LIVE = [], V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(); let asked = false, lamp = 0, reach = 24, D = [], fr = 0, num = 0;
   const v1 = V(), v2 = V(), v3 = V(), q1 = Q(), q2 = Q(), q3 = Q(), m4 = new THREE.Matrix4();
   const tex = (u, srgb) => { const t = new THREE.Texture(), i = new Image(); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; i.onload = () => { t.image = i; t.needsUpdate = true; }; i.src = u; return t; };
   const bytes = (b64) => { const s = atob(b64), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
@@ -4968,7 +4968,7 @@ const REAL = (() => {
     tod(l) { lamp = l; for (const k in M) lit(M[k]); },
     // trả về true nếu người thật đang đứng thay mẫu nhẹ. own: chủ thể, k: mẫu, o: { ph, rate, go, run, sit, bow, raise }
     show(own, k, x, y, z, a, o = {}) {
-      const m = M[k]; if (!m || mode !== 'walk') return false; const dx = cam3.x - x, dz = cam3.z - z, dy = cam3.y - y, d = Math.hypot(dx, dy, dz); let E = own.real; if (!m.staff) { if (d < 40) D.push(d); if (d > reach + (E ? 1.5 : 0) || (!E && num > MAX)) return false; num++; } else if (d > 34) return false;
+      const m = M[k]; if (!m || mode !== 'walk') return false; const dx = cam3.x - x, dz = cam3.z - z, dy = cam3.y - y, d = Math.hypot(dx, dy, dz); let E = own.real; if (!m.staff) { if (d < 40) D.push(d); if (d > reach + (E ? 1.5 : 0) || (!E && num >= MAX)) return false; if (!E) num++; } else if (d > 34) return false;
       if (!E) { E = m.free.pop() || make(m); E.own = own; own.real = E; E.at = 0; E.ph = o.ph; E.w = o.go || 0; E.look = E.lp = 0; }
       const now = performance.now(), dt = clamp((now - (E.at || now)) / 1000, 0, 0.1), c = E.C; E.at = now; E.fr = fr; E.G.visible = true; E.t += dt; E.G.scale.setScalar((m.male ? 0.0096 : 0.0094) * (o.sc || 1));
       const mv = o.run ? c.run : c.walk; if (o.ph !== undefined) { let e = o.ph - E.ph; if (e < -1e-6) e += 6.28318; E.ph = o.ph; E.wt = (E.wt + e / o.rate / (mv.len * E.G.scale.x)) % 1; } E.w += ((o.go || 0) - E.w) * Math.min(1, dt * 7);
@@ -4982,8 +4982,8 @@ const REAL = (() => {
       return true;
     },
     // cuối mỗi khung: cất người vừa ra khỏi tầm nhìn, chỉnh tầm sao cho không quá MAX người
-    sweep() { for (const E of LIVE) if (E.own && E.fr !== fr) { E.own.real = null; E.own = null; E.G.visible = false; E.m.free.push(E); } if (D.length) { D.sort((p, q) => p - q); reach = Math.min(few ? 16 : 24, D.length > MAX ? (D[MAX - 1] + D[MAX]) / 2 : 40); D = []; } fr++; num = 0; },
-    off() { for (const E of LIVE) if (E.own) { E.own.real = null; E.own = null; E.G.visible = false; E.m.free.push(E); } } };
+    sweep() { for (const E of LIVE) if (E.own && E.fr !== fr) { E.own.real = null; E.own = null; E.G.visible = false; E.m.free.push(E); if (!E.m.staff) num--; } if (D.length) { D.sort((p, q) => p - q); reach = Math.min(few ? 16 : 24, D.length > MAX ? (D[MAX - 1] + D[MAX]) / 2 : 40); D = []; } fr++; },
+    off() { num = 0; for (const E of LIVE) if (E.own) { E.own.real = null; E.own = null; E.G.visible = false; E.m.free.push(E); } } };
 })();
 const cam3 = new THREE.Vector3();
 todHooks.push((o) => REAL.tod(o.lamp));

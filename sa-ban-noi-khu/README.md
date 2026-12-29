@@ -5,6 +5,7 @@ Cảnh quan 4 công viên nội khu và công viên sóng Royal Wave Park phía 
 - `src/interior-landscape.js`: toàn bộ cảnh quan (group `interiorLandscapeGroup`), không phụ thuộc trang.
 - `src/wave-park.js`: công viên sóng (group `waveParkGroup`), dùng chung bộ dựng hình `L.kit` của tệp trên.
 - `src/street.js`: mạng đường, vỉa hè, nhà liền kề quanh khu (group `duongPho`), dò theo ảnh vệ tinh; số tầng và mặt tiền chỉ minh họa.
+- `src/life.js`: xe chạy và người đi lại (group `xeVaNguoi`).
 - `src/app.js`, `src/index.template.html`: trang xem, ánh sáng, nút bấm, khối tòa nhà mờ.
 - `python3 build.py`: gộp lại thành một file HTML.
 

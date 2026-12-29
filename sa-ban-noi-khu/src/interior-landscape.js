@@ -588,7 +588,7 @@ function createInteriorLandscape(THREE, opts) {
 
   return {
     kit, lod(p) { lodMeshes.forEach(e => { const c = e[0].geometry.boundingSphere, d = Math.max(0, p.distanceTo(c.center) - c.radius); e[0].count = Math.ceil(e[1] * (d > 190 ? .3 : d > 90 ? .6 : 1)); }); },
-    group, towers, labels, stats, P, bounds: { X0, X1, Z0, Z1 },
+    group, paths, pool: [OA, OB], towers, labels, stats, P, bounds: { X0, X1, Z0, Z1 },
     setNight(on) { U.night.value = on ? 1 : 0; nightGroup.visible = !!on; mats.glow.emissiveIntensity = on ? 2.4 : 0; mats.led.emissiveIntensity = on ? 1.7 : 0; mats.curtain.emissive.set(on ? '#3a2412' : '#000000'); mats.water.opacity = on ? .2 : .3; mats.jet.color.set(on ? '#8fc6e0' : '#e9f8fb'); },
     update(t) { U.time.value = t; waves.forEach((w, i) => w.offset.set(t * .012 * (i ? .5 : 1), t * .017 * (i ? .5 : 1))); T.jet.offset.y = t * .9 % 1; }
   };

@@ -14,7 +14,9 @@ function createStreet(THREE, K) {
     giua: road([[620, SM], [-E, SM, 14], [-E, 620]]),                                         // giữa hai khu, bo vào cạnh Tây công viên
     nam: road([[-620, SS], [620, SS]]), tay: road([S(-116, 582), S(-420, 562)])
   };
-  const ends = { bac: [S(196, 174)] };
+  const routes = [roads.giua, roads.nam, roads.xien, // các tuyến xe chạy suốt
+    road([S(-106, 1300), [...S(-106, 585), 30], [...S(-42, 392), 26], [...S(194, 173), 24], [E, N, 20], [E, 620]]),
+    road([S(-106, 1300), [...S(-106, 585), 30], [...S(-42, 392), 11], [W1, 60.5, 12], [...S(144, 219), 16], S(560, -165)])];
   const joins = [['xien', 'l1', 9, false], ['xien', 'bac', 10, false], ['bac', 'giua', 13], ['bac', 'nam', 13], ['giua', 'nam', 13], ['xien', 'tay', 9, true], ['xien', 'nam', 13]];
   let side = 0; // điểm nằm bên nào của tim đường: chỉ bo góc ở phía có nhánh rẽ
   const near = (c, x, z) => { let m = 1e9; for (let i = 1; i < c.length; i++) { const a = c[i - 1], ux = c[i][0] - a[0], uz = c[i][1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ux + (z - a[1]) * uz) / (ux * ux + uz * uz))), dx = x - a[0] - ux * t, dz = z - a[1] - uz * t, d = dx * dx + dz * dz; if (d < m) { m = d; side = ux * (z - a[1]) - uz * (x - a[0]); } } return Math.sqrt(m); };
@@ -24,11 +26,12 @@ function createStreet(THREE, K) {
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const v = H(Math.max(-20, Math.min(60, dist(BX[0] + i + .5, BX[2] + j + .5)))); data[(j * w + i) * 4] = v; data[(j * w + i) * 4 + 1] = H(paved(BX[0] + i + .5, BX[2] + j + .5) ? 1 : 0); }
   const sdf = new THREE.DataTexture(data, w, h, THREE.RGBAFormat, THREE.HalfFloatType); sdf.minFilter = sdf.magFilter = THREE.LinearFilter; sdf.needsUpdate = true;
 
+  const zebras = [[E - 25, SM, 1, 0], [-E + 30, SM, 1, 0], [W1, -8, 0, 1], [E, SM - 23, 0, 1], [E, SM + 23, 0, 1], [E, SS - 23, 0, 1], [-E, SS - 23, 0, 1], [-E + 25, SS, 1, 0], [E - 25, SS, 1, 0]];
   /* vạch tim đường, vạch sang đường */
   { const pos = [], uv = [], strip = (x, z, dx, dz, L, W) => { const nx = -dz * W / 2, nz = dx * W / 2, ex = dx * L / 2, ez = dz * L / 2, y = -.1; quad(pos, uv, [x - ex + nx, y, z - ez + nz], [x + ex + nx, y, z + ez + nz], [x + ex - nx, y, z + ez - nz], [x - ex - nx, y, z - ez - nz], 1); };
     for (const n of names) { let acc = 0; const c = roads[n]; for (let i = 1; i < c.length; i++) { const a = c[i - 1], l = Math.hypot(c[i][0] - a[0], c[i][1] - a[1]), dx = (c[i][0] - a[0]) / l, dz = (c[i][1] - a[1]) / l; for (; acc < l; acc += 7) { const x = a[0] + dx * acc, z = a[1] + dz * acc; if (x < -470 || x > 400 || z < -180 || z > 450 || names.some(m => m !== n && near(roads[m], x, z) < 21)) continue; strip(x, z, dx, dz, 3.4, .2); } acc -= l; } }
     const zeb = (x, z, dx, dz) => { for (let k = -4; k <= 4; k++) strip(x - dz * k * 1.1, z + dx * k * 1.1, dx, dz, 3.8, .55); };
-    [[E - 25, SM, 1, 0], [E, SM - 23, 0, 1], [E, SM + 23, 0, 1], [E, SS - 23, 0, 1], [-E, SS - 23, 0, 1], [-E + 25, SS, 1, 0], [E - 25, SS, 1, 0], [-E + 30, SM, 1, 0], [W1, -8, 0, 1]].forEach(q => zeb(...q));
+    zebras.forEach(q => zeb(...q));
     const g = mk(pos, uv); g.computeVertexNormals(); for (let i = 0; i < g.attributes.normal.count; i++) g.attributes.normal.setXYZ(i, 0, 1, 0); const m = new THREE.Mesh(g, std({ color: '#cfcfca', roughness: .9, side: THREE.DoubleSide, ...off(3) })); m.name = 'vach-son'; m.receiveShadow = true; group.add(m); }
 
   /* nhà liền kề: một căn 6 x 14 m, 4 tầng, mái dốc; mặt tiền vẽ canvas */
@@ -58,7 +61,7 @@ function createStreet(THREE, K) {
   walkTree('bac', 1, [-300, -90], [300, -60], LOW ? 20 : 13); walkTree('xien', -1, [-430, -130], [-240, 60], 15); walkTree('xien', 1, [-430, -60], [-330, 60], 15); walkTree('l1', -1, [-330, -40], [-300, 52], 13);
   const P0 = K.protos.treeC.geo; for (const k in P0) { const g = new THREE.BufferGeometry(); for (const n in P0[k].attributes) g.setAttribute(n, P0[k].attributes[n]); const o = new THREE.InstancedMesh(g, K.mats[k], trees.length); o.name = 'cay-pho-' + k; trees.forEach((t, i) => { o.setMatrixAt(i, at(t[0], -.1, t[1], i * 2.4, .62 + i % 4 * .05)); o.setColorAt(i, col.set(['#6a8a48', '#5d7a3c', '#74894a'][i % 3]).convertSRGBToLinear().multiplyScalar(1.6)); }); o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; if (K.depthOf[k]) o.customDepthMaterial = K.depthOf[k]; group.add(o); }
 
-  return { group, sdf, box: BX, dist, roads, units, trees, stats: { can: units[0].length + units[1].length, cay: trees.length },
+  return { group, S, routes, zebras, sdf, box: BX, dist, roads, units, trees, stats: { can: units[0].length + units[1].length, cay: trees.length },
     labels: [{ text: 'Liền kề sau dãy L', p: [S(700, 0)[0], 19, -92] }, { text: 'Liền kề cạnh L1', p: [-311, 19, S(0, 400)[1]] }, { text: 'Liền kề lô tam giác', p: [...(v => [v[0], 22, v[1]])(S(40, 390))] }].map(l => ({ text: l.text, pos: new THREE.Vector3(...l.p) })),
     setNight(on) { mFac.emissiveIntensity = mFac.tower.emissiveIntensity = on ? .85 : 0; } };
 }

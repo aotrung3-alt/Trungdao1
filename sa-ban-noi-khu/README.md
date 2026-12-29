@@ -20,4 +20,4 @@ L.update(clock.elapsedTime); // gọi trong animate()
 Tọa độ đo từ ảnh chụp mặt bằng tổng thể (rộng khoảng 1080 px), tỉ lệ suy từ bể Olympic 50 m (0,545 m/px), gốc ở giữa khu, +Z về phía hồ. Khi gắn vào sa bàn thật cần chỉnh vị trí, xoay, tỉ lệ của group theo chân đế 7 tòa.
 Cây, bụi, ghế, đèn được rải theo mặt bằng chứ không đúng từng vị trí; chiều cao tòa nhà mờ chỉ minh họa.
 
-Công viên sóng dò từ bản đồ chính thức, tỉ lệ suy từ diện tích 18 ha (đế 618 x 292 m). Bản đồ được hiểu là Bắc ở trên, 7 tòa nằm ở cạnh dài phía Bắc; đây là suy luận, chưa đối chiếu tọa độ khảo sát.
+Vị trí hai khu khớp theo ảnh vệ tinh Google Maps (thước 100 m): lô Masteri được phóng 1,088 lần so với tỉ lệ suy từ bể 50 m (`MS`, `MZ` trong `src/app.js`), hai đầu chung trục đường với công viên sóng, góc phố bo bán kính 13 đến 25 m. Bờ hồ và bờ đảo dò theo vệ tinh; bể sóng, núi, cầu, công trình dò theo bản đồ chính thức. Chưa đối chiếu tọa độ khảo sát.

@@ -19,28 +19,40 @@
 
     const site = new THREE.Group(); site.name = 'siteGroup'; scene.add(site);
     const L = createInteriorLandscape(THREE, { quality: low ? 'low' : 'high' }); site.add(L.group);
+    // Khớp ảnh vệ tinh: lô Masteri dài bằng công viên sóng, hai đầu chung một trục đường ngang.
+    const MS = 1.088, MZ = -3.4, toSite = (x, y, z) => new THREE.Vector3(x * MS, y * MS, z * MS + MZ); L.group.scale.setScalar(MS); L.group.position.z = MZ;
     const WP = createWavePark(THREE, L.kit); site.add(WP.group);
 
     { // khung bóng đổ ôm vừa khu đất
-      const c = sun.shadow.camera, m = new THREE.Matrix4().lookAt(sun.position, sun.target.position, new THREE.Vector3(0, 1, 0)).setPosition(sun.position).invert(), b = new THREE.Box3(); for (const x of [-310, 310]) for (const y of [0, 30]) for (const z of [-56, 368]) b.expandByPoint(new THREE.Vector3(x, y, z).applyMatrix4(m));
+      const c = sun.shadow.camera, m = new THREE.Matrix4().lookAt(sun.position, sun.target.position, new THREE.Vector3(0, 1, 0)).setPosition(sun.position).invert(), b = new THREE.Box3(); for (const x of [-310, 310]) for (const y of [0, 30]) for (const z of [-64, 368]) b.expandByPoint(new THREE.Vector3(x, y, z).applyMatrix4(m));
       c.left = b.min.x; c.right = b.max.x; c.bottom = b.min.y; c.top = b.max.y; c.near = -b.max.z - 5; c.far = -b.min.z + 5; c.updateProjectionMatrix(); }
 
     // nền xung quanh: vỉa hè, đường, tan dần vào nền trời
     const baseMat = new THREE.ShaderMaterial({ uniforms: { f: { value: new THREE.Color() }, n: { value: 0 }, w: { value: 1 } }, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: `varying vec3 p;uniform vec3 f;uniform float n,w;void main(){vec2 d=abs(p.xz)-vec2(280.,55.);float e=max(d.x,d.y);vec2 d2=abs(p.xz-vec2(0.,221.5))-vec2(309.,146.);if(w<.5)d2=vec2(1e4);float e2=max(d2.x,d2.y);if(e2<-.2&&w>.5)discard;vec3 walk=vec3(.40,.38,.35),road=vec3(.055,.058,.063);
-        float aa=fwidth(e)+.02;vec3 c=mix(walk,vec3(.6,.58,.54),1.-smoothstep(.0,aa,abs(e-6.6)-.18));c=mix(c,road,smoothstep(6.8-aa,6.8+aa,e));c=mix(c,vec3(.50,.55,.55),smoothstep(17.8-aa,17.8+aa,e));float rd=(smoothstep(2.7-aa,2.7+aa,e2)-smoothstep(13.7-aa,13.7+aa,e2))*step(6.8,e);c=mix(c,road,rd);c=mix(c,walk,(1.-smoothstep(2.7-aa,2.7+aa,e2))*step(6.8,e));
-        float al=d.x>d.y?p.z:p.x;if(e2<9.&&e>7.)al=d2.x>d2.y?p.z:p.x;c=mix(c,vec3(.75),max((1.-smoothstep(.08,.08+aa,abs(e-12.3)))*step(p.z,mix(1e4,62.,w)),(1.-smoothstep(.08,.08+aa,abs(e2-8.2)))*step(6.8,e))*step(.5,fract(al/7.))*.7);c*=1.-n*.9;c=mix(c,f,smoothstep(17.,110.,min(length(max(d,0.)),length(max(d2,0.))+4.)));gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}`, extensions: { derivatives: true } });
+      fragmentShader: `varying vec3 p;uniform vec3 f;uniform float n,w;
+        float rb(vec2 q,vec2 h,float r){q=abs(q)-h+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+        void main(){vec2 q=p.xz;float a=rb(q-vec2(0.,-3.4),vec2(311.7,65.2),13.),b=w>.5?rb(q-vec2(0.,221.5),vec2(311.7,148.7),14.):1e4,o=w>.5?rb(q-vec2(0.,150.8),vec2(322.7,230.4),25.):rb(q-vec2(0.,-3.4),vec2(322.7,76.2),24.);
+        if(w>.5&&rb(q-vec2(0.,221.5),vec2(309.,146.),11.3)<-.2)discard;
+        float s=min(a,b),aa=fwidth(s)+.02,ao=fwidth(o)+.02;vec3 walk=vec3(.40,.38,.35),road=vec3(.055,.058,.063),kerb=vec3(.6,.58,.54);
+        vec2 tl=abs(fract(q/1.2)-.5);float ta=fwidth(q.x+q.y)/1.2;walk*=1.-.13*smoothstep(.46,.5,max(tl.x,tl.y))*(1.-smoothstep(.1,.5,ta));
+        vec3 c=mix(walk,road,smoothstep(-aa,aa,s));c=mix(c,kerb,1.-smoothstep(.16,.16+aa,abs(s+.18)));
+        c=mix(c,walk,smoothstep(-ao,ao,o));c=mix(c,kerb,1.-smoothstep(.16,.16+ao,abs(o-.18)));c=mix(c,vec3(.50,.55,.55),smoothstep(5.-ao,5.+ao,o));
+        float jx=abs(q.x),jz=abs(q.y-67.3),mid=w*step(jz,5.5)*step(jx,306.),pe=step(0.,s)*step(o,0.)*(1.-mid);
+        float ln=mid*step(jx,290.)*(1.-smoothstep(.09,.09+aa,abs(a-b)*.5))*step(.5,fract(q.x/7.));
+        float al=jx>311.?q.y:q.x;ln=max(ln,pe*(1.-w*step(jz,25.))*(1.-smoothstep(.09,.09+aa,abs(s+o)*.5))*step(.5,fract(al/7.)));
+        float zb=mid*step(292.,jx)*step(jx,296.)*step(jz,5.1)*step(.5,fract(q.y/1.1));zb=max(zb,w*pe*step(20.,jz)*step(jz,24.)*step(.3,s)*step(o,-.3)*step(311.,jx)*step(.5,fract(q.x/1.1)));
+        c=mix(c,vec3(.75),max(ln*.7,zb*.72));c*=1.-n*.9;c=mix(c,f,smoothstep(1.,92.,o));gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}`, extensions: { derivatives: true } });
     const pg = new THREE.PlaneGeometry(2100, 2100); pg.rotateX(-Math.PI / 2); pg.translate(0, -.12, 0); scene.add(new THREE.Mesh(pg, baseMat));
 
     // 7 toà: khối kính mờ, tan dần lên cao (chiều cao chỉ minh hoạ)
-    const ghost = new THREE.Group(); ghost.name = 'toaNhaMo'; site.add(ghost); const H = 46;
+    const ghost = new THREE.Group(); ghost.name = 'toaNhaMo'; site.add(ghost); ghost.scale.setScalar(MS); ghost.position.z = MZ; const H = 46;
     const gm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { n: { value: 0 } }, vertexShader: 'varying float h;varying vec3 N,E;void main(){h=position.y;N=normalize(normalMatrix*normal);vec4 q=modelViewMatrix*vec4(position,1.);E=-q.xyz;gl_Position=projectionMatrix*q;}',
       fragmentShader: `varying float h;varying vec3 N,E;uniform float n;void main(){float fl=fract((h-5.)/3.6);float a=.24+.22*pow(1.-abs(dot(normalize(N),normalize(E))),2.);float w=fwidth(h/3.6)*1.2;a+=.16*(1.-smoothstep(.05,.05+w,min(fl,1.-fl)))*step(1.,h);a*=pow(1.-h/${H}.,.8);gl_FragColor=vec4(mix(vec3(.46,.57,.66),vec3(.30,.40,.52),n),a);\n#include <encodings_fragment>\n}`, extensions: { derivatives: true } });
     const slab = new THREE.MeshStandardMaterial({ color: '#9c9a96', roughness: .85 });
     L.towers.forEach(t => { const s = new THREE.Shape(t.pts.map(p => new THREE.Vector2(p[0], -p[1]))), mkE = (h, m) => { const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return new THREE.Mesh(g, m); }; const base = mkE(.3, slab); base.receiveShadow = true; const g = mkE(H, gm); g.renderOrder = 8; ghost.add(base, g); });
 
     // nhãn
-    const box = $('l'), pins = [...L.towers.map(t => ({ text: 'Tòa ' + t.id, pos: new THREE.Vector3(t.center[0], 9, t.center[1]), t: 1 })), ...L.labels, ...WP.labels.map(l => ({ ...l, w3: 1 }))].map(p => { const e = document.createElement('span'); e.textContent = p.text; if (p.t) e.className = 't'; box.appendChild(e); return { ...p, e, w: 0 }; });
+    const box = $('l'), pins = [...L.towers.map(t => ({ text: 'Tòa ' + t.id, pos: toSite(t.center[0], 9, t.center[1]), t: 1 })), ...L.labels.map(l => ({ ...l, pos: toSite(l.pos.x, l.pos.y, l.pos.z) })), ...WP.labels.map(l => ({ ...l, w3: 1 }))].map(p => { const e = document.createElement('span'); e.textContent = p.text; if (p.t) e.className = 't'; box.appendChild(e); return { ...p, e, w: 0 }; });
     let showLab = false; const pv = new THREE.Vector3();
     const drawPins = () => { const used = []; pins.map(p => { pv.copy(p.pos).project(cam); return { p, x: (pv.x * .5 + .5) * innerWidth, y: (-pv.y * .5 + .5) * innerHeight, z: pv.z }; }).sort((a, b) => (b.p.t || 0) - (a.p.t || 0) || a.z - b.z).forEach(q => { const p = q.p; let on = q.z < 1 && q.x > 20 && q.x < innerWidth - 20 && q.y > 64 && q.y < innerHeight - 130 && (p.t ? ghost.visible : showLab && (p.w3 ? WP : L).group.visible); if (on) { p.w = p.w || p.e.offsetWidth || 90; const b = [q.x - p.w / 2 - 3, q.y - 30, q.x + p.w / 2 + 3, q.y]; on = !used.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]); if (on) { used.push(b); p.e.style.transform = `translate(${q.x - p.w / 2}px,${q.y - 28}px)`; } } p.e.style.visibility = on ? 'visible' : 'hidden'; }); };
 
@@ -55,7 +67,7 @@
     setNight(false);
 
     // góc nhìn: [tâm, vị trí] theo toạ độ mặt bằng
-    const W = (q, x, y, h) => { const p = L.P(q, x, y); return new THREE.Vector3(p[0], h || 0, p[1]); };
+    const W = (q, x, y, h) => { const p = L.P(q, x, y); return toSite(p[0], h || 0, p[1]); };
     const Q = (q, x, y, h) => { const p = WP.P(q, x, y); return new THREE.Vector3(p[0], h || 0, p[1]); };
     const VIEWS = [['Toàn khu', new THREE.Vector3(-5, 0, 195), new THREE.Vector3(-255, 335, 600), 1], ['Từ căn hộ nhìn hồ', new THREE.Vector3(20, 0, 215), new THREE.Vector3(-70, 88, -14)], ['Núi Hoàng Gia', Q(2, 600, 730, 9), Q(1, 1450, 900, 20)], ['Bể tạo sóng', Q(2, 420, 760, 0), Q(1, 1500, 1330, 62)], ['Cầu Atlantis', Q(1, 835, 440, 4), Q(1, 480, 560, 15)], ['Sandy Park', Q(1, 640, 900, 0), Q(1, 180, 1250, 26)], ['Vịnh trượt nước', Q(1, 1350, 460, 4), Q(1, 1230, 215, 13)], ['Cầu Waverly', Q(1, 985, 1260, 3), Q(1, 720, 1330, 11)], ['Cầu Coastal', Q(2, 1310, 725, 3), Q(2, 1350, 960, 13)], ['Bể bơi The Wave', W(1, 600, 830, 1), W(1, 250, 1330, 27)], ['Cabana, sàn gỗ', W(1, 520, 790, 1), W(1, 760, 905, 5.2)], ['Sân chơi nước', W(1, 262, 590, 1), W(1, 395, 745, 10)], ['Bể vô cực The Sand', W(2, 930, 850, 1), W(2, 700, 1250, 23)], ['Công viên nước', W(2, 550, 740, 1), W(2, 600, 1010, 16)], ['Pickleball', W(0, 1209, 325, 0), W(0, 1010, 500, 17)], ['Thảm cỏ đón khách', W(0, 600, 780, 0), W(0, 260, 1330, 34)], ['Bóng rổ, Futsal', W(3, 400, 305, 0), W(3, 300, 560, 17)], ['Hồ cảnh quan L4', W(3, 960, 800, 0), W(3, 1190, 1330, 34)]];
     let fly = null; const go = (i, now) => { const v = VIEWS[i].slice(), to = v[2].clone(); if (v[3] && cam.aspect < 1) { v[1] = new THREE.Vector3(-40, 0, 170); to.set(-640, 640, 262); v[3] = 0; to.sub(v[1]).multiplyScalar(1 / 1.32).add(v[1]); } if (v[3]) { const asp = cam.aspect, k = Math.max(1, Math.min(1.72, 1.5 / asp)); to.sub(v[1]).multiplyScalar(k).add(v[1]); } else if (cam.aspect < 1) to.sub(v[1]).multiplyScalar(1.32).add(v[1]); [...$('views').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); if (now) { cam.position.copy(to); ctl.target.copy(v[1]); ctl.update(); } else fly = { a: cam.position.clone(), b: to, c: ctl.target.clone(), d: v[1], t: 0 }; };

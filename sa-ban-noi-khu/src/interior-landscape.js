@@ -23,7 +23,8 @@ function createInteriorLandscape(THREE, opts) {
   const P = (q, x, y) => [(QX[q] + x * QS[q] - 528) * M, (35 + y * QS[q] - 164) * M];
   const PL = (q, a) => { const r = []; for (let i = 0; i < a.length; i += 2) r.push(P(q, a[i], a[i + 1])); return r; };
   const k = q => QS[q] * M;
-  const X0 = -280, X1 = 280, Z0 = -55, Z1 = 55;
+  const X0 = -280, X1 = 280, Z0 = -55, Z1 = 55, RC = 9; // RC: bán kính bo góc khu đất
+  const cornerOut = (x, z) => { const a = Math.abs(x) - X1 + RC, b = Math.abs(z) - Z1 + RC; return a > 0 && b > 0 && Math.hypot(a, b) > RC - .7; };
 
   const smooth = (pts, closed, n) => {
     const c = new THREE.CatmullRomCurve3(pts.map(p => new V3(p[0], 0, p[1])), !!closed, 'centripetal');
@@ -36,7 +37,7 @@ function createInteriorLandscape(THREE, opts) {
   const inside = (c, x, z) => { let r = false; for (let i = 0, j = c.length - 1; i < c.length; j = i++) { const a = c[i], b = c[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) r = !r; } return r; };
   const offset = (c, d) => { c = ccw(c); const n = c.length; return c.map((p, i) => { const a = c[(i + n - 1) % n], b = c[(i + 1) % n]; let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; return [p[0] + tz / l * d, p[1] - tx / l * d]; }); };
   const circle = (x, z, rx, rz, n, wob) => { const a = []; n = n || 40; for (let i = 0; i < n; i++) { const t = i / n * 6.2832, w = 1 + (wob || 0) * (Math.sin(t * 3 + x) * 0.6 + Math.sin(t * 2 + z) * 0.4); a.push([x + Math.cos(t) * rx * w, z + Math.sin(t) * (rz || rx) * w]); } return a; };
-  const rrect = (x0, z0, x1, z1, r) => { const a = [], c = [[x1 - r, z1 - r, 0], [x0 + r, z1 - r, 1], [x0 + r, z0 + r, 2], [x1 - r, z0 + r, 3]]; c.forEach(q => { for (let i = 0; i <= 8; i++) { const t = (q[2] + i / 8) * Math.PI / 2; a.push([q[0] + Math.cos(t) * r, q[1] + Math.sin(t) * r]); } }); return a; };
+  const rrect = (x0, z0, x1, z1, r, m = 8) => { const a = [], c = [[x1 - r, z1 - r, 0], [x0 + r, z1 - r, 1], [x0 + r, z0 + r, 2], [x1 - r, z0 + r, 3]]; c.forEach(q => { for (let i = 0; i <= m; i++) { const t = (q[2] + i / m) * Math.PI / 2; a.push([q[0] + Math.cos(t) * r, q[1] + Math.sin(t) * r]); } }); return a; };
   const qrect = (q, x0, y0, x1, y1, r) => { const a = P(q, x0, y0), b = P(q, x1, y1); return rrect(a[0], a[1], b[0], b[1], r); };
 
   /* ---------- 7 toà (chỉ dùng chân đế để tránh va chạm) ---------- */
@@ -406,7 +407,7 @@ function createInteriorLandscape(THREE, opts) {
 
   /* ---------- mẫu lặp (instancing) ---------- */
   const protos = {}, defProto = (n, f) => { const b = new Bag(); f((key, g, m, c) => b.add(key, g, m, c)); protos[n] = { geo: b.build(), list: [[], [], [], []] }; };
-  const place = (n, x, z, ry, s, y, col, free) => { if (!free && inTower(x, z)) { stats.rejected++; return false; } protos[n].list[zoneOf(x)].push([x, y === undefined ? groundAt(x, z) : y, z, ry || 0, s || 1, col]); stats.placed.push([n, x, z]); return true; };
+  const place = (n, x, z, ry, s, y, col, free) => { if (cornerOut(x, z) || !free && inTower(x, z)) { stats.rejected++; return false; } protos[n].list[zoneOf(x)].push([x, y === undefined ? groundAt(x, z) : y, z, ry || 0, s || 1, col]); stats.placed.push([n, x, z]); return true; };
   const BR = '#4a3b2f', CH = '#b99a7b', TE = '#8a6044', CR = '#f4f1ea';
   defProto('lounger', a => { // ghế chữ S ngập nước
     const s = new THREE.SplineCurve([[-.98, .1], [-.72, .2], [-.42, .15], [-.12, .1], [.14, .26], [.38, .3], [.62, .2], [.96, .12]].map(p => new THREE.Vector2(p[0], p[1]))).getPoints(LOW ? 14 : 24);
@@ -495,7 +496,7 @@ function createInteriorLandscape(THREE, opts) {
     T.ground = tex(c, true); const pos = new Float32Array(GX * GZ * 3), uv = new Float32Array(GX * GZ * 2), idx = [];
     for (let j = 0; j < GZ; j++) for (let i = 0; i < GX; i++) { const q = j * GX + i; pos[q * 3] = X0 + i * dx; pos[q * 3 + 1] = hgt[q]; pos[q * 3 + 2] = Z0 + j * dz; uv[q * 2] = i / (GX - 1); uv[q * 2 + 1] = 1 - j / (GZ - 1); if (i < GX - 1 && j < GZ - 1) idx.push(q, q + GX, q + 1, q + 1, q + GX, q + GX + 1); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
-    const m = std({ map: T.ground, roughness: .97 }); m.onBeforeCompile = sh => { worldVar(sh); sh.uniforms.uD = { value: T.grass }; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uD;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat gd=texture2D(uD,vWP.xz*.42).r*.62+texture2D(uD,vWP.zx*.071).r*.38;diffuseColor.rgb*=.42+gd*1.12;'); };
+    const m = std({ map: T.ground, roughness: .97 }); m.onBeforeCompile = sh => { worldVar(sh); sh.uniforms.uD = { value: T.grass }; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uD;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat gd=texture2D(uD,vWP.xz*.42).r*.62+texture2D(uD,vWP.zx*.071).r*.38;diffuseColor.rgb*=.42+gd*1.12;vec2 rq=abs(vWP.xz)-vec2(271.,46.);if(min(rq.x,rq.y)>0.&&length(rq)>9.)discard;'); };
     const mesh = new THREE.Mesh(geo, m); mesh.name = 'nen-co'; mesh.receiveShadow = true; group.add(mesh);
   }
   /* ---------- đặt tiện ích ---------- */
@@ -583,7 +584,7 @@ function createInteriorLandscape(THREE, opts) {
 
   // bớt bụi cây khi nhìn xa
   const lodMeshes = group.children.filter(m => m.isInstancedMesh && /-(shrub|coral|yellow|white)-/.test(m.name)).map(m => [m, m.count]);
-  const kit = { Bag, at, tube, cyl, bar, blob, sweep, prism, flat, ring, ribbon, circle, smooth, offset, inside, paintGeo, foliage, alphaDepth, depthOf, T, mats, std, off, rnd, rr, sstep, clamp, U, protos, palmProto, mk, quad, cv, tex, LOW };
+  const kit = { Bag, at, tube, cyl, bar, blob, sweep, prism, flat, ring, ribbon, circle, smooth, offset, rrect, inside, paintGeo, foliage, alphaDepth, depthOf, T, mats, std, off, rnd, rr, sstep, clamp, U, protos, palmProto, mk, quad, cv, tex, LOW };
 
   return {
     kit, lod(p) { lodMeshes.forEach(e => { const c = e[0].geometry.boundingSphere, d = Math.max(0, p.distanceTo(c.center) - c.radius); e[0].count = Math.ceil(e[1] * (d > 190 ? .3 : d > 90 ? .6 : 1)); }); },

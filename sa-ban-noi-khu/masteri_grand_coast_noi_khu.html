@@ -1106,7 +1106,8 @@ function createInteriorLandscape(THREE, opts) {
   const P = (q, x, y) => [(QX[q] + x * QS[q] - 528) * M, (35 + y * QS[q] - 164) * M];
   const PL = (q, a) => { const r = []; for (let i = 0; i < a.length; i += 2) r.push(P(q, a[i], a[i + 1])); return r; };
   const k = q => QS[q] * M;
-  const X0 = -280, X1 = 280, Z0 = -55, Z1 = 55;
+  const X0 = -280, X1 = 280, Z0 = -55, Z1 = 55, RC = 9; // RC: bán kính bo góc khu đất
+  const cornerOut = (x, z) => { const a = Math.abs(x) - X1 + RC, b = Math.abs(z) - Z1 + RC; return a > 0 && b > 0 && Math.hypot(a, b) > RC - .7; };
 
   const smooth = (pts, closed, n) => {
     const c = new THREE.CatmullRomCurve3(pts.map(p => new V3(p[0], 0, p[1])), !!closed, 'centripetal');
@@ -1119,7 +1120,7 @@ function createInteriorLandscape(THREE, opts) {
   const inside = (c, x, z) => { let r = false; for (let i = 0, j = c.length - 1; i < c.length; j = i++) { const a = c[i], b = c[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) r = !r; } return r; };
   const offset = (c, d) => { c = ccw(c); const n = c.length; return c.map((p, i) => { const a = c[(i + n - 1) % n], b = c[(i + 1) % n]; let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; return [p[0] + tz / l * d, p[1] - tx / l * d]; }); };
   const circle = (x, z, rx, rz, n, wob) => { const a = []; n = n || 40; for (let i = 0; i < n; i++) { const t = i / n * 6.2832, w = 1 + (wob || 0) * (Math.sin(t * 3 + x) * 0.6 + Math.sin(t * 2 + z) * 0.4); a.push([x + Math.cos(t) * rx * w, z + Math.sin(t) * (rz || rx) * w]); } return a; };
-  const rrect = (x0, z0, x1, z1, r) => { const a = [], c = [[x1 - r, z1 - r, 0], [x0 + r, z1 - r, 1], [x0 + r, z0 + r, 2], [x1 - r, z0 + r, 3]]; c.forEach(q => { for (let i = 0; i <= 8; i++) { const t = (q[2] + i / 8) * Math.PI / 2; a.push([q[0] + Math.cos(t) * r, q[1] + Math.sin(t) * r]); } }); return a; };
+  const rrect = (x0, z0, x1, z1, r, m = 8) => { const a = [], c = [[x1 - r, z1 - r, 0], [x0 + r, z1 - r, 1], [x0 + r, z0 + r, 2], [x1 - r, z0 + r, 3]]; c.forEach(q => { for (let i = 0; i <= m; i++) { const t = (q[2] + i / m) * Math.PI / 2; a.push([q[0] + Math.cos(t) * r, q[1] + Math.sin(t) * r]); } }); return a; };
   const qrect = (q, x0, y0, x1, y1, r) => { const a = P(q, x0, y0), b = P(q, x1, y1); return rrect(a[0], a[1], b[0], b[1], r); };
 
   /* ---------- 7 toà (chỉ dùng chân đế để tránh va chạm) ---------- */
@@ -1489,7 +1490,7 @@ function createInteriorLandscape(THREE, opts) {
 
   /* ---------- mẫu lặp (instancing) ---------- */
   const protos = {}, defProto = (n, f) => { const b = new Bag(); f((key, g, m, c) => b.add(key, g, m, c)); protos[n] = { geo: b.build(), list: [[], [], [], []] }; };
-  const place = (n, x, z, ry, s, y, col, free) => { if (!free && inTower(x, z)) { stats.rejected++; return false; } protos[n].list[zoneOf(x)].push([x, y === undefined ? groundAt(x, z) : y, z, ry || 0, s || 1, col]); stats.placed.push([n, x, z]); return true; };
+  const place = (n, x, z, ry, s, y, col, free) => { if (cornerOut(x, z) || !free && inTower(x, z)) { stats.rejected++; return false; } protos[n].list[zoneOf(x)].push([x, y === undefined ? groundAt(x, z) : y, z, ry || 0, s || 1, col]); stats.placed.push([n, x, z]); return true; };
   const BR = '#4a3b2f', CH = '#b99a7b', TE = '#8a6044', CR = '#f4f1ea';
   defProto('lounger', a => { // ghế chữ S ngập nước
     const s = new THREE.SplineCurve([[-.98, .1], [-.72, .2], [-.42, .15], [-.12, .1], [.14, .26], [.38, .3], [.62, .2], [.96, .12]].map(p => new THREE.Vector2(p[0], p[1]))).getPoints(LOW ? 14 : 24);
@@ -1578,7 +1579,7 @@ function createInteriorLandscape(THREE, opts) {
     T.ground = tex(c, true); const pos = new Float32Array(GX * GZ * 3), uv = new Float32Array(GX * GZ * 2), idx = [];
     for (let j = 0; j < GZ; j++) for (let i = 0; i < GX; i++) { const q = j * GX + i; pos[q * 3] = X0 + i * dx; pos[q * 3 + 1] = hgt[q]; pos[q * 3 + 2] = Z0 + j * dz; uv[q * 2] = i / (GX - 1); uv[q * 2 + 1] = 1 - j / (GZ - 1); if (i < GX - 1 && j < GZ - 1) idx.push(q, q + GX, q + 1, q + 1, q + GX, q + GX + 1); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
-    const m = std({ map: T.ground, roughness: .97 }); m.onBeforeCompile = sh => { worldVar(sh); sh.uniforms.uD = { value: T.grass }; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uD;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat gd=texture2D(uD,vWP.xz*.42).r*.62+texture2D(uD,vWP.zx*.071).r*.38;diffuseColor.rgb*=.42+gd*1.12;'); };
+    const m = std({ map: T.ground, roughness: .97 }); m.onBeforeCompile = sh => { worldVar(sh); sh.uniforms.uD = { value: T.grass }; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uD;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat gd=texture2D(uD,vWP.xz*.42).r*.62+texture2D(uD,vWP.zx*.071).r*.38;diffuseColor.rgb*=.42+gd*1.12;vec2 rq=abs(vWP.xz)-vec2(271.,46.);if(min(rq.x,rq.y)>0.&&length(rq)>9.)discard;'); };
     const mesh = new THREE.Mesh(geo, m); mesh.name = 'nen-co'; mesh.receiveShadow = true; group.add(mesh);
   }
   /* ---------- đặt tiện ích ---------- */
@@ -1666,7 +1667,7 @@ function createInteriorLandscape(THREE, opts) {
 
   // bớt bụi cây khi nhìn xa
   const lodMeshes = group.children.filter(m => m.isInstancedMesh && /-(shrub|coral|yellow|white)-/.test(m.name)).map(m => [m, m.count]);
-  const kit = { Bag, at, tube, cyl, bar, blob, sweep, prism, flat, ring, ribbon, circle, smooth, offset, inside, paintGeo, foliage, alphaDepth, depthOf, T, mats, std, off, rnd, rr, sstep, clamp, U, protos, palmProto, mk, quad, cv, tex, LOW };
+  const kit = { Bag, at, tube, cyl, bar, blob, sweep, prism, flat, ring, ribbon, circle, smooth, offset, rrect, inside, paintGeo, foliage, alphaDepth, depthOf, T, mats, std, off, rnd, rr, sstep, clamp, U, protos, palmProto, mk, quad, cv, tex, LOW };
 
   return {
     kit, lod(p) { lodMeshes.forEach(e => { const c = e[0].geometry.boundingSphere, d = Math.max(0, p.distanceTo(c.center) - c.radius); e[0].count = Math.ceil(e[1] * (d > 190 ? .3 : d > 90 ? .6 : 1)); }); },
@@ -1684,17 +1685,20 @@ function createInteriorLandscape(THREE, opts) {
  * Dò từ bản đồ chính thức; 1 pixel ảnh = 0,498 m để đế công viên đúng 18 ha (618 x 292 m).
  * Đặt song song 7 toà, bờ Bắc (Cổng 3) nằm ngay bên kia đường. Mặt nước ở y = 0. */
 function createWavePark(THREE, K) {
-  const { Bag, at, tube, cyl, bar, blob, sweep, prism, flat, ring, circle, smooth, offset, inside, paintGeo, T, mats: KM, std, off, rnd, rr, sstep, clamp, U, mk, quad, cv, tex, LOW } = K;
+  const { Bag, at, tube, cyl, bar, blob, sweep, prism, flat, ring, circle, smooth, offset, rrect, inside, paintGeo, T, mats: KM, std, off, rnd, rr, sstep, clamp, U, mk, quad, cv, tex, LOW } = K;
   const V3 = THREE.Vector3, group = new THREE.Group(); group.name = 'waveParkGroup';
-  const X0 = -309, X1 = 309, Z0 = 75.5, Z1 = 367.5, M = .498, stats = { counts: {} };
+  const X0 = -309, X1 = 309, Z0 = 75.5, Z1 = 367.5, M = .498, RC = 11.3, stats = { counts: {} };
+  const cornerOut = (x, z, m) => { const a = Math.abs(x) - X1 + RC, b = Math.abs(z - (Z0 + Z1) / 2) - (Z1 - Z0) / 2 + RC; return a > 0 && b > 0 && Math.hypot(a, b) > RC - m; }; // góc phố bo tròn
   // toạ độ trên 2 ảnh cắt của bản đồ -> mét
   const P = (q, x, y) => { const k = q === 1 ? .4 : .4125; return [((q === 1 ? 290 : 900) + x * k - 920) * M, 76 + (750 + y * k - 765) * M]; };
   const PL = (q, a) => { const r = []; for (let i = 0; i < a.length; i += 2) r.push(P(q, a[i], a[i + 1])); return r; };
   const uCol = c => ({ value: new THREE.Color(c).convertSRGBToLinear() });
 
   /* ---------- đường bờ ---------- */
-  const outer = smooth([...PL(1, [185, 400, 215, 335, 310, 310, 420, 255, 560, 238, 700, 238, 790, 248, 890, 195, 1020, 172, 1250, 165, 1560, 172]), ...PL(2, [300, 185, 600, 190, 900, 195, 1150, 192, 1290, 218, 1380, 290, 1420, 400, 1430, 550, 1420, 700, 1430, 900, 1420, 1050, 1380, 1200, 1280, 1300, 1150, 1345, 900, 1352, 600, 1350, 300, 1330]), ...PL(1, [1600, 1362, 1400, 1375, 1150, 1370, 1000, 1360, 800, 1352, 600, 1375, 400, 1365, 270, 1290, 215, 1150, 200, 950, 195, 700, 188, 520])], true);
-  const island = smooth([...PL(1, [850, 490, 700, 530, 550, 575, 430, 650, 340, 760, 300, 880, 305, 1000, 340, 1120, 400, 1210, 490, 1265, 600, 1268, 720, 1232, 850, 1200, 1000, 1190, 1150, 1200, 1300, 1215, 1450, 1205]), ...PL(2, [60, 1160, 200, 1162, 330, 1200, 500, 1250, 700, 1272, 900, 1280, 1050, 1262, 1150, 1200, 1220, 1090, 1260, 950, 1270, 800, 1255, 650, 1240, 520, 1190, 400, 1090, 310, 950, 275, 800, 280, 650, 300, 480, 320, 300, 312, 150, 322, 20, 348]), ...PL(1, [1400, 420, 1200, 437, 1050, 442])], true);
+  // bờ hồ và bờ đảo dò theo ảnh vệ tinh đã xoay thẳng trục (1 px = 0,4545 m, tim đường giữa hai khu tại y = 482)
+  const SL = a => { const r = []; for (let i = 0; i < a.length; i += 2) r.push([(a[i] - 856) * .4545, 67.3 + (a[i + 1] - 482) * .4545]); return r; };
+  const outer = smooth(SL([228, 645, 275, 615, 340, 604, 420, 602, 490, 602, 560, 572, 640, 546, 800, 541, 900, 548, 1000, 545, 1100, 540, 1200, 527, 1300, 530, 1400, 546, 1452, 582, 1480, 640, 1488, 720, 1488, 790, 1478, 840, 1480, 900, 1490, 960, 1480, 1020, 1440, 1080, 1380, 1104, 1200, 1108, 1000, 1108, 800, 1100, 700, 1092, 620, 1080, 540, 1088, 400, 1104, 320, 1100, 270, 1070, 245, 1000, 226, 900, 217, 800, 220, 700]), true);
+  const island = smooth(SL([325, 820, 350, 790, 400, 755, 480, 725, 560, 706, 640, 698, 760, 690, 830, 670, 900, 655, 1000, 641, 1100, 632, 1180, 623, 1250, 626, 1310, 645, 1355, 680, 1380, 720, 1386, 790, 1388, 850, 1390, 900, 1375, 965, 1330, 1005, 1260, 1022, 1150, 1022, 1050, 1015, 960, 1002, 860, 995, 780, 992, 700, 990, 600, 991, 540, 1008, 450, 1022, 390, 1020, 345, 990, 325, 930, 318, 870]), true);
   const D = (x, z) => { const l = Math.hypot(x, z); return [x / l, z / l]; };
   const pools = [ // [đường mép nước, hướng sóng chạy vào bờ]
     [[...PL(1, [1400, 560, 1500, 530]), ...PL(2, [0, 517, 90, 540, 190, 600, 290, 660, 430, 668, 470, 700, 470, 780, 370, 835, 260, 880, 180, 970, 60, 1030]), ...PL(1, [1560, 1070, 1460, 1062, 1390, 980, 1365, 850, 1368, 700])], D(-1, 0)],
@@ -1762,14 +1766,14 @@ function createWavePark(THREE, K) {
     pp(smooth(PL(1, [800, 600, 900, 610, 1060, 540, 1210, 555, 1225, 620, 1180, 720, 1175, 850, 1210, 950, 1300, 1020, 1385, 1075, 1330, 1112, 1230, 1050, 1120, 1075, 960, 1080, 900, 1060, 850, 960, 790, 850, 775, 740]), true), TAN); // quảng trường giữa đảo
     [[830, 640, 850, 800, 905, 940, 925, 1080], [870, 640, 890, 780, 950, 900, 935, 1080]].forEach(a => pp(smooth(PL(1, a)), LT, 5));
     pp(circle(...P(1, 665, 155), 20), TAN); pp(circle(...P(1, 665, 165), 9.5), LT); pp(circle(...P(1, 665, 165), 7.5), '#a98c74'); pp(circle(...P(1, 890, 1470), 17, 13), TAN); pp(circle(...P(1, 890, 1480), 9), LT); pp(circle(...P(2, 1500, 905), 11, 14), TAN); pp(circle(...P(2, 1508, 905), 7), LT); pp(smooth(PL(1, [130, 110, 300, 75, 400, 90, 420, 180, 380, 250, 230, 320, 120, 340, 90, 280, 180, 170]), true), TAN);
-    walk(PL(1, [700, 120, 480, 170, 380, 130]), 3); walk(PL(1, [760, 150, 900, 110, 1200, 90, 1600, 85]), 3); walk(PL(2, [0, 82, 500, 80, 1000, 78, 1350, 110, 1480, 260, 1500, 600, 1500, 900, 1490, 1200, 1430, 1400, 1100, 1430, 500, 1432, 0, 1425]), 3); walk(PL(1, [1600, 1470, 1000, 1470, 500, 1468, 170, 1440, 90, 1300, 85, 900, 90, 450, 120, 330]), 3);
-    walk(PL(2, [40, 460, 250, 420, 480, 380, 760, 370, 980, 410, 1100, 530, 1140, 700, 1130, 900, 1060, 1050, 900, 1140, 620, 1130, 350, 1090, 60, 1075]), 2.6); walk(PL(2, [1040, 760, 1160, 745]), 4); walk(PL(1, [1000, 1100, 1200, 1140, 1500, 1120, 1600, 1108]), 2.6); pp(circle(...P(2, 1180, 925), 12), TAN);
+    walk(PL(1, [700, 120, 480, 170, 380, 130]), 3); walk(PL(1, [760, 130, 900, 78, 1200, 62, 1600, 60]), 3); walk(PL(2, [0, 60, 500, 60, 1000, 58, 1380, 75, 1485, 200, 1500, 600, 1500, 900, 1490, 1200, 1430, 1400, 1100, 1430, 500, 1432, 0, 1425]), 3); walk(PL(1, [1600, 1470, 1000, 1470, 500, 1468, 170, 1440, 90, 1300, 85, 900, 90, 450, 120, 330]), 3);
+    walk(PL(2, [40, 460, 250, 420, 480, 380, 760, 370, 980, 410, 1100, 530, 1140, 700, 1130, 900, 1060, 1050, 900, 1140, 620, 1130, 350, 1090, 60, 1075]), 2.6); walk(PL(2, [1040, 760, 1160, 745]), 4); walk(PL(1, [1000, 1100, 1200, 1140, 1500, 1120, 1600, 1108]), 2.6); pp(circle(...P(2, 1150, 925), 12), TAN);
     [[1080, 770, '#7fc4bd'], [1108, 850, '#6fa9c9']].forEach(a => { const o = P(1, a[0], a[1]); pp(circle(o[0], o[1], 6, 8, 40, .08), '#e9e3d6'); pp(circle(o[0], o[1], 5, 7, 40, .08), a[2]); });
     [[1000, 650, 23, 19], [1050, 960, 24, 19]].forEach(a => { const o = P(1, a[0], a[1]); q.globalAlpha = .55; pp(circle(o[0], o[1], a[2], a[3], 40, .12), '#6f8050'); q.globalAlpha = 1; });
     const map = tex(c, true); map.flipY = false; map.needsUpdate = true;
     const step = LOW ? 2.6 : 1.7, nx = Math.round((X1 - X0) / step), nz = Math.round((Z1 - Z0) / step), pos = [], uv = [], idx = []; for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = X0 + (X1 - X0) * i / nx, z = Z0 + (Z1 - Z0) * j / nz; pos.push(x, landY(x, z), z); uv.push(i / nx, j / nz); if (i < nx && j < nz) { const o = j * (nx + 1) + i; idx.push(o, o + nx + 1, o + 1, o + 1, o + nx + 1, o + nx + 2); } }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
-    const m = hook(std({ map, roughness: .96 }), { uG: { value: T.grass }, uWet: uCol('#d6cbb5') }, { '#include <color_fragment>': UVS + `
+    const m = hook(std({ map, roughness: .96 }), { uG: { value: T.grass }, uWet: uCol('#d6cbb5') }, { '#include <color_fragment>': UVS + `vec2 rq=abs(vWP.xz-vec2(0.,221.5))-vec2(297.7,134.7);if(min(rq.x,rq.y)>0.&&length(rq)>11.3)discard;
       float gr=texture2D(uG,vWP.xz*.23).r*.5+texture2D(uG,vWP.zx*.047).r*.5; diffuseColor.rgb*=(.59+gr*.36)*vec3(1.,.985,.95);
       float lap=.7*sin(uTime*.55+vWP.x*.05+vWP.z*.04); diffuseColor.rgb=mix(diffuseColor.rgb,uWet*(.72+gr*.3),smoothstep(-3.6,-.4,sdw+lap)*.85);` }, 'uniform sampler2D uG;uniform vec3 uWet;');
     const mesh = new THREE.Mesh(geo, m); mesh.name = 'cat'; mesh.receiveShadow = true; group.add(mesh); }
@@ -1861,13 +1865,14 @@ function createWavePark(THREE, K) {
     const nu = 18, nv = 14, pos = [], uv = [], F = (i, j) => { const a = i / nu * 2 - 1, b = j / nv * 2 - 1, w = Wd * (1 + .16 * a * a), e = Math.abs(b); return [a * L * (1 + .18 * (1 - e) * a * a), h * (1 - Math.pow(e, .82)) + up * a * a * a * a * (1 - e * .7) + 2.3 + .35 * a * a, b * w]; };
     for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) quad(pos, uv, F(i, j), F(i, j + 1), F(i + 1, j + 1), F(i + 1, j), 1); const q = uvm(mk(pos, uv), .3); put('thatch', q, at(x, landY(x, z), z, r), col || TH); for (const a of [-.72, 0, .72]) for (const b of [-.8, .8]) put('paint', cyl(.12, .16, 3, 8).translate(a * L, 1.4, b * Wd), at(x, landY(x, z), z, r), '#7a5a40'); put('glow', new THREE.SphereGeometry(.28, 10, 8).translate(0, 2.6, 0), at(x, landY(x, z), z, r)); };
   const dome = (x, z, rx, rz, h, r, col) => { const pr = []; for (let i = 0; i <= 14; i++) { const t = i / 14 * 1.5708; pr.push(new THREE.Vector2(Math.max(.02, Math.sin(t) * 1), Math.cos(t))); } const q = uvm(new THREE.LatheGeometry(pr, 36).scale(rx, h, rz), .3); q.computeVertexNormals(); const y = landY(x, z); put('thatch', q, at(x, y + 2.1, z, r || 0), col || TH2); const n = Math.round((rx + rz) * 1.1); for (let i = 0; i < n; i++) { const t = i / n * 6.2832; put('paint', cyl(.12, .15, 2.6, 8).translate(Math.cos(t) * rx * .9, 1.1, Math.sin(t) * rz * .9), at(x, y, z, r || 0), '#7a5a40'); } put('paint', prism(circle(x, z, rx * .8, rz * .8, 30), y - .3, y + .22), null, '#b99a78'); put('glow', new THREE.SphereGeometry(.4, 10, 8), at(x, y + 2.3, z)); };
-  { const pc = [[355, 185, 7.5, 7, 6.2], [300, 195, 8.4, 7.4, 7], [245, 215, 7.4, 6.6, 5.8], [195, 240, 6.4, 6, 5]]; pc.forEach((a, i) => saddle(...P(1, a[0], a[1]), 1.45 - i * .12, a[2] * 1.15, a[3], a[4], 2.6, i % 2 ? TH2 : TH)); dome(...P(1, 145, 285), 9.5, 8.5, 5.2, .4); dome(...P(1, 1055, 985), 15.5, 10.5, 5.6, -.55, '#b59b74'); dome(...P(1, 1100, 960), 8.5, 7.5, 4, 0, '#b0946c'); dome(...P(2, 1180, 925), 8.6, 8.6, 4.8); saddle(...P(2, 1235, 905), .4, 5, 4, 3.6, 1.4); }
+  { const pc = [[355, 185, 7.5, 7, 6.2], [300, 195, 8.4, 7.4, 7], [245, 215, 7.4, 6.6, 5.8], [195, 240, 6.4, 6, 5]]; pc.forEach((a, i) => saddle(...P(1, a[0], a[1]), 1.45 - i * .12, a[2] * 1.15, a[3], a[4], 2.6, i % 2 ? TH2 : TH)); dome(...P(1, 145, 285), 9.5, 8.5, 5.2, .4); dome(...P(1, 1055, 985), 15.5, 10.5, 5.6, -.55, '#b59b74'); dome(...P(1, 1100, 960), 8.5, 7.5, 4, 0, '#b0946c'); dome(...P(2, 1150, 925), 8.6, 8.6, 4.8); saddle(...P(2, 1192, 893), .4, 5, 4, 3.6, 1.4); }
   { // nhà Locker: tường vàng cát, mái vườn, cụm mái lá
     const [x, z] = P(1, 1010, 650), a = -.88, rot = p => [x + p[0] * Math.cos(a) - p[1] * Math.sin(a), z + p[0] * Math.sin(a) + p[1] * Math.cos(a)], y = .4, sh = smooth([[-23, -10], [-8, -12], [10, -12], [22, -10], [24, 0], [22, 9], [6, 11], [-10, 11], [-23, 9], [-24.5, 0]].map(p => [p[0] * .82, p[1] * .82]).map(rot), true);
     put('paint', prism(sh, y - .6, 4.6), null, YL); put('paint', ring(sh, -.5, .25, 4.2, 5.3), null, '#d9bd80'); put('shrub', paintGeo(flat(offset(sh, -.5), 4.75), () => [.5, .5, .5])); put('paint', flat(offset(sh, -.6), 4.72), null, '#7c8a55'); put('paint', prism(smooth([[4, -7], [15, -7], [15, 6], [4, 6]].map(rot), true), 4.7, 4.95), null, '#b98f7c');
     for (let i = 0; i < 46; i++) { const p = sh[i * sh.length / 46 | 0]; put('paint', cyl(.13, .15, 4.4, 6), at(p[0], 2.5, p[1]), '#a06a45'); } const sd2 = (px2, pz, L2, w, h, u) => { const q = rot([px2, pz]); const n0 = 18, pos = [], uv = [], F = (i, j) => { const A = i / n0 * 2 - 1, B = j / 10 * 2 - 1, e = Math.abs(B); return [A * L2, h * (1 - Math.pow(e, .85)) + u * A * A * A * A * (1 - e * .7) + .15, B * w]; }; for (let i = 0; i < n0; i++) for (let j = 0; j < 10; j++) quad(pos, uv, F(i, j), F(i, j + 1), F(i + 1, j + 1), F(i + 1, j), 1); put('thatch', uvm(mk(pos, uv), .3), at(q[0], 4.7, q[1], -a), TH2); }; sd2(9, 0, 5.4, 4.6, 5.2, 2.4); sd2(15.5, 0, 2.6, 2.8, 2.6, 1); sd2(2.5, 0, 2.6, 2.8, 2.6, 1); }
   // cổng vòm sóng 3 cổng
   [[P(1, 665, 62), 0], [P(1, 890, 1488), 0], [P(2, 1530, 905), 1.5708]].forEach(q => { const [x, z] = q[0], y = landY(x, z); for (let k = 0; k < 4; k++) put('metal', tube([[-9 + k * .5, 0, k * .45], [-6 + k * .3, 5 + k * .5, k * .45], [-2, 6.2 + k * .3, k * .45], [2, 5 + k * .4, k * .45], [6 - k * .3, 6.4 + k * .2, k * .45], [9 - k * .5, 0, k * .45]], .16, 40, 8), at(x, y - .3, z, q[1]), ['#2468b8', '#f3f5f5', '#69c3cf', '#e9b63b'][k]); });
+  put('paint', ring(rrect(X0, Z0, X1, Z1, RC, 22), -.12, .22, -.2, .5), null, '#cbc3b4'); // bó vỉa quanh công viên
   // cụm trượt nước
   function slide(x, z, dir, cols, turns, h) { // tháp + ống xoắn TubeGeometry đáp xuống mặt hồ
     const y = Math.max(.3, landY(x, z)), m = at(x, 0, z, dir); for (let i = 0; i < 6; i++) { const t = i * 1.0472; put('metal', cyl(.1, .13, h + 2.6, 8).translate(Math.cos(t) * 1.6, (h + 2.6) / 2, Math.sin(t) * 1.6), m, '#e9edee'); } put('paint', cyl(1.95, 1.95, .16, 20).translate(0, h, 0), m, '#c99a63'); const rf = new THREE.LatheGeometry([[.03, 2], [.5, 1.35], [1.3, .7], [2.4, .35], [2.35, .25]].map(p => new THREE.Vector2(p[0], p[1])), 20); put('gloss', rf.translate(0, h + 2.5, 0), m, cols[0]);
@@ -1878,7 +1883,7 @@ function createWavePark(THREE, K) {
 
   /* ---------- mẫu lặp ---------- */
   const protos = {}, def = (n, f) => { const b = new Bag(); f((k, q, m, c) => b.add(k, q, m, c)); protos[n] = { geo: b.build(), list: [[], [], []] }; }, occ = [], keepOut = [];
-  const place = (n, x, z, r, s, y, col) => { if (y === undefined && n !== 'stone' && shore(x, z) > -.8) return; protos[n].list[x < -70 ? 0 : x < 80 ? 1 : 2].push([x, y === undefined ? landY(x, z) - .03 : y, z, r || 0, s || 1, col]); };
+  const place = (n, x, z, r, s, y, col) => { if (cornerOut(x, z, .8) || y === undefined && n !== 'stone' && shore(x, z) > -.8) return; protos[n].list[x < -70 ? 0 : x < 80 ? 1 : 2].push([x, y === undefined ? landY(x, z) - .03 : y, z, r || 0, s || 1, col]); };
   def('umb', a => { const q = new THREE.LatheGeometry([[.02, 2.75], [.5, 2.62], [1.05, 2.4], [1.5, 2.08], [1.48, 2.05]].map(p => new THREE.Vector2(p[0], p[1])), 10); a('cloth', q); a('metal', cyl(.03, .03, 2.7, 6), at(0, 1.3, 0), '#e8e4da'); });
   def('straw', a => { a('thatch', uvm(new THREE.LatheGeometry([[.03, 3.5], [.5, 3.05], [1.2, 2.6], [2, 2.2], [1.95, 2.08], [.1, 2.7]].map(p => new THREE.Vector2(p[0], p[1])), 16), .5), null, '#a98a5e'); a('paint', cyl(.07, .1, 2.8, 7), at(0, 1.35, 0), '#7a5a40'); });
   def('bed', a => { const s = [[-.95, .28], [.35, .28], [.95, .66]].map(p => new THREE.Vector2(p[0], p[1])), q = new THREE.ExtrudeGeometry(new THREE.Shape([...s, ...s.slice().reverse().map(p => new THREE.Vector2(p.x, p.y - .1))]), { depth: .55, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 1 }); q.translate(0, 0, -.28); a('cloth', q, null, '#f4f1ea'); for (const x of [-.7, .5]) a('metal', cyl(.03, .03, .26, 5), at(x, .12, 0), '#cfc8ba'); });
@@ -1891,12 +1896,12 @@ function createWavePark(THREE, K) {
   ['cocoA', 'cocoB', 'cocoC', 'shrub', 'treeC'].forEach(n => { protos[n] = { geo: K.protos[n].geo, list: [[], [], []] }; }); ['cocoA', 'cocoB', 'cocoC'].forEach(n => delete K.protos[n]);
 
   // vùng cấm trồng: công trình, cầu, sân
-  [[1, 270, 215, 22], [1, 145, 285, 11], [1, 1010, 650, 24], [1, 1060, 980, 18], [2, 1190, 920, 13], [1, 665, 150, 15], [1, 890, 1475, 13], [2, 1500, 905, 11], [1, 1230, 478, 8], [1, 1350, 476, 8], [1, 1465, 448, 8], [1, 1515, 1165, 8], [2, 70, 1112, 8], [2, 165, 1112, 8], [2, 242, 1118, 8], [1, 1080, 770, 9], [1, 1108, 850, 9]].forEach(a => keepOut.push([...P(a[0], a[1], a[2]), a[3]]));
+  [[1, 270, 215, 22], [1, 145, 285, 11], [1, 1010, 650, 24], [1, 1060, 980, 18], [2, 1160, 920, 13], [1, 665, 150, 15], [1, 890, 1475, 13], [2, 1500, 905, 11], [1, 1230, 478, 8], [1, 1350, 476, 8], [1, 1465, 448, 8], [1, 1515, 1165, 8], [2, 70, 1112, 8], [2, 165, 1112, 8], [2, 242, 1118, 8], [1, 1080, 770, 9], [1, 1108, 850, 9]].forEach(a => keepOut.push([...P(a[0], a[1], a[2]), a[3]]));
   pathsOK.forEach(c => { for (let i = 0; i <= 24; i++) { const p = c.getPoint(i / 24); keepOut.push([p.x, p.z, 4.6]); } });
   const pave = g.getImageData(0, 0, 1, 1), free = (x, z, r) => x > X0 + 3 && x < X1 - 3 && z > Z0 + 2.5 && z < Z1 - 2.5 && !keepOut.some(k => (k[0] - x) ** 2 + (k[1] - z) ** 2 < (k[2] + r) ** 2) && !occ.some(o => (o[0] - x) ** 2 + (o[1] - z) ** 2 < (o[2] + r) ** 2);
   const hut = (n, q, r, s) => { const p = P(...q); place(n, p[0], p[1], r, s); occ.push([p[0], p[1], n === 'hut' ? 5.5 : 3]); };
-  [[1, 500, 105], [1, 1110, 1450], [2, 750, 88], [2, 1050, 445], [2, 1365, 1378], [1, 1220, 640]].forEach((q, i) => hut('kiosk', q, i)); hut('hut', [1, 855, 100], 0, 1.35); hut('hut', [2, 850, 95], 0, .9); hut('hut', [1, 1185, 1455], .3, 1.2); hut('hut', [2, 1470, 1200], 1.57, 1.2); hut('hut', [1, 155, 1425], .2, .8);
-  [[1, 150, 860, 1.57], [2, 1255, 158, 0], [2, 115, 470, 2.5], [2, 1150, 1408, 3.14], [2, 405, 1130, 0], [1, 420, 940, -1.57]].forEach(q => hut('guard', q, q[3], 1));
+  [[1, 500, 105], [1, 1110, 1450], [2, 750, 62], [2, 1050, 445], [2, 1440, 1398], [1, 1220, 640]].forEach((q, i) => hut('kiosk', q, i)); hut('hut', [1, 855, 68], 0, 1.35); hut('hut', [2, 850, 62], 0, .9); hut('hut', [1, 1185, 1455], .3, 1.2); hut('hut', [2, 1496, 1200], 1.57, 1.2); hut('hut', [1, 155, 1425], .2, .8);
+  [[1, 92, 860, 1.57], [2, 1255, 108, 0], [2, 115, 470, 2.5], [2, 1150, 1408, 3.14], [2, 405, 1130, 0], [1, 420, 940, -1.57]].forEach(q => hut('guard', q, q[3], 1));
   // ô bãi biển, chòi rơm, ghế: men mép nước
   const UC = ['#ef7d22', '#f0c22e', '#f6f2e8', '#2aa7b8', '#e2574a'], rim = [island, outer, pools[0].c]; let nu = 0;
   rim.forEach((c, k) => { let acc = 0; const step = [7, 8.5, 9][k]; for (let i = 1; i < c.length; i++) { acc += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]); if (acc < step) continue; const a = c[i - 1], b = c[(i + 1) % c.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l; for (const s of [-1, 1]) { const d = rr(6.5, 9), x = c[i][0] + nx * d * s, z = c[i][1] + nz * d * s; if (shore(x, z) > -5 || !free(x, z, 1.8) || mountH(x, z) > -1.5) continue; const r = Math.atan2(-nz * s, nx * s) + Math.PI, straw = rnd() < .3; place(straw ? 'straw' : 'umb', x, z, rnd() * 6, straw ? 1 : rr(.95, 1.1), undefined, straw ? null : UC[nu % 5]); for (const e of [-1.05, 1.05]) { const bx = x - nx * s * .6 + nz * e, bz = z - nz * s * .6 - nx * e; if (shore(bx, bz) < -3) place('bed', bx, bz, r, 1); } occ.push([x, z, 2]); nu++; acc = rr(-3, 2); break; } } });
@@ -1905,7 +1910,7 @@ function createWavePark(THREE, K) {
   // bụi trên sườn núi, quanh nhà, hàng rào mép đường
   const SG = ['#55793c', '#6a8a48', '#48693a', '#7a8f4e']; let ns = 0; for (let i = 0; i < 9000 && ns < (LOW ? 420 : 800); i++) { const x = rr(P(2, 190, 0)[0], P(2, 1000, 0)[0]), z = rr(P(2, 0, 480)[1], P(2, 0, 1010)[1]), h = mountH(x, z); if (h < 1.2 || (h > TOP - 1.5 && Math.hypot(x - PK[0], z - PK[1]) < 12) || noise(x * .11, z * .11) < .5 || Math.hypot(x - FALL[0] - 4, z - FALL[1]) < 9) continue; const sl = Math.abs(mountH(x + .8, z) - h) + Math.abs(mountH(x, z + .8) - h); if (sl > 1.9) continue; place('shrub', x, z, rnd() * 6, rr(.9, 2), h - .15, SG[rnd() * 4 | 0]); if (rnd() < .07 && sl < 1) place(rnd() < .6 ? 'cocoB' : 'treeC', x, z, rnd() * 6, .62, h - .2, SG[1]); ns++; }
   [[1000, 650, 24, 20], [1055, 965, 22, 17]].forEach(a => { const o = P(1, a[0], a[1]); for (let i = 0; i < (LOW ? 60 : 110); i++) { const t = rnd() * 6.283, k = rr(.86, 1.08), x = o[0] + Math.cos(t) * a[2] * k, z = o[1] + Math.sin(t) * a[3] * k; if (shore(x, z) < -3) place('shrub', x, z, t, rr(1, 1.7), undefined, SG[i % 4]); } });
-  for (let s = 0; s < 1810; s += LOW ? 2.2 : 1.5) { const w = X1 - X0 - 3, h = Z1 - Z0 - 3; let x, z, q = s; if (q < w) { x = X0 + 1.5 + q; z = Z0 + 1.5; } else if ((q -= w) < h) { x = X1 - 1.5; z = Z0 + 1.5 + q; } else if ((q -= h) < w) { x = X1 - 1.5 - q; z = Z1 - 1.5; } else if ((q -= w) < h) { x = X0 + 1.5; z = Z1 - 1.5 - q; } else break; if (!keepOut.some(k => Math.hypot(k[0] - x, k[1] - z) < 13 && k[2] > 10 && k[2] < 16)) place('shrub', x, z, s, rr(1.1, 1.5), undefined, SG[2]); }
+  { const c = rrect(X0 + 1.6, Z0 + 1.6, X1 - 1.6, Z1 - 1.6, RC - 1.6); c.push(c[0]); let acc = 0; const st = LOW ? 2.2 : 1.5; for (let i = 1; i < c.length; i++) { const a = c[i - 1], b = c[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (; acc < l; acc += st) { const x = a[0] + (b[0] - a[0]) * acc / l, z = a[1] + (b[1] - a[1]) * acc / l; if (!keepOut.some(k => Math.hypot(k[0] - x, k[1] - z) < 13 && k[2] > 10 && k[2] < 16)) place('shrub', x, z, acc * 7 + i, rr(1.1, 1.5), undefined, SG[2]); } acc -= l; } }
   [...outer, ...island].forEach((p, i) => { if (noise(p[0] * .05, p[1] * .05) > .63 && i % 2) place('stone', p[0] + rr(-1, 1), p[1] + rr(-1, 1), rnd() * 6, rr(.5, 1.5), -.1); });
   // đèn ven cát
   const lamps = []; [[island, 14], [outer, 17]].forEach((e, k) => { let acc = 0; const c = offset(e[0], k ? 11 : -11.5); for (let i = 1; i < c.length; i++) { acc += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]); if (acc > e[1] && shore(...c[i]) < -4 && free(c[i][0], c[i][1], .1)) { place('lamp', c[i][0], c[i][1], rnd() * 6); lamps.push([c[i][0], landY(...c[i]), c[i][1]]); acc = 0; } } });
@@ -1962,28 +1967,40 @@ function createWavePark(THREE, K) {
 
     const site = new THREE.Group(); site.name = 'siteGroup'; scene.add(site);
     const L = createInteriorLandscape(THREE, { quality: low ? 'low' : 'high' }); site.add(L.group);
+    // Khớp ảnh vệ tinh: lô Masteri dài bằng công viên sóng, hai đầu chung một trục đường ngang.
+    const MS = 1.088, MZ = -3.4, toSite = (x, y, z) => new THREE.Vector3(x * MS, y * MS, z * MS + MZ); L.group.scale.setScalar(MS); L.group.position.z = MZ;
     const WP = createWavePark(THREE, L.kit); site.add(WP.group);
 
     { // khung bóng đổ ôm vừa khu đất
-      const c = sun.shadow.camera, m = new THREE.Matrix4().lookAt(sun.position, sun.target.position, new THREE.Vector3(0, 1, 0)).setPosition(sun.position).invert(), b = new THREE.Box3(); for (const x of [-310, 310]) for (const y of [0, 30]) for (const z of [-56, 368]) b.expandByPoint(new THREE.Vector3(x, y, z).applyMatrix4(m));
+      const c = sun.shadow.camera, m = new THREE.Matrix4().lookAt(sun.position, sun.target.position, new THREE.Vector3(0, 1, 0)).setPosition(sun.position).invert(), b = new THREE.Box3(); for (const x of [-310, 310]) for (const y of [0, 30]) for (const z of [-64, 368]) b.expandByPoint(new THREE.Vector3(x, y, z).applyMatrix4(m));
       c.left = b.min.x; c.right = b.max.x; c.bottom = b.min.y; c.top = b.max.y; c.near = -b.max.z - 5; c.far = -b.min.z + 5; c.updateProjectionMatrix(); }
 
     // nền xung quanh: vỉa hè, đường, tan dần vào nền trời
     const baseMat = new THREE.ShaderMaterial({ uniforms: { f: { value: new THREE.Color() }, n: { value: 0 }, w: { value: 1 } }, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: `varying vec3 p;uniform vec3 f;uniform float n,w;void main(){vec2 d=abs(p.xz)-vec2(280.,55.);float e=max(d.x,d.y);vec2 d2=abs(p.xz-vec2(0.,221.5))-vec2(309.,146.);if(w<.5)d2=vec2(1e4);float e2=max(d2.x,d2.y);if(e2<-.2&&w>.5)discard;vec3 walk=vec3(.40,.38,.35),road=vec3(.055,.058,.063);
-        float aa=fwidth(e)+.02;vec3 c=mix(walk,vec3(.6,.58,.54),1.-smoothstep(.0,aa,abs(e-6.6)-.18));c=mix(c,road,smoothstep(6.8-aa,6.8+aa,e));c=mix(c,vec3(.50,.55,.55),smoothstep(17.8-aa,17.8+aa,e));float rd=(smoothstep(2.7-aa,2.7+aa,e2)-smoothstep(13.7-aa,13.7+aa,e2))*step(6.8,e);c=mix(c,road,rd);c=mix(c,walk,(1.-smoothstep(2.7-aa,2.7+aa,e2))*step(6.8,e));
-        float al=d.x>d.y?p.z:p.x;if(e2<9.&&e>7.)al=d2.x>d2.y?p.z:p.x;c=mix(c,vec3(.75),max((1.-smoothstep(.08,.08+aa,abs(e-12.3)))*step(p.z,mix(1e4,62.,w)),(1.-smoothstep(.08,.08+aa,abs(e2-8.2)))*step(6.8,e))*step(.5,fract(al/7.))*.7);c*=1.-n*.9;c=mix(c,f,smoothstep(17.,110.,min(length(max(d,0.)),length(max(d2,0.))+4.)));gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}`, extensions: { derivatives: true } });
+      fragmentShader: `varying vec3 p;uniform vec3 f;uniform float n,w;
+        float rb(vec2 q,vec2 h,float r){q=abs(q)-h+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+        void main(){vec2 q=p.xz;float a=rb(q-vec2(0.,-3.4),vec2(311.7,65.2),13.),b=w>.5?rb(q-vec2(0.,221.5),vec2(311.7,148.7),14.):1e4,o=w>.5?rb(q-vec2(0.,150.8),vec2(322.7,230.4),25.):rb(q-vec2(0.,-3.4),vec2(322.7,76.2),24.);
+        if(w>.5&&rb(q-vec2(0.,221.5),vec2(309.,146.),11.3)<-.2)discard;
+        float s=min(a,b),aa=fwidth(s)+.02,ao=fwidth(o)+.02;vec3 walk=vec3(.40,.38,.35),road=vec3(.055,.058,.063),kerb=vec3(.6,.58,.54);
+        vec2 tl=abs(fract(q/1.2)-.5);float ta=fwidth(q.x+q.y)/1.2;walk*=1.-.13*smoothstep(.46,.5,max(tl.x,tl.y))*(1.-smoothstep(.1,.5,ta));
+        vec3 c=mix(walk,road,smoothstep(-aa,aa,s));c=mix(c,kerb,1.-smoothstep(.16,.16+aa,abs(s+.18)));
+        c=mix(c,walk,smoothstep(-ao,ao,o));c=mix(c,kerb,1.-smoothstep(.16,.16+ao,abs(o-.18)));c=mix(c,vec3(.50,.55,.55),smoothstep(5.-ao,5.+ao,o));
+        float jx=abs(q.x),jz=abs(q.y-67.3),mid=w*step(jz,5.5)*step(jx,306.),pe=step(0.,s)*step(o,0.)*(1.-mid);
+        float ln=mid*step(jx,290.)*(1.-smoothstep(.09,.09+aa,abs(a-b)*.5))*step(.5,fract(q.x/7.));
+        float al=jx>311.?q.y:q.x;ln=max(ln,pe*(1.-w*step(jz,25.))*(1.-smoothstep(.09,.09+aa,abs(s+o)*.5))*step(.5,fract(al/7.)));
+        float zb=mid*step(292.,jx)*step(jx,296.)*step(jz,5.1)*step(.5,fract(q.y/1.1));zb=max(zb,w*pe*step(20.,jz)*step(jz,24.)*step(.3,s)*step(o,-.3)*step(311.,jx)*step(.5,fract(q.x/1.1)));
+        c=mix(c,vec3(.75),max(ln*.7,zb*.72));c*=1.-n*.9;c=mix(c,f,smoothstep(1.,92.,o));gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}`, extensions: { derivatives: true } });
     const pg = new THREE.PlaneGeometry(2100, 2100); pg.rotateX(-Math.PI / 2); pg.translate(0, -.12, 0); scene.add(new THREE.Mesh(pg, baseMat));
 
     // 7 toà: khối kính mờ, tan dần lên cao (chiều cao chỉ minh hoạ)
-    const ghost = new THREE.Group(); ghost.name = 'toaNhaMo'; site.add(ghost); const H = 46;
+    const ghost = new THREE.Group(); ghost.name = 'toaNhaMo'; site.add(ghost); ghost.scale.setScalar(MS); ghost.position.z = MZ; const H = 46;
     const gm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { n: { value: 0 } }, vertexShader: 'varying float h;varying vec3 N,E;void main(){h=position.y;N=normalize(normalMatrix*normal);vec4 q=modelViewMatrix*vec4(position,1.);E=-q.xyz;gl_Position=projectionMatrix*q;}',
       fragmentShader: `varying float h;varying vec3 N,E;uniform float n;void main(){float fl=fract((h-5.)/3.6);float a=.24+.22*pow(1.-abs(dot(normalize(N),normalize(E))),2.);float w=fwidth(h/3.6)*1.2;a+=.16*(1.-smoothstep(.05,.05+w,min(fl,1.-fl)))*step(1.,h);a*=pow(1.-h/${H}.,.8);gl_FragColor=vec4(mix(vec3(.46,.57,.66),vec3(.30,.40,.52),n),a);\n#include <encodings_fragment>\n}`, extensions: { derivatives: true } });
     const slab = new THREE.MeshStandardMaterial({ color: '#9c9a96', roughness: .85 });
     L.towers.forEach(t => { const s = new THREE.Shape(t.pts.map(p => new THREE.Vector2(p[0], -p[1]))), mkE = (h, m) => { const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return new THREE.Mesh(g, m); }; const base = mkE(.3, slab); base.receiveShadow = true; const g = mkE(H, gm); g.renderOrder = 8; ghost.add(base, g); });
 
     // nhãn
-    const box = $('l'), pins = [...L.towers.map(t => ({ text: 'Tòa ' + t.id, pos: new THREE.Vector3(t.center[0], 9, t.center[1]), t: 1 })), ...L.labels, ...WP.labels.map(l => ({ ...l, w3: 1 }))].map(p => { const e = document.createElement('span'); e.textContent = p.text; if (p.t) e.className = 't'; box.appendChild(e); return { ...p, e, w: 0 }; });
+    const box = $('l'), pins = [...L.towers.map(t => ({ text: 'Tòa ' + t.id, pos: toSite(t.center[0], 9, t.center[1]), t: 1 })), ...L.labels.map(l => ({ ...l, pos: toSite(l.pos.x, l.pos.y, l.pos.z) })), ...WP.labels.map(l => ({ ...l, w3: 1 }))].map(p => { const e = document.createElement('span'); e.textContent = p.text; if (p.t) e.className = 't'; box.appendChild(e); return { ...p, e, w: 0 }; });
     let showLab = false; const pv = new THREE.Vector3();
     const drawPins = () => { const used = []; pins.map(p => { pv.copy(p.pos).project(cam); return { p, x: (pv.x * .5 + .5) * innerWidth, y: (-pv.y * .5 + .5) * innerHeight, z: pv.z }; }).sort((a, b) => (b.p.t || 0) - (a.p.t || 0) || a.z - b.z).forEach(q => { const p = q.p; let on = q.z < 1 && q.x > 20 && q.x < innerWidth - 20 && q.y > 64 && q.y < innerHeight - 130 && (p.t ? ghost.visible : showLab && (p.w3 ? WP : L).group.visible); if (on) { p.w = p.w || p.e.offsetWidth || 90; const b = [q.x - p.w / 2 - 3, q.y - 30, q.x + p.w / 2 + 3, q.y]; on = !used.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]); if (on) { used.push(b); p.e.style.transform = `translate(${q.x - p.w / 2}px,${q.y - 28}px)`; } } p.e.style.visibility = on ? 'visible' : 'hidden'; }); };
 
@@ -1998,7 +2015,7 @@ function createWavePark(THREE, K) {
     setNight(false);
 
     // góc nhìn: [tâm, vị trí] theo toạ độ mặt bằng
-    const W = (q, x, y, h) => { const p = L.P(q, x, y); return new THREE.Vector3(p[0], h || 0, p[1]); };
+    const W = (q, x, y, h) => { const p = L.P(q, x, y); return toSite(p[0], h || 0, p[1]); };
     const Q = (q, x, y, h) => { const p = WP.P(q, x, y); return new THREE.Vector3(p[0], h || 0, p[1]); };
     const VIEWS = [['Toàn khu', new THREE.Vector3(-5, 0, 195), new THREE.Vector3(-255, 335, 600), 1], ['Từ căn hộ nhìn hồ', new THREE.Vector3(20, 0, 215), new THREE.Vector3(-70, 88, -14)], ['Núi Hoàng Gia', Q(2, 600, 730, 9), Q(1, 1450, 900, 20)], ['Bể tạo sóng', Q(2, 420, 760, 0), Q(1, 1500, 1330, 62)], ['Cầu Atlantis', Q(1, 835, 440, 4), Q(1, 480, 560, 15)], ['Sandy Park', Q(1, 640, 900, 0), Q(1, 180, 1250, 26)], ['Vịnh trượt nước', Q(1, 1350, 460, 4), Q(1, 1230, 215, 13)], ['Cầu Waverly', Q(1, 985, 1260, 3), Q(1, 720, 1330, 11)], ['Cầu Coastal', Q(2, 1310, 725, 3), Q(2, 1350, 960, 13)], ['Bể bơi The Wave', W(1, 600, 830, 1), W(1, 250, 1330, 27)], ['Cabana, sàn gỗ', W(1, 520, 790, 1), W(1, 760, 905, 5.2)], ['Sân chơi nước', W(1, 262, 590, 1), W(1, 395, 745, 10)], ['Bể vô cực The Sand', W(2, 930, 850, 1), W(2, 700, 1250, 23)], ['Công viên nước', W(2, 550, 740, 1), W(2, 600, 1010, 16)], ['Pickleball', W(0, 1209, 325, 0), W(0, 1010, 500, 17)], ['Thảm cỏ đón khách', W(0, 600, 780, 0), W(0, 260, 1330, 34)], ['Bóng rổ, Futsal', W(3, 400, 305, 0), W(3, 300, 560, 17)], ['Hồ cảnh quan L4', W(3, 960, 800, 0), W(3, 1190, 1330, 34)]];
     let fly = null; const go = (i, now) => { const v = VIEWS[i].slice(), to = v[2].clone(); if (v[3] && cam.aspect < 1) { v[1] = new THREE.Vector3(-40, 0, 170); to.set(-640, 640, 262); v[3] = 0; to.sub(v[1]).multiplyScalar(1 / 1.32).add(v[1]); } if (v[3]) { const asp = cam.aspect, k = Math.max(1, Math.min(1.72, 1.5 / asp)); to.sub(v[1]).multiplyScalar(k).add(v[1]); } else if (cam.aspect < 1) to.sub(v[1]).multiplyScalar(1.32).add(v[1]); [...$('views').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); if (now) { cam.position.copy(to); ctl.target.copy(v[1]); ctl.update(); } else fly = { a: cam.position.clone(), b: to, c: ctl.target.clone(), d: v[1], t: 0 }; };

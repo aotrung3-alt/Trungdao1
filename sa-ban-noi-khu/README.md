@@ -4,6 +4,7 @@ Cảnh quan 4 công viên nội khu và công viên sóng Royal Wave Park phía 
 
 - `src/interior-landscape.js`: toàn bộ cảnh quan (group `interiorLandscapeGroup`), không phụ thuộc trang.
 - `src/wave-park.js`: công viên sóng (group `waveParkGroup`), dùng chung bộ dựng hình `L.kit` của tệp trên.
+- `src/street.js`: mạng đường, vỉa hè, nhà liền kề quanh khu (group `duongPho`), dò theo ảnh vệ tinh; số tầng và mặt tiền chỉ minh họa.
 - `src/app.js`, `src/index.template.html`: trang xem, ánh sáng, nút bấm, khối tòa nhà mờ.
 - `python3 build.py`: gộp lại thành một file HTML.
 
@@ -20,4 +21,4 @@ L.update(clock.elapsedTime); // gọi trong animate()
 Tọa độ đo từ ảnh chụp mặt bằng tổng thể (rộng khoảng 1080 px), tỉ lệ suy từ bể Olympic 50 m (0,545 m/px), gốc ở giữa khu, +Z về phía hồ. Khi gắn vào sa bàn thật cần chỉnh vị trí, xoay, tỉ lệ của group theo chân đế 7 tòa.
 Cây, bụi, ghế, đèn được rải theo mặt bằng chứ không đúng từng vị trí; chiều cao tòa nhà mờ chỉ minh họa.
 
-Vị trí hai khu khớp theo ảnh vệ tinh Google Maps (thước 100 m): lô Masteri được phóng 1,088 lần so với tỉ lệ suy từ bể 50 m (`MS`, `MZ` trong `src/app.js`), hai đầu chung trục đường với công viên sóng, góc phố bo bán kính 13 đến 25 m. Bờ hồ và bờ đảo dò theo vệ tinh; bể sóng, núi, cầu, công trình dò theo bản đồ chính thức. Chưa đối chiếu tọa độ khảo sát.
+Vị trí hai khu khớp theo ảnh vệ tinh Google Maps (thước 100 m): lô Masteri được phóng 1,088 lần so với tỉ lệ suy từ bể 50 m (`MS`, `MZ` trong `src/app.js`), góc phố bo tròn. Bờ hồ và bờ đảo dò theo vệ tinh; bể sóng, núi, cầu, công trình dò theo bản đồ chính thức. Chưa đối chiếu tọa độ khảo sát.

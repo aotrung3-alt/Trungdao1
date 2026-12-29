@@ -1,0 +1,80 @@
+{
+  const $ = i => document.getElementById(i);
+  const boot = () => {
+    const touch = matchMedia('(pointer:coarse)').matches, low = touch || (navigator.hardwareConcurrency || 8) < 5;
+    const R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
+    let pr = Math.min(devicePixelRatio || 1, low ? 1.6 : 2); R.setPixelRatio(pr); $('v').appendChild(R.domElement);
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, 1, 2400), ctl = new THREE.OrbitControls(cam, R.domElement);
+    Object.assign(ctl, { enableDamping: true, dampingFactor: .07, maxPolarAngle: 1.52, minDistance: 6, maxDistance: 720, autoRotateSpeed: .45, screenSpacePanning: false });
+
+    // bầu trời: vòm chuyển sắc, dùng luôn làm ảnh phản chiếu mặt nước
+    const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { a: { value: new THREE.Color() }, b: { value: new THREE.Color() }, c: { value: new THREE.Color() }, s: { value: new THREE.Vector3() }, k: { value: 1 } },
+      vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: 'varying vec3 d;uniform vec3 a,b,c,s;uniform float k;void main(){vec3 n=normalize(d);float h=max(n.y,0.);vec3 q=mix(b,a,pow(h,.55));q=mix(q,c,smoothstep(0.,-.12,n.y));float g=max(dot(n,normalize(s)),0.);q+=k*(vec3(1.,.86,.66)*pow(g,9.)*.18+vec3(1.,.93,.8)*pow(g,420.)*5.);gl_FragColor=vec4(q,1.);\n#include <encodings_fragment>\n}' });
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(1100, 40, 24), skyMat); scene.add(sky);
+    const sun = new THREE.DirectionalLight('#fff0d8', 2.5), hemi = new THREE.HemisphereLight('#dcebf2', '#6d7350', .55); scene.add(sun, sun.target, hemi);
+    const SUN = new THREE.Vector3(.42, .78, .46).normalize(); sun.position.copy(SUN).multiplyScalar(320); sun.castShadow = true; sun.shadow.bias = -.0004; sun.shadow.normalBias = .06; sun.shadow.radius = 2.2; sun.shadow.mapSize.set(low ? 4096 : 8192, low ? 1536 : 2560);
+    if (R.capabilities.maxTextureSize < 8192) sun.shadow.mapSize.set(4096, 1536);
+
+    const site = new THREE.Group(); site.name = 'siteGroup'; scene.add(site);
+    const L = createInteriorLandscape(THREE, { quality: low ? 'low' : 'high' }); site.add(L.group);
+
+    { // khung bóng đổ ôm vừa khu đất
+      const c = sun.shadow.camera, m = new THREE.Matrix4().lookAt(sun.position, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)).setPosition(sun.position).invert(), b = new THREE.Box3(); for (const x of [-281, 281]) for (const y of [0, 13]) for (const z of [-56, 56]) b.expandByPoint(new THREE.Vector3(x, y, z).applyMatrix4(m));
+      c.left = b.min.x; c.right = b.max.x; c.bottom = b.min.y; c.top = b.max.y; c.near = -b.max.z - 5; c.far = -b.min.z + 5; c.updateProjectionMatrix(); }
+
+    // nền xung quanh: vỉa hè, đường, tan dần vào nền trời
+    const baseMat = new THREE.ShaderMaterial({ uniforms: { f: { value: new THREE.Color() }, n: { value: 0 } }, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: `varying vec3 p;uniform vec3 f;uniform float n;void main(){vec2 d=abs(p.xz)-vec2(280.,55.);float e=max(d.x,d.y);vec3 walk=vec3(.40,.38,.35),road=vec3(.055,.058,.063);
+        float aa=fwidth(e)+.02;vec3 c=mix(walk,vec3(.6,.58,.54),1.-smoothstep(.0,aa,abs(e-6.6)-.18));c=mix(c,road,smoothstep(6.8-aa,6.8+aa,e));c=mix(c,vec3(.50,.55,.55),smoothstep(17.8-aa,17.8+aa,e));
+        float al=d.x>d.y?p.z:p.x;c=mix(c,vec3(.75),(1.-smoothstep(.08,.08+aa,abs(e-12.3)))*step(.5,fract(al/7.))*.7);c*=1.-n*.9;c=mix(c,f,smoothstep(17.,110.,length(max(d,0.))));gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}`, extensions: { derivatives: true } });
+    const pg = new THREE.PlaneGeometry(2100, 2100); pg.rotateX(-Math.PI / 2); pg.translate(0, -.12, 0); scene.add(new THREE.Mesh(pg, baseMat));
+
+    // 7 toà: khối kính mờ, tan dần lên cao (chiều cao chỉ minh hoạ)
+    const ghost = new THREE.Group(); ghost.name = 'toaNhaMo'; site.add(ghost); const H = 46;
+    const gm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { n: { value: 0 } }, vertexShader: 'varying float h;varying vec3 N,E;void main(){h=position.y;N=normalize(normalMatrix*normal);vec4 q=modelViewMatrix*vec4(position,1.);E=-q.xyz;gl_Position=projectionMatrix*q;}',
+      fragmentShader: `varying float h;varying vec3 N,E;uniform float n;void main(){float fl=fract((h-5.)/3.6);float a=.24+.22*pow(1.-abs(dot(normalize(N),normalize(E))),2.);float w=fwidth(h/3.6)*1.2;a+=.16*(1.-smoothstep(.05,.05+w,min(fl,1.-fl)))*step(1.,h);a*=pow(1.-h/${H}.,.8);gl_FragColor=vec4(mix(vec3(.46,.57,.66),vec3(.30,.40,.52),n),a);\n#include <encodings_fragment>\n}`, extensions: { derivatives: true } });
+    const slab = new THREE.MeshStandardMaterial({ color: '#9c9a96', roughness: .85 });
+    L.towers.forEach(t => { const s = new THREE.Shape(t.pts.map(p => new THREE.Vector2(p[0], -p[1]))), mkE = (h, m) => { const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return new THREE.Mesh(g, m); }; const base = mkE(.3, slab); base.receiveShadow = true; const g = mkE(H, gm); g.renderOrder = 8; ghost.add(base, g); });
+
+    // nhãn
+    const box = $('l'), pins = [...L.towers.map(t => ({ text: 'Tòa ' + t.id, pos: new THREE.Vector3(t.center[0], 9, t.center[1]), t: 1 })), ...L.labels].map(p => { const e = document.createElement('span'); e.textContent = p.text; if (p.t) e.className = 't'; box.appendChild(e); return { ...p, e, w: 0 }; });
+    let showLab = false; const pv = new THREE.Vector3();
+    const drawPins = () => { const used = []; pins.map(p => { pv.copy(p.pos).project(cam); return { p, x: (pv.x * .5 + .5) * innerWidth, y: (-pv.y * .5 + .5) * innerHeight, z: pv.z }; }).sort((a, b) => (b.p.t || 0) - (a.p.t || 0) || a.z - b.z).forEach(q => { const p = q.p; let on = q.z < 1 && q.x > 20 && q.x < innerWidth - 20 && q.y > 64 && q.y < innerHeight - 130 && (p.t ? ghost.visible : showLab && L.group.visible); if (on) { p.w = p.w || p.e.offsetWidth || 90; const b = [q.x - p.w / 2 - 3, q.y - 30, q.x + p.w / 2 + 3, q.y]; on = !used.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]); if (on) { used.push(b); p.e.style.transform = `translate(${q.x - p.w / 2}px,${q.y - 28}px)`; } } p.e.style.visibility = on ? 'visible' : 'hidden'; }); };
+
+    // ngày / đêm
+    const pm = new THREE.PMREMGenerator(R), envs = {}; let night = false;
+    const setNight = on => {
+      night = on; const u = skyMat.uniforms; u.a.value.set(on ? '#0a1730' : '#4c8fc6').convertSRGBToLinear(); u.b.value.set(on ? '#1d2942' : '#d3e4ec').convertSRGBToLinear(); u.c.value.copy(u.b.value); u.s.value.copy(SUN); u.k.value = on ? 0 : 1;
+      if (!envs[on]) { const s = new THREE.Scene(), m = sky.clone(); m.scale.setScalar(.05); s.add(m); const tm = R.toneMapping; R.toneMapping = THREE.NoToneMapping; envs[on] = pm.fromScene(s, 0, .1, 100).texture; R.toneMapping = tm; }
+      scene.environment = envs[on]; baseMat.uniforms.f.value.copy(u.c.value); baseMat.uniforms.n.value = on ? 1 : 0; gm.uniforms.n.value = on ? 1 : 0;
+      sun.color.set(on ? '#8fa9d6' : '#fff0d8'); sun.intensity = on ? .34 : 1.75; hemi.intensity = on ? .16 : .22; R.toneMappingExposure = on ? 1.05 : .74; L.setNight(on); document.body.classList.toggle('dem', on); document.body.style.background = on ? '#1a2333' : '#cfdde2'; R.shadowMap.needsUpdate = true;
+    };
+    setNight(false);
+
+    // góc nhìn: [tâm, vị trí] theo toạ độ mặt bằng
+    const W = (q, x, y, h) => { const p = L.P(q, x, y); return new THREE.Vector3(p[0], h || 0, p[1]); };
+    const VIEWS = [['Toàn khu', new THREE.Vector3(-14, 0, 22), new THREE.Vector3(-150, 175, 290), 1], ['Bể bơi The Wave', W(1, 600, 830, 1), W(1, 250, 1330, 27)], ['Cabana, sàn gỗ', W(1, 520, 790, 1), W(1, 760, 905, 5.2)], ['Sân chơi nước', W(1, 262, 590, 1), W(1, 395, 745, 10)], ['Bể vô cực The Sand', W(2, 930, 850, 1), W(2, 700, 1250, 23)], ['Công viên nước', W(2, 550, 740, 1), W(2, 600, 1010, 16)], ['Pickleball', W(0, 1209, 325, 0), W(0, 1010, 500, 17)], ['Thảm cỏ đón khách', W(0, 600, 780, 0), W(0, 260, 1330, 34)], ['Bóng rổ, Futsal', W(3, 400, 305, 0), W(3, 300, 560, 17)], ['Hồ cảnh quan L4', W(3, 960, 800, 0), W(3, 1190, 1330, 34)]];
+    let fly = null; const go = (i, now) => { const v = VIEWS[i].slice(), to = v[2].clone(); if (v[3] && cam.aspect < 1) { v[1] = new THREE.Vector3(-75, 0, 8); to.set(-430, 330, 90); v[3] = 0; to.sub(v[1]).multiplyScalar(1 / 1.32).add(v[1]); } if (v[3]) { const asp = cam.aspect, k = Math.max(1, Math.min(1.72, 1.5 / asp)); to.sub(v[1]).multiplyScalar(k).add(v[1]); } else if (cam.aspect < 1) to.sub(v[1]).multiplyScalar(1.32).add(v[1]); [...$('views').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); if (now) { cam.position.copy(to); ctl.target.copy(v[1]); ctl.update(); } else fly = { a: cam.position.clone(), b: to, c: ctl.target.clone(), d: v[1], t: 0 }; };
+    VIEWS.forEach((v, i) => { const b = document.createElement('button'); b.textContent = v[0]; b.onclick = () => go(i, matchMedia('(prefers-reduced-motion:reduce)').matches); $('views').appendChild(b); });
+    ctl.addEventListener('start', () => { fly = null; });
+    const tog = (id, f, v) => { const b = $(id); b.onclick = () => { v = !v; b.setAttribute('aria-pressed', v); f(v); }; };
+    tog('bDem', setNight, false); tog('bNoi', v => { L.group.visible = v; R.shadowMap.needsUpdate = true; }, true); tog('bToa', v => { ghost.visible = v; }, true); tog('bNhan', v => { showLab = v; }, false); tog('bXoay', v => { ctl.autoRotate = v; }, false);
+    const size = () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); R.setSize(innerWidth, innerHeight); }; addEventListener('resize', size); size(); go(0, true);
+
+    const clock = new THREE.Clock(); let T = 0, acc = 0, n = 0, slow = 0;
+    const frame = dt => {
+      T += dt; if (fly) { fly.t = Math.min(1, fly.t + dt / 1.7); const e = fly.t * fly.t * (3 - 2 * fly.t); cam.position.lerpVectors(fly.a, fly.b, e); cam.position.y += Math.sin(e * Math.PI) * Math.min(40, fly.a.distanceTo(fly.b) * .16); ctl.target.lerpVectors(fly.c, fly.d, e); if (fly.t === 1) fly = null; }
+      ctl.target.x = Math.max(-285, Math.min(285, ctl.target.x)); ctl.target.z = Math.max(-70, Math.min(70, ctl.target.z)); ctl.target.y = Math.max(0, Math.min(20, ctl.target.y)); ctl.update(); if (cam.position.y < 1.5) cam.position.y = 1.5;
+      cam.near = Math.max(.3, cam.position.y * .06); cam.updateProjectionMatrix(); L.update(T); R.render(scene, cam); drawPins();
+    };
+    R.setAnimationLoop(() => {
+      const dt = Math.min(.1, clock.getDelta()); if (document.hidden) return; frame(dt); acc += dt; n++;
+      if (acc > 2) { const fps = n / acc; acc = n = 0; slow = fps < 34 ? slow + 1 : 0; if (slow > 1 && pr > 1) { pr = Math.max(1, pr * .82); R.setPixelRatio(pr); size(); slow = 0; } } // tự hạ độ nét khi máy yếu
+    });
+    window.__saBan = { R, scene, cam, ctl, L, VIEWS, go, setNight, frame };
+    $('w').style.opacity = 0; setTimeout(() => $('w').remove(), 600);
+  };
+  requestAnimationFrame(() => setTimeout(() => { try { boot(); } catch (e) { console.error(e); $('w').textContent = 'Không dựng được cảnh 3D trên trình duyệt này (cần WebGL).'; } }, 30));
+}

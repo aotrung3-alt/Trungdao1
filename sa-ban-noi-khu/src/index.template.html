@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Nội khu Masteri Grand Coast 3D</title>
+<meta name="claude:search" content="Sa bàn 3D tương tác phần cảnh quan nội khu Masteri Grand Coast: bốn công viên liền nhau, bể bơi, sân chơi nước, sân thể thao, đường dạo và cây xanh, bảy tòa nhà để khối mờ. Xoay, phóng to, chọn góc nhìn, chuyển ngày và đêm.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfdde2;color:#20352f;font:500 15px/1.35 "Be Vietnam Pro",system-ui,sans-serif}
+canvas{display:block;touch-action:none}#v{position:fixed;inset:0}
+h1{position:fixed;left:18px;top:14px;margin:0;font-size:19px;font-weight:650;line-height:1.2;color:#1d322c;text-shadow:0 0 12px #fff9;pointer-events:none}
+h1 small{display:block;font-size:13px;font-weight:450;margin-top:3px}
+nav{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center;pointer-events:none}
+nav div{display:flex;gap:6px;max-width:100%;overflow-x:auto;pointer-events:auto;scrollbar-width:none;border-radius:12px}
+nav div::-webkit-scrollbar{display:none}
+button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:12px;background:#fffdf8e8;color:#20352f;font:inherit;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:#1f4d40;color:#fff}button:focus-visible{outline:3px solid #b99a7b;outline-offset:-3px}
+#l span{position:fixed;left:0;top:0;padding:4px 9px;border-radius:8px;background:#fffdf8e6;color:#20352f;font-size:13px;white-space:nowrap;pointer-events:none;will-change:transform}
+#l .t{background:#1f4d40d9;color:#fff}
+#w{position:fixed;inset:0;display:grid;place-items:center;background:#cfdde2;transition:opacity .5s;font-size:17px;padding:20px;text-align:center}
+body.dem h1{color:#f3eee2;text-shadow:0 0 12px #000a}
+</style></head><body>
+<div id="v"></div><div id="l"></div>
+<h1>Nội khu Masteri Grand Coast<small>4 công viên liền nhau, tòa nhà để mờ</small></h1>
+<nav><div id="views" aria-label="Góc nhìn"></div><div>
+<button id="bDem" aria-pressed="false">Ban đêm</button><button id="bNoi" aria-pressed="true">🌿 Nội khu 3D</button><button id="bToa" aria-pressed="true">Tòa nhà mờ</button><button id="bNhan" aria-pressed="false">Tên tiện ích</button><button id="bXoay" aria-pressed="false">Tự xoay</button></div></nav>
+<div id="w">Đang dựng cảnh quan…</div>
+/*SCRIPTS*/
+</body></html>

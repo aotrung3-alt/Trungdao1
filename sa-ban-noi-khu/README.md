@@ -8,6 +8,7 @@ Cảnh quan 4 công viên nội khu và công viên sóng Royal Wave Park phía 
 - `src/mega-grand-world.js`: The Venice, Cầu Đông Tây, K-Town, K-Street, Cầu Sóng (group `megaGrandWorldGroup`).
 - `src/san-ho.js`: phân khu San Hô (`sanHoZoneGroup`), Little Hong Kong (`littleHongKongGroup`).
 - `src/vincom.js`: Vincom Mega Mall, sân trước, vườn nhà hát và dãy phố phía sau (dò theo ảnh vệ tinh, ảnh phố).
+- `src/ngoc-trai.js`: đảo biệt thự Ngọc Trai 387 căn, gồm 312 song lập và 75 đơn lập (`ngocTraiIslandGroup`); shophouse Mega Complex 51 căn, bãi đỗ xe, khuôn viên trường (`megaComplexL4Group`). Đảo dò theo mặt bằng phân lô, Mega Complex dò theo ảnh vệ tinh; khối trường học là minh hoạ.
 - `src/life.js`: xe chạy và người đi lại (group `xeVaNguoi`).
 - `src/app.js`, `src/index.template.html`: trang xem, ánh sáng, nút bấm, khối tòa nhà mờ.
 - `python3 build.py`: gộp lại thành một file HTML.

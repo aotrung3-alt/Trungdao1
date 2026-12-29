@@ -463,10 +463,10 @@ function createInteriorLandscape(THREE, opts) {
     });
   }
   treeProto('treeA', 7, 2.7, .82); treeProto('treeB', 8.6, 3, .92); treeProto('treeC', 5.6, 2.3, .74);
-  function palmProto(n, H, lean, L) {
+  function palmProto(n, H, lean, L, segF, segT) {
     defProto(n, a => {
-      const tr = tube([[0, -.1, 0], [lean * .15, H * .35, 0], [lean * .5, H * .7, .05], [lean, H, .1]], .16, 14, 8); a('paint', paintGeo(tr, (x, y) => { const s = .75 + .25 * (Math.sin(y * 19) > 0 ? 1 : 0); return [.30 * s, .215 * s, .15 * s]; })); a('paint', blob(.3, 1, .1, 1, 1.2, 1), at(lean, H, .1), '#7c6443');
-      const pos = [], uv = [], nor = [], NF = 12, seg = LOW ? 5 : 8;
+      const tr = tube([[0, -.1, 0], [lean * .15, H * .35, 0], [lean * .5, H * .7, .05], [lean, H, .1]], .16, segT || 14, segT ? 6 : 8); a('paint', paintGeo(tr, (x, y) => { const s = .75 + .25 * (Math.sin(y * 19) > 0 ? 1 : 0); return [.30 * s, .215 * s, .15 * s]; })); a('paint', blob(.3, segT ? 0 : 1, .1, 1, 1.2, 1), at(lean, H, .1), '#7c6443');
+      const pos = [], uv = [], nor = [], NF = 12, seg = segF || (LOW ? 5 : 8);
       for (let i = 0; i < NF; i++) { const t = i * 2.39996, el = i < 4 ? rr(.85, 1.1) : i < 8 ? rr(.45, .65) : rr(.05, .25), len = L * rr(.9, 1.08), dx = Math.cos(t), dz = Math.sin(t), rows = []; let x = 0, y = 0, an = el; for (let j = 0; j <= seg; j++) { const u = j / seg, w = .7 * Math.sin(Math.min(1, u * 3.4 + .3) * 1.57) * (1 - u * u * .45); rows.push([[lean + dx * x - dz * w, H + .1 + y - w * .42, .1 + dz * x + dx * w], [lean + dx * x, H + .1 + y, .1 + dz * x], [lean + dx * x + dz * w, H + .1 + y - w * .42, .1 + dz * x - dx * w], u]); x += Math.cos(an) * len / seg; y += Math.sin(an) * len / seg; an -= (1.75 + .3 * el) / seg * (.6 + u); }
         for (let j = 0; j < seg; j++) for (let s = 0; s < 2; s++) { const A = rows[j], B = rows[j + 1], u0 = s * .5, u1 = u0 + .5; [[A, s, u0], [A, s + 1, u1], [B, s + 1, u1], [A, s, u0], [B, s + 1, u1], [B, s, u0]].forEach(q => { const p = q[0][q[1]]; pos.push(...p); uv.push(q[2], q[0][3]); const nx = (p[0] - lean) * .22, nz = (p[2] - .1) * .22, l = Math.hypot(nx, 1, nz); nor.push(nx / l, 1 / l, nz / l); }); } }
       a('frond', paintGeo(mk(pos, uv, nor), (x, y, z) => { const v = .62 + .4 * sstep(H - 1.6, H + 1.1, y); return [v, v, v]; }));
@@ -581,7 +581,12 @@ function createInteriorLandscape(THREE, opts) {
 
   const labels = [['Bể bơi Olympic 50 m', 1, 620, 880], ['Bể bơi tầng trên', 1, 450, 710], ['Sân chơi nước đại dương', 1, 262, 590], ['Quảng trường đa chức năng', 1, 1078, 590], ['Công viên thú cưng', 1, 1110, 270], ['Công viên trượt ván', 1, 1240, 395], ['Sân Pickleball', 0, 1209, 325], ['Thảm cỏ trung tâm', 0, 600, 760], ['Hồ sen an nhiên', 0, 595, 890], ['Khu vui chơi trẻ em', 0, 285, 985], ['Quảng trường BBQ', 0, 770, 905], ['Bể vô cực và đảo Jacuzzi', 2, 930, 880], ['Công viên nước', 2, 560, 780], ['Suối cảnh quan', 2, 265, 310], ['Vườn thiền', 2, 700, 505], ['Sân bóng rổ', 3, 337, 303], ['Sân Futsal mini', 3, 463, 290], ['Thảm cỏ an nhiên', 3, 830, 740], ['Hồ cảnh quan thủy sinh', 3, 1040, 830], ['Quảng trường BBQ', 3, 700, 775]].map(l => ({ text: l[0], pos: new V3(P(l[1], l[2], l[3])[0], 3, P(l[1], l[2], l[3])[1]) }));
 
+  // bớt bụi cây khi nhìn xa
+  const lodMeshes = group.children.filter(m => m.isInstancedMesh && /-(shrub|coral|yellow|white)-/.test(m.name)).map(m => [m, m.count]);
+  const kit = { Bag, at, tube, cyl, bar, blob, sweep, prism, flat, ring, ribbon, circle, smooth, offset, inside, paintGeo, foliage, alphaDepth, depthOf, T, mats, std, off, rnd, rr, sstep, clamp, U, protos, palmProto, mk, quad, cv, tex, LOW };
+
   return {
+    kit, lod(p) { lodMeshes.forEach(e => { const c = e[0].geometry.boundingSphere, d = Math.max(0, p.distanceTo(c.center) - c.radius); e[0].count = Math.ceil(e[1] * (d > 190 ? .3 : d > 90 ? .6 : 1)); }); },
     group, towers, labels, stats, P, bounds: { X0, X1, Z0, Z1 },
     setNight(on) { U.night.value = on ? 1 : 0; nightGroup.visible = !!on; mats.glow.emissiveIntensity = on ? 2.4 : 0; mats.led.emissiveIntensity = on ? 1.7 : 0; mats.curtain.emissive.set(on ? '#3a2412' : '#000000'); mats.water.opacity = on ? .2 : .3; mats.jet.color.set(on ? '#8fc6e0' : '#e9f8fb'); },
     update(t) { U.time.value = t; waves.forEach((w, i) => w.offset.set(t * .012 * (i ? .5 : 1), t * .017 * (i ? .5 : 1))); T.jet.offset.y = t * .9 % 1; }

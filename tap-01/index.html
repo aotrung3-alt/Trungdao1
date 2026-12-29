@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tập 1: Cái dạ dày</title>
+<meta name="claude:search" content="Bản chạy thử hoạt hình lịch sử 2.5D về ba lần Đại Việt thắng quân Mông – Nguyên, năm cảnh dài 3 phút 40 giây, có phụ đề, trống trận và nút đổi khung 16:9 / 9:16. Người xem bấm phát, tua cảnh, kéo mực triều sông Bạch Đằng. Bên dưới là shot-list và 10 prompt AI chép được. Phong cách mực tàu, tranh khắc gỗ Đông Hồ. Animatic, storyboard, previz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Charm:wght@700&family=Phudu:wght@600;800&display=swap">
+<style>
+:root{--ink:#1b1512;--ink2:#2a211b;--dim:#b9a581;--paper:#e9d8b4;--paper2:#dcc79b;--red:#b02a1c;--brz:#c2974a}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;color-scheme:dark;background:var(--ink);color:var(--paper);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Phudu,"Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:0;border-radius:3px;background:var(--ink2);cursor:pointer;font-weight:600;font-size:14px}
+button:hover{background:#3a2e25}
+button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+:focus-visible{outline:3px solid var(--brz);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:16px}
+
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+h1{font-size:clamp(26px,4vw,38px)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+#show{display:grid;justify-content:center;gap:28px}
+#stage{position:relative;overflow:hidden;background:#000;container-type:inline-size;width:min(calc(100vw - 32px),1208px,max(300px,calc((100svh - 262px)*16/9)));aspect-ratio:16/9}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.v #stage{width:min(calc(100vw - 32px),max(290px,calc((100svh - 262px)*9/16)));aspect-ratio:9/16}
+#fs:fullscreen{display:grid;place-items:center;background:#000}#fs:fullscreen #stage{width:min(100vw,calc(100vh*16/9))}.v #fs:fullscreen #stage{width:min(100vw,calc(100vh*9/16))}
+#sub{position:absolute;left:8%;right:8%;bottom:6%;margin:0;text-align:center;pointer-events:none;font-weight:600;font-size:2.5cqw;line-height:1.62;text-wrap:balance}
+#sub span{background:rgba(27,21,18,.88);color:#f6ead0;padding:.2em .6em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.v #sub{font-size:5cqw;bottom:36.5%;left:6%;right:6%}
+#big{position:absolute;inset:0;margin:auto;width:clamp(76px,15cqw,132px);height:clamp(76px,15cqw,132px);border-radius:50%;background:var(--red);color:#f6ead0;padding:0;box-shadow:0 0 0 6px rgba(27,21,18,.45)}
+#big svg{width:44%;margin-left:8%;fill:currentColor;display:block;margin-inline:auto;transform:translateX(8%)}
+#safe{position:absolute;inset:14% 6% 35%;border:2px dashed #f6ead0;pointer-events:none}
+#safe::after{content:"Vùng an toàn Reels";position:absolute;left:0;top:100%;background:#f6ead0;color:var(--ink);font-size:13px;padding:2px 8px}
+[hidden]{display:none!important}
+#cues{display:none}
+@media(min-width:760px){.v #show{grid-template-columns:auto minmax(0,440px)}.v #cues{display:block;align-self:center}}
+#cues h2{font-size:26px;margin-bottom:12px}
+#cues button{display:block;width:100%;text-align:left;background:none;color:var(--dim);font-weight:400;font-size:16px;line-height:1.4;padding:7px 10px}
+#cues button.on{background:var(--paper);color:var(--ink)}
+
+#line{display:flex;gap:3px;margin-top:12px;position:relative}
+#line button{min-height:40px;padding:0 6px;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:0;color:var(--dim);text-align:left}
+#line button.on{color:#f6ead0;background:#4a1a13}
+#seek{display:block;width:100%;height:30px;margin:0;accent-color:var(--red);cursor:pointer}
+#ticks{display:block;width:100%;height:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-block:4px 22px}
+.ctl .sp{flex:1}
+#play{background:var(--red);color:#fff;min-width:104px;font-size:16px}
+#time{font-variant-numeric:tabular-nums;padding-inline:8px;font-weight:600;white-space:nowrap}
+.tide{display:flex;align-items:center;gap:10px;padding:4px 12px;background:var(--ink2);border-radius:3px;font-size:14px;min-height:44px}
+.tide input{width:130px;accent-color:var(--brz);height:30px}
+
+#shots{background:var(--paper);color:var(--ink);color-scheme:light;padding-block:clamp(36px,5vw,64px)}
+#shots button{background:var(--ink);color:var(--paper)}
+#shots h2{font-size:clamp(32px,5vw,50px)}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:end}
+.top p{max-width:64ch;margin:10px 0 0}
+.scene{margin-top:44px;border-top:5px solid var(--ink);padding-top:14px}
+.scene>header{padding:0;margin-bottom:16px}
+.scene h3{font-size:clamp(23px,3vw,32px)}
+.scene>header p{margin:4px 0 0;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.shot{background:#f4e8cc;padding:18px;display:flex;flex-direction:column}
+.shot h4{margin:0;font:800 20px/1.2 Phudu,sans-serif}
+.shot .m{margin:4px 0 10px;font-size:14px;color:#6b2016;font-weight:600}
+.shot .d{margin:0 0 12px;font-size:15px}
+.shot .p{margin:0 0 14px;font-size:15px;line-height:1.55;flex:1;border-top:1px solid #b79f70;padding-top:12px;overflow-wrap:anywhere}
+.shot button{align-self:start}
+#ban{background:var(--red);color:#fdf1d8;padding-block:clamp(34px,5vw,56px)}
+#ban h2{font-size:clamp(28px,4vw,42px)}
+#ban .two{margin-top:20px;gap:32px}
+#ban h3{font-size:21px;margin-bottom:8px}
+#ban p{margin:0 0 14px;overflow-wrap:anywhere}
+#ban button{background:var(--ink);color:var(--paper)}
+#notes{padding-block:clamp(34px,5vw,56px)}
+#notes h2{font-size:clamp(28px,4vw,42px);margin-bottom:18px}
+#notes dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 36px;margin:0}
+#notes dt{font:800 19px/1.25 Phudu,sans-serif;color:var(--brz)}
+#notes dd{margin:6px 0 0;color:#dccba6}
+@media(max-width:640px){#line button{font-size:0;padding:0;text-align:center}#line button::first-letter{font-size:14px}.ctl .sp{display:none}.tide{width:100%}.tide input{flex:1}#sub{font-size:3.4cqw;bottom:4%;left:3%;right:3%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Tập 1: Đánh vào cái dạ dày</h1>
+  <div class="seg" role="group" aria-label="Khung hình">
+    <button id="r169" aria-pressed="true">16:9 YouTube</button>
+    <button id="r916" aria-pressed="false">9:16 Reels</button>
+    <button id="bsafe" aria-pressed="false">Vùng an toàn</button>
+  </div>
+</header>
+<div id="show">
+  <div id="fs"><div id="stage">
+    <canvas id="cv" role="img" aria-label="Khung hoạt hình"></canvas>
+    <div id="safe" hidden></div>
+    <p id="sub" aria-live="off"></p>
+    <button id="big" aria-label="Phát từ đầu"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z"/></svg></button>
+  </div></div>
+  <div id="cues"></div>
+</div>
+<div id="line"></div>
+<svg id="ticks" preserveAspectRatio="none" aria-hidden="true"></svg>
+<input id="seek" type="range" min="0" max="220" step="0.05" value="0" aria-label="Tiến độ thời gian">
+<div class="ctl">
+  <button id="play">Phát</button>
+  <button id="prev">Cảnh trước</button>
+  <button id="next">Cảnh sau</button>
+  <span id="time">0:00 / 3:40</span>
+  <span class="sp"></span>
+  <button id="bdrum" aria-pressed="true">Trống trận</button>
+  <button id="bsea" aria-pressed="true">Sóng nước</button>
+  <button id="bsub" aria-pressed="true">Phụ đề</button>
+  <button id="rate" aria-label="Tốc độ phát">Tốc độ 1×</button>
+  <button id="full">Toàn màn hình</button>
+  <label class="tide">Mực triều cảnh 4 <input id="tide" type="range" min="0" max="100" value="100"><button id="tauto" hidden>Theo kịch bản</button></label>
+</div>
+</div>
+
+<section id="shots"><div class="wrap">
+  <div class="top">
+    <div><h2>Shot-list và 10 prompt</h2>
+    <p>Mỗi cảnh hai cú máy: một ảnh khóa hình để chốt cổ phục, một clip chuyển động. Tạo ảnh trước, rồi dùng chính ảnh đó làm khung đầu cho Veo hoặc Kling.</p></div>
+    <div class="seg"><button id="call">Chép cả 10 prompt</button></div>
+  </div>
+  <div id="list"></div>
+</div></section>
+
+<section id="ban"><div class="wrap">
+  <h2>Khóa cổ phục: dán kèm mọi prompt</h2>
+  <div class="two">
+    <div><h3>Ô negative prompt (Kling, Veo)</h3><p id="neg"></p><button data-c="neg">Chép negative prompt</button></div>
+    <div><h3>Tham số Midjourney</h3><p id="mj"></p><button data-c="mj">Chép tham số</button></div>
+  </div>
+  <p style="margin-top:22px;max-width:75ch">Đừng viết các từ cấm vào phần mô tả chính. Mô hình ảnh thường vẽ ra đúng thứ được nhắc tên, kể cả khi đứng sau chữ “no”. Vì vậy 10 prompt trên chỉ tả điều cần có, còn điều cấm nằm riêng ở đây.</p>
+</div></section>
+
+<section id="notes"><div class="wrap">
+  <h2>Cần đạo diễn quyết trước khi thu tiếng</h2>
+  <dl>
+    <div><dt>“30 vạn quân”</dt><dd>Đây là con số theo sử cũ. Nhiều nhà nghiên cứu hiện nay ước tính thấp hơn đáng kể. Nên thêm chữ nhỏ “theo sử cũ” trên hình để chặn tranh cãi ở bình luận.</dd></div>
+    <div><dt>“Không đối thủ nào cản nổi”</dt><dd>Quân Mamluk đã thắng quân Mông Cổ ở Ain Jalut năm 1260. Câu an toàn hơn: “gần như không đối thủ nào cản nổi”.</dd></div>
+    <div><dt>“Khí hậu nóng ẩm” năm 1258</dt><dd>Trận 1258 diễn ra giữa mùa đông và quân Mông Cổ chỉ ở Thăng Long ít ngày. Nóng ẩm và dịch bệnh hợp với năm 1285 hơn, nên hình ở đoạn này chỉ gắn với kho lương rỗng và mặt trời hè.</dd></div>
+    <div><dt>Mũ Đinh Tự và áo tứ thân</dt><dd>Sử có nhắc mũ chữ Đinh thời Trần nhưng tư liệu hình của lính thường rất ít, còn áo tứ thân được biết chủ yếu từ các thời sau. Bộ prompt dùng áo giao lĩnh làm chính. Giáp của tướng là phục dựng, nên ghi rõ trong mô tả video.</dd></div>
+    <div><dt>Nhịp đọc</dt><dd id="pace"></dd></div>
+    <div><dt>Bản đồ và mặt cắt</dt><dd>Bờ biển cảnh 1 dựng từ dữ liệu Natural Earth, không vẽ biên giới. Vịnh Vân Đồn và mặt cắt sông Bạch Đằng là sơ đồ ước lệ, không theo tỷ lệ.</dd></div>
+  </dl>
+</div></section>
+<script>
+{
+/* ───────── Kịch bản: mỗi cảnh có thời lượng và các câu thoại nguyên văn ───────── */
+const SC=[
+ {n:'Hook: mũi tên gãy',d:25,l:['Thế kỷ 13, đế quốc Mông Cổ chinh phục từ Á sang Âu,','không đối thủ nào cản nổi kỵ binh của họ.','Nhưng khi tràn xuống một vương quốc nhỏ ở phương Nam là Đại Việt,','họ thua liền 3 trận trong 30 năm.','Không phải vì quân nhà Trần đông hơn,','mà vì người Việt đã đánh thẳng vào thứ khiến mọi đội quân mạnh nhất lịch sử sụp đổ:','cái dạ dày.']},
+ {n:'Thanh dã Thăng Long',d:50,l:['Hai lần đầu năm 1258 và 1285,','quân Mông – Nguyên chiếm được Thăng Long rất nhanh,','nhưng lại rơi vào cái bẫy chết người: vườn không nhà trống.','Không cướp được lương, khí hậu nóng ẩm, dịch bệnh bủa vây.','Đến lần thứ 3 cuối năm 1287,','Hốt Tất Liệt quyết không mắc lại sai lầm cũ:','ông tung 30 vạn quân,','đồng thời cho tướng Trương Văn Hổ áp tải đoàn thuyền lương khổng lồ đi sau nuôi quân.']},
+ {n:'Vân Đồn 1288',d:55,l:['Thế nhưng, nhà Nguyên không ngờ chính đoàn thuyền lương đó lại là tử huyệt.','Tướng Trần Khánh Dư ban đầu để lọt thủy quân Ô Mã Nhi, bị triều đình khiển trách.','Thay vì hoảng loạn, ông xin khất vài ngày lập công chuộc tội.','Ông đọc vị chính xác: quân chủ lực đi trước, thuyền lương đi sau thiếu bảo vệ.','Đầu năm 1288, tại Vân Đồn – Lục Thủy, quân Trần bất ngờ tập kích,','nhấn chìm và thu giữ toàn bộ lương thảo.','Trương Văn Hổ vứt thuyền lớn, chạy thoát thân trên một chiếc thuyền con.']},
+ {n:'Bạch Đằng 9/4/1288',d:60,l:['Mất sạch lương thực giữa một kinh thành trống rỗng,','Thoát Hoan buộc phải ra lệnh rút chạy.','Và đó chính là lúc Hưng Đạo Vương Trần Quốc Tuấn khép lưới.','Sáng ngày 9 tháng 4 năm 1288,','đoàn thuyền chiến của Ô Mã Nhi và Phàn Tiếp tiến vào sông Bạch Đằng khi nước triều còn cao.','Quân Trần dùng thuyền nhẹ khiêu chiến rồi giả thua.','Khi nước triều rút gấp,','hàng trăm chiến thuyền nặng nề xô vào bãi cọc ngầm, mắc kẹt hoàn toàn.','Hơn 400 thuyền chiến bị đắm và thu giữ,','cả Ô Mã Nhi lẫn Phàn Tiếp bị bắt sống.']},
+ {n:'Kết: hoàng hôn',d:30,l:['Quân Mông Cổ bất bại trên thảo nguyên,','nhưng tại Đại Việt, họ thua một hệ thống chiến tranh toàn dân','biết tận dụng từng con nước, từng hạt gạo.','Theo bạn, nếu Trương Văn Hổ đưa được đoàn thuyền lương vào tới Thăng Long năm 1288,','cục diện trận Bạch Đằng liệu có thay đổi?','Để lại góc nhìn của bạn bên dưới.']}];
+const TOTAL=220, POSTER=184;
+const syl=s=>s.split(/\s+/).reduce((n,w)=>n+(/\d{4}/.test(w)?6:/\d{2}/.test(w)?2:/[\p{L}\d]/u.test(w)?1:0),0);
+{let at=0;for(const s of SC){s.t0=at;at+=s.d;s.syl=s.l.map(syl);s.sum=s.syl.reduce((a,b)=>a+b);
+  const r=Math.max(3.7,s.sum/(s.d-1-.35*s.l.length)),gap=(s.d-1-s.sum/r)/s.l.length;let c=.5;
+  s.c=s.syl.map((n,i)=>{const o={a:c,b:c+n/r+Math.min(gap,1.3),x:s.l[i]};c+=n/r+gap;return o});}}
+const cue=(i,p)=>SC[i].c.find(c=>c.x.startsWith(p)).a;
+
+/* ───────── Tiện ích ───────── */
+const INK='#1b1512',PAPER='#e9d8b4',RED='#b02a1c',BRZ='#b98a35',DRK='#3a2f26',MID='#927e5b',WASH='#cbb588',SKIN='#d6a273',BRN='#5a3a24',LITE='#f4e8cc';
+const cv=document.getElementById('cv'),g=cv.getContext('2d');
+let W=1600,H=900,V=false;
+const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ez=x=>x*x*(3-2*x),pr=(t,a,b)=>ez(cl((t-a)/(b-a))),mix=(a,b,p)=>a+(b-a)*p;
+const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const kf=(t,k)=>{if(t<=k[0][0])return k[0].slice(1);for(let i=1;i<k.length;i++)if(t<k[i][0]){const p=pr(t,k[i-1][0],k[i][0]);return k[i].slice(1).map((v,j)=>mix(k[i-1][j+1],v,p))}return k.at(-1).slice(1)};
+const at=(x,y,s,r,f)=>{g.save();g.translate(x,y);if(r)g.rotate(r);if(Array.isArray(s))g.scale(s[0],s[1]);else g.scale(s,s);f();g.restore()};
+const alpha=(a,f)=>{if(a<=.003)return;g.save();g.globalAlpha*=cl(a);f();g.restore()};
+const PC=new Map(),P=d=>{let p=PC.get(d);if(!p)PC.set(d,p=new Path2D(d));return p};
+/* bản màu lệch nhẹ khỏi bản nét, như ván in Đông Hồ */
+const pl=(d,fill,lw=3,off=2.5,line=INK)=>{const p=typeof d=='string'?P(d):d;if(fill){g.save();g.translate(off,off);g.fillStyle=fill;g.fill(p);g.restore()}if(lw){g.lineWidth=lw;g.strokeStyle=line;g.lineJoin=g.lineCap='round';g.stroke(p)}};
+const st=(d,c=INK,lw=3)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap=g.lineJoin='round';g.stroke(typeof d=='string'?P(d):d)};
+const fl=(d,c)=>{g.fillStyle=c;g.fill(typeof d=='string'?P(d):d)};
+const ci=(x,y,r,f,lw=0,c=INK)=>{g.beginPath();g.arc(x,y,r,0,7);if(f){g.fillStyle=f;g.fill()}if(lw){g.lineWidth=lw;g.strokeStyle=c;g.stroke()}};
+const txt=(s,x,y,z,c,o={})=>{g.font=`${o.w||800} ${z}px ${o.f||'Phudu'}, sans-serif`;g.textAlign=o.a||'center';g.textBaseline='alphabetic';if(o.k){g.lineWidth=o.lw||z*.16;g.strokeStyle=o.k;g.lineJoin='round';g.strokeText(s,x,y)}g.fillStyle=c;g.fillText(s,x,y)};
+const grad=(y0,y1,...c)=>{const q=g.createLinearGradient(0,y0,0,y1);c.forEach((k,i)=>q.addColorStop(i/(c.length-1),k));return q};
+const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+const off=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return c};
+const puff=c=>off(256,256,q=>{const r=q.createRadialGradient(128,128,0,128,128,128);r.addColorStop(0,c+'ff');r.addColorStop(.45,c+'88');r.addColorStop(1,c+'00');q.fillStyle=r;q.fillRect(0,0,256,256)});
+const FOG=puff('#e9d8b4'),SMK=puff('#1b1512'),EMB=puff('#d8492a');
+const cloud=(im,x,y,w,h,a)=>{g.globalAlpha=cl(a);g.drawImage(im,x-w/2,y-h/2,w,h);g.globalAlpha=1};
+/* lớp giấy dó: sợi, đốm mất mực */
+const DO=off(1600,1600,q=>{for(let i=0;i<2600;i++){const x=rnd(i)*1600,y=rnd(i+.3)*1600,k=rnd(i+.6);q.globalAlpha=.05+k*.16;q.fillStyle=q.strokeStyle=k>.45?'#f1e2bf':'#4a3826';if(i%4){q.beginPath();q.arc(x,y,.6+rnd(i+.8)*1.7,0,7);q.fill()}else{q.lineWidth=.8+k;q.beginPath();q.moveTo(x,y);const a=rnd(i+.9)*6.3,l=14+k*46;q.quadraticCurveTo(x+Math.cos(a)*l*.5+8,y+Math.sin(a)*l*.5-8,x+Math.cos(a)*l,y+Math.sin(a)*l);q.stroke()}}});
+const fog=(t,y,h,n,a,im=FOG,sp=22)=>{for(let i=0;i<n;i++){const w=500+rnd(i+y)*600,x=((rnd(i*3+y)*(W+w)+t*sp*(.5+rnd(i+9)))%(W+w*1.4))-w*.7;cloud(im,x,y+(rnd(i*7+y)-.5)*h,w,h*(.7+rnd(i+4)*.7),a*(.5+.5*rnd(i+2)))}};
+/* dấu triện địa danh */
+const tag=(s,sub,t,a,b)=>{const p=pr(t,a,a+.6)*(1-pr(t,b-.5,b));if(p<=0)return;const z=V?46:42,y=V?250:64,x=V?W/2:56;g.save();g.globalAlpha=p;g.font=`800 ${z}px Phudu, sans-serif`;const w=g.measureText(s).width+44;const x0=V?x-w/2:x;g.beginPath();const h=z*1.42;g.moveTo(x0+3,y+2);g.lineTo(x0+w*p-2,y-3);g.lineTo(x0+w*p+3,y+h);g.lineTo(x0-3,y+h-3);g.closePath();g.fillStyle=RED;g.fill();g.clip();txt(s,x0+22,y+z*1.06,z,LITE,{a:'left'});g.restore();if(sub)alpha(p,()=>txt(sub,V?x:x0,y+z*2.2,V?30:26,INK,{a:V?'center':'left',f:'"Be Vietnam Pro"',w:600,k:PAPER,lw:7}))};
+/* nét bút tạt */
+const brush=(pts,p,w0,w1,col,head=1)=>{const n=pts.length-1,S=[];const cr=(a,b,c,d,u)=>.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u*u*u);for(let i=0;i<=48;i++){const u=Math.min(p,1)*i/48*n,k=Math.min(n-1,Math.floor(u)),f=u-k,q=j=>pts[cl(j,0,n)];S.push([0,1].map(e=>cr(q(k-1)[e],q(k)[e],q(k+1)[e],q(k+2)[e],f)))}
+ if(p<=.01)return;const L=[],R=[];for(let i=0;i<=48;i++){const a=S[Math.max(0,i-1)],b=S[Math.min(48,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,w=mix(w0,w1,i/48)*(.86+.28*rnd(i*3.1))/2,x=-(b[1]-a[1])/d*w,y=(b[0]-a[0])/d*w;L.push([S[i][0]+x,S[i][1]+y]);R.unshift([S[i][0]-x,S[i][1]-y])}
+ g.beginPath();[...L,...R].forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fillStyle=col;g.fill();
+ if(head){const e=S[48],b=S[43],a=Math.atan2(e[1]-b[1],e[0]-b[0]),k=w1*1.5;g.save();g.translate(e[0],e[1]);g.rotate(a);g.beginPath();g.moveTo(k*1.35,0);g.lineTo(-k*.5,-k);g.lineTo(-k*.15,0);g.lineTo(-k*.5,k);g.closePath();g.fill();g.restore()}};
+const hills=(y,amp,seed,col,sx=0,line=0)=>{g.beginPath();g.moveTo(-20,H+20);for(let x=-20;x<=W+20;x+=20){const u=(x+sx)/230;g.lineTo(x,y-amp*(.5+.5*Math.sin(u+seed)*Math.cos(u*.43+seed*2)+.18*Math.sin(u*2.7+seed)))}g.lineTo(W+20,H+20);g.closePath();g.fillStyle=col;g.fill();if(line){g.lineWidth=line;g.strokeStyle=INK;g.stroke()}};
+/* sóng khắc gỗ: hàng vảy cong */
+const scales=(y0,y1,t,col,lw=2.5,a=.5,step=54)=>{g.save();g.globalAlpha*=a;g.strokeStyle=col;g.lineCap='round';let r=0;for(let y=y0;y<y1;r++){const k=.55+.75*(y-y0)/Math.max(1,y1-y0),w=step*k*1.5;g.lineWidth=lw*k;g.beginPath();for(let x=-w+((t*14*(r%2?1:-1)+r*31)%w);x<W+w;x+=w){const j=rnd(Math.round(r*17+Math.floor(x/w)*3));if(j<.25)continue;const yy=y+Math.sin(t*1.3+x*.01+r)*3;g.moveTo(x,yy);g.quadraticCurveTo(x+w*.4,yy-w*.24*(.6+j*.6),x+w*.8,yy)}g.stroke();y+=step*.42*k}g.restore()};
+
+/* ───────── Nhân vật và đạo cụ ───────── */
+/* lính nhà Trần: giao lĩnh nâu, quần thâm, chân đất, mũ chữ Đinh. Gốc ở bàn chân */
+const viet=(x,y,s,o={})=>at(x,y,[o.flip?-s:s,s],0,()=>{const seat=o.seat,b=seat?28:0;g.translate(0,b);
+ if(!seat){st('M-9,-34 L-12,-2 L-20,0 M9,-34 L13,-2 L22,0',INK,11);st('M-9,-34 L-12,-2 L-20,0 M9,-34 L13,-2 L22,0',SKIN,7)}
+ pl('M-15,-42 L16,-42 L19,-22 L2,-26 L-18,-20Z',INK,2,0);
+ pl('M-15,-76 Q0,-82 15,-76 L20,-38 Q0,-32 -20,-38Z',o.c||BRN,2.5);
+ st('M-9,-79 L7,-56 M10,-79 L-6,-60',PAPER,3);st('M-19,-46 L19,-46',RED,4);
+ ci(0,-90,11,SKIN,2.5);fl('M-11,-92 Q-16,-84 -13,-78 L-8,-84Z',INK);
+ pl('M-13,-93 Q-12,-105 0,-105 Q12,-105 13,-93Z',DRK,2.5,0);st('M0,-105 L0,-114 M-10,-115 L10,-115',INK,5);
+ if(o.bow!=null){at(6,-68,1,o.bow,()=>{st('M0,0 L34,0',INK,9);st('M0,0 L34,0',o.c||BRN,5);st('M28,-38 Q50,0 28,38',INK,4.5);const d=o.draw??1;g.beginPath();g.moveTo(28,-38);g.lineTo(28-26*d,0);g.lineTo(28,38);g.lineWidth=1.4;g.stroke();if(d>.1)st('M2,0 L48,0',INK,2.5)});st('M-8,-68 L4,-64',o.c||BRN,8)}
+ else{st('M10,-68 L26,-52',INK,10);st('M10,-68 L26,-52',o.c||BRN,6);if(o.spear!==0)at(26,-54,1,o.spear||.12,()=>{st('M0,56 L0,-92',INK,4);pl('M-6,-92 L0,-118 L6,-92Z',PAPER,2,0)})}});
+/* lính Nguyên – Mông: mũ chỏm sắt gắn lông, giáp vảy */
+const mong=(x,y,s,o={})=>at(x,y,[o.flip?-s:s,s],0,()=>{
+ if(!o.half){st('M-9,-24 L-11,-2 L-2,0 M10,-24 L12,-2 L22,0',INK,12)}
+ pl('M-17,-78 Q0,-84 18,-78 L27,-16 Q0,-8 -26,-16Z',o.c||'#7c2a1f',2.5);
+ st('M-20,-62 Q0,-56 20,-62 M-22,-49 Q0,-42 22,-49 M-24,-36 Q0,-28 24,-36 M-12,-74 L-15,-22 M0,-76 L0,-16 M12,-74 L16,-22',INK,1.8);
+ pl('M-20,-78 L-29,-56 L-14,-58Z M20,-78 L30,-56 L15,-58Z',DRK,2,0);
+ ci(0,-90,11,'#c98f62',2.5);fl('M-3,-84 L9,-84 L4,-77Z',INK);
+ pl('M-15,-92 Q-13,-108 0,-117 Q13,-108 15,-92Z',MID,2.5);st('M-17,-92 L17,-92',INK,4);pl('M-15,-91 L-19,-74 L-9,-78Z',DRK,1.5,0);
+ st('M0,-116 L0,-126',INK,3);fl('M0,-124 Q-16,-132 -20,-116 Q-8,-120 0,-118Z',RED);
+ if(o.spear!==0)at(24,-52,1,o.spear||0,()=>{st('M0,50 L0,-96',INK,4);pl('M-6,-94 L0,-124 L6,-94Z',WASH,2,0);fl('M-9,-90 Q0,-76 9,-90Z',RED)})});
+const horse=(x,y,s,t,walk=1,o={})=>at(x,y,s,0,()=>{const c=o.c||'#6d5238';
+ [[-58,0],[-40,2.4],[44,3.3],[62,.9]].forEach(([lx,ph],i)=>{const a=Math.sin(t*5+ph)*24*walk,k=Math.max(0,Math.cos(t*5+ph))*12*walk;const d=new Path2D(`M${lx},-78 L${lx+a*.45+(i<2?-8:5)},-40 L${lx+a},${-3-k} l9,0`);st(d,INK,18);st(d,c,11)});
+ pl('M-82,-96 C-92,-134 -50,-140 -8,-126 C22,-122 44,-134 66,-150 C78,-172 88,-196 104,-206 L108,-222 L117,-208 C130,-206 140,-190 158,-166 C164,-154 152,-146 140,-152 C130,-158 122,-162 114,-162 C110,-136 104,-104 80,-78 C44,-58 -36,-58 -66,-72 C-76,-78 -82,-86 -82,-96Z',c,4.5);
+ st('M70,-152 Q82,-190 104,-210 M58,-142 Q56,-160 70,-172 M66,-150 Q66,-176 84,-190',INK,8);
+ st('M-82,-104 Q-112,-96 -108,-40',INK,11);st('M126,-186 l1,0',INK,6);st('M150,-156 L112,-168 L40,-132',RED,3);
+ pl('M-34,-136 Q0,-126 34,-134 L38,-96 Q0,-86 -36,-98Z',RED,3);
+ mong(0,-72,1.12,{half:1,spear:o.spear??.1});st('M10,-96 L26,-74 L32,-58',INK,14);});
+/* chiến thuyền lớn. Gốc ở mớn nước, sống thuyền ở +60 */
+const junk=(x,y,s,o={})=>at(x,y,[o.flip?-s:s,s],o.tilt||0,()=>{const t=o.t||0,sail=o.sail??1;
+ [[-62,190,62],[24,220,74],[108,160,50]].forEach(([mx,h,w],i)=>{st(new Path2D(`M${mx},-40 L${mx},${-h-18}`),INK,7);
+  if(sail>.05){const top=-h,bot=mix(top+20,-78,sail),bl=Math.sin(t*1.1+i)*5+12;const d=new Path2D(`M${mx-w*.42},${top+8} L${mx+w*.62},${top-12} Q${mx+w*.72+bl},${(top+bot)/2} ${mx+w*.7},${bot-4} L${mx-w*.55},${bot} Q${mx-w*.36+bl*.5},${(top+bot)/2} ${mx-w*.42},${top+8}Z`);pl(d,o.burn?'#4a2a1e':o.sailc||(i%2?'#a8743f':'#b98d58'),3.5,4);g.save();g.clip(d);g.fillStyle='rgba(27,21,18,.22)';g.fillRect(mx-w,top-20,w*.55,h);g.restore();for(let k=1;k<6;k++){const q=mix(top,bot,k/6);st(new Path2D(`M${mx-w*.46},${q+3} L${mx+w*.7},${q-7}`),INK,2)}}
+  const f=Math.sin(t*4+i)*6;pl(new Path2D(`M${mx},${-h-18} q-18,${-6+f*.5} -40,${f} l8,9 l-8,9 q22,${-6-f*.4} 40,-2Z`),o.own?BRZ:RED,2.5,0)});
+ if(o.men!==0)for(let i=0;i<6;i++)mong(-78+i*31,-34,.5,{half:1,spear:-.08+rnd(i)*.2,c:i%2?DRK:'#7c2a1f'});
+ pl('M-172,-52 L-170,-104 L-92,-96 L-92,-40Z',BRN,4);pl('M-184,-104 Q-130,-128 -80,-98 L-86,-90 Q-130,-108 -180,-94Z',DRK,3,0);st('M-152,-96 L-152,-54 M-132,-98 L-132,-52 M-112,-96 L-112,-48',INK,3);
+ if(o.grain)for(let i=0;i<13;i++){const r=i<6?0:i<10?1:2,k=i-[0,6,10][r];at(-52+k*30+r*14,-48-r*20,1,0,()=>{pl('M-16,8 Q-19,-9 -5,-11 L5,-11 Q19,-9 16,8Z',o.burn?'#6b4320':'#d0a24c',2.5,0);st('M-5,-11 L-8,-16 M5,-11 L8,-16',INK,2.5)})}
+ const hull='M-178,-58 Q-128,-34 -92,-40 L96,-38 Q138,-46 182,-78 C176,-24 146,34 108,60 L-112,60 C-150,34 -172,-10 -178,-58Z';
+ pl(hull,'#6a4427',5,3);g.save();g.clip(P(hull));rect(-190,14,380,60,'rgba(27,21,18,.5)');st('M-176,-26 Q0,2 176,-40 M-168,-4 Q0,22 166,-16 M-156,18 Q0,40 150,6',INK,2.5);st('M-180,-46 Q0,-18 184,-62',RED,6);for(let i=0;i<9;i++)ci(-120+i*31,-9+Math.abs(i-4),4.5,BRZ,2);g.restore()});
+/* thuyền nhẹ nhà Trần */
+const vboat=(x,y,s,o={})=>at(x,y,[o.flip?-s:s,s],(o.tilt||0)+Math.sin((o.t||0)*2.2+x*.01)*.025,()=>{const t=(o.t||0)*(o.fast?6:3);
+ for(let i=0;i<4;i++)viet(-62+i*36,-16,.52,{seat:1,spear:0,c:i%2?'#33271f':BRN});
+ viet(o.bow!=null?92:88,-14,.62,o.bow!=null?{bow:o.bow,draw:o.draw}:{spear:.5});
+ pl('M-126,-26 Q-60,0 0,-2 Q74,-2 136,-36 Q116,10 66,20 L-72,20 Q-112,10 -126,-26Z',DRK,4,2);st('M-116,-12 Q0,18 122,-18',BRZ,3);
+ for(let i=0;i<4;i++){const a=Math.sin(t+i*.25);st(new Path2D(`M${-54+i*36},-14 L${-78+i*36+a*20},${34-Math.cos(t+i*.25)*7}`),INK,4.5)}});
+const flame=(x,y,s,t,n=5,seed=0)=>{for(let i=0;i<n;i++){const u=(i-(n-1)/2)*26,h=(70+rnd(i+seed)*70)*(.75+.3*Math.sin(t*9+i*2+seed)),w=Math.sin(t*7+i*1.7+seed)*13;at(x+u*s,y,s,0,()=>{for(const [k,c] of [[1,RED],[.62,'#d98a2b'],[.3,LITE]]){g.beginPath();g.moveTo(-19*k,4);g.bezierCurveTo(-30*k,-h*.4*k,-4*k+w,-h*.5*k,w*1.3,-h*k);g.bezierCurveTo(8*k+w,-h*.5*k,31*k,-h*.4*k,19*k,4);g.closePath();g.fillStyle=c;g.fill()}})}};
+const smoke=(x,y,s,t,a=.5,n=6)=>{for(let i=0;i<n;i++){const u=(t*.16+i/n)%1;cloud(SMK,x+u*130*s+Math.sin(i*2+t)*14*s,y-u*330*s,(90+u*230)*s,(80+u*190)*s,a*Math.sin(u*3.14))}};
+/* đảo đá vôi */
+const KC=new Map();
+const karst=(x,y,w,h,seed,tone=0)=>{const key=[w|0,h|0,seed]+'';let k=KC.get(key);if(!k){const n=11,q=[];for(let i=0;i<=n;i++){const u=i/n;q.push([(u-.5)*w,-h*Math.pow(Math.sin(Math.PI*cl(u,.02,.98)),.5)*(.62+.38*rnd(seed*13+i))*(i==0||i==n?0:1)])}const p=new Path2D();p.moveTo(...q[0]);for(let i=1;i<=n;i++){const a=q[i-1],b=q[i],m=(a[0]+b[0])/2;p.bezierCurveTo(m-w*.02,a[1],m+w*.0,b[1],b[0],b[1])}p.quadraticCurveTo(0,h*.09,q[0][0],0);p.closePath();
+ const s=new Path2D(),e=new Path2D(),tr=new Path2D();for(let i=0;i<26;i++){const a=(rnd(seed+i*2.3)-.5)*w*.96,b=-h*rnd(seed*3+i),l=h*(.1+.24*rnd(i+seed));s.moveTo(a,b);s.quadraticCurveTo(a+(rnd(i)-.5)*w*.08,b+l*.5,a+(rnd(i+5)-.4)*w*.05,b+l)}for(let i=0;i<=n;i++){for(let j=0;j<3;j++){const r=w*(.018+.022*rnd(i*3+j+seed));if(i&&i<n){const xx=q[i][0]+(j-1)*r*1.4;tr.moveTo(xx+r,q[i][1]+r*.4);tr.arc(xx,q[i][1]+r*.4,r,0,7)}}}e.moveTo(-w*.6,h*.07);e.quadraticCurveTo(0,h*.2,w*.6,h*.05);e.moveTo(-w*.46,h*.14);e.quadraticCurveTo(0,h*.25,w*.44,h*.13);KC.set(key,k={p,s,e,tr})}
+ at(x,y,1,0,()=>{const c=[['#a8946b','#6d5c43'],['#c0aa7e','#97835f'],['#6b5a42','#3a2f26']][tone];pl(k.p,c[0],tone==1?2:4,3);g.save();g.clip(k.p);g.fillStyle=c[1];g.beginPath();g.moveTo(w*.02,-h);g.quadraticCurveTo(w*.16,-h*.5,-w*.02,h*.2);g.lineTo(w,h*.2);g.lineTo(w,-h);g.fill();st(k.s,tone==1?'#7a6849':INK,tone==1?1.6:2.4);g.restore();fl(k.tr,tone==1?'#7a6849':INK);st(k.e,LITE,3)})};
+/* mặt trống đồng */
+const disc=(x,y,r,rot,a=1)=>alpha(a,()=>at(x,y,r/100,0,()=>{ci(0,0,103,INK);ci(0,0,100,BRZ);for(const q of [92,76,58,54,34])ci(0,0,q,null,1.8);g.rotate(rot);g.beginPath();for(let i=0;i<28;i++){const a=i*Math.PI/14,q=i%2?10:32;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.closePath();g.fillStyle=INK;g.fill();ci(0,0,8,BRZ);
+ for(let i=0;i<48;i++){g.save();g.rotate(i*Math.PI/24);st('M80,0 L89,0',INK,2.2);st('M37,0 L51,3',INK,1.6);g.restore()}
+ for(let i=0;i<8;i++){g.save();g.rotate(i*Math.PI/4);g.translate(67,0);fl('M-2,-15 L3,-6 Q8,-2 3,3 L4,15 L-1,6 Q-5,8 -8,4 L-3,0 Q-6,-5 -2,-15Z',INK);g.restore()}}));
+/* tướng nhà Trần: giáp vảy cá, hộ tâm tròn. Gốc ở thắt lưng */
+const SCALE=new Path2D();for(let r=0;r<13;r++)for(let c=-8;c<=8;c++){const x=c*20+(r%2?10:0),y=-175+r*15;SCALE.moveTo(x-10,y);SCALE.quadraticCurveTo(x-9,y+15,x,y+17);SCALE.quadraticCurveTo(x+9,y+15,x+10,y)}
+const general=(x,y,s,o={})=>at(x,y,[o.flip?-s:s,s],0,()=>{const t=o.t||0,w=Math.sin(t*1.4)*10,c=o.c||BRZ;
+ pl(new Path2D(`M-70,-170 C-150,-140 ${-190+w},-20 ${-215+w*2},130 L-250,900 L230,900 L190,130 C170,20 140,-120 78,-170Z`),o.cape||RED,5);st(new Path2D(`M-110,-110 Q${-150+w},0 ${-160+w},130 L-180,900 M120,-90 Q146,10 150,130 L170,900 M-88,-80 Q-116,20 -116,130`),INK,3);
+ const b='M-84,-168 Q0,-196 84,-168 L104,-20 L112,130 L128,900 L-128,900 L-112,130 L-104,-20Z';pl(b,c,5);g.save();g.clip(P(b));st(SCALE,INK,2.4);g.fillStyle='rgba(27,21,18,.28)';g.fillRect(28,-200,120,1200);g.restore();
+ pl('M-106,-14 Q0,10 106,-14 L108,18 Q0,42 -108,18Z',INK,3,0);st('M-104,2 Q0,26 104,2',RED,5);ci(0,14,17,BRZ,4);ci(0,14,7,INK);
+ st('M-70,-168 L-34,-118 M70,-168 L34,-118 M0,-54 L0,-6',RED,8);ci(0,-90,45,INK);ci(0,-90,40,LITE);ci(0,-90,31,'#d8bd7f',2.5);ci(-9,-99,10,'#fff8e4');
+ [-1,1].forEach(k=>{g.save();g.scale(k,1);pl('M58,-182 C108,-192 142,-150 140,-104 L122,-88 L78,-112Z',c,5);st('M74,-134 Q108,-124 134,-122 M70,-152 Q108,-146 138,-142 M72,-168 Q104,-168 126,-160',INK,3);g.restore()});
+ /* tay phải chống kiếm, tay trái chỉ */
+ if(o.point!=null){at(112,-128,1,-.12+o.point,()=>{pl('M-8,-24 L104,-19 L104,17 L-8,24Z',BRN,4);pl('M58,-24 L106,-20 L106,18 L58,23Z',c,3.5);pl('M106,-12 L130,-13 L166,-11 L166,-3 L136,0 L132,12 L108,13Z',SKIN,3.5)})}
+ at(-122,-110,1,.16,()=>{pl('M-22,-6 L22,-6 L26,86 L-18,92Z',BRN,4);pl('M-20,40 L25,36 L26,88 L-18,92Z',c,3.5)});at(-134,0,1,-.1,()=>{st('M0,-50 L0,170',INK,15);st('M0,-10 L0,170',BRN,8);pl('M-24,-20 L24,-20 L20,-8 L-20,-8Z',BRZ,3,0);pl('M-14,-32 Q4,-42 18,-30 L16,-10 L-12,-8Z',SKIN,3)});
+ pl('M-26,-184 L26,-184 L32,-160 Q0,-144 -32,-160Z',RED,4);
+ pl('M-40,-250 Q-42,-196 -16,-180 Q0,-172 18,-180 Q42,-196 40,-250Z',SKIN,4);
+ st('M-27,-232 Q-17,-240 -8,-233 M9,-233 Q18,-240 28,-232',INK,6);st('M-23,-222 l10,1 M13,-221 l10,-1',INK,5);st('M2,-224 L6,-206 L-3,-205',INK,3);
+ fl('M-20,-198 Q0,-208 20,-198 Q8,-196 6,-192 L3,-158 Q-2,-150 -5,-158 L-7,-192 Q-10,-196 -20,-198Z',o.beard||INK);
+ pl('M-48,-244 L-56,-190 L-38,-186 L-34,-240Z M48,-244 L56,-190 L38,-186 L34,-240Z',c,4,1);
+ pl('M-52,-242 C-54,-292 -24,-314 0,-318 C24,-314 54,-292 52,-242 Q0,-262 -52,-242Z',c,5);st('M-54,-242 Q0,-264 54,-242',INK,11);st('M-50,-243 Q0,-264 50,-243',RED,4);st('M0,-316 L0,-262 M-28,-304 Q-34,-280 -30,-254 M28,-304 Q34,-280 30,-254',INK,3);pl('M-7,-316 L0,-346 L7,-316Z',BRZ,3,0);ci(0,-274,9,RED,3)});
+/* nhà gỗ Thăng Long. Gốc ở nền */
+const house=(x,y,s,seed,o={})=>at(x,y,s,0,()=>{const w=150+rnd(seed)*50,h=128,thatch=rnd(seed+.4)>.6;rect(-w-14,-12,2*w+28,26,DRK);rect(-w,-h,2*w,h-10,o.far?'#8a7551':'#7a5d3b');rect(-w*.32,-h+16,w*.64,h-26,'#120d0b');
+ const n=6;for(let i=0;i<=n;i++){const a=-w+2*w*i/n;rect(a-5,-h,10,h-10,INK)}for(let i=0;i<n;i++)if(i<2||i>3){const a=-w+2*w*i/n;st(new Path2D(`M${a+12},-40 L${a+2*w/n-10},-40 M${a+12},-92 L${a+2*w/n-10},-92`),INK,3);if(rnd(seed+i)>.4)rect(a+12,-88,2*w/n-24,44,'#241b15')}
+ /* cánh cửa mở toang */pl(new Path2D(`M${-w*.32},${-h+16} l${-w*.2},14 l0,${h-46} l${w*.2},8Z`),BRN,3,0);pl(new Path2D(`M${w*.32},${-h+16} l${w*.13},22 l0,${h-42} l${-w*.13},-4Z`),BRN,3,0);
+ const r=w+44,k=thatch?0:22,d=new Path2D(`M${-r},${-h-8+4-k} Q${-w*.9},${-h-6} ${-w*.68},${-h-104} L${w*.68},${-h-104} Q${w*.9},${-h-6} ${r},${-h-4-k} Q${w*.7},${-h+16} 0,${-h+14} Q${-w*.7},${-h+16} ${-r},${-h-4-k}Z`);pl(d,thatch?'#a88f5c':o.far?'#6d5c43':'#4b3a2d',4.5);g.save();g.clip(d);g.beginPath();for(let i=-16;i<=16;i++){g.moveTo(i*w*.045,-h-106);g.lineTo(i*w*.08,-h+18)}g.lineWidth=thatch?1.6:3;g.strokeStyle=INK;g.stroke();g.restore();
+ if(!thatch){st(new Path2D(`M${-w*.72},${-h-106} L${w*.72},${-h-106}`),INK,11);st(new Path2D(`M${-w*.7},${-h-108} q-12,-22 -26,-18 M${w*.7},${-h-108} q12,-22 26,-18`),INK,8)}});
+const jar=(x,y,s,r=0)=>at(x,y,s,r,()=>{pl('M-16,-58 L16,-58 Q14,-50 26,-40 Q34,-16 18,0 L-18,0 Q-34,-16 -26,-40 Q-14,-50 -16,-58Z','#7d5a35',3.5);g.beginPath();g.ellipse(0,-58,16,5,0,0,7);g.fillStyle=INK;g.fill()});
+const bamboo=(x,y,s,t,seed)=>at(x,y,s,0,()=>{for(let i=0;i<5;i++){const b=(rnd(seed+i)-.5)*130+Math.sin(t*.8+i)*8,h=380+rnd(seed+i*2)*200,xx=i*26-50;st(new Path2D(`M${xx},20 Q${xx},${-h*.6} ${xx+b},${-h}`),INK,9-i*.6);for(let j=0;j<9;j++){const u=.45+j*.065,px=xx+b*u*u,py=-h*u,a=(j%2?1:-1)*(.5+rnd(i*9+j)*.7)+Math.sin(t+j)*.05;at(px,py,1,a,()=>fl('M0,0 Q34,-12 74,6 Q34,14 0,0Z',INK))}}});
+const crow=(x,y,s,t)=>at(x,y,s,0,()=>{const a=Math.sin(t*7)*16;st(new Path2D(`M-34,${-a} Q-14,${-10-a*.2} 0,0 Q14,${-10-a*.2} 34,${-a}`),INK,5);fl('M-8,-3 L16,0 L-8,5Z',INK)});
+/* ───────── Cảnh 1: bản đồ Á–Âu ───────── */
+const LAND=new Path2D();const LD='143.2,-11.95 143.75,-14.35 145.3,-14.95 146.4,-19 148.75,-20.3 149.7,-22.45 150.65,-22.4 153.15,-25.95 153.6,-28.65 152.95,-31.45 151.3,-33.6 149.95,-37.55 146.4,-39.15 144.9,-37.9 143.55,-38.8 141.45,-38.35 139.8,-37.25 139.3,-35.4 138.2,-35.6 138.1,-34.15 136.9,-35.25 137.8,-32.6 135.65,-34.95 134.25,-32.55 131.15,-31.5 125.9,-32.3 123.5,-33.9 119.85,-33.95 117.85,-35.05 115,-34.25 115.7,-31.7 113.2,-26.2 113.85,-26.5 113.45,-25.6 114.2,-26.3 113.4,-24.45 114,-21.9 114.15,-22.5 116.7,-20.65 121,-19.6 122.35,-18.1 122.35,-17.05 122.95,-16.45 123.55,-17.5 123.6,-16.2 124.75,-16.4 124.45,-15.5 126.05,-14 127.45,-14.05 128.05,-15.35 129.65,-15.15 130.6,-12.45 132.7,-12.1 131.95,-11.2 135.05,-12.2 135.9,-11.85 136.1,-12.4 136.55,-11.95 136.95,-12.35 135.45,-14.9 140.5,-17.65 142.15,-10.95 143.2,-11.95|127.75,0.85 128.7,1.55 128.25,0.75 128.9,0.2 127.9,0.3 128.45,-0.9 127.45,1.15 128.05,2.2 127.75,0.85|117.3,8.45 119.2,10.5 119.55,11.3 119.7,10.5 117.3,8.45|122.5,11.6 123.15,11.55 123.1,11.3 121.95,10.45 122.1,11.65 121.9,11.85 122.5,11.6|123.15,9.05 122.4,9.8 122.85,10.1 123,10.9 123.25,11 123.55,10.8 123.15,9.05|125.25,12.55 125.75,11.05 125.25,11.15 124.35,12.4 125.25,12.55|120.7,13.5 121.5,13.15 121.25,12.2 120.35,13.4 120.7,13.5|129.75,-2.85 130.8,-3.85 127.9,-3.5 128.2,-2.85 129.75,-2.85|122.8,-8.6 119.8,-8.7 122.85,-8.1 122.8,-8.6|120,-9.4 120.8,-10.1 119.05,-9.65 120,-9.4|118.25,-8.3 119.1,-8.75 116.8,-9 118.25,-8.3|106.05,-1.65 106.65,-3.05 105.2,-1.9 105.6,-1.55 106.05,-1.65|21.6,78.6 24.9,77.75 20.95,77.45 21.65,77.9 20.25,78.5 21.6,78.6|23.85,35.55 26.3,35.3 24.8,34.95 23.85,35.55|34.45,35.6 33,34.55 32.3,34.95 34.45,35.6|12.55,55.8 11.85,54.75 11,55.7 12.55,55.8|151.9,-4.3 152.1,-5.45 150.45,-6.25 148.35,-5.65 150.1,-5 150.75,-5.5 151.9,-4.3|127.3,-8.4 123.6,-10.25 125.2,-8.65 127.3,-8.4|97.65,80.15 100.05,79.8 99.05,79.3 99.45,78.85 93.05,79.5 97.65,80.15|102.9,79.25 102.4,78.85 105.3,78.5 99.3,78.05 101.6,79.35 102.9,79.25|140.05,75.85 145.35,75.55 144,75.05 142.3,75.7 143.15,74.95 139.1,74.65 137,75.25 137.25,75.75 140.05,75.85|142.2,73.9 143.45,73.25 139.7,73.4 142.2,73.9|126,9.3 126.2,9.3 126.2,6.3 125.8,7.35 125.35,5.6 124.1,6.4 124.2,7.4 123.65,7.8 123.4,7.4 122.6,7.75 122.15,6.95 121.9,7.05 122.25,7.95 123.45,8.7 123.85,8.45 123.8,8.05 124.4,8.6 124.75,8.55 124.85,8.95 125.5,9 125.45,9.75 126,9.3|121.1,18.6 121.85,18.3 122.25,18.45 122.15,17.65 122.5,17.1 121.4,15.3 121.75,14.15 122.2,13.95 122.65,14.3 123.1,13.75 123.3,14.05 123.8,13.85 123.55,13.65 123.8,13.1 124.15,13.05 124.05,12.55 123.95,12.9 123.3,13.05 122.6,13.9 122.6,13.2 121.8,13.95 121.35,13.65 120.65,13.8 120.95,14.65 120.6,14.9 120.45,14.45 120.1,14.85 119.75,16.25 120.35,16.1 120.6,18.5 121.1,18.6|133.45,-0.75 135.1,-3.35 137.9,-1.5 144.5,-3.85 145.75,-5.4 147.8,-6.3 146.95,-6.9 148.6,-9.05 150.85,-10.25 147.75,-10.05 146.05,-8.1 144.5,-7.55 142.2,-8.2 143.4,-8.75 142.65,-9.35 141.15,-9.2 140.1,-7.9 138.95,-8.25 138.35,-5.7 133.95,-3.8 133.85,-3.05 132.95,-4.1 132,-2.85 133.9,-2.1 132.3,-2.25 131,-1.4 131.25,-0.85 133.45,-0.75|124.9,1 123.75,0.3 120.2,0.25 120.65,-1.35 123.45,-0.8 121.35,-1.9 122.85,-4.4 121.6,-4.75 120.65,-2.65 120.45,-5.6 119.55,-5.6 118.8,-2.7 120.25,0.95 123.85,0.85 125,1.7 124.9,1|107.35,-6 108.7,-6.8 112.55,-6.95 114.4,-7.8 114.6,-8.75 106.45,-7.35 105.25,-6.75 106.05,-5.9 107.35,-6|96.5,5.25 97.55,5.2 98.3,4.1 99.75,3.2 100.55,2.2 100.9,1.95 100.85,2.25 101.05,2.25 102.4,0.85 102.95,0.65 103,0.4 102.55,0.2 103.5,0.5 103.8,0.05 103.45,-0.2 103.45,-0.6 104.35,-1.05 104.5,-1.8 106.05,-3.2 105.75,-5.8 104.6,-5.9 101.6,-3.15 100.3,-0.85 99.15,0.35 98.6,1.85 97.7,2.35 96.95,3.6 95.5,4.75 95.3,5.6 96.5,5.25|116.8,6.7 117.25,6.95 117.7,6.35 117.5,5.9 118,6.05 117.95,5.7 118.35,5.8 119.25,5.35 119.15,5.1 118.25,5 118.55,4.4 117.5,4.15 117.8,3.7 117.05,3.6 118.05,2.3 117.8,2.05 118.45,1.4 118.9,0.9 117.9,1.1 116.25,-3.15 114.7,-4.15 114.35,-3.25 110.25,-2.95 109.95,-1.75 109.95,-1.2 109.25,-0.8 109.25,0.05 108.95,0.35 108.95,1.15 109.4,1.9 111.2,1.4 111.05,1.65 111.5,2.75 113,3.15 114,4.55 115.45,4.95 115.4,5.4 115.9,5.6 116.75,7 116.8,6.7|67.75,76.25 61.35,75.3 56.65,73.3 53.75,73.75 56.15,74.5 55.9,75.15 61.2,76.3 67.65,77 68.95,76.7 67.75,76.25|55.3,73.3 56.45,73.2 55.3,71.95 57.6,70.75 53.7,70.8 54.15,71.1 53.4,71.55 51.45,71.8 53.25,73.2 55.3,73.3|142.75,54.4 144.7,48.65 143.1,49.2 142.55,47.75 143.6,46.35 142.6,46.7 142.1,45.9 141.65,52.25 142.75,54.4|143.8,44.1 145.35,44.35 145.85,43.4 143.25,42 140.5,42.55 141.15,41.8 140.05,41.45 139.85,42.6 141.4,43.3 141.65,45.4 143.8,44.1|141.25,41.35 142,39.45 140.35,35.2 139.8,34.95 139.85,35.65 138.2,34.6 136.8,35.05 135.7,33.5 134.75,34.75 130.9,34 132.9,35.5 135.9,35.6 136.85,37.4 137.25,36.75 138.3,37.2 139.8,38.9 139.95,40.65 141.25,41.35|134.35,34.25 134.2,33.25 132.8,32.75 132.05,33.35 134.35,34.25|131.2,33.6 132,32.9 130.7,31 130.8,31.7 130.15,31.4 130.55,32.85 129.75,32.55 129.6,33.25 131.2,33.6|121,22.6 120.75,21.95 120.1,23.1 120.15,23.65 121.05,25.05 121.6,25.3 121.95,24.95 121,22.6|110.9,20 111,19.65 110.8,19.55 110.65,19.3 110.45,18.75 110,18.4 109.5,18.2 108.7,18.55 108.65,19.3 109.3,19.75 109.2,19.75 109.25,19.9 110.2,20.05 110.6,20 110.65,20.15 110.9,20|80,9.8 81.85,7.3 80.75,6 79.85,6.85 80,9.8|20.9,80.25 27.2,79.9 22.9,79.25 18.35,79.85 20.9,80.25|16.8,79.9 21.4,78.75 19.15,78.4 16.7,76.6 14,77.5 16.9,77.9 13.7,78.05 16.8,78.65 13.15,78.25 10.7,79.75 14.6,79.8 16.35,79 15.85,79.7 16.8,79.9|9.65,40.9 9.55,39.15 8.65,38.95 8.2,40.85 9.65,40.9|9.5,42.8 9.2,41.4 8.55,42.35 9.5,42.8|15.6,38.2 15.1,36.7 12.45,37.8 15.6,38.2|-3.1,58.5 -4.15,57.6 -1.8,57.45 -3.3,56.35 -2.65,56.25 -3.8,56.1 -1.65,55.55 -0.1,54.1 0.1,53.6 -0.65,53.7 0.05,52.9 1.65,52.75 0.4,51.45 1.4,51.2 -5.6,50.05 -2.45,51.75 -5.15,51.75 -4,52.55 -4.7,52.8 -4.25,53.15 -2.75,53.3 -2.85,54.15 -3.55,54.45 -3.05,54.95 -5.05,54.75 -4.6,55.95 -5.75,55.35 -5.2,56.75 -6.15,56.7 -5,58.55 -3.1,58.5|-7.2,55.05 -5.45,54.5 -6.35,54 -6.3,52.25 -10.1,51.6 -9.6,51.85 -10.35,52.2 -8.8,52.7 -9.9,52.55 -8.95,53.2 -10.1,53.4 -10.05,54.25 -7.2,55.05|180,69 184.65,67.7 185.95,66.25 185.45,67.1 186.3,67.15 190.25,66.05 187.2,65.7 187.8,65.05 186.85,64.3 181.6,65.5 180.85,66.35 179.45,64.8 174.55,64.7 178.25,64.35 179.55,62.75 179.1,62.3 177,62.8 170.35,59.95 169.25,60.6 163.75,60.05 161.95,58.1 163.25,57.8 162.75,57.25 163.35,56.25 162.1,56.1 162.1,54.75 160.05,54.2 160,53.15 158.45,53.05 158.1,51.8 156.75,50.95 155.55,55.2 156,56.7 156.85,57.8 163.7,60.9 164.2,62.3 165.4,62.45 164.4,62.7 160.15,60.65 160.3,61.9 157.1,61.7 154.3,59.85 155.15,59.2 151.35,58.9 152.15,59.3 149.65,59.75 142.6,59.25 135.25,54.95 136.8,54.6 136.7,53.8 137.65,54.3 137.25,53.55 139.8,54.25 141.4,53.3 140.85,53.1 141.5,52.2 140.1,48.4 135.5,43.85 133.15,42.7 131.8,43.25 129.75,41.7 129.7,40.85 127.55,39.8 129.4,37.05 129.2,35.2 126.55,34.3 126.65,37.8 124.7,38.15 125.55,38.7 124.35,40 121.15,38.75 122.25,40.5 121.85,40.95 117.8,39.15 117.65,38.4 118.95,38.05 119,37.3 119.75,37.15 120.15,37.5 122.65,37.4 121.15,36.65 120.8,36.65 120.65,36.15 120.1,36.15 120.3,36 119.15,34.85 120.25,34.25 120.85,32.65 121.85,31.8 120.5,32.1 120.05,31.95 120.7,32 121.9,30.9 120.2,30.25 121.25,30.3 122.1,29.85 121.5,29.5 121.95,29.5 121.9,29.15 121.45,29.15 121.7,28.95 121.6,28.3 120.75,28 120.1,26.65 119.6,26.8 119.9,26.35 119.15,26.1 119.6,26 119.6,25.4 119.2,25.45 119.3,25.25 119,25.2 118.65,24.6 117.85,24.45 118.05,24.25 117.35,23.6 116.9,23.65 116.45,22.95 115.5,22.7 115.2,22.8 114.85,22.6 114.65,22.75 114.55,22.55 114.25,22.55 114.35,22.4 114.25,22.3 113.9,22.4 114,22.5 113.6,22.85 113.6,23.15 113.5,23.1 113.35,22.9 113.55,22.6 113.55,22.2 113.15,22.1 113.1,22.2 112.95,21.9 112.8,21.95 112.6,21.8 112.35,22 112.4,21.8 112.3,21.75 111.95,21.85 111.6,21.55 111,21.5 110.55,21.2 110.4,21.35 110.15,20.95 110.2,20.85 110.35,20.85 110.3,20.65 110.5,20.5 110.35,20.3 109.95,20.3 109.9,20.4 109.95,20.45 109.65,20.9 109.7,21.15 109.95,21.5 109.7,21.55 109.5,21.7 109.55,21.55 109.1,21.45 109.1,21.6 108.75,21.65 108.6,21.9 108.5,21.9 108.5,21.65 108.3,21.7 108.25,21.55 107.8,21.5 107.4,21.3 107.35,21.05 107.15,20.95 106.7,21 106.75,20.75 106.55,20.55 106.5,20.3 106,19.95 105.6,18.95 105.9,18.5 106.5,17.95 106.5,17.7 106.35,17.75 107.85,16.3 108.05,16.35 108.8,15.4 109.3,13.85 109.25,13.3 109.4,12.95 109.45,12.6 109.35,12.75 109.2,12.65 109.3,12.4 109.2,12.4 109.25,11.95 109.2,12 109.2,11.75 109.05,11.6 109,11.35 108.8,11.3 107.25,10.4 107,10.65 106.95,10.4 106.6,10.45 106.75,10.3 106.45,10.3 106.8,10.1 106.6,9.85 106.15,10.2 106.55,9.65 105.85,10 106.15,9.4 104.75,8.6 105.1,10 104.25,10.55 103.6,10.55 103.55,11.15 103.15,10.9 102.65,12.15 101.85,12.65 100.9,12.65 100.95,13.35 100.9,13.45 100,13.35 100,12.15 99.15,10.3 99.25,9.25 99.85,9.3 100.4,7.2 101.5,6.85 103.4,4.85 103.45,2.95 104.3,1.5 104,1.6 103.5,1.35 101.3,2.9 100.7,3.95 100.1,6.45 98.7,8.25 98.3,8.25 98.7,10.2 98.5,10.1 98.45,10.7 98.9,11.7 98.65,11.75 98.55,13.15 98.25,13.95 98.1,13.7 97.8,14.85 97.7,16.55 97.4,16.5 96.85,17.4 96.75,16.7 96.45,16.5 96.2,16.75 96.3,16.45 95.4,15.7 95.35,16.1 95.2,15.85 94.95,15.8 94.9,16.2 94.65,15.9 94.7,16.5 94.25,16 94.6,17.55 94.05,19.3 93.95,18.9 93.5,19.35 94,19.45 93.7,19.9 93.25,20.05 93.15,19.85 93.05,20.4 92.85,20.2 92.3,20.8 91.85,22.35 91.5,22.9 90.95,22.6 90.6,23.6 90.25,23.45 90.6,23.25 90.6,22.35 90.25,21.85 90.2,22.15 89.9,22.1 90,22.45 89.55,21.75 89.5,22.3 89.35,21.7 89.05,22.1 89.05,21.65 88.75,21.6 88.65,22.1 88.6,21.65 88.1,21.65 88.2,22.15 87.95,22.35 88.15,22.1 87.95,21.85 86.85,21.25 86.75,20.3 86.2,19.9 85.25,19.75 85.45,19.65 82.25,16.55 80.3,15.7 79.85,10.3 78.95,9.55 79.4,9.2 77.5,8.1 73.35,16.45 72.8,22.25 72.2,22.25 72,21.15 70.5,20.85 68.95,22.3 70.5,23.1 68.8,23.05 68.8,23.85 67.55,23.9 66.45,25.6 61.4,25.1 57.8,25.65 56.75,27.15 54.65,26.5 51.6,27.85 50.05,30.2 48,30 47.7,29.4 50.15,26.65 50.75,24.85 51.55,25.9 51.3,24.35 54.15,24.15 56.4,26.35 56.65,24.45 59.8,22.3 57.85,20.25 57.8,19 55.05,17.05 43.95,12.6 42.3,17.45 39.25,20.95 38.45,23.7 34.6,28.05 34.95,29.55 34.2,27.75 32.45,29.95 39.5,15.55 43.35,12.35 42.55,11.5 44.95,10.45 50.8,12 51.4,10.4 39.25,-4.65 40.85,-14.8 34.65,-19.7 35.45,-24.15 27.85,-33.05 20,-34.8 18.35,-34.2 11.8,-18 13.85,-11.05 13.05,-5.85 8.7,-0.6 9.7,4.05 3.7,6.6 -7.65,4.35 -14.45,10.25 -15.5,11.4 -15.1,11.95 -16.8,12.45 -16.75,13.45 -15.45,13.45 -16.45,13.35 -17.55,14.75 -16.05,17.9 -16.95,21.9 -14.4,26.25 -10.2,29.4 -9.25,32.55 -6.9,33.95 -5.9,35.8 -1.9,35.1 1.25,36.5 9.7,37.35 11.15,36.85 10.3,33.75 15.2,32.4 15.7,31.45 18.95,30.3 20,30.8 20.1,32.2 21.7,32.95 29.05,30.85 31.1,31.6 33.65,31.15 36,34.55 36.2,36.8 32.8,36.05 31.25,36.8 29.7,36.15 27.55,36.7 28.25,37.05 27.25,37 27.25,38 26.3,38.3 27.15,38.45 26.2,40 33.4,42 38.4,40.95 41.75,41.8 41.4,42.75 36.65,45.15 39.2,47.25 35.25,46.45 35,45.7 36.4,45.05 33.9,44.4 32.5,45.4 33.6,46.1 31.85,46.3 32.6,46.6 31.75,47.2 31.85,46.65 28.95,44.95 27.5,42.45 28.95,41 26.2,40.05 26.8,40.65 25.1,41 23.75,40.75 23.95,39.95 22.65,40.5 23.35,39.2 22.55,38.85 24.05,37.75 23.05,37.9 23.15,36.45 22.5,36.45 21.1,37.9 23.2,38.15 21.1,38.4 19.3,40.4 19.6,41.8 13.2,45.75 12.25,45.45 12.4,44.2 18.45,40.2 16.95,40.45 16.5,39.75 17.15,39 16.05,37.95 15.7,40 8.75,44.4 6.1,43.05 3.25,43.2 3.25,41.95 0.7,40.8 -0.35,39.5 0.2,38.75 -2.1,36.8 -5.65,36.05 -6.85,37.3 -9,37.05 -9.2,43.15 -7.7,43.75 -2,43.35 -1.1,45.55 -0.55,45 -1.75,47.2 -4.7,48.55 -1.4,48.65 -1.85,49.7 0.4,49.45 1.75,50.95 4.2,51.4 3.45,51.55 4.3,51.45 5.55,53.25 9.8,53.55 8.15,55.6 8.15,56.6 9.2,56.7 8.6,57.1 10.6,57.75 10.3,56.6 10.95,56.45 9.6,55.5 9.85,54.45 14.6,53.65 13.85,54.15 18.1,54.85 19.4,54.4 21.1,55.6 20.6,55 21.2,54.95 21.75,57.55 24.4,57.25 24.55,58.35 23.5,59.2 30.15,59.9 28.5,60.7 23,59.8 21.45,60.6 21.55,63.2 25.35,65 24.65,65.85 22.4,65.85 20.75,63.85 17.4,62.5 17.25,60.7 18.95,59.75 16.2,58.65 16.95,58.5 16,56.2 13.3,55.35 10.6,59.75 8.15,58.15 5.6,58.6 6.4,59.55 5.25,59.55 7,60.5 5.15,59.65 5.65,60.7 5,61.05 7.6,61.2 5.1,61.2 4.95,61.9 6.75,61.85 5.15,62.15 8.6,62.85 8.65,63.6 10.75,63.45 11.45,64 9.6,63.8 12.75,65.2 12.1,65.35 12.8,66.1 14.05,66.3 13.2,66.65 15.4,67.2 14.45,67.25 15.6,67.35 14.8,67.8 17.55,68.45 16.5,68.55 18.25,69.45 23.35,70 24.75,71 25.8,70.8 25.05,70.1 28.15,71.05 28.2,70.25 28.85,70.85 30.95,70.4 28.8,70.15 29.7,69.75 32,69.95 33.15,69.05 35.85,69.2 40.95,67.7 41.2,66.85 38.65,66.05 31.9,67.15 34.7,65.95 35.05,64.45 37.45,63.8 38.05,64.1 36.9,65.15 39.75,64.6 40.45,64.8 39.8,65.6 42.2,66.5 44.1,66 44.2,68.25 43.35,68.65 45.9,68.5 46.7,67.85 44.9,67.4 46.5,66.8 53.8,69 54.5,69 53.25,68.25 59.05,69 59.75,68.35 60.95,69 60.15,69.6 60.9,69.85 68.5,68.35 69.15,68.95 66.9,69.55 67.3,70.75 66.65,71.1 69.4,72.95 71.5,72.9 72.8,72.7 71.85,71.45 72.7,70.95 72.6,68.95 73.6,68.5 71.55,66.7 69,66.8 72.05,66.25 74.75,67.75 74.4,68.4 75.1,68.85 76.45,69 77.2,67.8 78.9,67.6 77.6,67.75 77.65,68.9 73.8,69.2 74.35,70.6 73.1,71.45 75,72.15 74.8,72.8 75.6,72.6 75.75,71.25 79,70.95 76.05,71.9 78.5,72.4 83.1,71.7 82.15,70.6 83,70.9 83.1,70.1 83.75,70.55 83.55,71.7 80.85,72.5 80.6,73.55 86.9,73.9 85.8,73.45 86.7,73.1 85.95,73.45 87.55,73.8 85.8,74.65 87,75.15 93.25,76.1 99.55,75.8 98.85,76.5 101.6,76.45 101,77 104,77.75 106.05,77.4 104.2,77.1 107.45,76.95 106.4,76.5 111.1,76.7 113.85,75.9 112.45,75.85 113.75,75.45 112.9,75 105.15,72.8 110.25,74 113.05,73.9 113.65,72.65 114.05,73.6 122.55,72.9 124.55,73.75 129.1,73.1 128.4,72.55 129.3,72.1 127.75,72.4 131,70.75 132.65,71.95 140,71.5 139.35,71.95 140.2,72.2 139.15,72.35 140.8,72.9 146.85,72.3 145.2,71.7 149.5,72.15 150,71.9 148.95,71.7 152.5,70.85 158.7,70.95 160.9,69.6 160.85,68.55 163.2,69.7 167.85,69.75 170.55,68.85 170.5,70.1 180,69|50.7,46.95 47.45,45.7 46.7,44.45 50.35,40.3 48.95,39.1 49.1,37.65 51.75,36.6 53.95,36.8 53.85,38.95 52.75,40.4 52.95,41.05 54.7,41.05 53.75,42.15 52.85,41.2 52.6,42.75 50.25,44.4 51.55,44.55 51.4,45.35 53.2,45.35 53.15,46.65 50.7,46.95|-15.55,66.25 -14.6,66.4 -15.1,66.1 -13.6,65.05 -18.65,63.4 -22.65,63.85 -21.6,64.65 -24,64.85 -21.85,65.45 -24.45,65.5 -22.45,65.9 -22.9,66.45 -21.15,65.25 -20.2,66.1 -15.55,66.25|110.4,21.1 110.5,21.1 110.5,20.95 110.3,21 110.4,21.1|107.6,21.2 107.4,21.1 107.5,21.25 107.6,21.2|107.5,20.95 107.4,20.9 107.55,21.05 107.5,20.95|112.8,21.6 112.7,21.7 112.8,21.75 112.85,21.75 112.8,21.6|114,22.2 113.85,22.25 114.05,22.35 114,22.2|15.75,68.55 14.25,68.2 15.95,69.3 15.75,68.55|-29.95,83.55 -25.8,83.25 -32.05,83 -21.7,82.7 -29.9,82.05 -21.35,82.05 -23.1,80.8 -19.65,81.65 -11.45,81.45 -20.15,80 -19,79.2 -21.15,78.65 -21.75,77.7 -19.5,77.7 -20.45,77.45 -18.35,76.9 -22.6,76.7 -19.85,76.1 -19.5,75.2 -22.25,75.1 -19.25,74.35 -22,74.55 -22.35,74.05 -20.65,73.45 -25.5,73.85 -24.8,73.5 -27.55,73.15 -22.05,72.9 -22.3,72.1 -24.65,73.05 -26.65,72.7 -24.8,72.9 -25.1,72.35 -21.95,71.75 -22.5,71.4 -21.75,71.5 -21.5,70.55 -27.1,71.65 -25.75,71.2 -29.05,70.45 -22.3,70.05 -26.5,68.7 -32.35,68.45 -34.65,66.45 -37.75,65.6 -37.3,66.3 -38.15,66.4 -38.2,65.7 -40.15,65.55 -41.1,65.05 -40.2,64.5 -41.6,64.3 -40.55,63.75 -42.95,62.7 -42.1,61.85 -43.05,60.5 -43.9,60.6 -43.1,60.05 -43.9,59.8 -46.05,60.6 -45.85,61.2 -48.2,60.75 -49.3,61.6 -48.85,62.1 -50.3,62.45 -49.8,63.05 -51.55,64 -50.25,64.2 -51.7,64.2 -50.1,64.7 -50.95,65.2 -51.9,64.2 -52.55,65.35 -51.1,65.8 -53.4,66.05 -51.25,66.9 -53.6,66.15 -52.4,66.9 -53.8,67.4 -50.6,67.55 -53.75,67.55 -51.15,68.4 -53.05,68.6 -50.3,69.15 -51.1,69.2 -50.3,70.05 -54.55,70.7 -50.7,70.4 -53,71.2 -51.8,71.7 -53.45,71.6 -53.65,72.35 -53.95,71.45 -55.6,71.55 -54.75,72.85 -58.5,75.7 -68.3,76.1 -69.5,76.4 -68.1,76.65 -71.15,77.05 -66.3,77.55 -72.8,78.2 -65.8,79.15 -64.2,80.1 -67,80.4 -61.45,81.15 -60.45,81.9 -56.6,81.35 -59.25,82 -54.55,82.35 -53.55,81.65 -53,82.3 -49.55,81.9 -50.95,82.4 -50.05,82.45 -44.75,81.8 -44.35,82.45 -45.55,82.75 -41.35,82.75 -46.15,83.05 -29.95,83.55';LD.split('|').forEach(r=>{r.split(' ').forEach((p,i)=>{const [a,b]=p.split(',').map(Number);i?LAND.lineTo(a,-b*1.25):LAND.moveTo(a,-b*1.25)});LAND.closePath()});
+const KAR=[102.8,47.2],WAR=[ // tuyến chinh phục: bắt đầu, kết thúc (tỷ lệ đoạn), điểm
+ [0,.55,[KAR,[88,46],[67,39.6]]],[.5,.95,[[67,39.6],[55,36],[44.4,33.3]]],[.35,.8,[[80,46],[55,53],[31,50.4]]],[.78,1,[[31,50.4],[25,49],[19.5,47.5]]],[.1,.5,[KAR,[110,44],[116,39.9]]],[.5,1,[[112,38],[107,33],[101,27]]]];
+const SHARD=['M0,0 L-130,-88 L-118,-40 L-165,-38 L-140,-10 L-172,12 L-150,38 L-118,40 L-130,88Z','M-165,-38 L-335,-31 L-310,-8 L-345,10 L-322,32 L-150,38 L-172,12 L-140,-10Z','M-335,-31 L-560,-12 L-530,0 L-560,14 L-322,32 L-345,10 L-310,-8Z'];
+const scene1=t=>{const c2=cue(0,'Nhưng khi'),c3=cue(0,'họ thua'),c5=cue(0,'mà vì'),c6=cue(0,'cái dạ');
+ const cam=kf(t,V?[[0,100,42,11],[2,94,42,11.5],[c2-1,42,34,12],[c2+.2,46,34,12],[c3-.4,105.8,22.95,46]]:[[0,72,40,10.4],[c2-.4,62,40,11],[c3-.4,105.8,22.96,42]]);
+ const [lon,lat,k]=cam,cx=W/2,cy=V?H*.36:H*.5,X=a=>cx+(a-lon)*k,Y=b=>cy-(b-lat)*1.25*k;
+ rect(0,0,W,H,grad(0,H,'#b7a072','#a68c5c'));scales(0,H,t,INK,1.6,.22,60);
+ g.save();g.translate(cx-lon*k,cy+lat*1.25*k);g.scale(k,k);g.lineJoin='round';for(const [w,a] of [[34,.10],[20,.14],[9,.2]]){g.lineWidth=w/k;g.strokeStyle=`rgba(27,21,18,${a})`;g.stroke(LAND)}
+ g.fillStyle=PAPER;g.fill(LAND,'evenodd');g.save();g.clip(LAND,'evenodd');
+ const grow=(a,b,r,s,e)=>{const p=pr(t,s,e);if(p<=0)return;g.beginPath();for(let i=0;i<=70;i++){const q=i/70*6.283,z=r*p*(.85+.22*Math.sin(q*3+a)+.1*Math.sin(q*7+b));g.lineTo(a+Math.cos(q)*z*1.25,-b*1.25+Math.sin(q)*z)}g.fill()};
+ const D=c2-.6;g.fillStyle='#d58a68';[[...KAR,17,.0,.3],[88,48,14,.12,.4],[72,45,13,.25,.5],[60,38,11,.4,.7],[48,35,8,.6,.92],[60,54,13,.45,.75],[42,52,11,.6,.9],[29,50,8,.75,.98],[116,42,13,.2,.5],[125,46,9,.35,.6],[110,34,10,.45,.8],[102,28,6.5,.75,1],[112,28,7,.8,1.02]].forEach(q=>grow(q[0],q[1],q[2],q[3]*D,q[4]*D+1.2));
+ g.restore();g.lineWidth=3/k;g.strokeStyle=INK;g.stroke(LAND);g.restore();
+ const far=1-pr(t,c2+.2,c3-1);
+ alpha(far,()=>{for(const [a,b,q] of WAR)brush(q.map(p=>[X(p[0]),Y(p[1])]),pr(t,a*D,b*D+.3),V?20:16,V?13:11,RED);
+  for(const [n,a,b,s,dy] of [['Karakorum',...KAR,0,-22],['Baghdad',44.4,33.3,.92,46],['Kyiv',31,50.4,.78,-30],['Hungary',19.5,47.5,.97,V?52:46],['Đại Đô',117,39.9,.48,-24]])alpha(pr(t,s*D,s*D+.5),()=>{ci(X(a),Y(b),7,INK);txt(n,X(a),Y(b)+dy,30,INK,{k:PAPER,w:800})})});
+ if(t<c2)alpha(1-pr(t,3.6,4.4),()=>{txt('Thế kỷ 13',V?W/2:150,V?300:112,V?84:72,INK,{a:V?'center':'left',k:PAPER})});
+ /* Đại Việt */
+ const dv=pr(t,c3-1.3,c3-.4),dx=W/2,dy=V?H*.43:H*.615,R=V?95:128,hit=c3+.15,sh=t>hit&&t<hit+.5?Math.sin(t*90)*9*(1-(t-hit)/.5):0;
+ if(dv>0){disc(dx+sh,dy,R*mix(.3,1,dv),t*.12,dv);alpha(dv,()=>txt('Đại Việt',dx,dy+R+58,60,INK,{k:PAPER}));
+  const land=[[W*.2,H*.27],[W*.5,H*.2],[W*.8,H*.27]],lv=[[W*.5,H*.185],[W*.5,H*.25],[W*.5,H*.315]];
+  if(t<hit){const p=Math.pow(cl((t-(hit-1.1))/1.1),2.4),a=Math.PI*.5+.22,y=mix(-60,dy-R+6,p);at(dx+(1-p)*150+18,y,1.06,a,()=>SHARD.forEach(d=>pl(d,RED,0,0)))}
+  else SHARD.forEach((d,i)=>{const j=[2,1,0][i],p=pr(t,hit+i*.12,hit+.9+i*.25),e=(V?lv:land)[j],a0=Math.PI*.5+.22,off=[-85,-240,-440][i],sx=dx+18+Math.cos(a0)*off*1.06,sy=dy-R+6+Math.sin(a0)*off*1.06,s=V?.62:1;const cxs=[-85,-240,-440][i];
+   at(mix(sx,e[0]-(V?170:0),p),mix(sy,e[1],p)-Math.sin(p*3.14)*60,mix(1.06,V?.62:.86,p),mix(a0,[.5,-.28,.2][i]+(i==1?6.283:0),p),()=>{g.translate(-cxs,0);pl(d,RED,0,0)});
+   const q=pr(t,hit+.7+j*.75,hit+1+j*.75);if(q>0)alpha(q,()=>at(e[0]+(V?90:0),e[1]+(V?34:148),mix(1.7,1,q),0,()=>txt(['1258','1285','1288'][j],0,0,V?96:104,INK,{k:PAPER})))});
+  if(t>hit&&t<hit+.9)for(let i=0;i<26;i++){const u=(t-hit)/.9,a=rnd(i)*6.3,q=60+rnd(i+3)*330*Math.sqrt(u);at(dx+Math.cos(a)*q,dy-R+Math.sin(a)*q*.8+u*u*120,1-u,a*3+u*5,()=>fl('M-14,-5 L12,-9 L16,6 L-8,9Z',i%3?RED:INK))}}
+ /* bát cơm úp */
+ const bw=pr(t,c5+.2,c5+1.3);if(bw>0){alpha(bw*.93,()=>rect(0,0,W,H,INK));const by=V?H*.38:H*.5,tip=pr(t,c6-.35,c6+.35)*2.2,left=1-pr(t,c5+1.4,c6+.2);
+  alpha(bw,()=>{ci(W/2,by-10,V?330:300,'#4a1a13');at(W/2,by+(tip>1?20:0),1.5,tip,()=>{if(left>.02){g.save();g.beginPath();g.rect(-140,-200,280,186);g.clip();g.beginPath();g.ellipse(0,-14,118,96*left,0,0,7);g.fillStyle=LITE;g.fill();for(let i=0;i<50;i++)at((rnd(i)-.5)*200,-20-rnd(i+7)*76*left,1,rnd(i)*3,()=>fl('M-6,0 Q0,-4 6,0 Q0,4 -6,0Z',WASH));g.restore()}
+   pl('M-126,-14 L126,-14 Q118,70 44,92 L44,108 L-44,108 L-44,92 Q-118,70 -126,-14Z',WASH,5,3,INK);g.beginPath();g.ellipse(0,-14,126,18,0,left>.1?0:0,left>.1?3.14:7);g.fillStyle=left>.1?WASH:'#2a211b';g.fill();g.lineWidth=4;g.strokeStyle=INK;g.stroke();st('M-108,24 Q0,58 108,24',RED,6);for(let i=-3;i<4;i++)ci(i*24,60-Math.abs(i)*4,5,RED)});
+   for(let i=0;i<70;i++){const s=c5+1.2+rnd(i)*(c6-c5-.9),u=(t-s)/1.1;if(u>0&&u<1)at(W/2+(rnd(i+2)-.5)*330+(rnd(i+4)-.5)*160*u,by-30+u*u*430,1.6,i+u*4,()=>fl('M-7,0 Q0,-5 7,0 Q0,5 -7,0Z',LITE))}
+   const q=pr(t,c6,c6+.35);if(q>0)at(W/2,by-(V?230:215),mix(1.8,1,q),0,()=>alpha(q,()=>txt('Cái dạ dày',0,0,V?120:130,LITE,{k:RED,lw:16})))})}};
+
+/* ───────── Cảnh 2: Thăng Long bỏ trống, rồi đoàn thuyền lương ───────── */
+const scene2=t=>{const a1=cue(1,'quân Mông'),a2=cue(1,'nhưng lại'),a3=cue(1,'Không cướp'),b0=cue(1,'Đến lần')-.4,b2=cue(1,'ông tung'),b3=cue(1,'đồng thời');
+ if(t<b0){const gy=V?H*.5:H*.75,px=t*24,z=V?1.12:1,heat=pr(t,a3,a3+3);
+  rect(0,0,W,H,grad(0,gy,'#d8c497','#e9d8b4'));alpha(heat*.6,()=>rect(0,0,W,H,grad(0,gy,'#a9402a','#e3b46f')));
+  const sx=V?W*.5:W*.62,sy=V?H*.09:H*.24;alpha(.35+heat*.4,()=>g.drawImage(EMB,sx-280,sy-280,560,560));ci(sx,sy,mix(54,84,heat),RED,4);
+  /* thành xa */at(-px*.12+(V?120:260),gy-150,z,0,()=>{fl('M-200,120 L-200,0 L980,0 L980,120Z','#b09a6e');for(let i=0;i<30;i++)rect(-200+i*40,-16,24,18,'#b09a6e');fl('M150,0 L150,-74 L450,-74 L450,0Z','#a18a5f');fl('M96,-62 Q150,-84 170,-140 L430,-140 Q450,-84 504,-62Z M186,-138 L186,-176 L414,-176 L414,-138Z M140,-168 Q190,-186 206,-226 L394,-226 Q410,-186 460,-168Z','#8a7551');fl('M262,120 L262,36 Q300,-4 338,36 L338,120Z','#6d5c43')});
+  fog(t,gy-120,170,5,.75);
+  for(let i=0;i<7;i++)house(i*330-px*.4+40,gy-34,.8*z,i+20,{far:1});fog(t+40,gy-60,150,6,.62);
+  rect(0,gy-12,W,H-gy+12,grad(gy,H,'#b39a69','#6d5a3e'));g.save();g.globalAlpha=.35;for(let i=0;i<46;i++){const x=((rnd(i)*2600-px*(.8+rnd(i+1)*.5))%2600+2600)%2600-300,y=gy+10+rnd(i+5)*(H-gy);st(new Path2D(`M${x},${y} q60,-8 ${90+rnd(i)*120},2`),INK,2.5)}g.restore();
+  for(let i=0;i<6;i++){const x=i*480-px+(V?-20:120);house(x,gy+34,1.32*z,i*2.3+1);if(i%2)jar(x+260*z,gy+66,1.1,1.5);else{jar(x+250*z,gy+60,1);at(x+320*z,gy+72,1,.2,()=>{pl('M-40,-24 L40,-24 L28,4 L-28,4Z','#a88f5c',3);st('M-34,-14 L34,-14 M-30,-4 L30,-4',INK,2)})}}
+  /* kỵ binh vào phố không */[[0,1.18,70,0],[1.4,1.02,34,-260],[2.6,.9,14,-450]].reverse().forEach(([d,s,y,ox])=>{const p=pr(t,a1+d-.6,a2+1.2+d),x=mix(-260,W*(V?.62:.5)+ox*(V?.7:1),p);horse(x,gy+y+(V?90:30),s*(V?1:1),t,p<.99&&p>0?1:0)});
+  fog(t+90,gy+100,190,7,.42+heat*.1,FOG,46);
+  bamboo(-px*1.7+(V?1700:1950),H*(V?1:.98),V?2.2:1.25,t,2);bamboo(-px*1.7+(V?-900:2950),H*(V?1:.98),V?2.4:1.3,t,5);bamboo(-px*1.7+(V?-60:50),H*(V?1:.98),V?2:1,t,8);
+  if(heat>0)for(let i=0;i<7;i++)alpha(heat,()=>crow(((t*70+i*230)%(W+300))-100,(V?H*.24:H*.17)+Math.sin(t+i*2)*36+i*13,1+rnd(i)*.5,t+i));
+  /* kho lương */const k=pr(t,a2-.4,a2+.3),n=Math.round(100*(1-pr(t,a2+.6,a3+1.6)));
+  if(k>0){const x=V?W*.5:W-270,y=V?H*.365:330;at(x,y,mix(.8,V?.98:1.1,k),0,()=>alpha(k,()=>{pl('M-150,-176 L152,-180 L148,132 L-154,128Z',PAPER,5,3);const b='M-72,-60 L72,-60 L60,66 L-60,66Z';fl(b,'#3a2f26');g.save();g.clip(P(b));rect(-80,66-126*n/100,160,130,'#d0a24c');for(let i=0;i<40;i++)if(rnd(i+3)*126<126*n/100-6)at((rnd(i)-.5)*140,62-rnd(i+3)*126,1,i,()=>fl('M-6,0 Q0,-4 6,0 Q0,4 -6,0Z',BRN));g.restore();st(b,INK,5);st('M-70,-28 L70,-28 M-66,6 L66,6 M-62,38 L62,38',INK,2.5);pl('M-104,-56 Q-50,-78 0,-128 Q50,-78 104,-56 Q0,-42 -104,-56Z','#a88f5c',5);st('M0,-124 L-50,-60 M0,-124 L0,-52 M0,-124 L50,-60',INK,2.5);txt('Kho lương',0,-140,34,INK);const z=n==0?1+.06*Math.sin(t*6):1;at(0,116,z,0,()=>txt(n+'%',0,0,52,n?INK:RED))}))}
+  tag(t<a1?'1258 và 1285':'Thăng Long',t<a1?'':'vườn không nhà trống',t,t<a1?0:a1,t<a1?a1:b0+1);
+ }else{const u=t-b0,sea=V?H*.36:H*.52;
+  rect(0,0,W,H,grad(0,sea,'#cbb588','#e3cd9f'));const sx=V?W*.76:W*.8;ci(sx,sea-(V?250:270),62,'#c4503a',4);
+  hills(sea-(V?190:200),110,2,'#b7a072',u*5);fog(t,sea-190,150,5,.7);hills(sea-(V?84:96),70,5,'#8f7a55',u*11,3);
+  /* đại quân trên triền núi */const m=pr(t,b0,b2);for(let r=0;r<3;r++)for(let i=0;i<(V?17:30);i++){const s=.62+r*.16,sp=54+r*8,x=W+80-((i*sp+u*34*(1+r*.1))%(W+160)),y=sea-62+r*26-8*Math.sin(x*.008+r);alpha(pr(t,b0+.3+rnd(i+r*40)*(b2-b0+1),b0+1.2+rnd(i+r*40)*(b2-b0+1)),()=>mong(x,y+Math.abs(Math.sin(u*4+i))*-4,s,{flip:1,spear:.06,c:rnd(i+r)>.5?DRK:'#7c2a1f'}))}
+  if(t>b2)alpha(pr(t,b2,b2+.5)*(1-pr(t,b3+1.5,b3+2.3)),()=>at(W/2,sea-(V?150:225),mix(1.5,1,pr(t,b2,b2+.4)),0,()=>{txt('30 vạn quân',0,0,V?118:130,RED,{k:PAPER,lw:18});txt('theo sử cũ',0,46,30,INK,{f:'"Be Vietnam Pro"',w:600,k:PAPER,lw:7})}));
+  rect(0,sea+8,W,H,grad(sea,H,'#9a855c','#40342a'));scales(sea+16,H,t,LITE,2.4,.4,64);st(new Path2D(`M0,${sea+8} L${W},${sea+8}`),INK,4);
+  const f=pr(t,b2+.8,b3+4.5);const fleet=V?[[.2,.09,.44],[.75,.1,.42],[.45,.17,.72],[.95,.2,.7],[.3,.3,1.04]]:[[.1,.12,.5],[.34,.1,.46],[.6,.12,.5],[.84,.1,.45],[.24,.3,.84],[.56,.26,.78],[.88,.32,.86],[.42,.6,1.25]];
+  fleet.forEach(([a,b,s],i)=>junk(W*(a+(1-f)*(1.1+s*.6)),sea+(V?H*.5:H-sea)*b+30+Math.sin(t*1.2+i)*5,s,{flip:1,t:t+i,grain:1,men:s>.6?1:0,tilt:Math.sin(t*.9+i)*.02}));
+  scales(sea+(V?300:270),H,t+8,LITE,3,.34,80);fog(t,H*(V?.62:.95),150,5,.3);
+  tag('Cuối năm 1287','',t,b0+.4,b3);tag('Đoàn thuyền lương','tướng áp tải: Trương Văn Hổ',t,b3+2.4,51);}};
+
+/* ───────── Cảnh 3: Vân Đồn ───────── */
+const RT=s=>{const w=Math.sin(s*5.2)*.035;return V?[W*(1.12-1.24*s),H*(.6-.36*s+w)]:[W*(1.1-1.2*s),H*(.8-.42*s+w)]};
+const ISL=[[.04,-.2,1.1],[.2,-.25,1.35],[.36,-.2,1.05],[.62,-.23,1.2],[.78,-.17,.95],[.93,-.22,1.3],[.12,.2,.9],[.3,.2,1.25],[.47,.25,.8],[.66,.23,1.3],[.84,.21,1.1],[1,.24,1.2],[.5,-.36,1.3],[.2,-.42,1.1],[.8,-.4,1],[.86,.42,1.2],[.6,.42,1.1]];
+const scene3=t=>{const c1=cue(2,'Tướng'),c2=cue(2,'Thay vì'),c3=cue(2,'Ông đọc'),c4=cue(2,'Đầu năm'),c5=cue(2,'nhấn'),c6=cue(2,'Trương'),hit=c4+3;
+ const K=V?.92:1,war=pr(t,hit,hit+3);
+ g.save();const zm=kf(t,[[0,1.06],[c3,1],[c4,1.05],[hit+1,1.2],[c6,1.12],[55,1.02]])[0],fx=RT(.5);const sk=t>hit&&t<hit+.6?Math.sin(t*80)*7*(1-(t-hit)/.6):0;g.translate(fx[0]+sk,fx[1]);g.scale(zm,zm);g.translate(-fx[0],-fx[1]);
+ rect(-200,-200,W+400,H+400,grad(0,H,'#c9b486','#b39b6b'));scales(-40,H+60,t,INK,1.8,.26,70);
+ /* luồng tàu */g.save();g.setLineDash([22,18]);g.lineDashOffset=-t*30;g.beginPath();for(let i=0;i<=30;i++)g.lineTo(...RT(i/30));g.lineWidth=5;g.strokeStyle='rgba(176,42,28,.55)';g.stroke();g.restore();
+ const E=[];ISL.forEach(([s,o,z],i)=>{const [x,y]=RT(s);const yy=y+o*H*(V?.62:1);E.push([yy,()=>karst(x,yy,190*z*K*(V?.86:1),(V?170:178)*z*K,i+1,i%3==0?2:0)])});
+ /* thủy quân Ô Mã Nhi đi trước */for(let i=0;i<4;i++){const s=(t-c1+6)*.075-i*.12;if(s>-.15&&s<1.2){const [x,y]=RT(s);E.push([y,()=>junk(x,y,(V?.4:.46),{flip:1,t:t+i,sailc:'#8d3a28'})])}}
+ /* đoàn lương */const N=6;for(let i=0;i<N;i++){const half=i<3?1:-1,base=mix(-.1,.79,pr(t,c3-1,hit+.2))-i*(V?.115:.112)+half*.045*war,[x,y0]=RT(base);const sink=i%2==0?pr(t,c5+i*.35,c5+5+i*.35):0,burn=pr(t,hit+.8+i*.3,hit+1.8+i*.3),y=y0+Math.sin(t*1.5+i)*2;
+  if(base>-.16)E.push([y+2,()=>{g.save();if(sink>0){g.beginPath();g.rect(x-200,y-260,400,290);g.clip()}junk(x,y+sink*92,(V?.42:.5),{flip:1,t:t+i,grain:1,burn:burn>.6&&i%2==0,men:0,own:i%2&&t>c5+1.5,tilt:sink*.42*(i%4?1:-1)+(i%2?0:burn*.05)});g.restore();
+   const f=i%2?burn*(1-pr(t,c5,c5+2))*.5:burn*(1-sink*.75);if(f>.05){smoke(x,y-60,.62,t+i,.55*f);flame(x-8,y-24+sink*30,.62*f+.1,t,5,i*3)}if(sink>.1)for(let j=0;j<5;j++)at(x-60+j*32,y+22+Math.sin(t*2+j)*4,.55,j,()=>pl('M-16,8 Q-19,-9 -5,-11 L5,-11 Q19,-9 16,8Z','#d0a24c',3,0))}])}
+ /* thuyền nhẹ lao từ khe đảo */const mid=RT(.79-2.5*.112);for(let i=0;i<10;i++){const up=i%2?-1:1,d=Math.floor(i/2)*.28,p=pr(t,hit-1.6+d,hit+.8+d),after=pr(t,c5-.5,c5+4),hx=mid[0]+up*(V?60:120)+(d-.5)*(V?90:150),hy=mid[1]+up*H*(V?.17:.3)*(1+d*.3),ex=mid[0]-up*(30+d*40)+(d-.55)*(V?250:460),ey=mid[1]+up*(-12+d*46);const x=mix(mix(hx,ex,p),ex+(i-4.5)*(V?22:44),after),y=mix(mix(hy,ey,p),ey+up*(V?34:44),after);const vis=pr(t,c3+1,c3+2.5);if(vis>0)E.push([y+3,()=>alpha(vis,()=>vboat(x,y,V?.44:.52,{t:t+i,fast:p>0&&p<1,flip:ex<hx}))])}
+ E.sort((a,b)=>a[0]-b[0]).forEach(e=>e[1]());
+ /* hai mũi cắt đôi */const ar=pr(t,hit-1.7,hit+.4)*(1-pr(t,hit+2.2,hit+3));if(ar>0)alpha(ar*.92,()=>[-1,1].forEach(k=>brush([[mid[0]+k*(V?80:160),mid[1]+k*H*(V?.18:.33)],[mid[0]+k*(V?70:90),mid[1]+k*H*.12],[mid[0]+k*14,mid[1]+k*26]],pr(t,hit-1.7,hit),V?26:34,V?18:22,INK)));
+ /* thuyền con chạy thoát */const e=pr(t,c6+.5,c6+9);if(t>c6){const a=RT(.3),x=mix(a[0],W*1.12,e),y=mix(a[1]+30,V?H*.53:H*.72,e);alpha(pr(t,c6,c6+.6),()=>{at(x,y,V?.62:.74,Math.sin(t*3)*.04,()=>{mong(-6,4,.72,{half:1,spear:0});pl('M-64,-16 Q0,8 66,-22 Q54,18 20,20 L-28,20 Q-56,12 -64,-16Z',BRN,4);st(new Path2D(`M-24,-14 L${-54+Math.sin(t*8)*16},32`),INK,5)});txt('Trương Văn Hổ',x-(V?40:0),y-88,V?32:34,RED,{k:PAPER})})}
+ g.restore();
+ if(war>0)fog(t,V?H*.3:H*.35,220,4,.28*war,SMK,30);
+ const nm=(s,a,b,x,y)=>alpha(pr(t,a,a+.5)*(1-pr(t,b-.5,b)),()=>txt(s,x,y,V?42:46,INK,{k:PAPER,lw:12}));
+ nm('Thủy quân Ô Mã Nhi đi trước',.6,c2,V?W*.5:W*.33,V?H*.255:H*.27);nm('Thuyền lương đi sau, thiếu bảo vệ',c3+1.5,c4,V?W*.5:W*.66,V?H*.255:H*.27);
+ /* chân dung tướng */const q=pr(t,c1-.2,c1+.9)*(1-pr(t,c3+1.4,c3+2.4));if(q>0){const x=V?W*.3:W*.16,y=V?H*.56:H*.86;alpha(q*.55,()=>g.drawImage(FOG,x-(V?420:480),y-(V?560:640),V?840:960,V?820:900));alpha(q,()=>{general(x-(1-q)*300,y,V?1.05:1.42,{t,c:'#8f8468',cape:'#33271f'});txt('Trần Khánh Dư',x+(V?300:420),V?y-335:y-190,V?50:60,LITE,{k:RED,lw:14})});const v=pr(t,c2,c2+.6);if(v>0)alpha(v*q,()=>txt('“Khất vài ngày”',x+(V?290:400),y-(V?250:300),V?50:58,INK,{k:PAPER,lw:12}))}
+ tag('Vân Đồn – Lục Thủy',t<c4?'sơ đồ ước lệ':'đầu năm 1288',t,.6,55.5);};
+
+/* ───────── Cảnh 4: Bạch Đằng ───────── */
+let tideHand=null;
+const tideAt=t=>{const c6=cue(3,'Khi nước'),c7=cue(3,'hàng trăm');return tideHand??(1-pr(t,c6-.6,c7+4.5))};
+const STK=[];for(let i=0;i<46;i++)STK.push([330+i*24.5+rnd(i)*10,rnd(i+50)*36,-.26+rnd(i+9)*.16,i%2,12+rnd(i+3)*5]);
+const scene4=t=>{const c1=cue(3,'Thoát'),c2=cue(3,'Và đó'),c3=cue(3,'Sáng')-.3;
+ if(t<c3){const gy=V?H*.4:H*.62;rect(0,0,W,H,grad(0,gy,'#a8946b','#e3cd9f'));ci(V?W*.8:W*.9,V?H*.12:H*.2,58,'#c4503a',4);hills(gy-90,150,4,'#b7a072',t*4);fog(t,gy-120,170,5,.7);
+  hills(gy,60,1,'#7d6a4b',t*10,4);const n=V?13:22;for(let i=0;i<n;i++){const x=W+60-((i*82+t*30)%(W+160)),u=(x+t*10)/230,y=gy-60*(.5+.5*Math.sin(u+1)*Math.cos(u*.43+2)+.18*Math.sin(u*2.7+1))+6;if(i%6==3)horse(x,y+4,.55,t+i,.7,{});else mong(x,y-Math.abs(Math.sin(t*3+i))*3,.72,{flip:1,spear:.5+rnd(i)*.5,c:i%2?DRK:'#7c2a1f'})}
+  alpha(pr(t,.3,1)*(1-pr(t,c2-.3,c2+.3)),()=>txt('Thoát Hoan rút chạy',W/2,V?H*.27:H*.3,V?66:78,INK,{k:PAPER,lw:14}));
+  rect(0,gy+(V?70:60),W,H,grad(gy,H,'#6d5a3e','#241b15'));fog(t+30,gy+80,170,6,.6);
+  const p=pr(t,c2-.4,c2+.8);if(p>0){const x=V?W*.42:W*.34,y=V?H*.56:H*.9;
+   /* lưới khép */const cl2=pr(t,c2+.4,c3-.6);g.save();g.strokeStyle='rgba(27,21,18,.5)';g.lineWidth=3;g.beginPath();[0,1].forEach(s=>{const e=W*.5*cl2;for(let i=0;i<=13;i++){const yy=gy-280+i*52;for(let j=0;j<e/52+1;j++){const a=Math.min(j*52,e),b=Math.min((j+1)*52,e),q=(i+j)%2?26:-26;const X=v=>s?W-v:v;g.moveTo(X(a),yy+q);g.lineTo(X(b),yy-q)}}});g.stroke();g.restore();
+   general(x,y+(1-p)*500,V?1.5:1.75,{t,c:BRZ,cape:RED,point:Math.sin(t*1.2)*.02-.1*pr(t,c2+.8,c2+1.6)});alpha(p,()=>{txt('Hưng Đạo Vương',V?W*.5:W*.73,V?H*.16:H*.42,V?74:88,INK,{k:PAPER,lw:14});txt('Trần Quốc Tuấn',V?W*.5:W*.73,V?H*.198:H*.42+66,V?50:56,RED,{k:PAPER,lw:12})})}
+  return}
+ const c4=cue(3,'đoàn thuyền'),c5=cue(3,'Quân Trần'),c6=cue(3,'Khi nước'),c7=cue(3,'hàng trăm'),c8=cue(3,'Hơn 400'),c9=cue(3,'cả Ô');
+ const hi=V?H*.33:H*.42,td=tideAt(t),surf=hi+(1-td)*(V?195:190),bed=hi+335,WX=1600,fight=pr(t,c7+1,c7+3.5);
+ const camx=V?kf(t,[[c3,-60],[c5,120],[c6,430],[c7+2,300],[c8,420],[60,560]])[0]:Math.sin(t*.12)*14,z=V?.95:kf(t,[[c3,1],[c6,1],[c7+3,1.07],[60,1.03]])[0];
+ rect(0,0,W,H,grad(0,hi,'#c3ad7c','#ead6a8'));alpha(fight*.5,()=>rect(0,0,W,hi+40,grad(0,hi,'#7c2a1f','#dba765')));ci(V?W*.7:W*.88,V?H*.11:H*.15,50,RED,4);
+ for(let i=0;i<9;i++)karst(i*230-camx*.2-40,hi-34,250,150+rnd(i)*110,i+30,1);fog(t,hi-70,130,5,.7);
+ g.save();if(V)g.translate(-camx*z,hi*(1-z));else{g.translate(W/2-camx,hi);g.scale(1,1);g.translate(-W/2,-hi)}g.scale(z,z);if(!V)g.translate(-W*(z-1)/2/z,-hi*(z-1)/z);
+ /* bờ xa và cung thủ */const far=new Path2D();far.moveTo(-200,hi+30);for(let x=-200;x<=1900;x+=60)far.lineTo(x,hi-34-14*Math.sin(x*.011)-8*rnd(x));far.lineTo(1900,hi+260);far.lineTo(-200,hi+260);far.closePath();pl(far,'#8a7551',4);
+ for(let i=0;i<17;i++){const d=((t*.7+rnd(i))%1);viet(60+i*92,hi-22-14*Math.sin((60+i*92)*.011),.5,fight>.05?{bow:(i<8?-.5:-2.6+3.14)*(i<8?1:1),flip:i>=8,draw:d<.7?d/.7:0}:{spear:.05})}
+ /* nước sau */rect(-200,surf,2100,bed-surf+20,grad(surf,bed,'#8b7750','#4a3c2d'));
+ const shipAt=(i)=>{const X=[560,905,1240,330][i];return mix(-420-i*60+(i==3?-300:0)+X*.1,X,pr(t,c4-1.5+i*.3,c7+1.8+i*.35))};
+ const stake=(q)=>{const [x,h,a,,w]=q,top=hi+118+h;at(x,bed+24,1,a,()=>{const L=bed+24-top;pl(new Path2D(`M${-w/2},0 L${-w/2+1},${-L+34} L0,${-L} L${w/2-1},${-L+34} L${w/2},0Z`),'#5b4128',3.2,1.5);fl(new Path2D(`M${-w/2+2},${-L+32} L0,${-L+2} L${w/2-2},${-L+32}Z`),'#c9a368');st(new Path2D(`M-1,${-L+44} L-2,-8`),INK,1.6)})};
+ STK.filter(q=>!q[3]).forEach(stake);
+ const ships=[3,1,0,2].map(i=>{const x=shipAt(i),s=[1,1.02,.96,.8][i],keel=60*s,rest=hi+128-keel,on=x>300?1:0,y0=surf+Math.sin(t*1.3+i*2)*4,y=on?Math.min(y0,rest):y0,lift=y0-y,k=cl(lift/115);return{i,x,y,s,k,tilt:k*[.2,-.24,.17,-.2][i]+Math.sin(t*1.1+i)*.018*(1-k)}});
+ for(const q of ships){junk(q.x,q.y+q.k*16,q.s,{t:t+q.i,tilt:q.tilt,sail:mix(1,.55,q.k),burn:fight>.8&&q.i==1,own:t>c8+1&&q.i!=1});}
+ STK.filter(q=>q[3]).forEach(stake);
+ /* nước trước */g.save();g.globalAlpha=.5;const wv=new Path2D();wv.moveTo(-200,bed+10);for(let x=-200;x<=1900;x+=25)wv.lineTo(x,surf+10+Math.sin(x*.02+t*1.8)*5+Math.sin(x*.047-t)*3);wv.lineTo(1900,bed+10);wv.closePath();g.fillStyle='#6b5940';g.fill(wv);g.restore();
+ g.save();g.beginPath();g.rect(-200,surf+4,2100,bed-surf);g.clip();g.translate(-200,0);scalesW(surf+22,bed-10,t);g.restore();st((()=>{const p=new Path2D();for(let x=-200;x<=1900;x+=25)p.lineTo(x,surf+10+Math.sin(x*.02+t*1.8)*5+Math.sin(x*.047-t)*3);return p})(),LITE,5);
+ /* vệt nước rút trên bờ */
+ const bd=new Path2D();bd.moveTo(-200,H*1.4);for(let x=-200;x<=1900;x+=50)bd.lineTo(x,bed+8*Math.sin(x*.013)+6*rnd(x));bd.lineTo(1900,H*1.4);bd.closePath();pl(bd,'#33271f',5,0);for(let i=0;i<70;i++){const x=rnd(i)*2000-200,y=bed+24+rnd(i+4)*(H-bed);st(new Path2D(`M${x},${y} q24,7 52,0`),'#6d5a3e',2.4)}
+ /* thuyền nhẹ khiêu chiến, giả thua, quay lại */for(let i=0;i<5;i++){const a=pr(t,c5-1.6+i*.15,c5+1.2+i*.15),b=pr(t,c5+2.2+i*.12,c5+5.4+i*.2),d=pr(t,c7+3+i*.4,c8+1+i*.4),f=mix(1750+i*90,mix(shipAt(2)+330,820,.15)+i*78,a),x=d>0?mix(1850,[1430,1100,745,1560,430][i],d):mix(f,1900+i*60,b);vboat(x,surf+2+(i%2)*30,.92,{t:t+i,fast:b>0&&b<1||a<1,flip:d>0||b<=0,bow:fight>.2?-.5:null,draw:(t*.8+i*.3)%1})}
+ /* cháy, tên */if(fight>.6){const q=ships[1];smoke(q.x,q.y-70,1.1,t,.5*fight);flame(q.x-6,q.y-44,.9*fight,t,6,3)}
+ if(fight>0)for(let i=0;i<64;i++){const per=1.5+rnd(i)*.8,u=((t+rnd(i+8)*per)%per)/1.15;if(u>1||rnd(i+70)>fight)continue;const L=i%2,x0=L?-60+rnd(i+3)*180:1700-rnd(i+3)*180,x1=ships[(i>>1)%4].x+(rnd(i+5)-.5)*260,y0=hi-40,y1=surf-70+rnd(i+6)*70,ap=300+rnd(i)*110,x=mix(x0,x1,u),y=mix(y0,y1,u)-ap*4*u*(1-u),vx=x1-x0,vy=y1-y0-ap*4*(1-2*u);at(x,y,1,Math.atan2(vy,vx),()=>{st('M-46,0 L0,0',INK,3.6);fl('M0,-6 L15,0 L0,6Z',INK);st('M-46,0 l-10,-7 M-46,0 l-10,7 M-39,0 l-10,-7 M-39,0 l-10,7',LITE,2.6);if(i%4==0)flame(6,4,.24,t,2,i)})}
+ /* bờ gần, cung thủ lớn */[0,1].forEach(s=>{at(s?1600:0,0,[s?-1:1,1],0,()=>{const y=hi-10,p=P(`M-300,${bed+40} L-300,${y} Q60,${y-26} 150,${y+30} Q230,${y+90} 250,${bed+40}Z`);pl(p,'#4b3a2a',5);for(let i=0;i<12;i++)st(new Path2D(`M${-20+i*17},${y+50+i*9} q12,40 6,90`),INK,2.6);for(let i=0;i<3;i++){const d=(t*.75+i*.33+s*.2)%1;viet(-6+i*56,y+(i==2?12:-6),.98,fight>.02?{bow:-.55,draw:d<.7?d/.7:0,c:i%2?'#33271f':BRN}:{spear:.05,c:i%2?'#33271f':BRN})}})});
+ g.restore();
+ /* thước triều */{const x=V?74:W-64,y0=hi-40,y1=hi+220,y=mix(y0+40,y1-30,1-td);alpha(pr(t,c3+.8,c3+1.6),()=>{g.save();rect(x-22,y0,44,y1-y0,PAPER);rect(x-22,y,44,y1-y,'#6b5940');g.lineWidth=4;g.strokeStyle=INK;g.strokeRect(x-22,y0,44,y1-y0);for(let i=1;i<10;i++)st(new Path2D(`M${x-22},${y0+i*26} l${i%5?14:26},0`),INK,2.5);fl(new Path2D(`M${x+(V?1:-1)*24},${y} l${(V?1:-1)*26},-15 l0,30Z`),RED);txt(td>.75?'Triều cao':td<.15?'Triều kiệt':'Triều rút',x+(V?1:-1)*58,y+12,34,RED,{a:V?'left':'right',k:PAPER});g.restore()})}
+ tag('Sông Bạch Đằng','sáng 9 tháng 4 năm 1288',t,c3+.3,c8);
+ const q=pr(t,c8+.1,c8+.6);if(q>0)alpha(q,()=>{const y=V?H*.2:H*.2;at(W/2,y,mix(1.6,1,q),0,()=>txt('Hơn 400 chiến thuyền',0,0,V?82:100,LITE,{k:RED,lw:20}));const r=pr(t,c9,c9+.5);if(r>0)alpha(r,()=>txt('Ô Mã Nhi, Phàn Tiếp bị bắt sống',W/2,y+(V?70:78),V?46:52,INK,{k:PAPER,lw:12}))})};
+const scalesW=(a,b,t)=>{const w=W;W=2100;scales(a,b,t,LITE,2.2,.3,70);W=w};
+
+/* ───────── Cảnh 5: hoàng hôn ───────── */
+const scene5=t=>{const q0=cue(4,'biết tận'),hz=V?H*.42:H*.6,sx=V?W*.5:W*.7,sun=V?230:215;
+ rect(0,0,W,hz+4,grad(0,hz,'#4a1a13','#a3301f','#d9763c'));alpha(.7,()=>g.drawImage(EMB,sx-620,hz-620,1240,1000));ci(sx,hz-70+t*3.2,sun,'#e8b25a',5);
+ for(let i=0;i<5;i++)st(new Path2D(`M${sx-300+i*40},${hz-250+i*46} q160,-14 ${340+i*50},2`),i%2?'#7c2a1f':'#c4503a',10);
+ for(let i=0;i<9;i++){const x=i*(V?150:220)-t*3+20;if(Math.abs(x-sx)>(V?160:150))karst(x,hz+6,230,90+rnd(i)*120,i+50,2)}
+ rect(0,hz,W,H-hz,grad(hz,H,'#b5472b','#4a1a13',INK));for(let i=0;i<24;i++){const y=hz+8+i*i*.9+i*6,w=(sun*1.7)*(1-i/40)*(.55+.45*Math.sin(t*1.4+i*1.9));if(y<H)rect(sx-w/2+Math.sin(t+i)*10,y,w,5+i*.35,'rgba(232,178,90,.75)')}scales(hz+14,H,t,INK,3,.5,70);
+ /* cọc và xác thuyền */at(V?W*.2:W*.16,hz+70,V?.62:.85,-.42,()=>junk(0,0,1,{sail:.35,men:0,t,burn:1,sailc:'#2a211b'}));smoke(V?W*.2:W*.16,hz,1,t*.6,.4);
+ for(let i=0;i<(V?16:26);i++){const x=(i+.3+rnd(i)*.5)/(V?16:26)*W,d=rnd(i+3),y=hz+60+d*(V?230:200),h=70+d*90;at(x,y,1,-.22+rnd(i+7)*.2,()=>{pl(new Path2D(`M-${6+d*4},0 L-${5+d*3},${-h+22} L0,${-h} L${5+d*3},${-h+22} L${6+d*4},0Z`),INK,3,0);st(new Path2D(`M3,${-h+18} L4,-10`),'#c4503a',2.4)});st(new Path2D(`M${x-26},${y} q26,9 52,0`),'#e8b25a',3)}
+ vboat(mix(W*.98,sx-40,pr(t,0,26)),hz+(V?250:215),V?.95:1.15,{t:t*.35,flip:1});
+ for(let i=0;i<6;i++)crow(((t*36+i*70)%(W+200))-60,(V?H*.2:H*.16)+Math.sin(t*.8+i)*16+i*17,.8,t+i);
+ /* thư pháp */const L=['Từng con nước,','từng hạt gạo'],z=V?132:150,x=V?W/2:W*.05,y=V?H*.225:H*.23;alpha(pr(t,q0-.6,q0)*.55,()=>g.drawImage(SMK,V?-160:-260,y-330,V?1220:1240,720));
+ L.forEach((s,i)=>{const p=pr(t,q0+i*1.5,q0+1.5+i*1.5);if(p<=0)return;g.save();g.beginPath();g.rect(0,y+(i-1)*z*1.12-30,W*p,z*1.7);g.clip();txt(s,V?x:x+i*120,y+i*z*1.12,z,LITE,{f:'Charm',w:700,a:V?'center':'left'});g.restore()});
+ const p=pr(t,q0+3.2,q0+3.6);if(p>0)at(V?W/2:x+1000,y+z*1.12+(V?90:-34),mix(1.8,1,p),-.04,()=>alpha(p,()=>{fl('M-92,-46 L94,-49 L90,48 L-95,45Z',RED);txt('Bạch Đằng',0,-4,33,LITE);txt('1288',0,34,36,LITE)}))};
+
+/* ───────── Dựng khung ───────── */
+const SCENES=[scene1,scene2,scene3,scene4,scene5];
+const idx=t=>{let i=4;while(i&&t<SC[i].t0)i--;return i};
+const wipe=(p,seed)=>{if(p<=0)return;const n=V?22:13,h=H/n;g.fillStyle=INK;for(let i=0;i<n;i++){const q=ez(cl(p*1.5-rnd(i+seed)*.5));if(q<=0)continue;const w=(W+160)*q,l=i%2,x=l?W+80-w:-80;g.beginPath();g.moveTo(x,i*h-3);g.lineTo(x+w,i*h-3);g.lineTo(x+w+(l?0:26),i*h+h*.5);g.lineTo(x+w,i*h+h+3);g.lineTo(x,i*h+h+3);g.lineTo(x-(l?26:0),i*h+h*.5);g.fill()}};
+const render=T=>{const k=cv.width/W;g.setTransform(k,0,0,k,0,0);g.globalAlpha=1;const i=idx(T),s=SC[i],t=T-s.t0;g.save();SCENES[i](t);g.restore();g.globalAlpha=1;g.drawImage(DO,0,0,1600,1600,0,0,Math.max(W,H),Math.max(W,H));
+ if(i)wipe(1-t/.6,i);if(i<4)wipe((t-s.d+.5)/.5,i+1);if(i==4)alpha(pr(t,29,30),()=>rect(0,0,W,H,INK))};
+
+/* ───────── Âm thanh tổng hợp ───────── */
+const BEATS=[];{const add=(s,a,b,step,v,alt)=>{let i=0;for(let t=a;t<b;t+=step)BEATS.push([SC[s].t0+t,i++%4==0?v:v*(alt??.55)])},hit=(s,t,v=1.2)=>BEATS.push([SC[s].t0+t,v]);
+ const h=cue(0,'họ thua')+.15,amb=cue(2,'Đầu năm')+3,lo=cue(3,'Khi nước'),st2=cue(3,'hàng trăm');
+ add(0,0,h-1.2,1.2,.6);[0,.7,1.45,2.2].forEach(d=>hit(0,h+d));add(0,h+3.4,24,1.6,.4);hit(0,cue(0,'cái dạ'));
+ add(1,.5,cue(1,'ông tung'),3.2,.35);add(1,cue(1,'ông tung'),cue(1,'đồng thời'),.6,.75);add(1,cue(1,'đồng thời'),49,1.6,.5);
+ add(2,.5,amb-3,2.4,.4);add(2,amb-3,amb,.5,.6);hit(2,amb,1.3);add(2,amb+.35,amb+12,.35,.85,.45);add(2,amb+12,54,1.4,.45);
+ add(3,.5,cue(3,'Sáng'),1.8,.5);add(3,cue(3,'Sáng'),lo,1.2,.5);add(3,lo,st2+2,.6,.75);hit(3,st2+3,1.3);add(3,st2+3.3,58,.3,.9,.4);
+ add(4,.5,22,3.6,.35);hit(4,cue(4,'biết tận')+3.3,1.1);hit(4,28.4,1);BEATS.sort((a,b)=>a[0]-b[0])}
+let ac,gDrum,gSea,gFire,noise,drumOn=true,seaOn=true,queued=-1;
+const audio=()=>{if(ac){ac.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();ac.resume();noise=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate);const d=noise.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=.97*b+.03*(Math.random()*2-1);d[i]=b*5+(Math.random()*2-1)*.12}
+ const cp=ac.createDynamicsCompressor();cp.connect(ac.destination);gDrum=ac.createGain();gDrum.connect(cp);
+ const loop=(type,f,q)=>{const s=ac.createBufferSource(),l=ac.createBiquadFilter(),v=ac.createGain();s.buffer=noise;s.loop=true;l.type=type;l.frequency.value=f;l.Q.value=q;v.gain.value=0;s.connect(l).connect(v).connect(cp);s.start(0,Math.random()*3);return v};
+ gSea=loop('lowpass',620,.4);gFire=loop('highpass',2200,.6);
+ const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.16;lg.gain.value=0;gSea.lfo=lg;lfo.connect(lg).connect(gSea.gain);lfo.start()};
+const drum=(w,v)=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.setValueAtTime(128,w);o.frequency.exponentialRampToValueAtTime(46,w+.2);a.gain.setValueAtTime(.0001,w);a.gain.exponentialRampToValueAtTime(v*.75,w+.006);a.gain.exponentialRampToValueAtTime(.0008,w+.35+v*.5);o.connect(a).connect(gDrum);o.start(w);o.stop(w+1.1);
+ const n=ac.createBufferSource(),f=ac.createBiquadFilter(),q=ac.createGain();n.buffer=noise;f.type='bandpass';f.frequency.value=900;q.gain.setValueAtTime(v*.35,w);q.gain.exponentialRampToValueAtTime(.0008,w+.07);n.connect(f).connect(q).connect(gDrum);n.start(w,Math.random()*3,.1)};
+const mixAudio=()=>{if(!ac)return;const n=ac.currentTime,i=idx(T),t=T-SC[i].t0,on=playing,sea=on&&seaOn?[.1,t>cue(1,'Đến lần')?.4:.07,.42,t>cue(3,'Sáng')?.46:.1,.4][i]:0;gSea.gain.setTargetAtTime(sea*.6,n,.25);gSea.lfo.gain.setTargetAtTime(sea*.3,n,.25);
+ const fire=on&&seaOn&&((i==2&&t>cue(2,'Đầu năm')+4)||(i==3&&t>cue(3,'hàng trăm')+3))?.07:0;gFire.gain.setTargetAtTime(fire*(.5+Math.random()),n,.05);gDrum.gain.setTargetAtTime(on&&drumOn?1:0,n,.02);
+ if(on)for(const [b,v] of BEATS)if(b>queued&&b<=T+.12*rate){if(b>=T-.05&&drumOn)drum(n+Math.max(0,(b-T)/rate),v);queued=b}};
+
+/* ───────── Trình phát ───────── */
+const $=i=>document.getElementById(i);
+let T=0,playing=false,started=false,rate=1,subs=true,last=0,cur=-1,curCue=null;
+const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+$('line').innerHTML=SC.map((s,i)=>`<button data-i="${i}" style="flex:${s.d}" title="${s.n}">${i+1}. ${s.n}</button>`).join('');
+$('ticks').setAttribute('viewBox','0 0 2200 14');$('ticks').innerHTML='<path vector-effect="non-scaling-stroke" stroke="#c2974a" fill="none" d="'+BEATS.map(b=>`M${(b[0]*10).toFixed(0)},14V${(14-b[1]*10).toFixed(1)}`).join('')+'"/>';
+const size=()=>{const r=$('stage').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.max(320,Math.min(V?1080:1920,Math.round(r.width*d)));if(cv.width!=w){cv.width=w;cv.height=Math.round(w*(V?16/9:9/16))}};
+const paint=()=>{const show=started?T:POSTER,i=idx(show),c=SC[i].c.find(c=>show-SC[i].t0>=c.a-.05&&show-SC[i].t0<c.b)||null;render(show);
+ if(started&&i==3&&tideHand==null)$('tide').value=100*tideAt(T-SC[3].t0);
+ const vis=started&&subs?c:null;if(vis!==curCue){curCue=vis;$('sub').innerHTML='';if(vis){const e=document.createElement('span');e.textContent=vis.x;$('sub').append(e)}document.querySelectorAll('#cues button').forEach((b,k)=>b.classList.toggle('on',SC[i].c[k]===c&&started))}
+ const li=idx(T);if(li!==cur){cur=li;document.querySelectorAll('#line button').forEach((b,k)=>b.classList.toggle('on',k==li));$('cues').innerHTML='<h2>'+SC[li].n+'</h2>'+SC[li].c.map(c=>`<button data-t="${SC[li].t0+c.a}">${c.x}</button>`).join('');curCue=undefined}
+ $('seek').value=T;$('time').textContent=mm(T)+' / '+mm(TOTAL)};
+const loop=n=>{if(!playing)return;const d=Math.min(.1,(n-last)/1000);last=n;T+=d*rate;if(T>=TOTAL){T=TOTAL-.01;pause()}paint();mixAudio();if(playing)requestAnimationFrame(loop)};
+const setP=()=>{$('play').textContent=playing?'Tạm dừng':'Phát';$('big').hidden=started};
+const play=()=>{if(playing)return;if(T>=TOTAL-.1)T=0;started=playing=true;queued=T-.01;audio();setP();last=performance.now();requestAnimationFrame(loop)};
+const pause=()=>{playing=false;setP();mixAudio()};
+const seek=t=>{T=cl(t,0,TOTAL-.01);started=true;queued=T-.01;setP();paint()};
+const tog=()=>playing?pause():play();
+$('play').onclick=$('big').onclick=cv.onclick=tog;
+$('seek').oninput=e=>seek(+e.target.value);
+$('line').onclick=e=>{const b=e.target.closest('button');if(b)seek(SC[b.dataset.i].t0+(b.dataset.i>0?.6:0))};
+$('cues').onclick=e=>{const b=e.target.closest('button');if(b)seek(+b.dataset.t+.02)};
+const jump=d=>{const i=idx(T);seek(d<0?(T-SC[i].t0>2.5?SC[i].t0:SC[Math.max(0,i-1)].t0)+(i?.6:0):SC[Math.min(4,i+1)].t0+.6)};
+$('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
+const flip=(b,v)=>$(b).setAttribute('aria-pressed',v);
+$('bdrum').onclick=()=>{drumOn=!drumOn;flip('bdrum',drumOn);mixAudio()};$('bsea').onclick=()=>{seaOn=!seaOn;flip('bsea',seaOn);mixAudio()};
+$('bsub').onclick=()=>{subs=!subs;flip('bsub',subs);paint()};
+$('rate').onclick=()=>{rate={1:1.5,1.5:2,2:.5,.5:1}[rate];$('rate').textContent='Tốc độ '+String(rate).replace('.',',')+'×'};
+const ratio=v=>{V=v;W=v?900:1600;H=v?1600:900;document.body.classList.toggle('v',v);flip('r916',v);flip('r169',!v);$('safe').hidden=!(v&&safe);size();paint();shots()};
+let safe=false;$('bsafe').onclick=()=>{safe=!safe;flip('bsafe',safe);if(safe&&!V)ratio(true);$('safe').hidden=!(V&&safe)};
+$('r169').onclick=()=>ratio(false);$('r916').onclick=()=>ratio(true);
+$('tide').oninput=e=>{const v=e.target.value/100;tideHand=v;$('tauto').hidden=false;if(idx(T)!=3||T-SC[3].t0<cue(3,'Sáng')||!started)seek(SC[3].t0+cue(3,'hàng trăm')+5);else paint()};
+$('tauto').onclick=()=>{tideHand=null;$('tauto').hidden=true;paint()};
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():$('fs').requestFullscreen?.();p?.catch?.(()=>{})};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT/.test(e.target.tagName))return;const k=e.key;if(k==' '&&e.target.tagName!='BUTTON'){e.preventDefault();tog()}else if(k=='ArrowLeft')seek(T-5);else if(k=='ArrowRight')seek(T+5);else if(k>='1'&&k<='5')seek(SC[k-1].t0+.6)});
+const ro=new ResizeObserver(()=>{size();paint()});
+
+/* ───────── Shot-list và prompt ───────── */
+const STYLE='Style: 2.5D layered paper-cut animation, East Asian ink wash combined with bold Vietnamese Dong Ho woodblock key lines, visible handmade do-paper fibre, flat plates of ink black, ivory paper, vermilion red and old bronze gold, slightly misregistered print edges, solemn epic mood, no text.';
+const SOL='Dai Viet soldiers of the 13th-century Tran dynasty: lean Vietnamese men, sun-browned, barefoot, dark brown and black cross-collared giao linh tunics tied with a cloth sash, short dark silk trousers or loincloths, hair gathered in a low knot under a small black Dinh Tu cap whose flat top forms a T shape';
+const YUAN='Yuan-Mongol troops: rounded iron skullcap helmets topped with a horsehair plume, steppe leather and iron lamellar coats, heavy boots';
+const S=[
+[0,'1A','Vó ngựa trên giấy dó','Ảnh khóa','0:00–0:11','Midjourney, Imagen','Toàn cảnh nhìn chếch từ trên cao, máy lướt theo vệt đỏ loang.',`Wide high-angle view over an antique hand-painted map of Eurasia on ivory do paper, rivers and mountain ranges cut as woodblock lines. A tide of tiny Mongol horsemen pours west and south across the map as a spreading vermilion ink stain. In the foreground three large riders: ${YUAN}, short recurved bows, sturdy steppe ponies in full gallop. Dust drawn as curling ink-wash clouds. Low raking light from the left, deep layered parallax.`],
+[0,'1B','Mũi tên vỡ trên mặt trống đồng','Clip 8 giây','0:11–0:18','Veo, Kling','Máy đẩy nhanh theo mũi tên, khựng lại khi vỡ, quay chậm.',`A colossal vermilion brush-stroke arrow races down across a paper map and strikes a Dong Son bronze drum face with a many-pointed star at its centre. On impact the arrow splinters into exactly three large pieces that tumble apart in slow motion, ink droplets and bronze dust hanging in the air. The drum trembles but does not crack. Camera pushes in fast behind the arrow, then stops dead at the impact and slowly pulls back. Sound: one deep war-drum hit, then three separate wooden cracks.`],
+[1,'2A','Vườn không nhà trống','Ảnh khóa','0:27–0:48','Midjourney, Imagen','Ngang tầm mắt, trượt ngang chậm, sương trôi qua ba lớp nhà.',`Eye-level view down a deserted street in 13th-century Thang Long: low timber houses on wooden posts, dark tiled and thatched roofs with gently upturned eaves, every door left open onto black empty rooms, overturned earthen jars, an empty rice basket, cold hearth ash. Thick river mist drifts between three depth layers. A single mounted scout halts in the middle distance, small and lost: ${YUAN}. Oppressive pale-red summer sun, crows on a roof ridge, bamboo silhouettes framing the foreground.`],
+[1,'2B','Đoàn thuyền lương ra khơi','Clip 8 giây','0:57–1:15','Veo, Kling','Máy bay thấp ngang mặt nước, vượt qua từng mũi thuyền.',`Low tracking shot just above the waves beside an enormous convoy of heavy Yuan grain ships: broad high-sterned wooden hulls sitting deep in the water, battened tan sails, decks stacked high with bronze-coloured rice sacks. ${YUAN}, standing guard along the rails, plumes moving in the wind. More ships fade into pale mist behind. Woodcut wave scales roll in the foreground. Slow, weighty movement, hulls creaking, steady forward glide past one bow after another.`],
+[2,'3A','Trần Khánh Dư giữa khe đảo','Ảnh khóa','1:21–1:42','Midjourney, Imagen','Trung cảnh từ thấp nhìn lên, tướng ở một phần ba khung bên trái.',`Medium low-angle portrait of the Tran dynasty naval commander Tran Khanh Du, a weathered Vietnamese man in his forties with a short beard and a calculating gaze, standing at the prow of a small wooden boat hidden in a cleft between limestone karsts. He wears Vietnamese-adapted fish-scale lamellar armour with one round polished mirror plate at the centre of the chest, a simple rounded iron helmet, a dark cloth cape and a red sash, one hand on a straight sword. Behind him: ${SOL}, crouched silently at their oars. Dawn mist on Van Don bay.`],
+[2,'3B','Cắt đôi đoàn thuyền lương','Clip 8 giây','1:48–2:05','Veo, Kling','Nhìn từ trên cao rồi bổ xuống theo mũi thuyền nhẹ.',`Aerial view of a bay crowded with towering limestone islands. A line of slow, heavy Yuan grain ships threads the channel. Suddenly dozens of slim low wooden rowing boats burst from the gaps between islands on both sides and drive through the middle of the line, cutting it in two. ${SOL}, rowing hard and hurling fire torches, long spears raised. Sails catch fire in stylised vermilion woodcut flames, one ship heels over, rice sacks spill into dark water. Camera dives from high above down to follow the lead boat. Sound: fast war drums, oars, crackling fire.`],
+[3,'4A','Hưng Đạo Vương khép lưới','Ảnh khóa','2:18–2:26','Midjourney, Imagen','Cận trung, tay chỉ ra sông; bãi cọc mờ ở hậu cảnh.',`Heroic three-quarter portrait of Prince Hung Dao, Tran Quoc Tuan, a dignified Vietnamese commander of about sixty with a long greying beard and calm eyes, standing on a river bluff and pointing toward the water. He wears Vietnamese-adapted Bright Mirror armour: bronze-toned fish-scale plates, a large round mirror disc centred on the chest, layered shoulder guards, a rounded iron helmet with a short spike, a vermilion cape. Below, at low tide, rows of sharpened ironwood stakes lean out of the Bach Dang river mud. ${SOL}, waiting in the reeds with crossbows. Overcast dawn, bronze light on the horizon.`],
+[3,'4B','Triều rút, thuyền mắc cọc','Clip 8 giây','2:43–3:05','Veo, Kling','Mặt cắt ngang sông, nửa trên nửa dưới mặt nước, máy khóa cứng.',`Locked-off split-level cross-section of a wide river, half above the surface and half below. The water level drops steadily, revealing a dense forest of sharpened wooden stakes planted in the riverbed. Huge heavy Yuan warships with battened sails settle onto the stakes, hulls splitting, decks tilting sharply, crews stumbling. ${YUAN}. From both wooded banks volleys of arrows arc across the sky: ${SOL}, drawing bows and crossbows, while light rowing boats close in. Smoke and vermilion woodcut fire. Sound: groaning timber, rushing ebb tide, pounding drums.`],
+[4,'5A','Bãi cọc lúc hoàng hôn','Ảnh khóa','3:10–3:22','Midjourney, Imagen','Đại toàn cảnh tĩnh, chừa trống trời bên trái cho thư pháp.',`Vast quiet river at blood-red sunset after the battle, an enormous bronze sun touching the horizon between limestone hills. Black silhouettes of leaning wooden stakes rise from still water, one broken warship lies heeled over with a thin column of smoke, a few crows circle. The sun lays a long path of carved golden strokes on the water. Large empty sky on the left side of the frame for later lettering. No people visible.`],
+[4,'5B','Con thuyền trở về','Clip 8 giây','3:22–3:40','Veo, Kling','Máy lùi rất chậm và nâng cao, thuyền nhỏ dần.',`A single slim wooden boat glides slowly home across a crimson river at dusk. ${SOL}: four men rowing without hurry, one standing at the bow resting on a long spear, handing a small bowl of rice to a companion. They pass between dark leaning stakes. Camera pulls back and rises very slowly until the boat is a small black stroke on the red water. Gentle ripples, soft wind, a lone distant drum beat fading out.`]];
+const NEG='Ming dynasty winged official hat, wusha hat with wings, Qing dynasty queue hairstyle, shaved forehead with braid, Manchu clothing, xianxia or wuxia flowing white robes, Chinese fantasy costume, glowing magic, samurai armour, kabuto, katana, conical straw hats in battle, boots on Vietnamese soldiers, modern Vietnamese ao dai, firearms, cannons, dragon-head parade boats, modern buildings, photorealism, 3D plastic render, anime face, text, letters, watermark, extra limbs';
+const MJN='--no winged official hat, queue braid, shaved forehead, xianxia robes, magic glow, samurai armour, katana, guns, cannons, modern buildings, text, watermark';
+$('neg').textContent=NEG;const full=s=>s[7]+' '+STYLE+(V?' Vertical 9:16 composition, main subject in the middle third, clear space at top and bottom.':' Widescreen 16:9 composition.');
+const mj=()=>`--ar ${V?'9:16':'16:9'} --style raw --stylize 200 ${MJN}`;
+const shots=()=>{$('mj').textContent=mj();$('list').innerHTML=SC.map((c,i)=>`<div class="scene"><header><div><h3>Cảnh ${i+1}. ${c.n}</h3><p>${mm(c.t0)}–${mm(c.t0+c.d)}, ${c.d} giây, ${c.sum} tiếng lời đọc</p></div><button data-go="${i}">Xem cảnh này</button></header><div class="two">${S.map((s,k)=>s[0]!=i?'':`<article class="shot"><h4>${s[1]}. ${s[2]}</h4><p class="m">${s[3]}, ${s[4]}, ${s[5]}</p><p class="d">${s[6]}</p><p class="p" lang="en">${full(s)}</p><button data-k="${k}">Chép prompt</button></article>`).join('')}</div></div>`).join('')};
+const copy=(b,x)=>{const o=b.textContent,done=m=>{b.textContent=m;setTimeout(()=>b.textContent=o,1600)};navigator.clipboard?.writeText(x).then(()=>done('Đã chép'),()=>done('Hãy bôi đen để chép'))};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.k)copy(b,full(S[d.k]));if(d.c)copy(b,$(d.c).textContent);if(b.id=='call')copy(b,S.map(s=>`[${s[1]}] ${full(s)}`).join('\n\n')+'\n\nNEGATIVE: '+NEG+'\n\nMIDJOURNEY: '+mj());if(d.go){seek(SC[d.go].t0+.6);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+$('pace').textContent='Mật độ lời theo cảnh: '+SC.map((s,i)=>`cảnh ${i+1} ${(s.sum/s.d).toFixed(1).replace('.',',')}`).join('; ')+' tiếng mỗi giây. Giọng thuyết minh thường khoảng 3,5–4, nên cảnh 1 và 5 đọc gần kín, còn cảnh 2–4 có nhiều khoảng lặng cho trống và hình.';
+
+const boot=d=>{if(d&&d.T){T=d.T;started=true}ratio(!!(d&&d.V));setP();ro.observe($('stage'))};
+window.claude?.hot?.snapshot?.(()=>({T:started?T:0,V}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+Promise.all(['800 40px Phudu','700 40px Charm','600 30px "Be Vietnam Pro"'].map(f=>document.fonts.load(f,'Đại Việt ừng ạ'))).then(()=>paint(),()=>{});
+window.__seek=seek;
+}
+</script>
+</body>
+</html>

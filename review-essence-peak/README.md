@@ -8,6 +8,7 @@ Thành phẩm: `out/review-essence-peak.mp4` (1080x1920, 30fps, H.264 + AAC).
 | File | Vai trò |
 |---|---|
 | `src/script.json` | Lời thoại, phụ đề, chữ trên hình – sửa nội dung ở đây (`d` = phụ đề, `s` = cách đọc) |
+| `src/site.js` | Khu đất, hai toà và mặt sàn tầng dựng theo tổng mặt bằng |
 | `src/plans.js` | Hai căn hộ 2.5D dựng theo mặt bằng CH-06 và CH-02 |
 | `src/clips.js`, `assets/f` | Cảnh quay sa bàn 3D thật (đã tách khung) |
 | `src/direction.json` | Chỉ đạo diễn xuất từng câu: cảm xúc, từ nhấn, chỗ ngắt, tốc độ |

@@ -16,7 +16,7 @@ const E={
  s11q:q(11,1),s11sb:q(11,3),s11cta:q(11,5,3)
 };
 // [thời điểm, loại, âm lượng]
-const SFX=[[0,'boom',1],[E.s1b,'boom',.6],[E.s1q,'pop',.7],
+const SFX=[[q(4,1)-.15,'whoosh',.5],[q(4,3)-.4,'whoosh',.45],[E.s2a-.3,'whoosh',.4],[E.s10a+.9,'pop',.4],[E.s10b+.9,'pop',.4],[0,'boom',1],[E.s1b,'boom',.6],[E.s1q,'pop',.7],
  ...SC.slice(1).map(s=>[s.start-.22,'whoosh',.8]),
  [E.s2a,'pop',.7],[E.s2ny1,'count',.5],[E.s2b,'pop',.7],[E.s2ny2,'count',.5],[E.s2cut,'whoosh',.35],[E.s2pct,'stamp',.55],[E.s2fin-.5,'count',.6],[E.s2fin+.2,'ding',.6],
  [E.s3st1,'stamp',.8],[E.s3st2,'stamp',.8],[E.s3st3,'stamp',1],[E.s3m2,'ding',.6],[E.s3q,'pop',.6],

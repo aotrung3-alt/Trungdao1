@@ -2,12 +2,12 @@
 <style>body{margin:0;background:#0a101e;color:#fff;font:16px BVP,system-ui;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px;box-sizing:border-box;min-height:100vh}canvas{height:calc(100vh - 90px);aspect-ratio:9/16;border-radius:12px}div{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}button{background:#D4AF37;border:0;border-radius:8px;padding:10px 16px;font:700 15px BVP,system-ui;cursor:pointer}input{width:260px}</style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas><div><button id="pl">Phát / Dừng</button><input id="sk" type="range" min="0" max="1" step="0.0001" value="0" aria-label="Tua"><button id="ex">Ghi video .webm</button><label><input id="sz" type="checkbox" style="width:auto"> Vùng an toàn</label></div>
 <audio id="au" src="audio/mix.m4a" preload="auto"></audio>
-<script src="src/timeline.js"></script><script src="src/env.js"></script><script src="src/lib.js"></script><script src="src/mc.js"></script><script src="src/events.js"></script><script src="src/scenes.js"></script>
+<script src="src/timeline.js"></script><script src="src/env.js"></script><script src="src/lib.js"></script><script src="src/mc.js"></script><script src="src/events.js"></script><script src="src/clips.js"></script><script src="src/scenes.js"></script>
 <script>
 const cv=document.getElementById('c'),cx=cv.getContext('2d',{alpha:false}),au=document.getElementById('au'),$=i=>document.getElementById(i);
 window.safe=()=>{cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='rgba(239,68,68,.25)';cx.fillRect(918,0,162,1920);cx.fillRect(0,1498,918,422)};
 window.shot=(t,q=.95)=>{frame(cx,t);return cv.toDataURL('image/jpeg',q).slice(23)};
-window.ready=loadFonts().then(()=>{frame(cx,.5);
+window.ready=Promise.all([loadFonts(),loadClips()]).then(()=>{frame(cx,.5);
  if(navigator.webdriver)return true;
  (function loop(){frame(cx,au.currentTime);if($('sz').checked)safe();if(!au.paused)$('sk').value=au.currentTime/DUR;requestAnimationFrame(loop)})();
  $('pl').onclick=()=>au.paused?au.play():au.pause();$('sk').oninput=e=>au.currentTime=e.target.value*DUR;

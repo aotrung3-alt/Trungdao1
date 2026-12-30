@@ -1,0 +1,6 @@
+vieneu
+edge-tts
+onnxruntime
+numpy
+scipy
+soundfile

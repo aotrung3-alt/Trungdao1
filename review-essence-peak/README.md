@@ -1,0 +1,17 @@
+# Video review Essence Peak – Peak 1 (2PN) vs Peak 2 (1PN)
+Thành phẩm: `out/review-essence-peak.mp4` (1080x1920, 30fps, H.264 + AAC).
+
+**Render lại bằng 1 lệnh:** `./build.sh` (cần Node + `playwright` có Chromium, `ffmpeg`).
+**Làm lại cả giọng:** `pip install -r requirements.txt && ./build.sh voice` (thêm `ENGINE=edge` để dùng `vi-VN-NamMinhNeural` +10%; ffmpeg cần bộ lọc `rubberband`).
+**Xem trước trên trình duyệt:** `python3 -m http.server` rồi mở `http://localhost:8000` – có nút phát, tua, hiện vùng an toàn và ghi `.webm`.
+
+| File | Vai trò |
+|---|---|
+| `src/script.json` | Lời thoại, phụ đề, chữ trên hình – sửa nội dung ở đây (`d` = phụ đề, `s` = cách đọc) |
+| `src/timeline.js`, `src/env.js` | Tự sinh: mốc từng từ, khẩu hình MC |
+| `src/events.js` | Mốc hoạt cảnh + SFX, bám theo từng cụm lời thoại |
+| `src/scenes.js`, `src/mc.js`, `src/lib.js` | 11 cảnh, nhân vật MC, bộ vẽ isometric |
+| `scripts/1..4` | TTS → căn thời gian → trộn âm → render |
+
+Số trong bảng/biểu đồ nằm trực tiếp ở `src/scenes.js`; đổi số thì sửa cả hai nơi.
+Giọng: VieNeu-TTS v3 Turbo (Apache-2.0), giọng "Mạnh Dũng". Nhạc và SFX tự tổng hợp bằng code. Font Be Vietnam Pro (OFL).

@@ -24,7 +24,7 @@ const SFX=[[0,'boom',1],[E.s1b,'boom',.6],[E.s1q,'pop',.7],
  [E.s5a,'count',.6],[E.s5fl,'pop',.6],[E.s5stu,'pop',.6],[E.s5b,'count',.6],[E.s5dif,'stamp',.8],[E.s5third,'pop',.6],
  [E.s6up-.2,'rise',.5],[E.s6fl,'stamp',.7],[E.s6x,'thud',.8],[E.s6pn,'pop',.7],[E.s6live,'ding',.5],[q(6,5),'pop',.5],[q(6,6),'pop',.5],
  [E.s7br,'pop',.5],[E.s7nine,'pop',.7],[E.s7same,'pop',.6],[E.s7zoom,'whoosh',.6],[E.s7two,'boom',.5],[E.s7two+.25,'ding',.7],[E.s7vip,'pop',.6],
- [E.s8card,'beep',.7],[E.s8up,'rise',.4],[E.s8crowd,'pop',.5],[E.s8lock,'buzz',.55],[E.s8no,'stamp',1],
+ [E.s8card,'beep',.7],[E.s8up,'rise',.4],[E.s8crowd,'pop',.5],[E.s8lock,'buzz',.55],[E.s8no-.12,'stamp',.4],
  [E.s9sub,'thud',.6],[E.s9seven,'ding',.6],[E.s9a,'count',.5],[E.s9a2,'pop',.8],[E.s9b,'count',.5],[E.s9b2,'pop',.8],[E.s9gap,'pop',.6],[E.s9st,'stamp',1],
  [E.s10no,'stamp',.7],[E.s10a,'pop',.7],[E.s10b,'pop',.7],[q(10,5),'pop',.45],[q(10,6),'pop',.45],[E.s10l,'ding',.5],
  [E.s11q,'pop',.7],[E.s11sb,'rise',.4],[E.s11cta,'ding',.9],[E.s11cta+.1,'boom',.5]].map(e=>[Math.max(0,+e[0].toFixed(3)),e[1],e[2]]).sort((a,b)=>a[0]-b[0]);

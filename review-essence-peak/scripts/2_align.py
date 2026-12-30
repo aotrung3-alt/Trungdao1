@@ -1,11 +1,11 @@
 """Chọn take tốt nhất + cắt lặng + nhấn nhá theo direction.json + forced-alignment (MMS CTC) -> audio/voice.wav, src/timeline.js
-  python scripts/2_align.py [--rate 5.7] [--range 1.22] [--fa /opt/fa]   (thư mục fa chứa m.onnx + vocab.json)"""
+  python scripts/2_align.py [--rate 6.4] [--range 1.22] [--fa /opt/fa]   (thư mục fa chứa m.onnx + vocab.json)"""
 import argparse, json, pathlib, re, subprocess, unicodedata, glob
 import numpy as np, soundfile as sf, onnxruntime as ort
 from scipy.signal import resample_poly
 import parselmouth; from parselmouth.praat import call as praat
 R = pathlib.Path(__file__).resolve().parent.parent; SR = 48000
-ap = argparse.ArgumentParser(); ap.add_argument('--rate', type=float, default=5.7, help='tiếng/giây'); ap.add_argument('--range', type=float, default=1.22, help='mở rộng cao độ'); ap.add_argument('--fa', default='/opt/fa')
+ap = argparse.ArgumentParser(); ap.add_argument('--rate', type=float, default=6.4, help='tiếng/giây'); ap.add_argument('--range', type=float, default=1.22, help='mở rộng cao độ'); ap.add_argument('--fa', default='/opt/fa')
 a = ap.parse_args()
 vocab = json.load(open(a.fa+'/vocab.json')); sess = ort.InferenceSession(a.fa+'/m.onnx', providers=['CPUExecutionProvider'])
 inp = sess.get_inputs()[0].name

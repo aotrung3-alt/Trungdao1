@@ -12,7 +12,7 @@ ap.add_argument('--respell', default='' if '--engine' not in __import__('sys').a
 a = ap.parse_args()
 out = R/'audio'/'takes'; out.mkdir(parents=True, exist_ok=True)
 lines = [(f"s{s['id']:02d}_{i}", l['s'].replace('|', ' '))
-         for s in json.load(open(R/'src/script.json'))['scenes'] for i, l in enumerate(s['lines'])]
+         for s in json.load(open(R/'src/script.json'))['scenes'] for i, l in enumerate(s['lines']) if not l.get('off')]
 if a.only: lines = [x for x in lines if x[0] in a.only.split(',')]
 k, n = map(int, a.shard.split('/')); lines = lines[k::n]
 for r in filter(None, a.respell.split(',')):

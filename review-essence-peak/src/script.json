@@ -1,5 +1,5 @@
 {
- "_note": "Mỗi câu: d = phụ đề hiển thị, s = lời đọc đã chuẩn hoá cho TTS. Dấu | chia cụm phụ đề (d và s phải cùng số cụm). *...* = từ khoá highlight.",
+ "_note": "Mỗi câu: d = phụ đề hiển thị, s = lời đọc đã chuẩn hoá cho TTS. Dấu | chia cụm phụ đề (d và s phải cùng số cụm). *...* = từ khoá highlight. off:true = bỏ câu này khỏi video.",
  "scenes": [
   {"id":1,"title":"5,9 TỶ 2PN KHÔNG MUA,\nĐI MUA *6,1 TỶ 1PN*?!","lines":[
    {"d":"*5 tỷ 9* căn *2 ngủ* không mua,|đi mua căn *1 ngủ*|bé hơn tận *5 mét* giá *6 tỷ 1*?!","s":"Năm tỷ chín căn hai ngủ không mua,|đi mua căn một ngủ|bé hơn tận năm mét giá sáu tỷ mốt?"},
@@ -10,7 +10,7 @@
    {"d":"căn 02 *Peak 2* một ngủ *53 mét*|niêm yết *9 tỷ 21*.","s":"Căn không hai, Peak hai, một ngủ năm mươi ba mét|niêm yết chín tỷ hai mốt."},
    {"d":"Trừ thẳng chiết khấu *thanh toán sớm*|cộng ưu đãi đặc quyền *20%* —|giá cuối còn khoảng *5 tỷ 9* và *6 tỷ 1*!","s":"Trừ thẳng chiết khấu thanh toán sớm|cộng ưu đãi đặc quyền hai mươi phần trăm,|giá cuối còn khoảng năm tỷ chín và sáu tỷ mốt!"}]},
   {"id":3,"title":"NHỎ HƠN 4,7m² — MẤT 1 NGỦ\n— ĐẮT HƠN *~150–200 TRIỆU*","lines":[
-   {"d":"Suất *20%* này dành riêng cho|khách đã sở hữu sản phẩm *Masterise*|tại *Global Gate* gồm Grand Avenue,|Prime Hills, Essence Peak|và *người thân ruột thịt*,|ký trước *31 tháng 1 năm 2027*.","s":"Suất hai mươi phần trăm này dành riêng cho|khách đã sở hữu sản phẩm Masterise|tại Global Gate, gồm Grand Avenue,|Prime Hills, Essence Peak|và người thân ruột thịt,|ký trước ba mốt tháng một năm hai không hai bảy."},
+   {"off":true,"d":"Suất *20%* này dành riêng cho|khách đã sở hữu sản phẩm *Masterise*|tại *Global Gate* gồm Grand Avenue,|Prime Hills, Essence Peak|và *người thân ruột thịt*,|ký trước *31 tháng 1 năm 2027*.","s":"Suất hai mươi phần trăm này dành riêng cho|khách đã sở hữu sản phẩm Masterise|tại Global Gate, gồm Grand Avenue,|Prime Hills, Essence Peak|và người thân ruột thịt,|ký trước ba mốt tháng một năm hai không hai bảy."},
    {"d":"*Mấu chốt* nằm ở đây:","s":"Mấu chốt nằm ở đây."},
    {"d":"căn 1 ngủ Peak 2 *bé hơn 4,7 mét*,|*mất 1 ngủ* mà vẫn đắt hơn|khoảng *150 đến 200 triệu* —|tức đắt hơn khoảng|*12 triệu mỗi mét vuông*!","s":"Căn một ngủ Peak hai bé hơn bốn phẩy bảy mét,|mất một ngủ mà vẫn đắt hơn|khoảng một trăm năm mươi đến hai trăm triệu,|tức đắt hơn khoảng|mười hai triệu mỗi mét vuông!"},
    {"d":"Vậy khoản chênh này *mua cái gì*?","s":"Vậy khoản chênh này mua cái gì?"}]},

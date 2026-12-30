@@ -95,6 +95,7 @@ scr = json.load(open(R/'src/script.json')); buf = [np.zeros(int(.12*SR), 'float3
 for s in scr['scenes']:
     sc = {'id': s['id'], 'title': s['title'], 'start': 0 if not tl else round(pos-.12, 3), 'cues': []}
     for i, l in enumerate(s['lines']):
+        if l.get('off'): continue
         key = f"s{s['id']:02d}_{i}"; words = l['s'].replace('|', ' ').split(); best = None
         for p in sorted(glob.glob(str(R/'audio/takes'/f"{key}_t{picks.get(key, '*')}.wav"))):
             y = tidy(sf.read(p, dtype='float32')[0]); st, en, q, ws = align(y, words)

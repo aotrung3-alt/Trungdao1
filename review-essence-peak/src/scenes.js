@@ -41,14 +41,7 @@ function s2(t){const kc=P(t,q(2,1),.35,'back');pill('TẦNG 10  •  HƯỚNG Đ
  MC(t,196,1345,.68,[[0,'up','upR'],[E.s2a,'upL','upL'],[E.s2b,'up','upR'],[E.s2cut,'sneer','sideR'],[E.s2fin-.3,'shock','open']]);
  const a=P(t,E.s2cut,.35,'back');if(a>0&&t<E.s2fin+9){pill('– CHIẾT KHẤU TT SỚM',632,1172,{size:35,bg:C.w,c:C.ink,k:a});pill('– ƯU ĐÃI ĐẶC QUYỀN 20%',632,1252,{size:35,bg:C.gold,k:P(t,E.s2pct,.35,'back')})}}
 // ----- Cảnh 3 -----
-function s3(t){const M=q(3,6)-.1,sw=P(t,M,.5,'io');
- // thẻ điều kiện
- const k=P(t,st(3)+.15,.55,'back');G(()=>{card(-425,0,850,640,C.gold);rr(-425,0,850,132,[26,26,0,0],C.gold);T('ƯU ĐÃI 20%',-388,68,{size:70,w:900,c:C.ink,al:'left'});T('ĐIỀU KIỆN',388,68,{size:34,w:900,c:'#5B4708',al:'right'});
-  const row=(y,t0,h,s,s2)=>{const a=P(t,t0,.35);G(()=>{circ(-370,0,27,C.em);check(-370,0,13,'#fff');T(h,-322,s2?-20:0,{size:39,al:'left',max:700});if(s2)T(s2,-322,26,{size:32,w:700,c:C.mut,al:'left',max:700})},{y,x:(1-a)*70,a})};
-  row(204,q(3,1),'Chủ nhà Masterise tại Global Gate');
-  const pj=(s,x,w,t0,c)=>{const a=P(t,t0,.35,'back');G(()=>{rr(-w/2,-68,w,136,18,C.card2,c,3);const cm=new Cam(0,10,6.6,-.6,.5);for(const v of[-6,0,6])prism(cm,rect(v-2,-2,4,4),0,v?6:9,c,{edge:1});T(s,0,46,{size:28,w:800,max:w-16})},{x,y:338,s:a})};
-  pj('Grand Avenue',-268,250,q(3,2,4),'#5B8DEF');pj('Prime Hills',0,250,q(3,3),'#A78BFA');pj('Essence Peak',268,250,q(3,3,2),C.gold);
-  row(474,q(3,4),'& người thân ruột thịt');row(562,q(3,5),'Ký ≤ 31/01/2027')},{x:CX,y:lerp(1500,410,clamp(k,0,1.1))-sw*1250,a:clamp(k*2)*(1-P(t,M+.2,.3))});
+function s3(t){const sw=1;
  // so sánh nhỏ hơn/mất/đắt hơn
  if(sw>0)G(()=>{const it=(x,kind,acc,n,ar)=>{G(()=>{card(-200,-176,400,372,acc);const c=new Cam(0,-24,42,-.62+Math.sin(t*.6)*.14,.7);flatModel(c,kind,acc);T(n,0,124,{size:38,w:900});T(ar,0,166,{size:32,w:700,c:C.mut})},{x})};G(()=>{it(272,2,P1,'PEAK 1 • 2PN','57,7 m²');it(702,1,'#0E9F6E','PEAK 2 • 1PN','53 m²')},{y:560});
   const sp=(s,x,y,w,t0,c,sz)=>{if(t<t0)return;const z=lerp(2.6,1,P(t,t0,.18,'in'));G(()=>{rr(-w/2,-62,w,124,16,'#130D18',c,7);rr(-w/2+11,-51,w-22,102,8,null,c,2.5);T(s,0,4,{size:sz,w:900,c,max:w-40})},{x,y,s:z,r:-.035,a:clamp(z<2.5?1:.4)})};
@@ -57,7 +50,7 @@ function s3(t){const M=q(3,6)-.1,sw=P(t,M,.5,'io');
   if(t>=E.s3q)pill('MUA CÁI GÌ?',650,1160,{size:64,bg:C.gold,k:P(t,E.s3q,.3,'back')});
  },{x:(1-sw)*1100});
  if(t>=E.s3st1&&sw>0){const x=762,y=842,a=P(t,E.s3st2+.2,.3,'back');if(a>0)G(()=>{T('MÀ VẪN',0,-22,{size:36,w:800,c:C.mut});T('ĐẮT HƠN',0,24,{size:46,w:900,c:C.gold})},{x,y,s:a})}
- MC(t,196,1330,.72,[[0,'idle','open'],[q(3,3),'up','upR'],[q(3,5),'idle','one'],[M,'doubt','one'],[E.s3st1,'shock','upR'],[E.s3st3,'shock','shrug'],[E.s3m2,'frown','open'],[E.s3q,'sneer','chin']])}
+ MC(t,196,1330,.72,[[0,'doubt','one'],[E.s3st1,'shock','upR'],[E.s3st3,'shock','shrug'],[E.s3m2,'frown','open'],[E.s3q,'sneer','chin']])}
 // ----- Mô hình tổng thể -----
 function siteGround(cam,t,o={}){flat(cam,rect(-19,-12,38,26),-1.0,'#070C18');prism(cam,rect(-18,-12,36,24),-.9,0,'#2A3A5C',{top:'#26365A'});
  // đường Trường Sa (phía Đông Bắc = xa)

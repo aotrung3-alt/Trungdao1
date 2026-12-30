@@ -49,7 +49,7 @@ function prism(cam,pts,z0,z1,col,o={}){const n=pts.length,F=[];
  F.sort((p,q)=>cam.d((p.a[0]+p.b[0])/2,(p.a[1]+p.b[1])/2)-cam.d((q.a[0]+q.b[0])/2,(q.a[1]+q.b[1])/2));
  for(const f of F){const sh=.34+.34*f.dx;const c=mix(col,'#050914',clamp(sh,0,.75));poly([cam.p(...f.a,z0),cam.p(...f.b,z0),cam.p(...f.b,z1),cam.p(...f.a,z1)],c,o.edge?mix(c,'#ffffff',.18):c,o.edge?1.5:1);
   if(o.win)wins(cam,f,z0,z1,o.win,sh)}
- poly(pts.map(p=>cam.p(p[0],p[1],z1)),o.top||mix(col,'#ffffff',.14),o.edge?mix(col,'#ffffff',.4):null,1.5)}
+ poly(pts.map(p=>cam.p(p[0],p[1],z1)),o.top||mix(col,'#ffffff',.14),o.edge?mix(col,'#ffffff',.4):o.seam?mix(col,'#ffffff',.14):null,1.5)}
 function wins(cam,f,z0,z1,w,sh){const nc=Math.max(1,Math.round(f.L/w.cw)),nr=Math.max(1,Math.round((z1-z0)/w.ch));const B={};const px=.2,pz=.24;
  const A=cam.p(...f.a,z0),X=cam.p(...f.b,z0),Z=cam.p(...f.a,z1);const ux=(X[0]-A[0])/nc,uy=(X[1]-A[1])/nc,vx=(Z[0]-A[0])/nr,vy=(Z[1]-A[1])/nr;
  for(let r=0;r<nr;r++)for(let c=0;c<nc;c++){const h=rnd(r*31+c*7+(w.seed||0)+f.L);const k=h>.74?0:h>.4?1:2;(B[k]??=[]).push(c,r)}
@@ -64,12 +64,3 @@ function tower(cam,x,y,w,d,h,acc,o={}){const base=o.col||'#4A6399',win={cw:o.cw|
  for(const q of parts){const r=rect(q[0],q[1],q[2],q[3]);prism(cam,r,.9,q[4],base,{win});prism(cam,r,q[4],q[4]+.35,acc)}}
 function tree(cam,x,y,s=1,c='#2FA36B'){const b=cam.p(x,y,0),r=cam.s*.34*s;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(b[0]+r*.5,b[1]+r*.1,r*1.1,r*.5,0,0,7);ctx.fill();line([b,[b[0],b[1]-r*1.2]],'#6B4F35',r*.28);circ(b[0],b[1]-r*1.9,r,mix(c,'#0B1120',.25));circ(b[0]-r*.2,b[1]-r*2.1,r*.72,c)}
 function swan(x,y,s,dir=1){G(()=>{ctx.fillStyle='#F8FAFC';ctx.beginPath();ctx.ellipse(0,0,26,12,0,0,7);ctx.fill();line([[18,-4],[24,-22],[17,-30],[24,-34]],'#F8FAFC',6);circ(25,-33,5,'#F8FAFC');poly([[29,-34],[38,-31],[29,-30]],'#F59E0B');ctx.fillStyle='#D5DEEC';ctx.beginPath();ctx.ellipse(-6,-6,17,8,-.25,0,7);ctx.fill()},{x,y,sx:s*dir,sy:s})}
-// căn hộ mini 2.5D: phòng ngủ là khối cao, màu nhấn
-function flatModel(cam,kind,acc,k=1){const wall='#D9E1F0',R=kind==2?[['LIV',0,0,3.6,3],['BED1',0,-3,2.6,3],['BED2',2.6,-3,2.6,3],['KIT',3.6,0,1.6,3]]:[['LIV',0,0,3.4,2.6],['BED1',0,-3,2.9,3],['KIT',3.4,0,1.4,2.6],['WC',2.9,-3,1.9,3]];
- const tw_=kind==2?5.2:4.8,y0=-3,y1=kind==2?3:2.6;const ox=-tw_/2,oy=-(y0+y1)/2;const pr=(x,y,w,d,z0,z1,c,o)=>prism(cam,rect(x+ox,y+oy,w,d),z0,z1,c,o);
- flat(cam,rect(ox-.2,y0+oy+.4,tw_+.7,y1-y0+.2),-.35,'rgba(0,0,0,.4)');pr(-.12,y0-.12,tw_+.24,y1-y0+.24,-.3,0,'#8FA0C2');
- for(const[r,x,y,w,d]of R)flat(cam,rect(x+ox,y+oy,w,d),0.01,r[0]=='B'?mix(acc,'#0F172A',.25):r=='WC'?'#7C93BD':'#C9A77A','#ffffff55',1.5);
- const it=[];const ht=1.25*k;it.push([0,y0,tw_,.12,ht],[0,y0,.12,y1-y0,ht],[0,-.06,tw_*.72,.12,ht*.8],[R[1][3]-.06,y0,.12,3,ht*.8]);
- const bed=(x,y)=>it.push([x,y,1.5,1.7,.42*k,'#F1F5F9'],[x,y,1.5,.45,.6*k,acc]);bed(.5,-2.7);if(kind==2)bed(3.2,-2.7);
- it.push([.4,1.3,.7,1.2,.5*k,'#5B77B5'],[1.8,1.5,.8,.8,.3*k,'#A87B4B'],[tw_-.7,.3,.6,1.9,.6*k,'#E5E7EB']);if(kind==1)it.push([3.4,-2.6,.9,1.2,.4*k,'#F8FAFC']);
- it.sort((a,b)=>cam.d(a[0]+a[2]/2,a[1]+a[3]/2)-cam.d(b[0]+b[2]/2,b[1]+b[3]/2));for(const q of it)pr(q[0],q[1],q[2],q[3],0,q[4],q[5]||wall)}

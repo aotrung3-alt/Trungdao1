@@ -98,19 +98,20 @@ function s5(t){const side=(x0,w,acc,nm,n,cols,t0,fl,flT,dc)=>{ctx.save();ctx.beg
  stamp('ÍT HƠN ~280 CĂN',CX,930,t,E.s5dif,{size:62,c:C.gold,r:-.06,sub:t>E.s5third?'GIẢM GẦN 1/3 TỔNG SỐ HỘ':''})
  }
 // ----- Cảnh 6 -----
-function s6(t){const u=P(t,st(6)+.1,E.s6fl-st(6)+.1,'io'),v=P(t,E.s6x-.25,.6,'io');const cam=new Cam(lerp(CX,290,v),0,lerp(74,50,v),-.62+(t-st(6))*.022,.42);const fz=lerp(2.5,lerp(16.2,15.2,v),u);cam.cy=820+fz*cam.s*cam.cp;
+function s6(t){const u=P(t,E.s6up-.3,E.s6fl-E.s6up+.4,'io'),v=P(t,E.s6pn-.35,.6,'io');const cam=new Cam(lerp(CX,290,v),0,lerp(74,50,v),-.62+(t-st(6))*.022,.42);const fz=lerp(2.5,lerp(16.2,15.2,v),u);cam.cy=820+fz*cam.s*cam.cp;
  ctx.save();ctx.beginPath();ctx.rect(0,300,W,1300);ctx.clip();
  const F=1.05,w=6,d=4.2;for(let i=0;i<22;i++){const z=i*F,y=cam.p(0,0,z)[1];if(y<150||y>1650)continue;const fl=i+1,hi=fl>=14,g=hi?P(t,E.s6fl-.2+(fl-14)*.06,.3):0;const c=hi?mix('#3C5486',P2,g*.8):'#3C5486';prism(cam,rect(-w/2,-d/2,w,d),z+.1,z+F,c,{win:{cw:hi?1.5:.85,ch:.95,seed:i,lit:hi&&g>.5?'#FFF1C2':'#D9B96C'}});prism(cam,rect(-w/2-.14,-d/2-.14,w+.28,d+.28),z+F-.04,z+F+.08,hi&&g>.5?C.gold:'#8294BC');
   }
  for(let i=0;i<22;i++){const p=cam.p(-w/2-.14,-d/2-.14,i*F+F*.45);if(p[1]>380&&p[1]<1290){const hi=i+1>=14;T('T'+(i+1),p[0]-16,p[1],{size:hi?34:28,w:hi?900:700,c:hi?C.gold:C.mut,al:'right'})}}
  ctx.restore();
+ stamp('KHÔNG CÓ STUDIO',CX+10,700,t<E.s6up-.1?t:-1,E.s6x,{size:70,c:C.gold,r:-.06,sub:'CẢ TÒA PEAK 2'});
  const a=P(t,E.s6fl,.35,'back');if(a>0&&v<1)G(()=>{shadow(()=>rr(-250,-80,500,160,24,C.gold),30,12,'rgba(0,0,0,.6)');T('CHỈ 14 CĂN/SÀN',0,-14,{size:58,w:900,c:C.ink});T('TỪ TẦNG 14 TRỞ LÊN',0,42,{size:32,w:800,c:'#4A3A08'})},{x:CX,y:640,s:a,a:1-v});
  if(v>0)G(()=>{const X=676;pill('T14+ : 14 CĂN/SÀN',X,424,{size:38,bg:C.gold,k:1});
-   card(X-214,478,428,262,t>E.s6x?C.red:C.line);const c=new Cam(X-70,606,40,-.6,.7);prism(c,rect(-1.5,-1.5,3,3),-.2,0,'#90A1C4');prism(c,rect(-1.5,-1.5,3,.15),0,1,'#D9E1F0');prism(c,rect(-1.5,-1.5,.15,3),0,1,'#D9E1F0');prism(c,rect(-1,-1.1,1.2,1.5),0,.35,'#94A3B8');T('STUDIO',X+92,590,{size:42,w:900,c:C.mut});T('34,4m²',X+92,636,{size:32,w:700,c:C.mut});cross(X,610,96,P(t,E.s6x,.35),C.red,20);
+   card(X-214,478,428,262,t>E.s6x?C.red:C.line);const c=new Cam(X-108,612,36,-.6,.7);prism(c,rect(-1.5,-1.5,3,3),-.2,0,'#90A1C4');prism(c,rect(-1.5,-1.5,3,.15),0,1,'#D9E1F0');prism(c,rect(-1.5,-1.5,.15,3),0,1,'#D9E1F0');prism(c,rect(-1,-1.1,1.2,1.5),0,.35,'#94A3B8');T('CẢ TÒA',X+106,576,{size:30,w:800,c:C.mut});T('0 STUDIO',X+106,626,{size:38,w:900,c:C.w,max:180});cross(X-108,604,58,P(t,E.s6pn-.1,.35),C.red,16);
    const k=P(t,E.s6pn,.45,'back');if(k>0)G(()=>{card(-214,0,428,330,C.gold,'#20304F');const c=new Cam(0,112,30,-.62+Math.sin(t*.7)*.1,.72);prism(c,rect(-4.6,-2.6,9.2,5.2),-.25,0,'#90A1C4');for(const[x,y,w,d,z]of[[-4.5,-2.5,2.1,2.1,1],[-2.3,-2.5,2.1,2.1,1],[0,-2.5,2.1,2.1,1],[2.2,-2.5,2.2,2.1,1],[-4.5,0,5.4,2.4,0],[1.1,0,3.3,2.4,0]]){flat(c,rect(x,y,w,d),.01,z?mix(C.em,'#0F172A',.25):'#C9A77A','#ffffff66',2);if(z){prism(c,rect(x,y,w,.12),0,1,'#D9E1F0');prism(c,rect(x,y,.12,d),0,1,'#D9E1F0');prism(c,rect(x+.5,y+.4,1.1,1.2),0,.35,'#F1F5F9')}}prism(c,rect(-3.8,.8,1.8,.7),0,.45,'#5B77B5');T('4PN • '+count(t,E.s6pn,.9,34.4,182.7,1)+'m²',0,240,{size:46,w:900,c:C.gold2,max:400});T('THANG RIÊNG',0,290,{size:32,w:800})},{x:X,y:768,s:k});
    if(t>E.s6live){pill('PEAK 2: YÊN TĨNH, ÍT HỘ',X-5,1150,{size:31,bg:C.em,k:P(t,q(6,5),.3,'back')});pill('PEAK 1: ĐỦ PHÒNG, GIÁ MỀM',X-5,1226,{size:29,bg:P1,c:C.w,k:P(t,q(6,6),.3,'back')})}
   },{x:(1-v)*700});
- MC(t,170,1342,.62,[[0,'up','upR'],[E.s6fl,'shock','upR'],[E.s6x,'sneer','sideR'],[E.s6pn,'shock','upR'],[E.s6live,'happy','one'],[q(6,6),'happy','open']],{nod:t>E.s6live?1.2:0})}
+ MC(t,170,1342,.62,[[0,'up','upR'],[E.s6x,'happy','stop'],[E.s6fl,'shock','upR'],[E.s6pn,'shock','upR'],[E.s6live,'happy','one'],[q(6,6),'happy','open']],{nod:t>E.s6live?1.2:0})}
 // ----- Cảnh 7 -----
 function liftIcon(x,y,w,h,c,t,o={}){rr(x-w/2,y-h/2,w,h,8,mix(c,'#0B1120',.55),c,4);const g=(Math.sin(t*1.6+x)*.5+.5)*w*.12;rr(x-w/2+7,y-h/2+18,w/2-9-g,h-24,3,c);rr(x+2+g,y-h/2+18,w/2-9-g,h-24,3,c);poly([[x-6,y-h/2+13],[x,y-h/2+5],[x+6,y-h/2+13]],'#fff');if(o.s)T(o.s,x,y+8,{size:w*.42,w:900,c:C.ink})}
 function s7(t){const z=P(t,E.s7zoom,.8,'io'),sep=P(t,E.s7two-.1,.7,'back');

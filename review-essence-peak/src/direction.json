@@ -16,7 +16,7 @@
  "s05_0": {"e": "eager, moving on quickly, teasing", "em": ["hàng xóm"], "br": ["mật độ"], "r": 1.05},
  "s05_1": {"e": "lively, friendly, informative", "em": ["tám trăm sáu mươi", "hai mốt căn", "nhộn nhịp"], "br": ["có cả"], "r": 1.05},
  "s05_2": {"e": "relieved, admiring, satisfied", "em": ["năm trăm tám mươi", "gần hai trăm tám mươi", "một phần ba"], "br": ["ít hơn"], "r": 1.0},
- "s06_0": {"e": "impressed, enthusiastic, escalating", "em": ["mười bốn căn", "xóa sổ", "một trăm tám hai mét"], "br": ["và xóa"], "r": 1.05},
+ "s06_0": {"e": "impressed, enthusiastic, escalating", "em": ["cả tòa", "không có căn Studio nào", "mười bốn căn", "một trăm tám hai mét"], "br": ["không có căn", "từ tầng"], "r": 1.03},
  "s06_1": {"e": "frank, fair, warm", "em": ["công bằng", "yên tĩnh", "đủ phòng"], "br": ["còn Peak"], "r": 1.0},
  "s07_0": {"e": "dramatic, gossipy, spilling the tea", "em": ["cực đau", "thang máy"], "br": ["cú bóc"], "r": 0.98},
  "s07_1": {"e": "mimicking a naive know-it-all, mocking", "em": ["chín thang khách", "quái gì"], "br": ["khác quái"], "r": 1.07},

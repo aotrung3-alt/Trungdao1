@@ -13,7 +13,7 @@ const E={
  s8card:q(8,3),s8up:q(8,3,2),s8crowd:q(8,4),s8lock:q(8,7,1),s8no:q(8,8),
  s9sub:q(9,0,1),s9seven:q(9,2),s9a:q(9,3),s9a2:q(9,4,1),s9b:q(9,5),s9b2:q(9,6,1),s9gap:q(9,8),s9st:q(9,9,2),
  s10a:q(10,2),s10b:q(10,4),s10no:q(10,1),s10l:q(10,7),
- s11q:q(11,1),s11sb:q(11,3),s11cta:q(11,5,3)
+ s11q:q(11,1),s11sb:q(11,5),s11cta:q(11,7,3)
 };
 // [thời điểm, loại, âm lượng]
 const SFX=[[q(4,1)-.15,'whoosh',.5],[q(4,3)-.4,'whoosh',.45],[E.s2a-.3,'whoosh',.4],[E.s10a+.9,'pop',.4],[E.s10b+.9,'pop',.4],[0,'boom',1],[E.s1b,'boom',.6],[E.s1q,'pop',.7],

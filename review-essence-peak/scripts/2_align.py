@@ -1,10 +1,11 @@
-"""Chọn take tốt nhất + cắt lặng + chỉnh tempo + forced-alignment (MMS CTC) -> audio/voice.wav, src/timeline.js
-  python scripts/2_align.py [--tempo 1.2] [--fa /opt/fa]   (thư mục fa chứa m.onnx + vocab.json)"""
+"""Chọn take tốt nhất + cắt lặng + nhấn nhá theo direction.json + forced-alignment (MMS CTC) -> audio/voice.wav, src/timeline.js
+  python scripts/2_align.py [--rate 5.7] [--range 1.22] [--fa /opt/fa]   (thư mục fa chứa m.onnx + vocab.json)"""
 import argparse, json, pathlib, re, subprocess, unicodedata, glob
 import numpy as np, soundfile as sf, onnxruntime as ort
 from scipy.signal import resample_poly
+import parselmouth; from parselmouth.praat import call as praat
 R = pathlib.Path(__file__).resolve().parent.parent; SR = 48000
-ap = argparse.ArgumentParser(); ap.add_argument('--tempo', type=float, default=1.2); ap.add_argument('--fa', default='/opt/fa')
+ap = argparse.ArgumentParser(); ap.add_argument('--rate', type=float, default=5.7, help='tiếng/giây'); ap.add_argument('--range', type=float, default=1.22, help='mở rộng cao độ'); ap.add_argument('--fa', default='/opt/fa')
 a = ap.parse_args()
 vocab = json.load(open(a.fa+'/vocab.json')); sess = ort.InferenceSession(a.fa+'/m.onnx', providers=['CPUExecutionProvider'])
 inp = sess.get_inputs()[0].name
@@ -54,12 +55,42 @@ def tidy(y):
 
 picks = json.load(open(R/'audio/picks.json')) if (R/'audio/picks.json').exists() else {}  # ép chọn take: {"s04_1": 1}
 tmp = R/'audio'/'tmp'; tmp.mkdir(exist_ok=True)
-def tempo(y):
-    sf.write(tmp/'i.wav', y, SR, subtype='FLOAT')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp/'i.wav', '-af', f'rubberband=tempo={a.tempo}:transients=crisp:formant=preserved', '-c:a', 'pcm_f32le', tmp/'o.wav'], check=True)
-    y = sf.read(tmp/'o.wav', dtype='float32')[0]
-    r = np.sqrt(np.mean(y[np.abs(y) > 0.01]**2)); return y*0.12/r
+def norm(y): return y*0.12/np.sqrt(np.mean(y[np.abs(y) > 0.01]**2))
+def spans(words, keys):
+    """vị trí từ của từng cụm trong câu"""
+    ln = lambda z: len(z.split()); txt = ' '.join(words); out = []
+    for k in keys:
+        c = txt.index(k); w0 = ln(txt[:c]) - (0 if c == 0 or txt[c-1] == ' ' else 1); out.append((w0, w0+ln(k)))
+    return out
+def direct(y, words, d):
+    """nhấn nhá: ngắt nhịp, mở rộng cao độ, từ nhấn cao hơn - dài hơn - to hơn (PSOLA)"""
+    st, en, *_ = align(y, words); em = spans(words, d['em']); br = sorted({w for w, _ in spans(words, d['br'])}, reverse=True)
+    for w in br:  # cắt ở điểm nhỏ tiếng nhất gần ranh giới từ
+        if w == 0: continue
+        c = int(st[w]*SR); a0, a1 = max(c-2400, 0), c+960; e = np.convolve(y[a0:a1]**2, np.ones(480), 'same'); c = a0+int(np.argmin(e))
+        gap = int(.15*SR); n = 240; L, Q = y[:c].copy(), y[c:].copy(); L[-n:] *= np.linspace(1, 0, n); Q[:n] *= np.linspace(0, 1, n)
+        y = np.concatenate([L, np.zeros(gap, 'float32'), Q])
+        st = [v+gap/SR if i >= w else v for i, v in enumerate(st)]; en = [v+gap/SR if i >= w else v for i, v in enumerate(en)]
+    T = len(y)/SR; f = float(np.clip(a.rate*d.get('r', 1)/(len(words)/(T-.15*len(br))), .82, 1.4))
+    snd = parselmouth.Sound(y.astype('float64'), SR); man = praat(snd, 'To Manipulation', .01, 70, 420); pt = praat(man, 'Extract pitch tier')
+    n = int(praat(pt, 'Get number of points')); tm = np.array([praat(pt, 'Get time from index', i+1) for i in range(n)]); hz = np.array([praat(pt, 'Get value at index', i+1) for i in range(n)])
+    med = np.median(hz); semi = 12*np.log2(hz/med)
+    bump = np.zeros(n); g = np.zeros(len(y)); ax = np.arange(len(y))/SR
+    for w0, w1 in em:
+        t0, t1 = st[w0], en[w1-1]; bump = np.maximum(bump, np.interp(tm, [t0-.08, t0+.03, t1-.05, t1+.1], [0, 1, .8, 0])); g = np.maximum(g, np.interp(ax, [t0-.05, t0+.02, t1-.02, t1+.08], [0, 1, 1, 0]))
+    new = med*2**((np.clip(semi*a.range, -10, 12)+1.6*bump)/12); npt = praat('Create PitchTier', 'p', 0, T)
+    for x, v in zip(tm, new): praat(npt, 'Add point', float(x), float(np.clip(v, 72, 420)))
+    dt = praat('Create DurationTier', 'd', 0, T); praat(dt, 'Add point', 0, 1/f)
+    for w0, w1 in sorted(em):
+        t0, t1 = st[w0], en[w1-1]
+        for x, v in ((t0-.03, 1/f), (t0, 1.17/f), (t1, 1.17/f), (t1+.03, 1/f)): praat(dt, 'Add point', float(max(x, .001)), v)
+    praat([man, npt], 'Replace pitch tier'); praat([man, dt], 'Replace duration tier')
+    y2 = praat(man, 'Get resynthesis (overlap-add)').values[0].astype('float32')
+    # áp độ lớn: +3 dB ở từ nhấn (trục thời gian mới)
+    dens = 1/f*(1+.17*(g > .5)); mp = np.cumsum(dens)/SR; y2 = y2*10**((3.2*np.interp(np.arange(len(y2))/SR, mp, g)-.8)/20)
+    return norm(y2)
 
+DIR = json.load(open(R/'src/direction.json'))
 scr = json.load(open(R/'src/script.json')); buf = [np.zeros(int(.12*SR), 'float32')]; pos = .12; tl = []
 for s in scr['scenes']:
     sc = {'id': s['id'], 'title': s['title'], 'start': 0 if not tl else round(pos-.12, 3), 'cues': []}
@@ -69,7 +100,7 @@ for s in scr['scenes']:
             y = tidy(sf.read(p, dtype='float32')[0]); st, en, q, ws = align(y, words)
             worst = min(ws); rate = len(words)/(len(y)/SR); q2 = q+.12*worst-(0.3 if not 2.8 < rate < 6.2 else 0)
             if best is None or q2 > best[0]: best = (q2, p, y, q, worst, words[ws.index(worst)], rate)
-        y = tempo(best[2]); st, en, *_ = align(y, words)
+        y = direct(best[2], words, DIR[key]); st, en, *_ = align(y, words)
         print(key, pathlib.Path(best[1]).stem[-2:], 'fit %.2f worst %.2f(%s) rate %.1f dur %.2f' % (*best[3:], len(y)/SR))
         k = 0; D = l['d'].split('|'); P = l['s'].split('|')
         for d, pz in zip(D, P):

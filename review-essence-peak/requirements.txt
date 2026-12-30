@@ -1,5 +1,7 @@
+voxcpm
 vieneu
 edge-tts
+praat-parselmouth
 onnxruntime
 numpy
 scipy

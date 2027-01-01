@@ -24,23 +24,25 @@
 #td-cta .td-trap{position:absolute!important;left:-9999px!important}
 #td-cta [hidden]{display:none!important}
 @media(min-width:850px){#td-cta{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:44px}#td-cta .td-title{font-size:30px}#td-cta form,#td-cta .td-done{margin-top:0}}
+#td-cta .td-field input::placeholder{color:#667080;opacity:1}
 </style>
 <section id="td-cta" aria-labelledby="td-cta-title">
 <div>
-<h2 class="td-title" id="td-cta-title">Nhận bảng giá và quỹ căn LUMIÈRE Essence Peak</h2>
-<p class="td-lead">Anh chị đã xem sa bàn và ưng căn nào? Để lại số điện thoại, Trung Đào Property gửi giá, mặt bằng và tư vấn đúng căn đó.</p>
+<h2 class="td-title" id="td-cta-title">Nhận phiếu tính giá chi tiết căn anh chị chọn</h2>
+<p class="td-lead">Giá từng căn LUMIÈRE Essence Peak đã có trên sa bàn. Anh chị ưng căn nào, Trung Đào Property gửi phiếu tính giá của căn đó: chiết khấu, tiến độ thanh toán và số tiền từng đợt.</p>
 <p class="td-alt">Cần hỏi ngay: <a href="tel:0855217886">Gọi 0855 217 886</a> hoặc <a href="https://zalo.me/0855217886" target="_blank" rel="noopener">nhắn Zalo</a></p>
 </div>
 <div>
 <form action="https://formspree.io/f/mojpwvwn" method="POST">
-<input type="hidden" name="_subject" value="Khách mới - Sa bàn LUMIÈRE Essence Peak">
+<input type="hidden" name="_subject" value="Khách xin phiếu tính giá - Sa bàn LUMIÈRE Essence Peak">
 <input type="hidden" name="Dự án" value="LUMIÈRE Essence Peak">
 <input type="hidden" name="Trang" value="">
 <div class="td-trap" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 <div class="td-field"><label for="td-name">Họ tên</label><input id="td-name" name="Họ tên" type="text" autocomplete="name" maxlength="80" required aria-describedby="td-name-err"><span class="td-err" id="td-name-err"></span></div>
 <div class="td-field"><label for="td-phone">Số điện thoại / Zalo</label><input id="td-phone" name="Số điện thoại" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="td-phone-err"><span class="td-err" id="td-phone-err"></span></div>
-<div class="td-field"><label for="td-need">Anh chị quan tâm</label><select id="td-need" name="Quan tâm"><option>Bảng giá và quỹ căn</option><option>Căn hộ Peak 1 (Y2)</option><option>Căn hộ Peak 2 (Y3)</option><option>Mặt bằng tầng</option><option>Lịch tham quan dự án</option></select></div>
-<button class="td-send" type="submit">Gửi bảng giá cho tôi</button>
+<div class="td-field"><label for="td-unit">Căn quan tâm (nếu đã chọn)</label><input id="td-unit" name="Căn quan tâm" type="text" autocomplete="off" maxlength="120" placeholder="Ví dụ: Peak 2, CH-03, tầng 30"></div>
+<div class="td-field"><label for="td-need">Phương án thanh toán</label><select id="td-need" name="Phương án thanh toán"><option>Cần tư vấn thêm</option><option>Vay ngân hàng</option><option>Thanh toán theo tiến độ</option><option>Thanh toán sớm</option></select></div>
+<button class="td-send" type="submit">Nhận phiếu tính giá</button>
 <p class="td-status" role="alert"></p>
 <p class="td-note">Số điện thoại chỉ dùng để tư vấn dự án này.</p>
 </form>
@@ -66,7 +68,7 @@ var data=new FormData(f);data.set('Số điện thoại',v);
 b.disabled=true;b.textContent='Đang gửi...';
 fetch(f.action,{method:'POST',body:data,headers:{Accept:'application/json'}}).then(function(r){
 if(!r.ok)throw new Error(r.status);
-d.textContent='Đã nhận thông tin. Trung Đào Property sẽ liên hệ với anh chị qua số '+v+'.';
+d.textContent='Đã nhận yêu cầu. Trung Đào Property sẽ gửi phiếu tính giá cho anh chị qua số '+v+'.';
 f.hidden=true;d.hidden=false;d.focus();
 if(window.dataLayer)window.dataLayer.push({event:'lead_lumiere_essence_peak'});
 }).catch(function(){

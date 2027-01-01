@@ -15,9 +15,8 @@
 #td-cta button.td-send:hover{background:#edca7c}
 #td-cta button.td-send:disabled{opacity:.65;cursor:wait}
 #td-cta :focus-visible{outline:3px solid #e0b860;outline-offset:2px}
-#td-cta .td-note{margin:12px 0 0;color:#b4bdc9;font-size:13px}
 #td-cta .td-alt{margin:14px 0 0;font-size:15px}
-#td-cta .td-alt a{display:inline-block;padding:6px 0;color:#efcb80;font-weight:600;text-decoration:underline}
+#td-cta .td-alt a{display:inline-block;margin-right:20px;padding:6px 0;color:#efcb80;font-weight:600;text-decoration:underline}
 #td-cta .td-status{margin:12px 0 0;color:#ffb4a8;font-size:15px}
 #td-cta .td-status:empty{display:none}
 #td-cta .td-done{margin-top:22px;padding:18px;border:1px solid #e0b860;border-radius:8px;font-size:16px}
@@ -47,9 +46,9 @@
 </div>
 <section id="td-cta" aria-labelledby="td-cta-title">
 <div>
-<h2 class="td-title" id="td-cta-title">Nhận phiếu tính giá chi tiết LUMIÈRE Essence Peak</h2>
-<p class="td-lead">Giá từng căn đã có trên sa bàn. Anh chị ưng căn nào, Trung Đào Property gửi phiếu tính giá của căn đó: chiết khấu, tiến độ thanh toán và số tiền từng đợt.</p>
-<p class="td-alt">Cần hỏi ngay: <a href="tel:0855217886">Gọi 0855 217 886</a> hoặc <a href="https://zalo.me/0855217886" target="_blank" rel="noopener">nhắn Zalo</a></p>
+<h2 class="td-title" id="td-cta-title">Nhận phiếu tính giá LUMIÈRE Essence Peak</h2>
+<p class="td-lead">Đủ chiết khấu, tiến độ thanh toán và số tiền từng đợt.</p>
+<p class="td-alt"><a href="tel:0855217886">Gọi 0855 217 886</a> <a href="https://zalo.me/0855217886" target="_blank" rel="noopener">Nhắn Zalo</a></p>
 </div>
 <div>
 <form action="https://formspree.io/f/mojpwvwn" method="POST">
@@ -59,11 +58,9 @@
 <div class="td-trap" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 <div class="td-field"><label for="td-name">Họ tên</label><input id="td-name" name="Họ tên" type="text" autocomplete="name" maxlength="80" required aria-describedby="td-name-err"><span class="td-err" id="td-name-err"></span></div>
 <div class="td-field"><label for="td-phone">Số điện thoại / Zalo</label><input id="td-phone" name="Số điện thoại" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="td-phone-err"><span class="td-err" id="td-phone-err"></span></div>
-<div class="td-field"><label for="td-unit">Căn quan tâm (nếu đã chọn)</label><input id="td-unit" name="Căn quan tâm" type="text" autocomplete="off" maxlength="120" placeholder="Ví dụ: Peak 2, CH-03, tầng 30"></div>
-<div class="td-field"><label for="td-need">Phương án thanh toán</label><select id="td-need" name="Phương án thanh toán"><option>Cần tư vấn thêm</option><option>Vay ngân hàng</option><option>Thanh toán theo tiến độ</option><option>Thanh toán sớm</option></select></div>
+<div class="td-field"><label for="td-unit">Căn quan tâm (không bắt buộc)</label><input id="td-unit" name="Căn quan tâm" type="text" autocomplete="off" maxlength="120" placeholder="Ví dụ: Peak 2, CH-03, tầng 30"></div>
 <button class="td-send" type="submit">Nhận phiếu tính giá</button>
 <p class="td-status" role="alert"></p>
-<p class="td-note">Số điện thoại chỉ dùng để tư vấn dự án này.</p>
 </form>
 <div class="td-done" role="status" tabindex="-1" hidden></div>
 </div>
